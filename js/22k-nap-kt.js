@@ -662,13 +662,20 @@ function slNapBo(){
   var ham = function(files){ slDocNhieu(files); };
   ham.nhieu = true; slChonFile(ham);
 }
+var SL_SONG_SONG = 2;   /* K1: số file đọc cùng lúc (2 — Mẫu 31 ~6 MB mỗi file tốn vài trăm MB bộ nhớ khi đọc) */
+function slSoLuong(n){ var c = (navigator.hardwareConcurrency||2)-1; return Math.max(1, Math.min(SL_SONG_SONG, c, n)); }
 function slDocNhieu(files){
   (function(){
     SL_NAP = []; batChay(true, 'Đang đọc '+files.length+' file Excel…');
     moHop('<div class="hop-tit">📥 Nạp cả bộ — đang đọc</div><div class="hop-phu" id="sl-tien">0/'+files.length+' file…</div>', true);
-    files.reduce(function(p, f, i){   /* 3.201: bỏ nhận file danh mục tổ — Sao kê TK 104 / 105, Mẫu 01/TV đọc như các file số liệu khác */
-      return p.then(function(){ return slDocFile(f).then(function(kq){ SL_NAP.push(kq); var e = document.getElementById('sl-tien'); if(e) e.textContent = (i+1)+'/'+files.length+' file — vừa đọc '+f.name; }); });
-    }, Promise.resolve()).then(function(){ tatChay();
+    /* 3.201: bỏ nhận file danh mục tổ — Sao kê TK 104 / 105, Mẫu 01/TV đọc như các file số liệu khác
+       K1 (28/11): đọc song song tối đa SL_SONG_SONG file (mỗi file 1 luồng nền); thứ tự kết quả giữ đúng thứ tự file chọn */
+    var kq = new Array(files.length), xong = 0, ke = 0, n = slSoLuong(files.length);
+    var mot = function(){ if(ke>=files.length) return Promise.resolve(); var i = ke++, f = files[i];
+      return slDocFile(f).then(function(r){ kq[i] = r; }, function(er){ kq[i] = {file:f, ten:f.name, kich:f.size, canhBao:[], loi:'Không đọc được: '+(er && er.message || er)}; }).then(function(){
+        xong++; var e = document.getElementById('sl-tien'); if(e) e.textContent = xong+'/'+files.length+' file — vừa đọc '+f.name; return mot(); }); };
+    var luong = []; for(var j = 0; j<n; j++) luong.push(mot());
+    Promise.all(luong).then(function(){ SL_NAP = kq.filter(Boolean); tatChay();
       if(SL_NAP.length) slXemTruoc(); else dongHop(); });
   })();
 }

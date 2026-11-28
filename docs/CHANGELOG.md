@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.578 — 29/11/2026 — Nạp cả bộ đọc song song (TK 1, K1 bảng chia việc)
+- **Nguồn:** `docs/VIEC_CHUNG.md` K1 (đo `docs/TOI_UU_2811.md`); anh 28/11 "Gộp lên và code đi".
+- **Đo trước:** app đã đọc Excel ở luồng nền; thời gian nằm ở thư viện SheetJS 0.18.5 (`XLSX.read` 4,1 s / Mẫu 31 6 MB) và các file đọc LẦN LƯỢT. Bản SheetJS mới không có trên CDN đã duyệt → không nâng.
+- **js/22k `slDocNhieu`:** đọc song song tối đa `SL_SONG_SONG` = 2 file (≤ số lõi − 1), giữ đúng thứ tự file chọn; 1 file lỗi bất ngờ chỉ báo lỗi dòng đó (trước: cả lượt dừng).
+- **js/22 `slWorkerURL`:** mã luồng nền (thư viện ~900 KB + `slSuaRef`) dựng 1 blob, dùng lại cho mọi file.
+- **Số đo (bộ giả 25.057 món, máy chủ 4 lõi):** đọc bộ 7 file 11,3 → **6,1 s**.
+- **Phép thử:** t426 mới.
+
 ## 3.577 — 28/11/2026 — Sao kê toàn PGD nhanh lại (TK 2, A1 bảng chia việc)
 - **Nguồn:** `docs/VIEC_CHUNG.md` A1 (đo `docs/TOI_UU_2811.md`: `ct` 26,7 s, `b105` 19,5 s, `sdt` 8,4 s, `ddn` 4 s); anh 28/11 "em xem bàn giao và làm theo kế hoạch giữa 2 TK".
 - **js/05 khung xem chung (`trDan`, `inChuan`):** khung xem báo cáo khối `.trang` chỉ dựng **20 trang đầu**; báo "Xem nhanh 20 trang đầu / khoảng N trang" + nút **Xem đủ**. Bản dài (> 400 KB) cắt còn 1.200 dòng thân bảng trước khi nạp khung (`trRut`, DOMParser). 🖨 In / 💾 PDF trong khung: bản đã cắt → nạp lại bản đủ rồi in; bản chưa cắt → dựng đủ ngay rồi in; Ctrl+P bản đã cắt → trang in báo bấm 🖨 In. Khung in ẩn (In / Word / PDF ngoài khung), Excel không đổi — luôn đủ.

@@ -285,6 +285,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t381.js` · `t382.js` (3.497) | + bàn phím Enter / Tab (Tổ giao dịch, đề nghị 09/KH) · `pbToTrinh` (QT-20), `g4KiemTo` / `g4PaGan` (QT-19) thuần. Biến môi trường `T380_SNAP` / `T381_SNAP` / `T382_SNAP` = thư mục ghi bản in để so trước / sau khi dọn. |
 | `node tests/t410.js` | 3.556 Bản photo CCCD / CCCD nhận PDF (js/81b): hộp chọn file có PDF + chữ nút (Tài liệu như cũ); PDF tờ photo nền xám 1 trang → 2 mặt thẻ đúng tỉ lệ, 2 trang → 4; PDF hỏng báo tên, ảnh kèm vẫn vào; 🪪 CCCD + PDF vẫn lối js/81 — PDF giả. |
 | `node tests/t411.js` | 3.557 Rà soát gọn code: `PDFA` (mở File / ArrayBuffer, vẽ theo rong / canh / toiDa / xoay, PDF hỏng báo lỗi, `docChuPDF`); nút data-lenh mới gọi đúng hàm + tham số (số, chữ, đúng / sai, bật tắt, ô tích); hàm thay hẳn đã xóa — bản thay vẫn chạy, Quét gì? mở được. |
+| `node tests/t426.js` | 3.578 Nạp cả bộ đọc song song (K1): xem trước đủ file đúng thứ tự, file hỏng báo riêng, ≤ 2 file cùng lúc, 1 blob luồng nền, đọc lại cùng số dòng. |
 
 
 

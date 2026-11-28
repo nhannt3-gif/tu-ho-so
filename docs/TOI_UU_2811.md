@@ -24,6 +24,12 @@
 - Gần hết thời gian còn lại là khung xem (`xemChuan` → `inChuan`) dựng một trang HTML 4–6 MB, chia trang và đo co chữ cho từng trang trong khung xem.
 - Ở cấp tổ / điểm thì nhanh. Chậm chỉ khi xem toàn PGD hoặc cả xã.
 
+### Đã làm
+| Bản | Việc | Trước → sau |
+|---|---|---|
+| 3.577 (TK 2, A1) | Khung xem Sao kê chỉ dựng 20 trang đầu | `ct` 24,9 → 3,6 s · `b105` 18,1 → 2,8 s · `sdt` 8,2 → 1,3 s · `ddn` 4,0 → 2,2 s |
+| 3.578 (TK 1, K1) | Nạp cả bộ đọc song song 2 file + dùng lại mã luồng nền | đọc bộ 7 file 11,3 → **6,1 s** (`XLSX.read` 4,1 s / Mẫu 31 6 MB là phần thư viện, chưa giảm được) |
+
 ## 2. Kiểm logic (bước đầu, tự động)
 - Chạy **44 báo cáo Sao kê** ở cấp toàn PGD trên bộ giả lớn: **không báo cáo nào lỗi**, trang không có lỗi JS.
 - **8 báo cáo gần rỗng** vì bộ giả thiếu cột / file, nên **chưa kiểm được logic**: `khd_abc`, `khd_ng`, `kn_hh` (thiếu lãi suất / file hạn), `tk0`, `m105`, `kqgd31` (thiếu PDF KQGD), `dh_kq`, `cgn`.

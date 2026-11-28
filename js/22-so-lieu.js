@@ -127,6 +127,17 @@ function slSuaRef(ws){   /* 3.108: file hệ thống khai vùng dữ liệu sai 
   if(R>r.e.r || C>r.e.c){ r.e.r = R; r.e.c = C; ws['!ref'] = XLSX.utils.encode_range(r); }
   return ws;
 }
+/* K1 (docs/VIEC_CHUNG.md, anh 28/11 "code đi"): mã worker đọc Excel (thư viện ~900 KB + hàm sửa vùng) dựng thành 1 blob, giữ theo nguồn — không ghép lại mỗi file */
+var SL_WK = {src:null, url:''};
+function slWorkerURL(src){
+  if(SL_WK.src===src && SL_WK.url) return SL_WK.url;
+  if(SL_WK.url) try{ URL.revokeObjectURL(SL_WK.url); }catch(e){}
+  var ma = src+'\n;'+slSuaRef.toString()+';self.onmessage=function(e){try{var wb=XLSX.read(new Uint8Array(e.data),'+JSON.stringify(SL_XLSX_CH)+');'+
+    'self.postMessage({ok:1,s:wb.SheetNames.map(function(n){return {ten:n,rows:XLSX.utils.sheet_to_json(slSuaRef(wb.Sheets[n]),{header:1,raw:true,defval:""})};})});}'+
+    'catch(x){self.postMessage({ok:0,e:String(x&&x.message||x)});}};';
+  SL_WK.src = src; SL_WK.url = URL.createObjectURL(new Blob([ma], {type:'text/javascript'}));
+  return SL_WK.url;
+}
 function slDocSheet(ab){
   var trucTiep = function(){
     return xongTV.then(function(){
@@ -139,14 +150,11 @@ function slDocSheet(ab){
   return tvDoc('xlsx').then(function(src){
     if(!src) throw new Error('khong-co-ma');
     return new Promise(function(ok, loi){
-      var ma = src+'\n;'+slSuaRef.toString()+';self.onmessage=function(e){try{var wb=XLSX.read(new Uint8Array(e.data),'+JSON.stringify(SL_XLSX_CH)+');'+
-        'self.postMessage({ok:1,s:wb.SheetNames.map(function(n){return {ten:n,rows:XLSX.utils.sheet_to_json(slSuaRef(wb.Sheets[n]),{header:1,raw:true,defval:""})};})});}'+
-        'catch(x){self.postMessage({ok:0,e:String(x&&x.message||x)});}};';
-      var url = URL.createObjectURL(new Blob([ma], {type:'text/javascript'})), w;
-      try{ w = new Worker(url); }catch(e){ URL.revokeObjectURL(url); return loi(e); }
+      var url = slWorkerURL(src), w;   /* K1 (28/11): mã worker dựng 1 lần, dùng lại cho mọi file */
+      try{ w = new Worker(url); }catch(e){ return loi(e); }
       var het = setTimeout(function(){ w.terminate(); loi(new Error('quá lâu')); }, 240000);
-      w.onmessage = function(e){ clearTimeout(het); w.terminate(); URL.revokeObjectURL(url); if(e.data && e.data.ok) ok(e.data.s); else loi(new Error(e.data && e.data.e || 'lỗi đọc')); };
-      w.onerror = function(e){ clearTimeout(het); w.terminate(); URL.revokeObjectURL(url); if(e.preventDefault) e.preventDefault(); loi(new Error('worker')); };
+      w.onmessage = function(e){ clearTimeout(het); w.terminate(); if(e.data && e.data.ok) ok(e.data.s); else loi(new Error(e.data && e.data.e || 'lỗi đọc')); };
+      w.onerror = function(e){ clearTimeout(het); w.terminate(); if(e.preventDefault) e.preventDefault(); loi(new Error('worker')); };
       var ban = ab.slice(0);
       w.postMessage(ban, [ban]);
     });
