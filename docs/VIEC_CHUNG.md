@@ -40,7 +40,7 @@
 | **A2** | Số tháng lãi nhóm A/B/C theo QT-C-23 (lãi suất %/năm) | TK 2 | — | ✓ 3.576 |
 | **A3** | Đặt mặc định chỉ tiêu VB 180 | TK 2 | K7 | chờ |
 | **A4** | Soát CI + hồi quy, sửa ngay lỗi TK 1 báo (gồm lỗi từ K5) | TK 2 | — | thường trực |
-| **A5** | C11 Biến động tổ làm lại đơn giản: đề xuất khuôn → anh duyệt | TK 2 | anh | mở |
+| **A5** | ~~C11 Biến động tổ làm lại đơn giản~~: anh 28/11 *"Phần này em không làm"* (sau khi TK 2 đề xuất khuôn 3 bảng theo QĐ 70 / VB 1047) — **bỏ ở app** | — | — | bỏ |
 | **A6** (V10) | CSP, sau K8 | TK 2 | K8 | chờ |
 | — | ~~C1 giao việc tự chấm~~: anh 28/11 *"Để bên giao ban"*, **hoãn ở app** | — | Giao ban mở lại | hoãn |
 | **V1** | Anh thử máy thật 30 phút: Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone | anh | — | mở |
