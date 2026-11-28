@@ -266,6 +266,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 _Ghi chú kỹ thuật 3.411.3:_ chỉ `tests/`; danh sách phép giữ `gia31` + lý do ở `docs/RA_SOAT_HOI_QUY.md` dòng ✅ D2.
 
+### Danh sách thử trên máy thật (3.578)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | ⋯ Nạp & KT › Nạp cả bộ file tháng (có Mẫu 31 2 tháng) | xem trước đủ file đúng thứ tự, nhanh hơn 3.577 | |
+| 2 | Máy yếu / ít RAM: nạp 2 Mẫu 31 cùng lúc | không treo, không báo hết bộ nhớ | |
+
+### Ghi chú kỹ thuật 3.578
+- Đọc song song: `SL_SONG_SONG` (js/22k) — đặt 1 là về đọc lần lượt như cũ. `slSoLuong(n)` = min(SL_SONG_SONG, lõi − 1, n).
+- Blob luồng nền giữ ở `SL_WK` (js/22), đổi nguồn thư viện thì dựng lại.
+
 ### Danh sách thử trên máy thật (3.577)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

@@ -28,7 +28,7 @@
 
 | Mã | Việc | Chủ | Chờ | Trạng thái |
 |---|---|---|---|---|
-| **K1** (V3 + T2) | **Đọc Excel ở luồng nền** (Web Worker) + thanh tiến độ. Hiện 11 s / bộ 25k món, mục tiêu ≤ 5 s và không đứng màn | TK 1 | — | mở |
+| **K1** (V3 + T2) | **Đọc Excel ở luồng nền** (Web Worker) + thanh tiến độ. Hiện 11 s / bộ 25k món, mục tiêu ≤ 5 s và không đứng màn | TK 1 | — | **3.578 xong** — đọc song song 2 file: 11,3 → 6,1 s. App đã có luồng nền; phần còn lại là thư viện SheetJS 0.18.5 (bản mới không có trên CDN đã duyệt) |
 | **K2** (V4) | Liên kết khóa KH · món · tổ · điểm giữa các file trong kho; báo dòng mồ côi ở Nạp & KT | TK 1 | — | mở |
 | **K3** (B1 / V5) | Gói số liệu kỳ `GOI_SO_LIEU_<ngày>.json.gz` theo `KHUON_SO_LIEU_CHUNG.md` | TK 1 | — | mở |
 | **K4** | QT-C-09: phép thử chung C09-1 đo ở 📤 file đối chiếu | TK 1 | — | mở |
