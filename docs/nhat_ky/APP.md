@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 28/11/2026 12:40 — TK 2 · PHIÊN
+- Đã làm: dừng A1 (anh "dừng A1"; ct 2,6–3,6 s); đề xuất khuôn C11 Biến động tổ → anh "Phần này em không làm" → A5 bỏ (VIEC_CHUNG, hộp thư C11). Ghi nhận anh: VB 958 hết hiệu lực (app chỉ còn 958 làm ví dụ đọc số hiệu, không phải luật).
+- Đang dở: —
+- Bước tiếp: A3 khi TK 1 gửi K7; A4 sửa lỗi TK 1 báo (K5); A6 sau K8.
+- Chờ ai: TK 1 (K5, K7, K8); anh (V1 thử máy thật).
+- Lưu ý / bẫy: không làm lại màn Biến động tổ trừ khi anh yêu cầu mới.
+
 ### 28/11/2026 12:10 — TK 2 · PHIÊN
 - Đã làm: đọc bảng chia việc chốt `docs/VIEC_CHUNG.md` (TK 1); 3.577 A1 Sao kê toàn PGD nhanh lại (js/05 khung xem 20 trang đầu + cắt dòng > 400 KB; In / PDF nạp lại bản đủ) — t424; A2 ✓ 3.576.
 - Đang dở: hồi quy đủ (tat) sau gộp 3.577 (đụng khung xem / in chung).
