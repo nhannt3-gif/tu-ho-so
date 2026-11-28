@@ -29,6 +29,11 @@
 - **8 báo cáo gần rỗng** vì bộ giả thiếu cột / file, nên **chưa kiểm được logic**: `khd_abc`, `khd_ng`, `kn_hh` (thiếu lãi suất / file hạn), `tk0`, `m105`, `kqgd31` (thiếu PDF KQGD), `dh_kq`, `cgn`.
 - Đề xuất bổ sung bộ giả cho đủ, rồi thêm 1 phép thử **"khớp tổng"**: dư nợ / QH / khoanh / KHĐ ở mọi báo cáo phải bằng tổng bộ giả (`taogia` in sẵn TONG).
 
+- **Đã làm 28/11 (K5 phần 1): `tests/t425.js`**, kiểm ở toàn PGD và 1 xã, **20/20 câu đạt, không thấy lệch**.
+  - Đã kiểm: THHD, Bảng món chuẩn, theo chương trình, KQGD theo Hội = tổng Mẫu 31 (dư nợ / QH / khoanh / lãi tồn).
+  - Đã kiểm: QH khớp 4 báo cáo; khoanh khớp 4 báo cáo; KHĐ khớp 5 báo cáo + THHD; CT180 tỷ lệ QH.
+  - Bộ giả được bổ sung trong trình duyệt (12 món QH, lãi tồn), không sửa `taogia.py`.
+
 ## 3. Rác tìm thấy
 | Loại | Hiện trạng | Đề xuất |
 |---|---|---|

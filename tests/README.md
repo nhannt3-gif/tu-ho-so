@@ -374,6 +374,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | t422 (3.573) | Ô Kết quả giao dịch (js/99g): bố cục ô, theo Hội = tổng dư nợ Mẫu 31 chốt + tỷ trọng 100% + số tổ, biến động tháng trước = Mẫu 31 T7, KQGD chi tiết vẫn lập, rút js/99g. |
 | t423 (3.574) | Tự quét hộp đến (js/99h, Drive giả): nút bật, thiếu quyền không bật, quét chỉ PDF/Excel, dòng báo dưới thanh 1 hàng, Nạp chỉ GET → xem trước, đã thấy / md5 đổi, thư mục thêm, rút js/99h. |
 | t424 (3.577) | Khung xem báo cáo dài (bộ giả lớn gia31): 20 trang đầu + báo khoảng N trang, cắt dòng > 400 KB, 🖨 In nạp lại bản đủ rồi in, ước số trang ± 5%, Xem đủ, khung in ẩn không cắt, báo cáo ngắn không báo, bản < 400 KB > 20 trang In dựng đủ. |
+| t425 (K5, 28/11 — không lên số bản) | **Kiểm logic "khớp tổng"** (bộ giả gianho31 + 12 món QH, lãi tồn thêm trong trình duyệt): mọi báo cáo Sao kê chạy không lỗi ở toàn PGD và 1 xã; THHD, Bảng món chuẩn, theo chương trình, KQGD theo Hội = tổng Mẫu 31 (dư nợ / QH / khoanh / lãi tồn); QH và khoanh khớp 4 báo cáo; KHĐ khớp 5 báo cáo + THHD; CT180 tỷ lệ QH. |
 | `tools/kiem_pr.sh` (3.546 B4) | Chạy trên GitHub mỗi PR (`.github/workflows/kiem-pr.yml`): `bash tools/kiem_pr.sh <phần> <số phần> <mốc main>` — chọn phép như hồi quy theo đổi nhưng so mốc của main, trượt chạy lại 1 lần. |
 | t382 (3.510) | Tổ giao dịch khung cố định: thứ tự ô vai, gõ tên vào ô, kiêm, × bỏ, bàn phím. |
 
