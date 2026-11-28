@@ -29,7 +29,7 @@
 | Mã | Việc | Chủ | Chờ | Trạng thái |
 |---|---|---|---|---|
 | **K1** (V3 + T2) | **Đọc Excel ở luồng nền** (Web Worker) + thanh tiến độ. Hiện 11 s / bộ 25k món, mục tiêu ≤ 5 s và không đứng màn | TK 1 | — | **3.578 xong** — đọc song song 2 file: 11,3 → 6,1 s. App đã có luồng nền; phần còn lại là thư viện SheetJS 0.18.5 (bản mới không có trên CDN đã duyệt) |
-| **K2** (V4) | Liên kết khóa KH · món · tổ · điểm giữa các file trong kho; báo dòng mồ côi ở Nạp & KT | TK 1 | — | mở |
+| **K2** (V4) | Liên kết khóa KH · món · tổ · điểm giữa các file trong kho; báo dòng mồ côi ở Nạp & KT | TK 1 | anh | **đề xuất đóng 29/11** — Nạp & KT đã kiểm NQH / khoanh / KHĐ ↔ Mẫu 31 theo KU, tổ ↔ danh sách tổ trưởng; chỉ còn thiếu khách TK 105 không có trong Mẫu 31 (bình thường: khách chỉ gửi) |
 | **K3** (B1 / V5) | Gói số liệu kỳ `GOI_SO_LIEU_<ngày>.json.gz` theo `KHUON_SO_LIEU_CHUNG.md` | TK 1 | — | mở |
 | **K4** | QT-C-09: phép thử chung C09-1 đo ở 📤 file đối chiếu | TK 1 | — | mở |
 | **K5** (T4) | **Kiểm logic**: bổ sung bộ giả (lãi suất, file hạn, PDF KQGD) cho 8 báo cáo đang ra rỗng; phép thử "khớp tổng" dư nợ / QH / khoanh / KHĐ ở mọi báo cáo = TONG bộ giả. Lỗi tìm ra → hộp thư, TK 2 sửa | TK 1 | — | **phần 1 xong 28/11** — `tests/t425.js` 20/20 đạt, **không thấy lệch**. Còn: 8 báo cáo ra rỗng trên bộ giả (`cgn`, `m105`, `tk0`, `kqgd31`, `kn_hh`, `noxh`, `pkto`, `dh_kq`) chưa kiểm |
