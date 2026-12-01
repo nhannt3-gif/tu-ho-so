@@ -1,0 +1,56 @@
+// t427 (3.579 — anh 01/12 "khôi phục chức năng ma trận … nạp sẵn file PDF … mở coi và đối chiếu luôn cho nhanh, ban đầu lưu KQGD làm chuẩn" · "đưa vào các file với tên do máy xuất ra,
+//   app nạp vào và đổi tên lưu logic" → "code ma trận"): 🗂 Ma trận PDF (js/99i MTP). Dữ liệu GIẢ gianho31 + PDF KQGD dựng bằng pdf-lib (như t418).
+//   Ý: mục 🗂 Ma trận PDF ở nhóm Tủ tài liệu · Nạp nhiều file: xem trước "tên máy xuất → tên chuẩn KQGD_<mã điểm>_<ngày>.pdf · điểm · ngày · Mới", PDF lạ báo lỗi ·
+//   Ghi → kho; ô tháng 8 của điểm có 2 ngày (2 file theo ngày GD) · nạp lại cùng file → "Trùng" · bấm ngày → xem PDF trong app (blob), hiện tên máy xuất ·
+//   📊 Đối chiếu → Sao kê báo cáo kqgd31 kỳ tháng 8 · rút js/99i → mất mục, app chạy như cũ.
+const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
+const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
+(async()=>{ const b=await chromium.launch(); const o=[], loi=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' — '+c:''));
+ const dir = path.join(__dirname,'gianho31'); const files = fs.readdirSync(dir).map(n=>({n, b:fs.readFileSync(path.join(dir,n)).toString('base64')}));
+ const mo = async (rut)=>{ const p = await (await b.newContext({viewport:{width:1366, height:800}})).newPage(); p.on('pageerror', e=>loi.push(e.message));
+   await p.route(/accounts\.google|apis\.google/, r=>r.abort()); if(rut) await p.route(/99i-ma-tran-pdf\.js/, r=>r.fulfill({status:200, contentType:'text/javascript', body:''}));
+   await require('./tv.js')(p); await p.goto('file://'+G+'/index.html'); await p.waitForTimeout(1500);
+   await p.evaluate(async(files)=>{ await xongTV; D.cauHinh.daXemMoi = CO_GI_MOI.ban; try{dongHop()}catch(e){} window.SL_KHONG_TU_KIEM = 1;
+     for(const f of files){ const s=atob(f.b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); const kq = await slDocFile(new File([u], f.n)); if(!kq.loi && kq.ky) try{ await slGhi(kq); }catch(e){} }
+     const ky = '2026-08'; kyChungDoi(ky); D.cauHinh.slTab = 'sk'; doiNgan(7); const C = skCH(); C.ky = ky; C.xa = ''; C.diem = ''; C.hoi = ''; C.to = ''; veSaoKe();
+     for(let i=0;i<80 && !(SK_K && SK_K.ky===ky);i++) await new Promise(z=>setTimeout(z, 250));
+     window.taoPDF = async (dong)=>{ const pdf = await PDFLib.PDFDocument.create(), f = await pdf.embedFont(PDFLib.StandardFonts.Helvetica), pg = pdf.addPage([1000, 600]);
+       dong.forEach(d=>{ const sz = d.sz || 7, x = d.r!=null ? d.r-f.widthOfTextAtSize(d.s, sz) : d.x; pg.drawText(d.s, {x, y:600-d.y, size:sz, font:f}); }); return new Uint8Array(await pdf.save()); };
+     /* KQGD giả điểm Gia Lộc: 1 dòng Hội + dòng Cộng, ngày giao dịch tháng/ngày/năm */
+     window.kqgd = async (ngay)=>taoPDF([{s:'KET QUA GIAO DICH TAI DIEM GIAO DICH GIA LOC XA GIA LOC', x:300, y:40, sz:11}, {s:'Mau so: 13/GDX', x:850, y:20}, {s:'Ngay giao dich :'+ngay, x:420, y:60}, {s:'Don vi: nghin dong', x:850, y:60},
+       {s:'0', x:20, y:120}, {s:'HOI NONG DAN', x:40, y:120}, {s:'12', r:185, y:120}, {s:'500.000', r:370, y:120}, {s:'100', x:20, y:140}, {s:'Cong', x:40, y:140}, {s:'12', r:185, y:140}, {s:'500.000', r:370, y:140}]);
+   }, files);
+   return p; };
+ const p = await mo(false);
+ /* 1. lối vào */
+ let r = await p.evaluate(()=>{ const g = DH_NHOM.find(n=>n.g==='tu'); return {co:typeof MTP==='object' && !!MTP.mo1, nhom:g && g.con.indexOf('mtp')>=0, muc:!!dhMuc('mtp')}; });
+ ok('mục 🗂 Ma trận PDF ở nhóm Tủ tài liệu (thanh bên)', r.co && r.nhom && r.muc, JSON.stringify(r));
+ /* 2. nạp nhiều file — tên máy xuất */
+ r = await p.evaluate(async()=>{ const a = await kqgd('08/31/2026'), c = await kqgd('08/15/2026'), la = await taoPDF([{s:'BANG KE GI DO', x:100, y:50}]);
+   window.F1 = new File([a], 'rptKQGD_20260901_093512.pdf'); MTP.mo1(); MTP.doc([F1, new File([c], 'rptKQGD_20260816_101010.pdf'), new File([la], 'abc.pdf')]);
+   for(let i=0;i<100 && !document.querySelector('.mtp-xt');i++) await new Promise(z=>setTimeout(z, 100));
+   return [...document.querySelectorAll('.mtp-xt tbody tr')].map(tr=>[...tr.cells].map(td=>td.textContent.trim())); });
+ ok('xem trước: tên máy xuất → tên chuẩn KQGD_<mã điểm>_<ngày>.pdf · điểm · ngày · Mới', r.length===3 && r[0][1]==='rptKQGD_20260901_093512.pdf' && r[0][2]==='KQGD_TXN0543405_2026-08-31.pdf' && /Gia L[oộ]c/i.test(r[0][3]) && r[0][4]==='31/08/2026' && /^Mới/.test(r[0][5]) && r[1][2]==='KQGD_TXN0543405_2026-08-15.pdf', JSON.stringify(r));
+ ok('PDF không phải KQGD → báo lỗi, không có ô tích', r[2] && r[2][2]==='—' && /không phải KQGD/i.test(r[2][5]), JSON.stringify(r[2]));
+ /* 3. ghi → ma trận */
+ r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 200));
+   const kho = KHO.dsBang('kqgd_TXN0543405').map(e=>e.ky).sort(), tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>/TXN0543405/.test(t.textContent));
+   return {kho, ngay:tr ? [...tr.cells[8].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null, ten:KHO.dsBang('kqgd_TXN0543405').map(e=>e.tenFile)}; });
+ ok('Ghi → kho 2 file; ô T8 của điểm Gia Lộc có 2 ngày giao dịch (15, 31)', r.kho.join()==='2026-08-15,2026-08-31' && r.ngay && r.ngay.join()==='15,31', JSON.stringify(r));
+ r = await p.evaluate(async()=>{ MTP.doc([F1]); for(let i=0;i<100 && !document.querySelector('.mtp-xt');i++) await new Promise(z=>setTimeout(z, 100));
+   const c = [...document.querySelector('.mtp-xt tbody tr').cells].map(td=>td.textContent.trim()); return {c, tich:document.querySelectorAll('.mtp-tich').length}; });
+ ok('nạp lại cùng file → "Trùng nội dung", không ghi', /Trùng/.test(r.c[5]) && r.tich===0, JSON.stringify(r));
+ /* 4. xem PDF + đối chiếu */
+ r = await p.evaluate(async()=>{ MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); [...document.querySelectorAll('.mtp-ngay')].find(x=>x.textContent==='31').click();
+   for(let i=0;i<50 && !document.querySelector('#mtp-xem iframe');i++) await new Promise(z=>setTimeout(z, 100));
+   const f = document.querySelector('#mtp-xem iframe'); return {src:f ? f.src.slice(0, 5) : '', tit:(document.querySelector('.hop-tit')||{}).textContent, phu:(document.querySelector('.hop-phu')||{}).textContent}; });
+ ok('bấm ngày 31 → xem PDF ngay trong app (bản gốc trong máy), hiện tên chuẩn + tên máy xuất', r.src==='blob:' && /KQGD_TXN0543405_2026-08-31\.pdf/.test(r.tit) && /rptKQGD_20260901_093512\.pdf/.test(r.phu), JSON.stringify(r));
+ r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.dc"]').click(); await new Promise(z=>setTimeout(z, 800)); const C = skCH(); return {bc:Object.keys(C.bc).join(), ky:C.ky, tab:D.cauHinh.slTab, ngan:nganHienTai}; });
+ ok('📊 Đối chiếu → Sao kê, báo cáo kqgd31, kỳ Mẫu 31 tháng 8', r.bc==='kqgd31' && r.ky==='2026-08' && r.tab==='sk' && r.ngan===7, JSON.stringify(r));
+ /* 5. rút js/99i */
+ const q = await mo(true); r = await q.evaluate(()=>({k:typeof MTP, muc:!!dhMuc('mtp'), nhom:DH_NHOM.find(n=>n.g==='tu').con.join(), kq:typeof KQPDF}));
+ ok('rút js/99i: mất mục Ma trận PDF, nhóm Tủ tài liệu như cũ, KQGD PDF vẫn chạy', r.k==='undefined' && !r.muc && r.nhom==='1,5,4,3' && r.kq==='object', JSON.stringify(r));
+ o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
+ const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t427 đạt hết');
+ await b.close(); process.exit(sai ? 1 : 0);
+})();

@@ -224,6 +224,17 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.579)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tủ tài liệu › 🗂 Ma trận PDF | bảng điểm GD × 12 tháng; ô có file KQGD đã nạp hiện ngày | |
+| 2 | 📥 Nạp nhiều file PDF: các KQGD tháng 11 tên máy xuất | xem trước đúng tên chuẩn, điểm, ngày; 💾 Ghi → ô T11 hiện ngày | |
+| 3 | Bấm ngày trong ô | xem PDF trong app; iPhone: ↗ Thẻ mới xem đủ trang | |
+| 4 | 📊 Đối chiếu Mẫu 31 | sang Sao kê, báo cáo đối chiếu KQGD đúng ngày / tháng | |
+| 5 | Drive: Tủ hồ sơ/Số liệu/2026-11/ | có KQGD_<mã điểm>_<ngày>.pdf; mô tả file ghi tên gốc | |
+
+Ghi chú kỹ thuật: MTP đọc `KHO.dsBang()` lọc `KQPDF.laLoai`; hàng điểm = `KQPDF.dsTo()` + điểm chỉ có trong file; thêm loại PDF khác = thêm dòng `MTP.LOAI`.
+
 ### Danh sách thử trên máy thật (3.578)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.579 — 01/12/2026 — 🗂 Ma trận PDF (TK 2)
+- **Nguồn:** anh 01/12 "khôi phục chức năng ma trận như lúc xưa để nạp sẵn file PDF của chương trình TW khi cần mở coi và đối chiếu luôn cho nhanh, ban đầu lưu KQGD làm chuẩn" · "đưa vào các file với tên do máy xuất ra, app nạp vào và đổi tên lưu logic" · "2 em tự lưu cho khoa học, logic · 3 (nhiều file / tháng) lưu theo ngày giao dịch" → "code ma trận".
+- **Không dựng lại tab Tháng cũ** (3.144 anh chốt bỏ, dữ liệu đã dọn). Ma trận mới là màn xem trên **kho Số liệu sẵn có**: file KQGD nạp qua app đã lưu tên chuẩn `Số liệu/<YYYY-MM>/KQGD_<MÃ ĐIỂM>_<YYYY-MM-DD>.pdf` (3.400 + 3.566; tên máy xuất ở mô tả file Drive + sổ `DANH_MUC_NAP`). Không lập kho thứ hai.
+- **js/99i `MTP` (gói mới, cắm rút):** mục 🗂 Ma trận PDF đầu nhóm Tủ tài liệu · bảng điểm GD (theo xã) × 12 tháng, ô = các ngày giao dịch đã có file (2 file / tháng → 2 nút) · bấm ngày → xem PDF trong app (bản trong máy / Drive), ↗ thẻ mới, 📊 Đối chiếu (Sao kê `kqgd31` kỳ Mẫu 31 cùng ngày hoặc tháng), ⬇ tải · 📥 Nạp nhiều file PDF: xem trước tên máy xuất → tên chuẩn · điểm · ngày · Mới / Thay / Trùng / lỗi → 💾 Ghi (cửa kho `slGhi`, như Nạp & KT).
+- **Phép thử:** t427 mới; t143 (Tủ tài liệu 5 mục).
+
 ## 3.578 — 29/11/2026 — Nạp cả bộ đọc song song (TK 1, K1 bảng chia việc)
 - **Nguồn:** `docs/VIEC_CHUNG.md` K1 (đo `docs/TOI_UU_2811.md`); anh 28/11 "Gộp lên và code đi".
 - **Đo trước:** app đã đọc Excel ở luồng nền; thời gian nằm ở thư viện SheetJS 0.18.5 (`XLSX.read` 4,1 s / Mẫu 31 6 MB) và các file đọc LẦN LƯỢT. Bản SheetJS mới không có trên CDN đã duyệt → không nâng.

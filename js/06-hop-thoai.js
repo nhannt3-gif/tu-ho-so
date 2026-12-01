@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.578', ds:[
+var CO_GI_MOI = {ban:'3.579', ds:[
+  ["Thanh bên › Tủ tài liệu › 🗂 Ma trận PDF: bảng điểm GD × 12 tháng, ô = ngày giao dịch có file KQGD — bấm để xem PDF ngay trong app, 📊 đối chiếu Mẫu 31, ⬇ tải", ""],
+  ["📥 Nạp nhiều file PDF tên máy xuất: app đọc điểm + ngày giao dịch trong file, xem trước tên chuẩn KQGD_<mã điểm>_<ngày>.pdf rồi ghi", ""],
   ["📥 Nạp cả bộ nhanh hơn: đọc 2 file Excel cùng lúc (bộ giả 25.000 món: 11,3 → 6,1 giây); file hỏng chỉ báo lỗi riêng file đó", ""],
   ["Sao kê toàn PGD mở nhanh: khung xem dựng 20 trang đầu (báo “Xem nhanh 20 trang đầu / khoảng N trang”), bấm “Xem đủ” để xem hết", ""],
   ["🖨 In / 💾 PDF / Excel vẫn đủ mọi trang — khung tự dựng đủ rồi mới in", ""],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.578', ds:[
   ["Ô này gồm luôn “Kết quả giao dịch tại điểm GD” (chi tiết từng tổ) và “Đối chiếu KQGD ↔ Mẫu 31” — chuyển từ ô Thông tin tổ", ""],
   ["Ô Món vay 3 tháng KHĐ thêm “Phân nhóm xử lý A / B / C” theo số tháng lãi tồn — A mới phát sinh (< 6 tháng lãi) xử lý ngay, C từ 12 tháng lãi phân tích từng món", ""],
   ["Sao kê: ô mới “🎯 Chỉ tiêu VB 180” đứng đầu — 1 bảng đối chiếu mọi chỉ tiêu (QH, KHĐ, khoanh, thu nợ đến hạn, tổ TB/Yếu, điểm CL tổ, tiết kiệm) theo Toàn PGD › Xã › Điểm GD", ""],
-  ["Bỏ ô “Nợ cần xử lý”: “KU đã nhập máy chưa giải ngân” chuyển sang ô Phát sinh tháng; ô sửa chỉ tiêu nằm ở thanh công cụ báo cáo (không vào bản in)", ""],
-  ["Sao kê: 3 ô mới “📉 Món vay 3 tháng KHĐ”, “🔴 Nợ quá hạn”, “🟠 Nợ khoanh” — mỗi ô: tổng quan đối chiếu chỉ tiêu VB 180 → diễn biến tháng (▲▼) → so sánh tháng trước theo Hội / tổ → sao kê danh sách", ""],
-  ["Ô Nợ đến hạn thêm “Kết quả thu nợ đến hạn tháng trước” (ước tính, chỉ tiêu ≥ 99%); ô KHĐ thêm “Món chậm nộp lãi — nguy cơ thành KHĐ”; ô Khoanh thêm “Món hết hạn khoanh 120 ngày tới”", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["Bỏ ô “Nợ cần xử lý”: “KU đã nhập máy chưa giải ngân” chuyển sang ô Phát sinh tháng; ô sửa chỉ tiêu nằm ở thanh công cụ báo cáo (không vào bản in)", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.579 · Tủ tài liệu › 🗂 Ma trận PDF → 📥 Nạp nhiều file PDF: chọn các file KQGD tháng 11 (tên máy xuất) → xem trước tên chuẩn → 💾 Ghi",
+    "3.579 · Bấm số ngày trong ô → xem PDF; 📊 Đối chiếu Mẫu 31",
     "3.578 · ⋯ Nạp & KT › 📥 Nạp cả bộ: chọn cả bộ file tháng — bảng xem trước hiện đủ file, đúng thứ tự, nhanh hơn trước",
     "3.577 · Sao kê › Theo chương trình › Toàn PGD → hiện nhanh, dòng “Xem nhanh … / khoảng N trang”",
     "3.577 · Bấm 🖨 In trong khung → chờ dựng đủ → hộp in đủ trang",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.578', ds:[
     "3.570 · Sao kê › ô Món vay 3 tháng KHĐ › Tổng quan: Toàn PGD / xã / điểm, đầu năm – tháng trước – hiện tại, chỉ tiêu −30% (sửa ở thanh công cụ)",
     "3.570 · Ô Nợ quá hạn › Tổng quan: tỷ lệ QH, chỉ tiêu ≤ 0,08% và không tăng so 31/12",
     "3.570 · Ô Nợ đến hạn › Kết quả thu nợ đến hạn tháng trước: đối chiếu báo cáo hệ thống",
-    "3.569 · Tra cứu KH › Tổ trưởng › 🖨 In DS tổ (chọn 1 xã): nhóm điểm → Hội, STT lại từ 1 mỗi Hội, có Cộng điểm + Cộng xã chia theo Hội, cột SĐT + Tổ phó",
-    "3.568 · Tra cứu KH › Tổ trưởng (đã nạp DS 10C): thấy cột 10C mới sau CCCD, chữ CCCD “Đã lưu / Thiếu” không bị cắt",
-    "3.567 · Sao kê › Nợ cần xử lý › Diễn biến món vay 3 tháng KHĐ: chọn năm (kỳ Sao kê) → bảng đủ tháng đã nạp Mẫu 31"],
+    "3.569 · Tra cứu KH › Tổ trưởng › 🖨 In DS tổ (chọn 1 xã): nhóm điểm → Hội, STT lại từ 1 mỗi Hội, có Cộng điểm + Cộng xã chia theo Hội, cột SĐT + Tổ phó"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",
