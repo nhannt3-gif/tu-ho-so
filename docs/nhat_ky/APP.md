@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 15:40 — TK 2 · PHIÊN
+- Đã làm: mốc hồi quy 3.586 19/19; 3.587 điểm GD cũ năm 2026 ở đúng nhóm xã + nhãn "đến Tn" (anh "2026 vẫn để điểm cũ, 2027 bỏ hẳn" — 2027 tự bỏ vì không có file).
+- Đang dở: —
+- Bước tiếp: chờ anh thử ma trận.
+- Chờ ai: anh.
+- Lưu ý / bẫy: nhóm xã của điểm cũ so tên xã trong KQGD với tên xã Mẫu 31 (bỏ Xã / Phường); không khớp → nhóm riêng cuối bảng.
+
 ### 01/12/2026 15:10 — TK 2 · PHIÊN
 - Đã làm: 3.586 Ma trận PDF gọn theo ảnh + góp ý anh (bỏ mã nhân đôi, Ngày GD, gộp điểm đổi tên, nhóm điểm đã bỏ cuối, + ô trống, chip mẫu, ✕ đóng) — dùng GD.chip / GD.nut / GD.hang / .nh 7 màu / hop.dong (anh "đồng bộ chức năng dùng chung").
 - Đang dở: —

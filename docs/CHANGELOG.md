@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.587 — 01/12/2026 — Ma trận PDF: điểm GD cũ giữ trong năm 2026 (TK 2)
+- **Nguồn:** anh 01/12 "tạm trong năm 2026 vẫn để các điểm GD cũ, sang năm 2027 sẽ bỏ hẳn".
+- **js/99i `MTP.hang`:** điểm không còn trong Mẫu 31 hiện tại xếp vào **đúng nhóm xã** (so tên xã bỏ Xã / Phường) thay vì nhóm cuối; nhãn xám "đến Tn" (tháng cuối có file); các tháng sau đó để trống (không +). Năm chọn không có file của điểm cũ → điểm cũ không hiện (2027 tự bỏ, không cần sửa).
+- **Phép thử:** t427 thêm 1 phép.
+
 ## 3.586 — 01/12/2026 — Ma trận PDF gọn, dùng thành phần chung (TK 2)
 - **Nguồn:** anh 01/12 (ảnh ma trận thật): "bố trí ma trận còn thô chưa gọn đẹp, có 1 số thay đổi về ngày giao dịch… từ tháng 11 bỏ 2 điểm GD ngày 7 và 12" · "tên điểm giao dịch còn nhân đôi, nhìn còn thô chưa hiện đại" · "chưa có nút thoát, đóng, mỗi mẫu như KQGD hay CLT sẽ làm 1 nút chip" · "kỳ nào chưa có thì để dấu + để thêm vào" · "em nên đồng bộ các chức năng có thể dùng chung của app".
 - **js/99i:** bỏ mã viết hoa sau tên điểm (mã ở chú thích khi rê chuột) · cột **Ngày GD** (Mẫu 31; điểm cũ = ngày hay gặp) · file của điểm **đổi tên** (bỏ Xã / Phường, cùng quy tắc tên file — "Phường Gò Dầu" = "Gò Dầu") gộp 1 hàng, dấu ↺ + tên cũ ở chú thích · điểm không còn trong Mẫu 31 hiện tại xuống nhóm cuối "đã bỏ / đổi lịch" · ô tháng đến tháng hiện tại chưa có file có **+** để nạp · hàng **Số file** theo tháng · tháng hiện tại viền xanh · khung cuộn có tiêu đề / cột tên đứng yên.
