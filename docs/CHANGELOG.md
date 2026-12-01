@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.582 — 01/12/2026 — Ma trận PDF: bỏ hộp hỏi sau ghi (TK 2)
+- **Nguồn:** hồi quy sau gộp 3.581 — t427 trượt chập chờn (1/3): sau 💾 Ghi, ma trận gọi `slSauNap` (bước sau nạp của Nạp & KT) → với loại theo ngày (KQGD) và còn sao kê ngày cũ thì 300 ms sau bật hộp hỏi xóa sao kê cũ, đè lên ma trận.
+- **js/99i:** bỏ lời gọi `slSauNap` (KQGD / CLT02 không cần hỏi xóa ngày cũ hay dựng bộ số liệu). Đã báo TK 1: ở Nạp & KT, nạp KQGD cũng có thể bật hộp hỏi này (`slLaNgay` gồm loại kqgd_*).
+- **Phép thử:** t427 chờ đủ dòng bảng; chạy 5/5 đạt.
+
 ## 3.581 — 01/12/2026 — Ma trận PDF thêm CLT02 (TK 2)
 - **Nguồn:** anh 01/12 "code tên điểm và tiếp theo KH" — bước kế hoạch Ma trận PDF: thêm loại PDF khác của chương trình TW (CLT02 trước, đã đọc được từ 3.549 / 3.566).
 - **js/99i `MTP`:** `M.LOAI` có khung hàng / khoa / nhãn ô cho từng loại; nút chọn **KQGD | CLT02**. CLT02: hàng = xã (địa bàn app + xã chỉ có trong file), ô = **T** (tháng) / **ĐK** (định kỳ) theo tháng của kỳ; bấm → xem PDF hoặc báo tải file Excel (không có nút đối chiếu). Nạp nhiều file nhận KQGD + CLT02 (PDF / Excel), loại khác báo nạp ở Nạp & KT; ghi xong ma trận chuyển sang loại vừa nạp.

@@ -103,7 +103,7 @@ var MTP = (function(){
   M.ghi = function(){ var ds = [].map.call(document.querySelectorAll('.mtp-tich:checked'), function(c){ return M.NAP[+c.getAttribute('data-i')]; }).filter(function(kq){ return kq && !kq.loi && kq.ky && kq.rows; });
     if(!ds.length) return bao('Chưa tích file nào.', 3); batChay(true, 'Đang ghi '+ds.length+' file…'); var xong = 0;
     ds.reduce(function(p, kq){ return p.then(function(){ return slGhi(kq).then(function(){ xong++; }); }); }, Promise.resolve()).then(function(){ tatChay(); M.NAP = [];
-      if(typeof slSauNap==='function') try{ slSauNap(ds); }catch(er){}
+      /* 3.581: không gọi slSauNap — bước đó hỏi xóa sao kê ngày cũ / dựng bộ số liệu (việc của Nạp & KT), hộp hỏi đè lên ma trận; KQGD / CLT02 không cần */
       var c = ds.map(function(kq){ return M.loaiCua({loai:kq.loai}); }).filter(Boolean); if(c.length) M.lk = c[c.length-1].k;
       bao('Đã ghi '+xong+' file vào kho (tên chuẩn, lên Drive khi đồng bộ).', 5); M.mo1(); }, function(er){ tatChay(); baoLoi('Ghi lỗi: '+(er && er.message || er)); M.mo1(); }); };
   /* ---------- 5. lối vào: thanh bên (nhóm Tủ tài liệu) ---------- */

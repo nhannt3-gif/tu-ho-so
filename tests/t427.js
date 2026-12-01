@@ -28,16 +28,16 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  /* 2. nạp nhiều file — tên máy xuất */
  r = await p.evaluate(async()=>{ const a = await kqgd('08/31/2026'), c = await kqgd('08/15/2026'), la = await taoPDF([{s:'BANG KE GI DO', x:100, y:50}]);
    window.F1 = new File([a], 'rptKQGD_20260901_093512.pdf'); MTP.mo1(); MTP.doc([F1, new File([c], 'rptKQGD_20260816_101010.pdf'), new File([la], 'abc.pdf')]);
-   for(let i=0;i<100 && !document.querySelector('.mtp-xt');i++) await new Promise(z=>setTimeout(z, 100));
+   for(let i=0;i<100 && !document.querySelector('.mtp-xt tbody tr');i++) await new Promise(z=>setTimeout(z, 100));
    return [...document.querySelectorAll('.mtp-xt tbody tr')].map(tr=>[...tr.cells].map(td=>td.textContent.trim())); });
  ok('xem trước: tên máy xuất → tên chuẩn KQGD_<mã điểm>_<tên điểm>_<ngày>.pdf · điểm · ngày · Mới', r.length===3 && r[0][1]==='rptKQGD_20260901_093512.pdf' && r[0][2]==='KQGD_TXN0543405_GiaLoc_2026-08-31.pdf' && /Gia L[oộ]c/i.test(r[0][3]) && r[0][4]==='31/08/2026' && /^Mới/.test(r[0][5]) && r[1][2]==='KQGD_TXN0543405_GiaLoc_2026-08-15.pdf', JSON.stringify(r));
  ok('PDF không phải KQGD → báo lỗi, không có ô tích', r[2] && r[2][2]==='—' && /không phải KQGD/i.test(r[2][5]), JSON.stringify(r[2]));
  /* 3. ghi → ma trận */
- r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 200));
+ r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang tbody tr');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 200));
    const kho = KHO.dsBang('kqgd_TXN0543405').map(e=>e.ky).sort(), tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>/TXN0543405/.test(t.textContent));
    return {kho, ngay:tr ? [...tr.cells[8].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null, ten:KHO.dsBang('kqgd_TXN0543405').map(e=>e.tenFile)}; });
  ok('Ghi → kho 2 file; ô T8 của điểm Gia Lộc có 2 ngày giao dịch (15, 31)', r.kho.join()==='2026-08-15,2026-08-31' && r.ngay && r.ngay.join()==='15,31', JSON.stringify(r));
- r = await p.evaluate(async()=>{ MTP.doc([F1]); for(let i=0;i<100 && !document.querySelector('.mtp-xt');i++) await new Promise(z=>setTimeout(z, 100));
+ r = await p.evaluate(async()=>{ MTP.doc([F1]); for(let i=0;i<100 && !document.querySelector('.mtp-xt tbody tr');i++) await new Promise(z=>setTimeout(z, 100));
    const c = [...document.querySelector('.mtp-xt tbody tr').cells].map(td=>td.textContent.trim()); return {c, tich:document.querySelectorAll('.mtp-tich').length}; });
  ok('nạp lại cùng file → "Trùng nội dung", không ghi', /Trùng/.test(r.c[5]) && r.tich===0, JSON.stringify(r));
  /* 4. xem PDF + đối chiếu */
@@ -56,9 +56,9 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
      dong({0:'I', 2:'Hội nông dân', 5:'1'}); cua.forEach((t, i)=>dong({0:String(i+1), 2:t.ten, 5:'x', 11:'92,00', 12:'20,00', 14:'15,00', 15:'12,57', 16:'1,00', 19:'30,00'})); dong({2:'Tổng cộng', 5:String(cua.length), 11:'276,00'});
      const ws = XLSX.utils.aoa_to_sheet(A), wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'CLT02_VB3986'); return new Uint8Array(XLSX.write(wb, {type:'array', bookType:'xlsx'})); };
    MTP.doc([new File([dung('T')], 'CLT02_xuat_may_01.xlsx'), new File([dung('DK')], 'CLT02_xuat_may_02.xlsx')]);
-   for(let i=0;i<100 && !document.querySelector('.mtp-xt');i++) await new Promise(z=>setTimeout(z, 100));
+   for(let i=0;i<100 && !document.querySelector('.mtp-xt tbody tr');i++) await new Promise(z=>setTimeout(z, 100));
    const xt = [...document.querySelectorAll('.mtp-xt tbody tr')].map(tr=>[...tr.cells].map(td=>td.textContent.trim()));
-   document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 300));
+   document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang tbody tr');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 300));
    const bat = (document.querySelector('[data-lenh="mtp.loai"].bat')||{}).textContent, ma = CLT.ma(xa), tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.textContent.indexOf(ma)>=0);
    const nut = tr ? [...tr.cells[8].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null;
    if(tr) tr.cells[8].querySelector('.mtp-ngay').click(); for(let i=0;i<50 && !/Excel|iframe/.test((document.getElementById('mtp-xem')||{}).innerHTML||'');i++) await new Promise(z=>setTimeout(z, 100));
