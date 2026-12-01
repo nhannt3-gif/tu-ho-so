@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 11:20 — TK 2 · PHIÊN
+- Đã làm: hồi quy 3.579 307/307; 3.580 tên chuẩn KQGD có tên điểm (`KQGD_<MÃ>_<TênĐiểm>_<ngày>.pdf`, js/99b) — anh "code tên điểm"; ghi PHOI_HOP_CHUNG mục 4 + thư TK 1.
+- Đang dở: —
+- Bước tiếp: theo kế hoạch — anh duyệt thêm hàng PDF khác vào ma trận (CLT02 trước: đã đọc được PDF CLT02 từ 3.566).
+- Chờ ai: anh — thử nạp KQGD tháng 11; TK 1 — K3 nhận cả tên KQGD cũ / mới.
+- Lưu ý / bẫy: file KQGD cũ trên Drive giữ tên cũ; ⋯ › 🏷 Chuẩn hóa tên mới đổi.
+
 ### 01/12/2026 11:00 — TK 2 · PHIÊN
 - Đã làm: 3.579 🗂 Ma trận PDF (js/99i MTP) — anh 01/12 "khôi phục ma trận … nạp sẵn PDF chương trình TW, ban đầu KQGD làm chuẩn" → "code ma trận". Màn xem trên kho Số liệu sẵn có (tên chuẩn KQGD_<mã điểm>_<ngày>.pdf từ 3.400 / 3.566), KHÔNG dựng lại tab Tháng (3.144 đã bỏ, dữ liệu đã dọn). t427 mới, t143 sửa (Tủ tài liệu 5 mục).
 - Đang dở: —
