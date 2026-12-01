@@ -30,20 +30,24 @@ var MTP = (function(){
   M.namCo = function(){ var n = {}; M.ds().forEach(function(e){ n[M.ngay(e).slice(0, 4)] = 1; }); var ds = Object.keys(n).sort(); if(!ds.length) ds = [String(new Date().getFullYear())]; return ds; };
   M.hang = function(nam){   /* → [{xa, tenXa, cu, diem:[{ma, ten, ngay, ten2:{}, o:{'MM':[e…]}}]}] — hàng theo Mẫu 31 hiện tại + hàng chỉ có trong file
        3.586 (anh 01/12 "bố trí ma trận còn thô… có thay đổi ngày GD, tháng cũ vẫn như cũ, từ tháng 11 bỏ 2 điểm ngày 7 và 12"): file của điểm ĐỔI TÊN (bỏ Xã / Phường —
-       "Phường Gò Dầu" = "Gò Dầu", cùng quy tắc tên file KQPDF.tenKD) gộp vào hàng hiện tại; điểm không còn trong Mẫu 31 hiện tại xuống nhóm cuối "đã bỏ / đổi lịch". */
+       "Phường Gò Dầu" = "Gò Dầu", cùng quy tắc tên file KQPDF.tenKD) gộp vào hàng hiện tại.
+       3.587 (anh 01/12 "tạm trong năm 2026 vẫn để các điểm GD cũ, sang năm 2027 sẽ bỏ hẳn"): điểm không còn trong Mẫu 31 hiện tại nằm ĐÚNG NHÓM XÃ (so tên xã bỏ Xã / Phường),
+       nhãn xám "đến Tn", tháng sau đó để trống (không +). Năm không có file của điểm cũ → điểm cũ không hiện (2027 tự bỏ). */
     var L = M.loai(), X = {}, ban = function(s){ return L.k==='kqgd' ? KQPDF.tenKD(s) : String(s||''); }, tim = {};
     var them = function(xa, tenXa, ma, ten, ngay){ var x = X[xa] = X[xa] || {xa:xa, tenXa:tenXa || xa, cu:xa==='~', d:{}}; if(!x.d[ma]){ x.d[ma] = {ma:ma, ten:ten || ma, ngay:ngay || '', ten2:{}, o:{}}; tim[ban(ten || ma)] = tim[ban(ten || ma)] || x.d[ma]; } return x.d[ma]; };
     L.khung().forEach(function(h){ var d = them(h.nhom, h.nhomTen, h.ma, h.ten, h.ngay); if(h.ngay && !d.ngay) d.ngay = h.ngay; });
     M.ds(L).forEach(function(e){ var d = M.ngay(e); if(d.slice(0, 4)!==String(nam)) return; var q = L.khoa(e), co = null;
       Object.keys(X).some(function(k){ return (co = X[k].d[q.ma]) ? true : false; });
       if(!co) co = tim[ban(q.ten)] || null;
-      if(!co) co = them('~', 'Điểm không còn trong Mẫu 31 hiện tại (đã bỏ / đổi lịch)', q.ma, q.ten);
+      if(!co){ var xk = Object.keys(X).find(function(k){ return q.nhomTen && ban(String(X[k].tenXa))===ban(q.nhomTen); });
+        co = xk ? them(xk, X[xk].tenXa, q.ma, q.ten) : them('~'+(q.nhomTen || ''), q.nhomTen || 'Chưa rõ xã', q.ma, q.ten); co.cu = 1; }
       if(q.ten && ban(q.ten)!==ban(co.ten)) co.ten2[q.ten] = 1;   /* chỉ ghi tên cũ khi khác thật (không tính dấu / hoa thường / Xã-Phường) */
       var th = d.slice(5, 7); (co.o[th] = co.o[th] || []).push(e); });
-    return Object.keys(X).sort(function(a, b){ return (a==='~')-(b==='~') || String(X[a].tenXa).localeCompare(String(X[b].tenXa), 'vi'); }).map(function(k){
+    return Object.keys(X).sort(function(a, b){ return (a.charAt(0)==='~')-(b.charAt(0)==='~') || String(X[a].tenXa).localeCompare(String(X[b].tenXa), 'vi'); }).map(function(k){
       var x = X[k]; return {xa:x.xa, tenXa:x.tenXa, cu:x.cu, diem:Object.keys(x.d).map(function(m){ var d = x.d[m], dem = {};
           Object.keys(d.o).forEach(function(t){ d.o[t].sort(function(a, b){ return M.ngay(a)<M.ngay(b) ? -1 : 1; }); d.o[t].forEach(function(e){ var n = M.ngay(e).slice(8, 10); dem[n] = (dem[n]||0)+1; }); });
           if(!d.ngay && L.k==='kqgd') d.ngay = Object.keys(dem).sort(function(a, b){ return dem[b]-dem[a]; })[0] || '';   /* điểm cũ: ngày GD hay gặp nhất */
+          if(d.cu) d.het = Math.max.apply(null, Object.keys(d.o).map(Number).concat([0]));   /* tháng cuối có file */
           return d; }).sort(function(a, b){ return String(a.ten).localeCompare(String(b.ten), 'vi', {numeric:true}); })}; }); };
   /* ---------- 2. màn ma trận (hộp lớn) ---------- */
   M.html = function(){ var L = M.loai(), nam = M.nam || M.namCo().slice(-1)[0], H = M.hang(nam), n = 0, th = '', nay = new Date(), thNay = String(nam)===String(nay.getFullYear()) ? nay.getMonth()+1 : (+nam<nay.getFullYear() ? 13 : 0), dem = {};
@@ -53,8 +57,8 @@ var MTP = (function(){
         for(var m = 1; m <= 12; m++){ var k = hai(m), ds = d.o[k] || []; n += ds.length; dem[m] = (dem[m]||0)+ds.length;
           o += '<td class="mtp-o'+lop(m)+'">'+(ds.length ? ds.map(function(e){ var lech = L.k==='kqgd' && d.ngay && M.ngay(e).slice(8, 10)!==d.ngay;
               return '<button type="button" class="nh '+(lech ? 'nh-cam' : 'nh-luc')+' mtp-ngay" data-lenh="mtp.mo" data-a1="'+coChuHTML(e.loai)+'" data-a2="'+coChuHTML(e.ky)+'" title="'+coChuHTML(slTenGoc(e)+(e.tenFile && e.tenFile!==slTenGoc(e) ? ' · máy xuất: '+e.tenFile : '')+(lech ? ' · khác ngày GD thường lệ ('+d.ngay+')' : ''))+'">'+L.nhan(e)+'</button>'; }).join('')
-            : (m<=thNay ? '<button class="mtp-them" data-lenh="mtp.chon" title="Chưa có file — bấm để nạp (app tự đọc điểm, ngày trong file)">+</button>' : ''))+'</td>'; }   /* 3.586 (anh 01/12 "kỳ nào chưa có thì để dấu + để thêm vào") */
-        var cu = Object.keys(d.ten2); return '<tr data-ma="'+coChuHTML(d.ma)+'"><td class="mtp-diem" title="'+coChuHTML('Mã '+d.ma+(cu.length ? ' · tên trong file cũ: '+cu.join(', ') : ''))+'">'+coChuHTML(d.ten)+(cu.length ? ' <span class="mtp-phu">↺</span>' : '')+'</td>'+
+            : (m<=thNay && !(d.cu && m>d.het) ? '<button class="mtp-them" data-lenh="mtp.chon" title="Chưa có file — bấm để nạp (app tự đọc điểm, ngày trong file)">+</button>' : ''))+'</td>'; }   /* 3.586 (anh 01/12 "kỳ nào chưa có thì để dấu + để thêm vào") */
+        var cu = Object.keys(d.ten2); return '<tr data-ma="'+coChuHTML(d.ma)+'"><td class="mtp-diem" title="'+coChuHTML('Mã '+d.ma+(cu.length ? ' · tên trong file cũ: '+cu.join(', ') : ''))+'">'+coChuHTML(d.ten)+(cu.length ? ' <span class="mtp-phu">↺</span>' : '')+(d.cu && d.het<thNay ? ' <span class="nh nh-xam" title="Không còn trong Mẫu 31 hiện tại — năm sau tự bỏ">đến T'+d.het+'</span>' : '')+'</td>'+
           '<td class="mtp-gd">'+(d.ngay ? coChuHTML(d.ngay) : '')+'</td>'+o+'</tr>'; }).join(''); }).join('');
     var tong = '<tr class="mtp-tong"><td class="mtp-diem" colspan="2">Số file</td>'; for(var t = 1; t <= 12; t++) tong += '<td class="'+lop(t).trim()+'">'+(dem[t] || '')+'</td>'; tong += '</tr>';
     var chonNam = M.namCo(); if(chonNam.indexOf(nam)<0) chonNam.push(nam);

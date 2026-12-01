@@ -71,6 +71,13 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    const chip = [...document.querySelectorAll('[data-lenh="mtp.loai"]')].map(b=>b.textContent.replace(/\s+/g, ' ').trim()), x = !!document.querySelector('.mtp-tit [data-lenh="hop.dong"]'), cong = tr ? tr.cells[2].querySelector('.mtp-them') : null;
    document.querySelector('.mtp-tit [data-lenh="hop.dong"]').click(); await new Promise(z=>setTimeout(z, 200)); return {chip, x, cong:!!cong, dong:!document.getElementById('hop').classList.contains('hien')}; });
  ok('3.586 bố cục: mỗi mẫu 1 chip có số file (KQGD 2 · CLT02 2), nút ✕ đóng hộp, ô tháng chưa có file có dấu + để nạp', r.chip.join('|')==='KQGD 2|CLT02 2' && r.x && r.cong && r.dong, JSON.stringify(r));
+ r = await p.evaluate(async()=>{ const u = await taoPDF([{s:'KET QUA GIAO DICH TAI DIEM GIAO DICH DIEM CU XA GIA LOC', x:300, y:40, sz:11}, {s:'Mau so: 13/GDX', x:850, y:20}, {s:'Ngay giao dich :03/12/2026', x:420, y:60},
+     {s:'0', x:20, y:120}, {s:'HOI NONG DAN', x:40, y:120}, {s:'12', r:185, y:120}, {s:'500.000', r:370, y:120}, {s:'100', x:20, y:140}, {s:'Cong', x:40, y:140}, {s:'500.000', r:370, y:140}]);
+   const k = await slDocFile(new File([u], 'cu.pdf')); await slGhi(k); MTP.lk = 'kqgd'; MTP.nam = '2026'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200));
+   const rows = [...document.querySelectorAll('.mtp-bang tbody tr')], i = rows.findIndex(t=>t.dataset.ma===k.loai.slice(5)), tr = rows[i]; let g = ''; for(let j=i;j>=0;j--) if(rows[j].classList.contains('mtp-xa')){ g = rows[j].textContent; break; }
+   const ket = {nhom:g, nhan:tr ? (tr.querySelector('.nh-xam')||{}).textContent : null, cong4:tr ? !!tr.cells[5].querySelector('.mtp-them') : null, cong2:tr ? !!tr.cells[3].querySelector('.mtp-them') : null};
+   MTP.nam = '2027'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); ket.nam27 = !![...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma===k.loai.slice(5)); MTP.nam = '2026'; dongHop(); return ket; });
+ ok('3.587 điểm GD cũ (không còn trong Mẫu 31): năm 2026 nằm đúng nhóm xã, nhãn "đến T3", sau T3 không còn +; năm 2027 không hiện', /Gia L/i.test(r.nhom) && r.nhan==='đến T3' && r.cong4===false && r.cong2===true && r.nam27===false, JSON.stringify(r));
  /* 5. rút js/99i */
  const q = await mo(true); r = await q.evaluate(()=>({k:typeof MTP, muc:!!dhMuc('mtp'), nhom:DH_NHOM.find(n=>n.g==='tu').con.join(), kq:typeof KQPDF}));
  ok('rút js/99i: mất mục Ma trận PDF, nhóm Tủ tài liệu như cũ, KQGD PDF vẫn chạy', r.k==='undefined' && !r.muc && r.nhom==='1,5,4,3' && r.kq==='object', JSON.stringify(r));
