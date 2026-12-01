@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.580 — 01/12/2026 — Tên chuẩn KQGD có tên điểm GD (TK 2)
+- **Nguồn:** anh 01/12 "có nên lưu tên điểm GD cho dễ nhận biết" → TK 2 đề xuất giữ mã + thêm tên viết liền không dấu → "code tên điểm".
+- **js/99b `KQPDF.dangKy`:** `SL_MA[kqgd_<mã>]` = `KQGD_<MÃ ĐIỂM>_<TênĐiểm>` (`M.tenKD`: bỏ "Điểm giao dịch", không dấu, viết liền; mã lấy từ tên thì không lặp tên) → tên chuẩn `KQGD_TXN0543405_GiaLoc_2026-11-19.pdf`. Thứ tự loại trước, ngày sau giữ nguyên (PHOI_HOP_CHUNG mục 4 đã ghi). File cũ giữ tên cũ tới khi anh bấm 🏷 Chuẩn hóa tên.
+- **Phép thử:** t418, t427 theo tên mới.
+
 ## 3.579 — 01/12/2026 — 🗂 Ma trận PDF (TK 2)
 - **Nguồn:** anh 01/12 "khôi phục chức năng ma trận như lúc xưa để nạp sẵn file PDF của chương trình TW khi cần mở coi và đối chiếu luôn cho nhanh, ban đầu lưu KQGD làm chuẩn" · "đưa vào các file với tên do máy xuất ra, app nạp vào và đổi tên lưu logic" · "2 em tự lưu cho khoa học, logic · 3 (nhiều file / tháng) lưu theo ngày giao dịch" → "code ma trận".
 - **Không dựng lại tab Tháng cũ** (3.144 anh chốt bỏ, dữ liệu đã dọn). Ma trận mới là màn xem trên **kho Số liệu sẵn có**: file KQGD nạp qua app đã lưu tên chuẩn `Số liệu/<YYYY-MM>/KQGD_<MÃ ĐIỂM>_<YYYY-MM-DD>.pdf` (3.400 + 3.566; tên máy xuất ở mô tả file Drive + sổ `DANH_MUC_NAP`). Không lập kho thứ hai.

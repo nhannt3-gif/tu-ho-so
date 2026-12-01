@@ -1,6 +1,6 @@
 // t427 (3.579 — anh 01/12 "khôi phục chức năng ma trận … nạp sẵn file PDF … mở coi và đối chiếu luôn cho nhanh, ban đầu lưu KQGD làm chuẩn" · "đưa vào các file với tên do máy xuất ra,
 //   app nạp vào và đổi tên lưu logic" → "code ma trận"): 🗂 Ma trận PDF (js/99i MTP). Dữ liệu GIẢ gianho31 + PDF KQGD dựng bằng pdf-lib (như t418).
-//   Ý: mục 🗂 Ma trận PDF ở nhóm Tủ tài liệu · Nạp nhiều file: xem trước "tên máy xuất → tên chuẩn KQGD_<mã điểm>_<ngày>.pdf · điểm · ngày · Mới", PDF lạ báo lỗi ·
+//   Ý: mục 🗂 Ma trận PDF ở nhóm Tủ tài liệu · Nạp nhiều file: xem trước "tên máy xuất → tên chuẩn KQGD_<mã điểm>_<tên điểm>_<ngày>.pdf · điểm · ngày · Mới", PDF lạ báo lỗi ·
 //   Ghi → kho; ô tháng 8 của điểm có 2 ngày (2 file theo ngày GD) · nạp lại cùng file → "Trùng" · bấm ngày → xem PDF trong app (blob), hiện tên máy xuất ·
 //   📊 Đối chiếu → Sao kê báo cáo kqgd31 kỳ tháng 8 · rút js/99i → mất mục, app chạy như cũ.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
@@ -30,7 +30,7 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    window.F1 = new File([a], 'rptKQGD_20260901_093512.pdf'); MTP.mo1(); MTP.doc([F1, new File([c], 'rptKQGD_20260816_101010.pdf'), new File([la], 'abc.pdf')]);
    for(let i=0;i<100 && !document.querySelector('.mtp-xt');i++) await new Promise(z=>setTimeout(z, 100));
    return [...document.querySelectorAll('.mtp-xt tbody tr')].map(tr=>[...tr.cells].map(td=>td.textContent.trim())); });
- ok('xem trước: tên máy xuất → tên chuẩn KQGD_<mã điểm>_<ngày>.pdf · điểm · ngày · Mới', r.length===3 && r[0][1]==='rptKQGD_20260901_093512.pdf' && r[0][2]==='KQGD_TXN0543405_2026-08-31.pdf' && /Gia L[oộ]c/i.test(r[0][3]) && r[0][4]==='31/08/2026' && /^Mới/.test(r[0][5]) && r[1][2]==='KQGD_TXN0543405_2026-08-15.pdf', JSON.stringify(r));
+ ok('xem trước: tên máy xuất → tên chuẩn KQGD_<mã điểm>_<tên điểm>_<ngày>.pdf · điểm · ngày · Mới', r.length===3 && r[0][1]==='rptKQGD_20260901_093512.pdf' && r[0][2]==='KQGD_TXN0543405_GiaLoc_2026-08-31.pdf' && /Gia L[oộ]c/i.test(r[0][3]) && r[0][4]==='31/08/2026' && /^Mới/.test(r[0][5]) && r[1][2]==='KQGD_TXN0543405_GiaLoc_2026-08-15.pdf', JSON.stringify(r));
  ok('PDF không phải KQGD → báo lỗi, không có ô tích', r[2] && r[2][2]==='—' && /không phải KQGD/i.test(r[2][5]), JSON.stringify(r[2]));
  /* 3. ghi → ma trận */
  r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 200));
@@ -44,7 +44,7 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  r = await p.evaluate(async()=>{ MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); [...document.querySelectorAll('.mtp-ngay')].find(x=>x.textContent==='31').click();
    for(let i=0;i<50 && !document.querySelector('#mtp-xem iframe');i++) await new Promise(z=>setTimeout(z, 100));
    const f = document.querySelector('#mtp-xem iframe'); return {src:f ? f.src.slice(0, 5) : '', tit:(document.querySelector('.hop-tit')||{}).textContent, phu:(document.querySelector('.hop-phu')||{}).textContent}; });
- ok('bấm ngày 31 → xem PDF ngay trong app (bản gốc trong máy), hiện tên chuẩn + tên máy xuất', r.src==='blob:' && /KQGD_TXN0543405_2026-08-31\.pdf/.test(r.tit) && /rptKQGD_20260901_093512\.pdf/.test(r.phu), JSON.stringify(r));
+ ok('bấm ngày 31 → xem PDF ngay trong app (bản gốc trong máy), hiện tên chuẩn + tên máy xuất', r.src==='blob:' && /KQGD_TXN0543405_GiaLoc_2026-08-31\.pdf/.test(r.tit) && /rptKQGD_20260901_093512\.pdf/.test(r.phu), JSON.stringify(r));
  r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.dc"]').click(); await new Promise(z=>setTimeout(z, 800)); const C = skCH(); return {bc:Object.keys(C.bc).join(), ky:C.ky, tab:D.cauHinh.slTab, ngan:nganHienTai}; });
  ok('📊 Đối chiếu → Sao kê, báo cáo kqgd31, kỳ Mẫu 31 tháng 8', r.bc==='kqgd31' && r.ky==='2026-08' && r.tab==='sk' && r.ngan===7, JSON.stringify(r));
  /* 5. rút js/99i */
