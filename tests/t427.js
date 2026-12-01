@@ -27,10 +27,11 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  ok('mục 🗂 Ma trận PDF ở nhóm Tủ tài liệu (thanh bên)', r.co && r.nhom && r.muc, JSON.stringify(r));
  /* 2. nạp nhiều file — tên máy xuất */
  r = await p.evaluate(async()=>{ const a = await kqgd('08/31/2026'), c = await kqgd('08/15/2026'), la = await taoPDF([{s:'BANG KE GI DO', x:100, y:50}]);
-   window.F1 = new File([a], 'rptKQGD_20260901_093512.pdf'); MTP.mo1(); MTP.doc([F1, new File([c], 'rptKQGD_20260816_101010.pdf'), new File([la], 'abc.pdf')]);
+   window.F1 = new File([a], 'rptKQGD_20260901_093512.pdf'); MTP.mo1(); MTP.doc([F1, new File([c], 'KQGD_Gia_Loc_2026_08_15.pdf'), new File([la], 'abc.pdf')]);
    for(let i=0;i<100 && !document.querySelector('.mtp-xt tbody tr');i++) await new Promise(z=>setTimeout(z, 100));
    return [...document.querySelectorAll('.mtp-xt tbody tr')].map(tr=>[...tr.cells].map(td=>td.textContent.trim())); });
- ok('xem trước: tên máy xuất → tên chuẩn KQGD_<mã điểm>_<tên điểm>_<ngày>.pdf · điểm · ngày · Mới', r.length===3 && r[0][1]==='rptKQGD_20260901_093512.pdf' && r[0][2]==='KQGD_TXN0543405_GiaLoc_2026-08-31.pdf' && /Gia L[oộ]c/i.test(r[0][3]) && r[0][4]==='31/08/2026' && /^Mới/.test(r[0][5]) && r[1][2]==='KQGD_TXN0543405_GiaLoc_2026-08-15.pdf', JSON.stringify(r));
+ ok('xem trước: tên máy xuất → tên chuẩn KQGD_<mã điểm>_<tên điểm>_<ngày>.pdf · điểm · ngày · Mới', r.length===3 && r[0][1]==='rptKQGD_20260901_093512.pdf' && r[0][2]==='KQGD_TXN0543405_GiaLoc_2026-08-31.pdf' && /Gia L[oộ]c/i.test(r[0][3]) && r[0][4]==='31/08/2026' && /^Mới/.test(r[0][5]) && r[1][2]==='KQGD_TXN0543405_GiaLoc_2026-08-15.pdf' && r[1][1]==='KQGD_Gia_Loc_2026_08_15.pdf', JSON.stringify(r));
+ ok('3.583 tên máy xuất ghi ngày khác ngày trong file → ⚠ báo (lưu theo ngày trong file); tên cùng ngày → không báo', /Tên file ghi ngày 01\/09\/2026, trong file là ngày giao dịch 31\/08\/2026/.test(r[0][5]) && !/Tên file ghi ngày/.test(r[1][5]), JSON.stringify([r[0][5], r[1][5]]));
  ok('PDF không phải KQGD → báo lỗi, không có ô tích', r[2] && r[2][2]==='—' && /không phải KQGD/i.test(r[2][5]), JSON.stringify(r[2]));
  /* 3. ghi → ma trận */
  r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang tbody tr');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 200));
