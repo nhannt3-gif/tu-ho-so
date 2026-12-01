@@ -70,7 +70,7 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  r = await p.evaluate(async()=>{ MTP.lk = 'kqgd'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); const tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma==='TXN0543405');
    const chip = [...document.querySelectorAll('[data-lenh="mtp.loai"]')].map(b=>b.textContent.replace(/\s+/g, ' ').trim()), x = !!document.querySelector('.mtp-tit [data-lenh="hop.dong"]'), cong = tr ? tr.cells[2].querySelector('.mtp-them') : null;
    document.querySelector('.mtp-tit [data-lenh="hop.dong"]').click(); await new Promise(z=>setTimeout(z, 200)); return {chip, x, cong:!!cong, dong:!document.getElementById('hop').classList.contains('hien')}; });
- ok('3.586 bố cục: mỗi mẫu 1 chip có số file (KQGD 2 · CLT02 2), nút ✕ đóng hộp, ô tháng chưa có file có dấu + để nạp', r.chip.join('|')==='KQGD 2|CLT02 2' && r.x && r.cong && r.dong, JSON.stringify(r));
+ ok('3.586 bố cục: mỗi mẫu 1 chip có số file (KQGD 2 · CLT02 2), nút ✕ đóng hộp, ô tháng chưa có file có dấu + để nạp', r.chip.slice(0, 2).join('|')==='KQGD 2|CLT02 2' && r.x && r.cong && r.dong, JSON.stringify(r));
  r = await p.evaluate(async()=>{ const u = await taoPDF([{s:'KET QUA GIAO DICH TAI DIEM GIAO DICH DIEM CU XA GIA LOC', x:300, y:40, sz:11}, {s:'Mau so: 13/GDX', x:850, y:20}, {s:'Ngay giao dich :03/12/2026', x:420, y:60},
      {s:'0', x:20, y:120}, {s:'HOI NONG DAN', x:40, y:120}, {s:'12', r:185, y:120}, {s:'500.000', r:370, y:120}, {s:'100', x:20, y:140}, {s:'Cong', x:40, y:140}, {s:'500.000', r:370, y:140}]);
    const k = await slDocFile(new File([u], 'cu.pdf')); await slGhi(k); MTP.lk = 'kqgd'; MTP.nam = '2026'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200));
@@ -78,6 +78,22 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    const ket = {nhom:g, nhan:tr ? (tr.querySelector('.nh-xam')||{}).textContent : null, cong4:tr ? !!tr.cells[5].querySelector('.mtp-them') : null, cong2:tr ? !!tr.cells[3].querySelector('.mtp-them') : null};
    MTP.nam = '2027'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); ket.nam27 = !![...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma===k.loai.slice(5)); MTP.nam = '2026'; dongHop(); return ket; });
  ok('3.587 điểm GD cũ (không còn trong Mẫu 31): năm 2026 nằm đúng nhóm xã, nhãn "đến T3", sau T3 không còn +; năm 2027 không hiện', /Gia L/i.test(r.nhom) && r.nhan==='đến T3' && r.cong4===false && r.cong2===true && r.nam27===false, JSON.stringify(r));
+ /* 3.588: loại phụ (KQGD / CLT02 / 10C) loại hẳn khỏi Nạp & KT; DS 10C nạp ở ma trận (chip 10C) */
+ r = await p.evaluate(async()=>{ const wb = XLSX.utils.book_new();
+   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['DANH SÁCH KIỂM TRA MẪU 10C ĐÃ SCAN – TỔ TK&VV GIẢ'], ['Cập nhật: 21/11/2026. Nhận diện file scan theo mã tổ 7 số trong tên file.'], ['Điểm GD', 'Tổng số tổ', '10C cũ đã scan', '10C cũ còn thiếu', '10C mới đã scan', '10C mới còn thiếu'], ['GL', 1, 0, 1, 1, 0]]), 'Tong hop');
+   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['STT', 'Xã/phường', 'Điểm GD', 'Ấp/khu phố', 'Hội (sau sắp xếp)', 'Mã tổ', 'Tổ trưởng', 'Số TV 30/09', 'Sắp xếp QĐ 70', 'Tên file chuẩn (gợi ý)', '10C cũ đã scan', 'File 10C cũ', '10C mới đã scan', 'File 10C mới', 'Trang 2 ký sẵn', 'Ghi chú', 'Cần lưu ý'],
+     [1, 'Xã giả', 'GL', 'Ấp giả', 'HND', '9999991', 'TỔ GIẢ', 40, 'Giữ nguyên', '10C_x.pdf', 'Chưa', '', 'Có', '10C_x.pdf', '', '', '']]), 'Danh sach kiem tra');
+   const u = new Uint8Array(XLSX.write(wb, {type:'array', bookType:'xlsx'})), f10 = new File([u], 'Danh_sach_kiem_tra_10C_da_scan.xlsx');
+   const luoi = (moNapSL(), await new Promise(z=>setTimeout(z, 1200)), document.querySelector('.sl-luoi')), coDong = !!luoi && /KQGD|CLT02|10C/.test(luoi.textContent);
+   slDocNhieu([F1, f10]); for(let i=0;i<100 && !document.querySelector('.sl-xt-ten');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 200));
+   const nap = SL_NAP.map(k=>({ten:k.ten, loi:k.loi||''})); dongHop();
+   MTP.doc([f10]); for(let i=0;i<100 && !document.querySelector('.mtp-xt tbody tr');i++) await new Promise(z=>setTimeout(z, 100));
+   const xt = [...document.querySelector('.mtp-xt tbody tr').cells].map(td=>td.textContent.trim()); document.querySelector('[data-lenh="mtp.ghi"]').click();
+   for(let i=0;i<100 && !document.querySelector('.mtp-bang tbody tr');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 300));
+   const bat = (document.querySelector('[data-lenh="mtp.loai"].bat')||{}).textContent, tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma==='ds10c');
+   const o = tr ? [...tr.cells[12].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null; dongHop(); return {coDong, nap, xt, bat, o}; });
+ ok('3.588 Nạp & KT: không còn dòng KQGD / CLT02 / 10C; nạp KQGD, DS 10C ở Nạp & KT → báo "nạp ở 🗂 Ma trận PDF", không ghi', !r.coDong && r.nap.length===2 && r.nap.every(x=>/không nạp ở Nạp & KT; nạp ở Tủ tài liệu › 🗂 Ma trận PDF/.test(x.loi)), JSON.stringify(r.nap));
+ ok('3.588 chip 10C: nạp DS 10C ở ma trận (tên chuẩn DS10C_<ngày>), ô T11 = ngày 21', /^DS10C_2026-11-21/.test(r.xt[2]) && /^10C/.test(r.bat) && r.o && r.o.join()==='21', JSON.stringify(r));
  /* 5. rút js/99i */
  const q = await mo(true); r = await q.evaluate(()=>({k:typeof MTP, muc:!!dhMuc('mtp'), nhom:DH_NHOM.find(n=>n.g==='tu').con.join(), kq:typeof KQPDF}));
  ok('rút js/99i: mất mục Ma trận PDF, nhóm Tủ tài liệu như cũ, KQGD PDF vẫn chạy', r.k==='undefined' && !r.muc && r.nhom==='1,5,4,3' && r.kq==='object', JSON.stringify(r));

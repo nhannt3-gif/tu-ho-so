@@ -46,7 +46,7 @@
 | `dbSauLuu` | 12b-scan-dien-thoai.js | 3 | 12b-scan-dien-thoai.js · 41-scan-sap-xep.js · 44-quet-cccd-form.js | 3.46: lưu tạm xong đưa lên Drive liền (có mạng) |
 | `demDung` | 06-hop-thoai.js | 3 | 06-hop-thoai.js |  |
 | `dhCT` | 99e-o-no.js | 2 | 99e-o-no.js | 3.570: chỉ tiêu thu nợ gốc đến hạn ô Nợ đến hạn (js/99e) — {tl: %, mặc định 99 theo CV 180} |
-| `diaBan` | 04b-hom-nay.js | 41 | 04b-hom-nay.js · 04b3-hom-nay-lich-viec.js · 04c-van-ban-thang.js · 04d-bo-ho-so.js · 08-dia-ban.js · 11-khung-tab.js …+6 | số liệu hệ thống trước, danh mục Cài đặt sau (QT-C-10) |
+| `diaBan` | 04b-hom-nay.js | 43 | 04b-hom-nay.js · 04b3-hom-nay-lich-viec.js · 04c-van-ban-thang.js · 04d-bo-ho-so.js · 08-dia-ban.js · 11-khung-tab.js …+7 | số liệu hệ thống trước, danh mục Cài đặt sau (QT-C-10) |
 | `diaBanCu` | 82-dia-ban-so-lieu.js | 5 | 82-dia-ban-so-lieu.js |  |
 | `dkChon` | 62-dang-ky.js | 6 | 62-dang-ky.js · 63-bao-cao-toi.js | đổi khai báo → nhóm theo lấy lại mặc định mới |
 | `dmTo` | 26-giao-dich-xa.js | 1 | 26-giao-dich-xa.js |  |

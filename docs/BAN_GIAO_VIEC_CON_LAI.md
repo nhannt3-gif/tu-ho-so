@@ -224,6 +224,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.588)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Nạp & KT | không còn dòng KQGD / CLT02 / DS 10C | |
+| 2 | Nạp & KT › Nạp file: 1 KQGD + 1 Mẫu 31 | KQGD báo nạp ở Ma trận PDF; Mẫu 31 như cũ | |
+| 3 | 🗂 Ma trận PDF (mở từ thanh bên) | điểm đúng xã theo Cây địa bàn, không còn "Chưa rõ xã"; nhãn đến Tn chỉ ở điểm đã thôi | |
+| 4 | Chip 10C › Nạp nhiều file: DS 10C | xem trước DS10C_<ngày>.xlsx → Ghi → ô tháng | |
+
+Ghi chú: điểm GD sai xã → sửa ở ⚙ Cây địa bàn (ma trận theo cây).
+
 ### Danh sách thử trên máy thật (3.587)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

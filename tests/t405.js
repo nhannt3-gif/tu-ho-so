@@ -42,8 +42,8 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  /* ma trận + tên chuẩn */
  let r = await p.evaluate((x)=>{ D.cauHinh.slTab = 'nap'; SL_KY = x.ky; slMoNhom && D.cauHinh; return {L:!!slLoai('cltT_'+x.ma) && !!slLoai('cltDK_'+x.ma), ma:slMaTen('cltT_'+x.ma)+'|'+slMaTen('cltDK_'+x.ma), ten:slLoai('cltT_'+x.ma).ten, co:KHO.coBang('cltT_'+x.ma, x.ky) && KHO.coBang('cltDK_'+x.ma, x.ky)}; }, {ky, ma:r0.ma});
  ok('ô riêng xã × loại ở nhóm Ⓓ, tên chuẩn CLT02T_<MÃ> / CLT02DK_<MÃ>, đã lưu kho', r.L && r.co && r.ma==='CLT02T_'+r0.ma+'|CLT02DK_'+r0.ma && /CLT02 tháng · /.test(r.ten), JSON.stringify(r));
- r = await p.evaluate(async(x)=>{ moNapSL(); await new Promise(z=>setTimeout(z, 1500)); if(!slNhomMo('D')) slMoNhom('D'); await new Promise(z=>setTimeout(z, 500)); return document.querySelector('.sl-luoi') ? /CLT02 tháng/.test(document.querySelector('.sl-luoi').textContent) && /CLT02 định kỳ/.test(document.querySelector('.sl-luoi').textContent) : false; }, {ky});
- ok('ma trận Nạp & KT hiện 2 dòng CLT02 tháng / định kỳ của xã', r);
+ r = await p.evaluate(async(x)=>{ moNapSL(); await new Promise(z=>setTimeout(z, 1500)); if(!slNhomMo('D')) slMoNhom('D'); await new Promise(z=>setTimeout(z, 500)); const l = document.querySelector('.sl-luoi'); return !!l && !/CLT02/.test(l.textContent) && SL_LOAI.filter(L=>L.clt).every(L=>L.nhom==='P'); }, {ky});
+ ok('3.588 (anh 01/12 "loại hẳn không liên quan đến Nạp và KT"): ma trận Nạp & KT không còn dòng CLT02 (nhóm phụ P, xem ở 🗂 Ma trận PDF)', r);
  /* thẻ tổ */
  r = await p.evaluate(async(x)=>{ for(const k of Object.keys(SL_BO)) delete SL_BO[k]; const K = await KHO.nap(x.ky); KHO.datKy(K); const t = KHO.toKy(K, x.t0); return toTheHTML(t, KHO.toVien(t)); }, {ky, t0:r0.t0});
  ok('thẻ tổ (tab Tổ) hiện "CLT02 tháng: Tốt 92,00 · định kỳ: Tốt 92,00"', /to-clt/.test(r) && /tháng: <b>Tốt 92,00<\/b>/.test(r) && /định kỳ: <b>Tốt 92,00<\/b>/.test(r), (r.match(/<span class="to-clt"[^]*?<\/span>/)||[''])[0]);
