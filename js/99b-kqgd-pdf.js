@@ -2,7 +2,7 @@
    "TM KQGD anh hay chép coi như nguồn chưa xử lý, khi xử lý rồi thì đưa vào kho tủ hồ sơ" · "tạm chưa dời, chỉ chép thêm vào kho"): 📄 NẠP PDF HỆ THỐNG =====
    - PDF xuất từ hệ thống CÓ LỚP CHỮ → đọc chữ + TỌA ĐỘ (pdf.js), KHÔNG OCR. Thuật toán chuyển từ script giao ban 06_CONG_CU/v2 (kqgd.py, kqgd13.py).
    - KQGD (Mẫu số 13/GDX và mẫu cũ): số xếp vào cột theo MÉP PHẢI (tọa độ cột của script giao ban), dòng Hội (STT 0) · tổ · dòng chương trình (100 / 101) · Cộng / Tổng cộng;
-     tên dài xuống dòng → ghép vào dòng tổ. Ngày = "Ngày giao dịch" (mẫu 13/GDX ghi tháng/ngày/năm). Loại động kqgd_<MÃ ĐIỂM> (1 ô / điểm × ngày), tên chuẩn KQGD_<MÃ ĐIỂM>_<TênĐiểm>_<ngày>.pdf (3.580 thêm tên điểm).
+     tên dài xuống dòng → ghép vào dòng tổ. Ngày = "Ngày giao dịch" (mẫu 13/GDX ghi tháng/ngày/năm). Loại động kqgd_<MÃ ĐIỂM> (1 ô / điểm × ngày), tên chuẩn KQGD_<TênĐiểm>_<ngày>.pdf (3.584: tên điểm như Mẫu 31, viết liền không dấu như tên hồ sơ lưu; bỏ mã).
      Tự kiểm: cộng các tổ = dòng Hội (dư nợ) → lệch thì cảnh báo. Đơn vị lưu: ĐỒNG.
    - CLT02 PDF (Mẫu số 02/CLT): dựng lại bảng theo dòng đánh số cột 1…16 có sẵn trong file → dùng lại nguyên bộ đọc CLT02 Excel (js/95) — cùng ô, cùng kết quả.
    - 📥 Lấy từ hộp đến (⋯ Nạp & KT): Google Picker chọn file ở thư mục hộp đến (X_GoDau/2. KQGD — nhớ thư mục lần trước) → đọc → xem trước như Nạp file.
@@ -70,7 +70,8 @@ var KQPDF = (function(){
   M.laLoai = function(k){ return /^kqgd_[A-Za-z0-9]+$/.test(String(k||'')); };
   M.dangKy = function(k, ten){ if(!M.laLoai(k)) return;
     if(!SL_LOAI.some(function(L){ return L.k===k; })) SL_LOAI.push({k:k, nhom:'D', ngay:true, rieng:true, kqgd:1, ten:'KQGD · '+(ten || k.slice(5)), can:[], tenFile:[]});
-    var ma = k.slice(5), t = M.tenKD(ten); if(t || !SL_MA[k]) SL_MA[k] = 'KQGD_'+ma+(t && t.toUpperCase()!==ma.toUpperCase() ? '_'+t : ''); };   /* 3.580 (anh 01/12 "lưu tên điểm GD cho dễ nhận biết"): tên chuẩn KQGD_<MÃ>_<TênĐiểm>_<ngày>.pdf */
+    var ma = k.slice(5), t = M.tenKD(M.tenApp(ma) || ten); if(t || !SL_MA[k]) SL_MA[k] = 'KQGD_'+(t || ma); };   /* 3.584 (anh 01/12 "tên chỉ cần ghi tên điểm giao dịch như trên Mẫu 31 và các hồ sơ lưu"): KQGD_<TênĐiểm>_<ngày>.pdf — bỏ mã (3.580 có mã) */
+  M.tenApp = function(ma){ var t = (M.dsTo() || []).find(function(x){ return x && String(x.diem||'')===String(ma) && x.tenDiem; }); return t ? String(t.tenDiem).trim() : ''; };   /* tên điểm theo Mẫu 31 / File Tổ trưởng */
   M.tenKD = function(s){ return typeof boDauTen==='function' ? boDauTen(String(s||'').replace(/^[ĐD]i[ểe]m\s+(giao d[ịi]ch\s+)?/i, '')).replace(/\s+/g, '') : ''; };   /* tên điểm viết liền, không dấu: "Gia Lộc" → GiaLoc */
   M.dongBo = function(){ KHO.dsBang().forEach(function(e){ if(e && M.laLoai(e.loai)) M.dangKy(e.loai, e.tong && e.tong.diem); }); };
   /* ---------- 3. CLT02 PDF → bảng theo dòng đánh số cột → bộ đọc CLT02 Excel ---------- */

@@ -47,7 +47,7 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  ok('KQGD Mẫu 13/GDX (PDF) nhận theo nội dung → loại kqgd_<mã điểm app>, ngày giao dịch 31/08/2026 (file ghi tháng/ngày/năm)', !r.loi && r.loai==='kqgd_TXN0543405' && r.ky==='2026-08-31' && r.tt==='ok', JSON.stringify(r).slice(0, 400));
  ok('đủ tổ + dòng Hội; số vào đúng cột theo mép phải, nghìn → đồng (dư nợ, lãi tồn, số KH)', r.nTo===r.nT && r.kt && /HND/.test(r.hoi), JSON.stringify({nTo:r.nTo, nT:r.nT, kt:r.kt, hoi:r.hoi}));
  ok('tên tổ dài xuống dòng → ghép vào dòng tổ', r.x0===r.ten0, r.x0+' | '+r.ten0);
- ok('tự kiểm cộng tổ = dòng Hội: khớp → không cảnh báo; tên chuẩn KQGD_<mã điểm>_<tên điểm>_<ngày>.pdf (3.580); tóm tắt ghi số tổ / Hội / mẫu', !r.cb.length && r.goc==='KQGD_TXN0543405_GiaLoc_2026-08-31.pdf' && /tổ · .*Hội · dư nợ .*mẫu 13\/GDX/.test(r.tom), JSON.stringify({cb:r.cb, goc:r.goc, tom:r.tom}));
+ ok('tự kiểm cộng tổ = dòng Hội: khớp → không cảnh báo; tên chuẩn KQGD_<tên điểm Mẫu 31>_<ngày>.pdf (3.584 bỏ mã) (3.580); tóm tắt ghi số tổ / Hội / mẫu', !r.cb.length && r.goc==='KQGD_GiaLoc_2026-08-31.pdf' && /tổ · .*Hội · dư nợ .*mẫu 13\/GDX/.test(r.tom), JSON.stringify({cb:r.cb, goc:r.goc, tom:r.tom}));
  /* nạp lại đúng file → nhận ra đã nạp (mã băm) */
  r = await p.evaluate(async()=>{ const kq = await slDocFile(new File([PDF13], 'ban sao.pdf')); return slTrangThai(kq); });
  ok('nạp lại cùng file (tên khác) → nhận ra "đã nạp", không tích sẵn', r.lop==='vang' && !r.ghi && /đã nạp/.test(r.chu), JSON.stringify(r));
