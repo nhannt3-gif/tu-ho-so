@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.581 — 01/12/2026 — Ma trận PDF thêm CLT02 (TK 2)
+- **Nguồn:** anh 01/12 "code tên điểm và tiếp theo KH" — bước kế hoạch Ma trận PDF: thêm loại PDF khác của chương trình TW (CLT02 trước, đã đọc được từ 3.549 / 3.566).
+- **js/99i `MTP`:** `M.LOAI` có khung hàng / khoa / nhãn ô cho từng loại; nút chọn **KQGD | CLT02**. CLT02: hàng = xã (địa bàn app + xã chỉ có trong file), ô = **T** (tháng) / **ĐK** (định kỳ) theo tháng của kỳ; bấm → xem PDF hoặc báo tải file Excel (không có nút đối chiếu). Nạp nhiều file nhận KQGD + CLT02 (PDF / Excel), loại khác báo nạp ở Nạp & KT; ghi xong ma trận chuyển sang loại vừa nạp.
+- **Phép thử:** t427 thêm 2 phép CLT02.
+
 ## 3.580 — 01/12/2026 — Tên chuẩn KQGD có tên điểm GD (TK 2)
 - **Nguồn:** anh 01/12 "có nên lưu tên điểm GD cho dễ nhận biết" → TK 2 đề xuất giữ mã + thêm tên viết liền không dấu → "code tên điểm".
 - **js/99b `KQPDF.dangKy`:** `SL_MA[kqgd_<mã>]` = `KQGD_<MÃ ĐIỂM>_<TênĐiểm>` (`M.tenKD`: bỏ "Điểm giao dịch", không dấu, viết liền; mã lấy từ tên thì không lặp tên) → tên chuẩn `KQGD_TXN0543405_GiaLoc_2026-11-19.pdf`. Thứ tự loại trước, ngày sau giữ nguyên (PHOI_HOP_CHUNG mục 4 đã ghi). File cũ giữ tên cũ tới khi anh bấm 🏷 Chuẩn hóa tên.

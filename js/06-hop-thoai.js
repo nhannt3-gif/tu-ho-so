@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.580', ds:[
+var CO_GI_MOI = {ban:'3.581', ds:[
+  ["🗂 Ma trận PDF có thêm loại CLT02 (chấm điểm chất lượng tổ): nút KQGD | CLT02; hàng = xã, ô = T (tháng) / ĐK (định kỳ) theo tháng", ""],
+  ["📥 Nạp nhiều file nhận cả CLT02 (PDF / Excel): xem trước tên chuẩn CLT02T_<xã>_<ngày> / CLT02DK_<xã>_<ngày> rồi ghi", ""],
   ["Tên chuẩn file KQGD có thêm tên điểm GD: KQGD_<mã điểm>_<TênĐiểm>_<ngày>.pdf (vd KQGD_TXN0543405_GiaLoc_2026-11-19.pdf) — mở Drive nhìn là biết điểm nào", ""],
   ["File lưu trước giữ tên cũ; muốn đổi: ⋯ Nạp & KT › 🏷 Chuẩn hóa tên", ""],
   ["Thanh bên › Tủ tài liệu › 🗂 Ma trận PDF: bảng điểm GD × 12 tháng, ô = ngày giao dịch có file KQGD — bấm để xem PDF ngay trong app, 📊 đối chiếu Mẫu 31, ⬇ tải", ""],
@@ -1070,10 +1072,9 @@ var CO_GI_MOI = {ban:'3.580', ds:[
   ["Theo Toàn PGD › Xã › Điểm GD, lấy từ Mẫu 31 hiện tại so 31/12", ""],
   ["⋯ Nạp & KT › 🔄 Bật tự quét hộp đến: app tự báo file KQGD / CLT02 / Excel mới trong thư mục hộp đến (và thư mục anh thêm) — bấm “Nạp n file” là ra xem trước", ""],
   ["Chỉ chép vào kho, không dời / xóa file gốc; cần đồng ý quyền chỉ đọc Drive 1 lần", ""],
-  ["Sao kê: ô mới “📋 Kết quả giao dịch” — kết quả theo Hội đoàn thể (điểm GD + toàn xã) và biến động so tháng trước (khách hàng, dư nợ, tiền gửi, lãi tồn), khuôn giao ban", ""],
-  ["Ô này gồm luôn “Kết quả giao dịch tại điểm GD” (chi tiết từng tổ) và “Đối chiếu KQGD ↔ Mẫu 31” — chuyển từ ô Thông tin tổ", ""],
-  ["Ô Món vay 3 tháng KHĐ thêm “Phân nhóm xử lý A / B / C” theo số tháng lãi tồn — A mới phát sinh (< 6 tháng lãi) xử lý ngay, C từ 12 tháng lãi phân tích từng món", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["Sao kê: ô mới “📋 Kết quả giao dịch” — kết quả theo Hội đoàn thể (điểm GD + toàn xã) và biến động so tháng trước (khách hàng, dư nợ, tiền gửi, lãi tồn), khuôn giao ban", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.581 · 🗂 Ma trận PDF › 📥 Nạp nhiều file: chọn các file CLT02 tháng 11 của các xã → xem trước → 💾 Ghi → ma trận chuyển CLT02, ô T11 có T / ĐK",
     "3.580 · 🗂 Ma trận PDF › 📥 Nạp nhiều file PDF → cột Tên chuẩn có tên điểm",
     "3.580 · Drive: Số liệu/2026-11/ → file KQGD mới có tên điểm",
     "3.579 · Tủ tài liệu › 🗂 Ma trận PDF → 📥 Nạp nhiều file PDF: chọn các file KQGD tháng 11 (tên máy xuất) → xem trước tên chuẩn → 💾 Ghi",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.580', ds:[
     "3.572 · Sao kê › ô KHĐ › Phân nhóm A/B/C: so Phụ lục mục 3 giao ban tháng (nhóm từng món)",
     "3.571 · Sao kê › 🎯 Chỉ tiêu VB 180: từng xã / điểm có ✓ / ✗, cột Số chỉ tiêu đạt",
     "3.571 · Sao kê › ô Phát sinh tháng: có KU đã nhập máy chưa giải ngân",
-    "3.570 · Sao kê › ô Món vay 3 tháng KHĐ › Tổng quan: Toàn PGD / xã / điểm, đầu năm – tháng trước – hiện tại, chỉ tiêu −30% (sửa ở thanh công cụ)",
-    "3.570 · Ô Nợ quá hạn › Tổng quan: tỷ lệ QH, chỉ tiêu ≤ 0,08% và không tăng so 31/12"],
+    "3.570 · Sao kê › ô Món vay 3 tháng KHĐ › Tổng quan: Toàn PGD / xã / điểm, đầu năm – tháng trước – hiện tại, chỉ tiêu −30% (sửa ở thanh công cụ)"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",
