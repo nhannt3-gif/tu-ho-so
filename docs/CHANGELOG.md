@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.585 — 01/12/2026 — Tên file KQGD bỏ Xã / Phường đầu tên điểm (TK 2)
+- **Nguồn:** anh 01/12 (ảnh màn xem trước: `KQGD_PhuongGoDau_2026-01-05.pdf`) "vẫn còn để Phường Gò Dầu".
+- **js/99b `KQPDF.tenKD`:** bỏ "Điểm giao dịch / ĐGD" rồi "Xã / Phường / Thị trấn / TT" đầu tên điểm trước khi viết liền không dấu → `GoDau`, `TruongMit`, `GiaLoc2`, `PhuocTrach`. PHOI_HOP_CHUNG mục 4 đã ghi.
+- **Phép thử:** t427 thêm 1 phép.
+
 ## 3.584 — 01/12/2026 — Tên chuẩn KQGD chỉ tên điểm (TK 2)
 - **Nguồn:** anh 01/12 "tên em chỉ cần ghi tên điểm giao dịch như trên Mẫu 31 và các hồ sơ lưu".
 - **js/99b `KQPDF.dangKy`:** `SL_MA[kqgd_<mã>]` = `KQGD_<TênĐiểm>` — tên điểm lấy theo Mẫu 31 / File Tổ trưởng (`M.tenApp`, tổ có cùng mã điểm), chưa có thì theo tên trong file KQGD; viết liền không dấu (`M.tenKD`). Bỏ mã điểm (3.580 có mã). Loại trong kho vẫn `kqgd_<mã điểm>`. File đã lưu giữ tên cũ tới khi anh bấm 🏷 Chuẩn hóa tên. PHOI_HOP_CHUNG mục 4 + thư TK 1 đã ghi.

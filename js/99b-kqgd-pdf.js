@@ -72,7 +72,7 @@ var KQPDF = (function(){
     if(!SL_LOAI.some(function(L){ return L.k===k; })) SL_LOAI.push({k:k, nhom:'D', ngay:true, rieng:true, kqgd:1, ten:'KQGD · '+(ten || k.slice(5)), can:[], tenFile:[]});
     var ma = k.slice(5), t = M.tenKD(M.tenApp(ma) || ten); if(t || !SL_MA[k]) SL_MA[k] = 'KQGD_'+(t || ma); };   /* 3.584 (anh 01/12 "tên chỉ cần ghi tên điểm giao dịch như trên Mẫu 31 và các hồ sơ lưu"): KQGD_<TênĐiểm>_<ngày>.pdf — bỏ mã (3.580 có mã) */
   M.tenApp = function(ma){ var t = (M.dsTo() || []).find(function(x){ return x && String(x.diem||'')===String(ma) && x.tenDiem; }); return t ? String(t.tenDiem).trim() : ''; };   /* tên điểm theo Mẫu 31 / File Tổ trưởng */
-  M.tenKD = function(s){ return typeof boDauTen==='function' ? boDauTen(String(s||'').replace(/^[ĐD]i[ểe]m\s+(giao d[ịi]ch\s+)?/i, '')).replace(/\s+/g, '') : ''; };   /* tên điểm viết liền, không dấu: "Gia Lộc" → GiaLoc */
+  M.tenKD = function(s){ return typeof boDauTen==='function' ? boDauTen(String(s||'').trim().replace(/^([ĐD]i[ểe]m\s+(giao d[ịi]ch\s+)?|[ĐD]GD\s+)/i, '').replace(/^(x[ãa]|ph[ưu][ờo]ng|th[ịi]\s*tr[ấa]n|TT)\s+/i, '')).replace(/\s+/g, '') : ''; };   /* 3.585 (anh 01/12 "vẫn còn để Phường Gò Dầu"): bỏ "Xã / Phường / Thị trấn" đầu tên → GoDau */   /* tên điểm viết liền, không dấu: "Gia Lộc" → GiaLoc */
   M.dongBo = function(){ KHO.dsBang().forEach(function(e){ if(e && M.laLoai(e.loai)) M.dangKy(e.loai, e.tong && e.tong.diem); }); };
   /* ---------- 3. CLT02 PDF → bảng theo dòng đánh số cột → bộ đọc CLT02 Excel ---------- */
   M.laSoCot = function(d){ var n = d.w.filter(function(w){ return /^\d{1,2}$/.test(w.s) && +w.s>=1 && +w.s<=16; }); return n.length>=12 && n.length>=d.w.length-2; };

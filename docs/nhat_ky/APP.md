@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 14:20 — TK 2 · PHIÊN
+- Đã làm: anh thử nạp KQGD (ảnh: GiaLoc2, PhuocTrach, PhuongGoDau) → "vẫn còn để Phường Gò Dầu" → 3.585 bỏ Xã / Phường / Thị trấn đầu tên điểm trong tên file (GoDau). K7 / A3 hoãn cùng giao ban (VIEC_CHUNG). Mốc hồi quy 3.584 20/20.
+- Đang dở: —
+- Bước tiếp: chờ anh.
+- Chờ ai: anh.
+- Lưu ý / bẫy: cột điểm ở ma trận / xem trước vẫn hiện tên đủ như Mẫu 31 (Phường Gò Dầu); chỉ tên file bỏ tiền tố.
+
 ### 01/12/2026 13:50 — TK 2 · PHIÊN
 - Đã làm: 3.584 tên chuẩn KQGD chỉ tên điểm như Mẫu 31 (anh chốt), bỏ mã; PHOI_HOP mục 4 + thư TK 1 (K3 nhận cả 3 dạng tên). A7 ghi vào VIEC_CHUNG.
 - Đang dở: —
