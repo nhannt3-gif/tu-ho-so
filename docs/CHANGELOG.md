@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.583 — 01/12/2026 — Ma trận PDF báo lệch ngày tên file / trong file (TK 2)
+- **Nguồn:** chạy thử đọc + đặt tên trên 5 file KQGD thật tháng 11 (chỉ in tên chuẩn / số đếm, không lưu repo): file tên ghi 23/11 nhưng trong file "Ngày giao dịch: 11/25/2026"; 4 file còn lại khớp. Luật nạp PHOI_HOP_CHUNG mục 4 (anh chốt): "ngày trong file khác ngày trong tên → báo, không tự sửa".
+- **js/99i:** `MTP.ngayTen` đọc ngày trong tên máy xuất (yyyy_mm_dd · dd-mm-yyyy · yyyymmdd); KQGD lệch ngày giao dịch trong file → dòng xem trước có ⚠ (vẫn lưu theo ngày trong file).
+- **Phép thử:** t427 thêm 1 phép.
+
 ## 3.582 — 01/12/2026 — Ma trận PDF: bỏ hộp hỏi sau ghi (TK 2)
 - **Nguồn:** hồi quy sau gộp 3.581 — t427 trượt chập chờn (1/3): sau 💾 Ghi, ma trận gọi `slSauNap` (bước sau nạp của Nạp & KT) → với loại theo ngày (KQGD) và còn sao kê ngày cũ thì 300 ms sau bật hộp hỏi xóa sao kê cũ, đè lên ma trận.
 - **js/99i:** bỏ lời gọi `slSauNap` (KQGD / CLT02 không cần hỏi xóa ngày cũ hay dựng bộ số liệu). Đã báo TK 1: ở Nạp & KT, nạp KQGD cũng có thể bật hộp hỏi này (`slLaNgay` gồm loại kqgd_*).

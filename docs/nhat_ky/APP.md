@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 12:50 — TK 2 · PHIÊN
+- Đã làm: CI 3.580–3.582 xanh. Chạy thử đọc + đặt tên trên 5 KQGD thật T11 (scratch, chỉ tên / số đếm): đọc đủ; 1 file tên ghi 23/11, trong file 25/11 → 3.583 ⚠ báo lệch ngày ở xem trước ma trận (luật PHOI_HOP mục 4). File thật đã xóa khỏi scratch.
+- Đang dở: —
+- Bước tiếp: anh kiểm file KQGD Gia Lộc (xuất đúng phiên 23/11 chưa); thử ma trận với số liệu T11.
+- Chờ ai: anh.
+- Lưu ý / bẫy: tên máy xuất / anh đặt có thể sai điểm ("Go_Dau" = điểm Thanh Phước) — app luôn theo nội dung.
+
 ### 01/12/2026 12:20 — TK 2 · PHIÊN
 - Đã làm: hồi quy 3.581 (19/20, t427 trượt chập chờn) → tìm ra `slSauNap` bật hộp hỏi xóa sao kê cũ đè ma trận → 3.582 bỏ lời gọi; t427 chờ đủ dòng, 5/5 đạt. Thư TK 1 về `slSauNap` + KQGD ở Nạp & KT.
 - Đang dở: —

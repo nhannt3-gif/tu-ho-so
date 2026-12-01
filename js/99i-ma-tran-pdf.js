@@ -89,13 +89,21 @@ var MTP = (function(){
     var g = KHO.dsBang(kq.loai).find(function(e){ return e.ky===kq.ky || M.ngay(e)===String(kq.ngay||kq.ky).slice(0, 10); });
     if(g && g.hash && g.hash===kq.hash) return {k:'trung', chu:'Trùng nội dung file đã lưu — bỏ qua'};
     return g ? {k:'thay', chu:'Thay file cũ cùng ô (bản cũ vào 🗑 Thùng rác)'} : {k:'moi', chu:'Mới'}; };
+  /* 3.583 (luật nạp PHOI_HOP_CHUNG mục 4 "ngày trong file khác ngày trong tên → báo, không tự sửa"; file thật 01/12: tên ghi 23/11, trong file 25/11): ngày trong tên máy xuất */
+  M.ngayTen = function(ten){ var t = String(ten||''), m, d = null, ok = function(y, mo, n){ y = +y; mo = +mo; n = +n; return y>2000 && y<2100 && mo>=1 && mo<=12 && n>=1 && n<=31 ? y+'-'+hai(mo)+'-'+hai(n) : null; };
+    if((m = /(20\d{2})[_\-. ](\d{1,2})[_\-. ](\d{1,2})(?!\d)/.exec(t))) d = ok(m[1], m[2], m[3]);
+    if(!d && (m = /(?:^|\D)(\d{1,2})[_\-. ](\d{1,2})[_\-. ](20\d{2})(?!\d)/.exec(t))) d = ok(m[3], m[2], m[1]);
+    if(!d && (m = /(?:^|\D)(20\d{2})(\d{2})(\d{2})(?!\d)/.exec(t))) d = ok(m[1], m[2], m[3]);
+    return d || ''; };
+  M.lechNgay = function(kq){ var L = M.loaiCua({loai:kq.loai}); if(!L || L.k!=='kqgd') return ''; var a = M.ngayTen(kq.ten), b = String(kq.ngay || kq.ky || '').slice(0, 10);
+    return a && b.length===10 && a!==b ? 'Tên file ghi ngày '+ngayVNsl(a)+', trong file là ngày giao dịch '+ngayVNsl(b)+' — app lưu theo ngày trong file; anh kiểm lại file xuất có đúng phiên không.' : ''; };
   M.xemTruoc = function(){ var co = 0, gap = {};
     var r = M.NAP.map(function(kq, i){ var s = M.trangThai(kq), o = kq.loai && kq.ky ? kq.loai+'|'+kq.ky : '';
       if(o && gap[o] && s.k!=='loi' && s.k!=='trung') s = {k:'loi', chu:'Trùng ô với file khác trong lần nạp này'}; if(o) gap[o] = 1; if(s.k==='moi' || s.k==='thay') co++;
-      var e = {loai:kq.loai, ky:kq.ky, ngay:kq.ngay, tenFile:kq.ten}, t = kq.tong || {}; if(s.k!=='loi'){ var Lk = M.loaiCua(e); if(Lk && Lk.k==='clt') t = {diem:(t.xa || '')+' · '+Lk.nhan(e)}; }
+      var e = {loai:kq.loai, ky:kq.ky, ngay:kq.ngay, tenFile:kq.ten}, t = kq.tong || {}, ln = s.k==='loi' ? '' : M.lechNgay(kq); if(s.k!=='loi'){ var Lk = M.loaiCua(e); if(Lk && Lk.k==='clt') t = {diem:(t.xa || '')+' · '+Lk.nhan(e)}; }
       return '<tr><td>'+(s.k==='moi' || s.k==='thay' ? '<input type="checkbox" class="mtp-tich" data-i="'+i+'" checked>' : '')+'</td><td>'+coChuHTML(kq.ten||'')+'</td><td>'+(s.k==='loi' ? '—' : '<b>'+coChuHTML(slTenGoc(e))+'</b>')+'</td>'+
         '<td>'+coChuHTML(t.diem || '')+(t.xa ? ' <small>('+coChuHTML(t.xa)+')</small>' : '')+'</td><td>'+(kq.ngay || kq.ky ? ngayVNsl(String(kq.ngay || kq.ky).slice(0, 10)) : '')+'</td>'+
-        '<td'+(s.k==='loi' ? ' style="color:#b42318"' : (s.k==='thay' ? ' style="color:#b54708"' : ''))+'>'+coChuHTML(s.chu)+((kq.canhBao||[]).length ? '<br><small>⚠ '+coChuHTML(kq.canhBao.join(' · '))+'</small>' : '')+'</td></tr>'; }).join('');
+        '<td'+(s.k==='loi' ? ' style="color:#b42318"' : (s.k==='thay' ? ' style="color:#b54708"' : ''))+'>'+coChuHTML(s.chu)+(ln ? '<br><b class="mtp-lech" style="color:#b54708">⚠ '+coChuHTML(ln)+'</b>' : '')+((kq.canhBao||[]).length ? '<br><small>⚠ '+coChuHTML(kq.canhBao.join(' · '))+'</small>' : '')+'</td></tr>'; }).join('');
     moHop('<div class="hop-tit">📥 Nạp file vào ma trận — xem trước</div><div class="hop-phu">App đọc <b>loại, địa bàn và ngày trong file</b> (KQGD: điểm + ngày giao dịch · CLT02: xã + kỳ), đặt tên chuẩn và lưu vào Số liệu/&lt;tháng&gt;/ (tên máy xuất giữ ở mô tả file + sổ nạp).</div>'+
       '<div class="cuon"><table class="mtp-xt"><thead><tr><th></th><th>Tên máy xuất</th><th>Tên chuẩn lưu</th><th>Điểm GD / xã</th><th>Ngày</th><th>Kết quả</th></tr></thead><tbody>'+r+'</tbody></table></div>'+
       '<div class="mtp-thanh"><button class="nho chinh" data-lenh="mtp.ghi"'+(co ? '' : ' disabled')+'>💾 Ghi '+co+' file</button> <button class="nho" data-lenh="mtp.ve">← Ma trận</button></div>', true);
