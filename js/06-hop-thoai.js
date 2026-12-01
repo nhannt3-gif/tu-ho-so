@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.587', ds:[
+var CO_GI_MOI = {ban:'3.588', ds:[
+  ["KQGD, CLT02, DS 10C là file phụ: bỏ hẳn khỏi Nạp & KT (không còn dòng, nạp ở Nạp & KT sẽ báo chuyển sang 🗂 Ma trận PDF); Ma trận PDF thêm chip 10C", ""],
+  ["Ma trận PDF: điểm GD xếp đúng xã theo Cây địa bàn (không cần mở kỳ Mẫu 31), nhãn “đến Tn” chỉ ở điểm đã thôi, hộp gọn hơn", ""],
   ["🗂 Ma trận PDF: năm 2026 điểm GD cũ (đã bỏ từ T11) vẫn nằm đúng nhóm xã, nhãn xám “đến T10”, sau đó không còn dấu +; năm 2027 tự bỏ", ""],
   ["🗂 Ma trận PDF gọn lại: mỗi mẫu 1 chip (KQGD · CLT02 có số file), nút ✕ đóng, cột Ngày GD, ô chưa có file có dấu + để nạp, hàng Số file theo tháng", ""],
   ["Điểm đổi tên (vd Phường Gò Dầu → Gò Dầu) gộp về 1 hàng; điểm đã bỏ / đổi lịch xuống nhóm cuối; file khác ngày GD thường lệ tô cam", ""],
@@ -1070,10 +1072,11 @@ var CO_GI_MOI = {ban:'3.587', ds:[
   ["Tên chuẩn file KQGD có thêm tên điểm GD: KQGD_<mã điểm>_<TênĐiểm>_<ngày>.pdf (vd KQGD_TXN0543405_GiaLoc_2026-11-19.pdf) — mở Drive nhìn là biết điểm nào", ""],
   ["File lưu trước giữ tên cũ; muốn đổi: ⋯ Nạp & KT › 🏷 Chuẩn hóa tên", ""],
   ["Thanh bên › Tủ tài liệu › 🗂 Ma trận PDF: bảng điểm GD × 12 tháng, ô = ngày giao dịch có file KQGD — bấm để xem PDF ngay trong app, 📊 đối chiếu Mẫu 31, ⬇ tải", ""],
-  ["📥 Nạp nhiều file PDF tên máy xuất: app đọc điểm + ngày giao dịch trong file, xem trước tên chuẩn KQGD_<mã điểm>_<ngày>.pdf rồi ghi", ""],
-  ["📥 Nạp cả bộ nhanh hơn: đọc 2 file Excel cùng lúc (bộ giả 25.000 món: 11,3 → 6,1 giây); file hỏng chỉ báo lỗi riêng file đó", ""],
-  ["Sao kê toàn PGD mở nhanh: khung xem dựng 20 trang đầu (báo “Xem nhanh 20 trang đầu / khoảng N trang”), bấm “Xem đủ” để xem hết", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📥 Nạp nhiều file PDF tên máy xuất: app đọc điểm + ngày giao dịch trong file, xem trước tên chuẩn KQGD_<mã điểm>_<ngày>.pdf rồi ghi", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.588 · Nạp & KT: không còn các dòng KQGD / CLT02 / DS 10C",
+    "3.588 · Nạp & KT › Nạp file KQGD → báo nạp ở Ma trận PDF",
+    "3.588 · Tủ tài liệu › 🗂 Ma trận PDF: các điểm đúng xã; chip 10C nạp DS 10C",
     "3.587 · Ma trận PDF năm 2026 → 2 điểm ngày 7, 12 nằm trong nhóm xã của mình, nhãn “đến T10”; T11, T12 trống",
     "3.586 · Tủ tài liệu › 🗂 Ma trận PDF → chip KQGD / CLT02, ✕ đóng, + ở ô trống",
     "3.586 · Điểm Phường Gò Dầu (tháng cũ) và Gò Dầu (T11) cùng 1 hàng; 2 điểm ngày 7, 12 ở nhóm cuối",
@@ -1090,10 +1093,7 @@ var CO_GI_MOI = {ban:'3.587', ds:[
     "3.577 · Sao kê › Theo chương trình › Toàn PGD → hiện nhanh, dòng “Xem nhanh … / khoảng N trang”",
     "3.577 · Bấm 🖨 In trong khung → chờ dựng đủ → hộp in đủ trang",
     "3.577 · Bấm “Xem đủ” → cuộn tới trang cuối",
-    "3.576 · Sao kê › 📉 KHĐ › Phân nhóm xử lý A/B/C → đối chiếu số tháng lãi 1–2 món: lãi tồn ÷ (dư nợ × lãi suất ÷ 100 ÷ 12)",
-    "3.575 · Sao kê › 🎯 Chỉ tiêu VB 180 → 2 cột mới Lãi tồn / Món GN từ 01/01 có lãi tồn",
-    "3.575 · Đối chiếu tổng lãi tồn Toàn PGD với Mẫu 31 (lãi tồn TH + QH)",
-    "3.574 · ⋯ Nạp & KT › 🔄 Bật tự quét hộp đến → đồng ý quyền đọc Drive → có dòng “Hộp đến có n file mới”"],
+    "3.576 · Sao kê › 📉 KHĐ › Phân nhóm xử lý A/B/C → đối chiếu số tháng lãi 1–2 món: lãi tồn ÷ (dư nợ × lãi suất ÷ 100 ÷ 12)"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

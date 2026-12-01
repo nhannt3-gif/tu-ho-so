@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.588 — 01/12/2026 — File phụ ra khỏi Nạp & KT; Ma trận PDF đúng xã, gọn (TK 2)
+- **Nguồn:** anh 01/12: "phần KQGD và CLT và mẫu 10C này là phụ, không liên quan số liệu bên Nạp nên em bỏ hẳn tránh ảnh hưởng" · "loại hẳn không liên quan đến Nạp và KT" · "sau này các chỗ theo dõi PDF sẽ thêm vào chỗ này, chỉ lưu để xem và xuất file khi cần" · (ảnh "Chưa rõ xã") "em xem lại đưa các điểm giao dịch vào đúng xã" · "thu gọn lại không cần full hết màn hình".
+- **Loại phụ ra khỏi Nạp & KT:** KQGD (js/99b), CLT02 (bọc `CLT.dangKy` từ js/99b — không sửa js/95), DS 10C (js/99-10c) vào nhóm `P` — ma trận Nạp & KT chỉ vẽ nhóm B · A · D · K nên không còn dòng (không dùng cờ `an` vì Dọn kho coi là loại đã bỏ). js/99i bọc `slXemTruoc`: file phụ nạp ở Nạp & KT (Nạp file, hộp đến, tự quét) → báo "nạp ở Tủ tài liệu › 🗂 Ma trận PDF", không ghi. Dữ liệu đã lưu giữ nguyên.
+- **Ma trận PDF:** chip **10C** (DS kiểm tra 10C đã scan, 1 hàng Toàn PGD) · hàng điểm / xã lấy theo **Cây địa bàn** đã khai (`D.cauHinh.diaBan`, + điểm Mẫu 31 nếu cây chưa có) — không phụ thuộc kỳ Mẫu 31 đang mở; điểm chỉ có trong file vào nhóm xã cùng tên, không có → "Chưa có trong cây địa bàn" · nhãn "đến Tn" theo số liệu (điểm dừng trước tháng cuối có file của cả bảng) · hộp rộng vừa (≤ 1000 px), chỉ khung xem PDF mở rộng.
+- **Phép thử:** t427 (16 phép) thêm Nạp & KT chặn file phụ + chip 10C; t405 (Nạp & KT không còn dòng CLT02).
+
 ## 3.587 — 01/12/2026 — Ma trận PDF: điểm GD cũ giữ trong năm 2026 (TK 2)
 - **Nguồn:** anh 01/12 "tạm trong năm 2026 vẫn để các điểm GD cũ, sang năm 2027 sẽ bỏ hẳn".
 - **js/99i `MTP.hang`:** điểm không còn trong Mẫu 31 hiện tại xếp vào **đúng nhóm xã** (so tên xã bỏ Xã / Phường) thay vì nhóm cuối; nhãn xám "đến Tn" (tháng cuối có file); các tháng sau đó để trống (không +). Năm chọn không có file của điểm cũ → điểm cũ không hiện (2027 tự bỏ, không cần sửa).

@@ -69,11 +69,14 @@ var KQPDF = (function(){
   M.dsTo = function(){ var ds = KHO.dsTo() || []; [typeof SK_K!=='undefined' ? SK_K : null, typeof TC_K!=='undefined' ? TC_K : null].forEach(function(K){ if(!ds.length && K) ds = KHO.dsToKy(K) || []; }); return ds; };
   M.laLoai = function(k){ return /^kqgd_[A-Za-z0-9]+$/.test(String(k||'')); };
   M.dangKy = function(k, ten){ if(!M.laLoai(k)) return;
-    if(!SL_LOAI.some(function(L){ return L.k===k; })) SL_LOAI.push({k:k, nhom:'D', ngay:true, rieng:true, kqgd:1, ten:'KQGD · '+(ten || k.slice(5)), can:[], tenFile:[]});
+    if(!SL_LOAI.some(function(L){ return L.k===k; })) SL_LOAI.push({k:k, nhom:'P', ngay:true, rieng:true, kqgd:1, ten:'KQGD · '+(ten || k.slice(5)), can:[], tenFile:[]});
     var ma = k.slice(5), t = M.tenKD(M.tenApp(ma) || ten); if(t || !SL_MA[k]) SL_MA[k] = 'KQGD_'+(t || ma); };   /* 3.584 (anh 01/12 "tên chỉ cần ghi tên điểm giao dịch như trên Mẫu 31 và các hồ sơ lưu"): KQGD_<TênĐiểm>_<ngày>.pdf — bỏ mã (3.580 có mã) */
   M.tenApp = function(ma){ var t = (M.dsTo() || []).find(function(x){ return x && String(x.diem||'')===String(ma) && x.tenDiem; }); return t ? String(t.tenDiem).trim() : ''; };   /* tên điểm theo Mẫu 31 / File Tổ trưởng */
   M.tenKD = function(s){ return typeof boDauTen==='function' ? boDauTen(String(s||'').trim().replace(/^([ĐD]i[ểe]m\s+(giao d[ịi]ch\s+)?|[ĐD]GD\s+)/i, '').replace(/^(x[ãa]|ph[ưu][ờo]ng|th[ịi]\s*tr[ấa]n|TT)\s+/i, '')).replace(/\s+/g, '') : ''; };   /* 3.585 (anh 01/12 "vẫn còn để Phường Gò Dầu"): bỏ "Xã / Phường / Thị trấn" đầu tên → GoDau */   /* tên điểm viết liền, không dấu: "Gia Lộc" → GiaLoc */
   M.dongBo = function(){ KHO.dsBang().forEach(function(e){ if(e && M.laLoai(e.loai)) M.dangKy(e.loai, e.tong && e.tong.diem); }); };
+  /* 3.588 (anh 01/12 "phần KQGD và CLT và mẫu 10C này là phụ, không liên quan số liệu bên Nạp nên em bỏ hẳn tránh ảnh hưởng"): loại KQGD / CLT02 vào nhóm 'P' (phụ) —
+     ma trận Nạp & KT chỉ vẽ nhóm trong SL_NHOM (B · A · D · K) nên không còn dòng; dữ liệu giữ nguyên trong kho, xem ở 🗂 Ma trận PDF. Không dùng cờ `an` (Dọn kho coi là loại đã bỏ). */
+  if(typeof CLT!=='undefined' && CLT.dangKy){ var cuDK = CLT.dangKy; CLT.dangKy = function(k){ var r = cuDK.apply(this, arguments); SL_LOAI.forEach(function(L){ if(L.k===k && L.clt) L.nhom = 'P'; }); return r; }; }
   /* ---------- 3. CLT02 PDF → bảng theo dòng đánh số cột → bộ đọc CLT02 Excel ---------- */
   M.laSoCot = function(d){ var n = d.w.filter(function(w){ return /^\d{1,2}$/.test(w.s) && +w.s>=1 && +w.s<=16; }); return n.length>=12 && n.length>=d.w.length-2; };
   M.sheetCLT = function(L){

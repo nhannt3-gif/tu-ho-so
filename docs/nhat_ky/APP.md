@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 16:20 — TK 2 · PHIÊN
+- Đã làm: mốc hồi quy 3.587; 3.588 — KQGD / CLT02 / 10C nhóm phụ P (ra khỏi Nạp & KT, xem trước Nạp & KT chặn), Ma trận PDF hàng theo Cây địa bàn (đúng xã, không phụ thuộc kỳ), nhãn đến Tn theo số liệu, chip 10C, hộp gọn. Thư TK 1.
+- Đang dở: —
+- Bước tiếp: anh thử lại ma trận + Nạp & KT.
+- Chờ ai: anh.
+- Lưu ý / bẫy: điểm sai xã → sửa Cây địa bàn; `an` KHÔNG dùng cho loại phụ (Dọn kho liệt kê là loại đã bỏ).
+
 ### 01/12/2026 15:40 — TK 2 · PHIÊN
 - Đã làm: mốc hồi quy 3.586 19/19; 3.587 điểm GD cũ năm 2026 ở đúng nhóm xã + nhãn "đến Tn" (anh "2026 vẫn để điểm cũ, 2027 bỏ hẳn" — 2027 tự bỏ vì không có file).
 - Đang dở: —

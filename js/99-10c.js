@@ -10,7 +10,7 @@ var M10C = (function(){
   /* 1. loại file nạp (nhận theo nội dung: có cột Mã tổ + "10C mới đã scan") */
   if(typeof SL_TRUONG!=='undefined'){ SL_TRUONG.c10m = {a:['10c moi da scan']}; SL_TRUONG.f10m = {a:['file 10c moi']}; SL_TRUONG.c10c = {a:['10c cu da scan']}; SL_TRUONG.sx70 = {a:['sap xep qd 70']}; }
   if(typeof SL_LOAI!=='undefined' && !SL_LOAI.some(function(L){ return L.k==='ds10c'; }))
-    SL_LOAI.push({k:'ds10c', nhom:'D', tuy:true, tuyMoi:true, ten:'DS kiểm tra 10C đã scan (giao ban)', can:['ma to', '10c moi da scan'], mot:['file 10c moi'], khoa:'to', tenFile:['10c da scan', 'kiem tra 10c']});
+    SL_LOAI.push({k:'ds10c', nhom:'P',   /* 3.588: nhóm phụ — không hiện ở ma trận Nạp & KT (anh 01/12) */ tuy:true, tuyMoi:true, ten:'DS kiểm tra 10C đã scan (giao ban)', can:['ma to', '10c moi da scan'], mot:['file 10c moi'], khoa:'to', tenFile:['10c da scan', 'kiem tra 10c']});
   if(typeof SL_MA!=='undefined') SL_MA.ds10c = 'DS10C';
   /* ngày = dòng "Cập nhật: dd/mm/yyyy" — file giao ban ghi ở sheet Tổng hợp, danh sách ở sheet khác → tìm trên mọi sheet (chỉ loại ds10c) */
   M.ngayCapNhat = function(sheets){ var d = '';
