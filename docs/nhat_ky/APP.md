@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 17:00 — TK 2 · PHIÊN
+- Đã làm: ghi quyết định anh 01/12 — KQGD + CLT02 T / ĐK đọc từ PDF máy xuất, bỏ Excel (PHOI_HOP mục 4 + thư TK 1).
+- Đang dở: hồi quy 3.589.
+- Bước tiếp: chờ anh / TK 1.
+- Chờ ai: TK 1 — giao ban lấy số từ kho (K3).
+- Lưu ý / bẫy: —
+
 ### 01/12/2026 16:50 — TK 2 · PHIÊN
 - Đã làm: hồi quy đủ 3.588 307/307; kiểm 4 file CLT02 thật (T / ĐK × PDF / Excel cùng số liệu) → 3.589 ma trận ưu tiên PDF. Anh: giao ban lấy KQGD + CLT02 T / ĐK từ kho → đã có trong kho chung (file + sổ nạp); hộp thư nhờ TK 1 đưa vào gói K3 (sửa thư 3.588 ghi nhầm).
 - Đang dở: —
