@@ -2,7 +2,7 @@
 //   app nạp vào và đổi tên lưu logic" → "code ma trận"): 🗂 Ma trận PDF (js/99i MTP). Dữ liệu GIẢ gianho31 + PDF KQGD dựng bằng pdf-lib (như t418).
 //   Ý: mục 🗂 Ma trận PDF ở nhóm Tủ tài liệu · Nạp nhiều file: xem trước "tên máy xuất → tên chuẩn KQGD_<mã điểm>_<tên điểm>_<ngày>.pdf · điểm · ngày · Mới", PDF lạ báo lỗi ·
 //   Ghi → kho; ô tháng 8 của điểm có 2 ngày (2 file theo ngày GD) · nạp lại cùng file → "Trùng" · bấm ngày → xem PDF trong app (blob), hiện tên máy xuất ·
-//   📊 Đối chiếu → Sao kê báo cáo kqgd31 kỳ tháng 8 · rút js/99i → mất mục, app chạy như cũ.
+//   📊 Đối chiếu → Sao kê báo cáo kqgd31 kỳ tháng 8 · 3.581 CLT02 (xã × tháng, ô T / ĐK) · rút js/99i → mất mục, app chạy như cũ.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
 (async()=>{ const b=await chromium.launch(); const o=[], loi=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' — '+c:''));
@@ -47,6 +47,24 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  ok('bấm ngày 31 → xem PDF ngay trong app (bản gốc trong máy), hiện tên chuẩn + tên máy xuất', r.src==='blob:' && /KQGD_TXN0543405_GiaLoc_2026-08-31\.pdf/.test(r.tit) && /rptKQGD_20260901_093512\.pdf/.test(r.phu), JSON.stringify(r));
  r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.dc"]').click(); await new Promise(z=>setTimeout(z, 800)); const C = skCH(); return {bc:Object.keys(C.bc).join(), ky:C.ky, tab:D.cauHinh.slTab, ngan:nganHienTai}; });
  ok('📊 Đối chiếu → Sao kê, báo cáo kqgd31, kỳ Mẫu 31 tháng 8', r.bc==='kqgd31' && r.ky==='2026-08' && r.tab==='sk' && r.ngan===7, JSON.stringify(r));
+ /* 5. 3.581 CLT02: hàng = xã, ô T / ĐK theo tháng của kỳ */
+ r = await p.evaluate(async()=>{ const ky = '2026-08', K = SK_K, ds = KHO.dsToKy(K).filter(t=>t && !t.trucTiep && t.tenXa && t.ten), xa = ds[0].tenXa, cua = ds.filter(t=>t.tenXa===xa).slice(0, 3);
+   const dung = (loai)=>{ const A = [], dong = (cells)=>{ const r = []; Object.keys(cells).forEach(i=>{ r[+i] = cells[i]; }); A.push(r); };
+     dong({22:'Mẫu số 02/CLT'}); dong({0:'BIỂU TỔNG HỢP KẾT QUẢ ĐÁNH GIÁ CHẤT LƯỢNG HOẠT ĐỘNG UỶ NHIỆM CỦA TỔ TK&VV  TẠI XÃ/PHƯỜNG '+xa.toUpperCase()});
+     dong({3:loai==='T' ? 'Tháng 08/2026' : 'Từ 01/01/2026 đến 31/08/2026'}); dong({0:'STT'}); dong({5:'Tốt', 6:'Khá', 7:'TB', 8:'Yếu', 11:'Tiêu chí'});
+     const so = {}; [[0,1],[2,2],[5,3],[6,4],[7,5],[8,6],[11,7],[12,8],[14,9],[15,10],[16,11],[19,12],[21,13],[23,14],[24,15],[27,16]].forEach(([c, n])=>{ so[c] = String(n); }); dong(so);
+     dong({0:'I', 2:'Hội nông dân', 5:'1'}); cua.forEach((t, i)=>dong({0:String(i+1), 2:t.ten, 5:'x', 11:'92,00', 12:'20,00', 14:'15,00', 15:'12,57', 16:'1,00', 19:'30,00'})); dong({2:'Tổng cộng', 5:String(cua.length), 11:'276,00'});
+     const ws = XLSX.utils.aoa_to_sheet(A), wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'CLT02_VB3986'); return new Uint8Array(XLSX.write(wb, {type:'array', bookType:'xlsx'})); };
+   MTP.doc([new File([dung('T')], 'CLT02_xuat_may_01.xlsx'), new File([dung('DK')], 'CLT02_xuat_may_02.xlsx')]);
+   for(let i=0;i<100 && !document.querySelector('.mtp-xt');i++) await new Promise(z=>setTimeout(z, 100));
+   const xt = [...document.querySelectorAll('.mtp-xt tbody tr')].map(tr=>[...tr.cells].map(td=>td.textContent.trim()));
+   document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 300));
+   const bat = (document.querySelector('[data-lenh="mtp.loai"].bat')||{}).textContent, ma = CLT.ma(xa), tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.textContent.indexOf(ma)>=0);
+   const nut = tr ? [...tr.cells[8].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null;
+   if(tr) tr.cells[8].querySelector('.mtp-ngay').click(); for(let i=0;i<50 && !/Excel|iframe/.test((document.getElementById('mtp-xem')||{}).innerHTML||'');i++) await new Promise(z=>setTimeout(z, 100));
+   return {xt, bat, nut, ma, xem:(document.getElementById('mtp-xem')||{}).textContent, dc:!!document.querySelector('[data-lenh="mtp.dc"]')}; });
+ ok('3.581 CLT02: xem trước tên chuẩn CLT02T_<xã>_<ngày> / CLT02DK_<xã>_<ngày>, Mới', r.xt.length===2 && r.xt[0][2]==='CLT02T_'+r.ma+'_2026-08-31.xlsx' && r.xt[1][2]==='CLT02DK_'+r.ma+'_2026-08-31.xlsx' && /^Mới/.test(r.xt[0][5]), JSON.stringify(r.xt));
+ ok('3.581 CLT02: sau ghi ma trận chuyển loại CLT02, hàng xã, ô T8 có T + ĐK; file Excel → báo tải, không có nút đối chiếu', r.bat==='CLT02' && r.nut && r.nut.join()==='T,ĐK' && /File Excel/.test(r.xem) && !r.dc, JSON.stringify(r));
  /* 5. rút js/99i */
  const q = await mo(true); r = await q.evaluate(()=>({k:typeof MTP, muc:!!dhMuc('mtp'), nhom:DH_NHOM.find(n=>n.g==='tu').con.join(), kq:typeof KQPDF}));
  ok('rút js/99i: mất mục Ma trận PDF, nhóm Tủ tài liệu như cũ, KQGD PDF vẫn chạy', r.k==='undefined' && !r.muc && r.nhom==='1,5,4,3' && r.kq==='object', JSON.stringify(r));

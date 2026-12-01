@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 11:50 — TK 2 · PHIÊN
+- Đã làm: 3.581 Ma trận PDF thêm CLT02 (js/99i: M.LOAI khung / khoa / nhãn; nút KQGD | CLT02; hàng xã, ô T / ĐK) — anh "tiếp theo KH". t427 10/10, t405 + t418 đạt.
+- Đang dở: —
+- Bước tiếp: loại PDF khác của chương trình TW chỉ thêm khi app đọc được nội dung (hiện đọc được KQGD, CLT02) — anh gửi file mẫu loại cần thêm.
+- Chờ ai: anh — thử nạp KQGD + CLT02 tháng 11 vào ma trận.
+- Lưu ý / bẫy: CLT02 ô theo tháng của ngày số liệu (định kỳ = tháng cuối kỳ).
+
 ### 01/12/2026 11:20 — TK 2 · PHIÊN
 - Đã làm: hồi quy 3.579 307/307; 3.580 tên chuẩn KQGD có tên điểm (`KQGD_<MÃ>_<TênĐiểm>_<ngày>.pdf`, js/99b) — anh "code tên điểm"; ghi PHOI_HOP_CHUNG mục 4 + thư TK 1.
 - Đang dở: —

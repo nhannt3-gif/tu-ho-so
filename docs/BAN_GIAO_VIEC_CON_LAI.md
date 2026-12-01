@@ -224,6 +224,13 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.581)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 🗂 Ma trận PDF › 📥 Nạp nhiều file: CLT02 tháng 11 các xã (Excel / PDF) | xem trước CLT02T_<xã>_2026-11-30 / CLT02DK_…; 💾 Ghi | |
+| 2 | Nút CLT02 | hàng = xã, ô T11 có T / ĐK | |
+| 3 | Bấm T / ĐK | PDF: xem trong app · Excel: báo ⬇ Tải | |
+
 ### Danh sách thử trên máy thật (3.580)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
