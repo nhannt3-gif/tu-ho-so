@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.585', ds:[
+var CO_GI_MOI = {ban:'3.586', ds:[
+  ["🗂 Ma trận PDF gọn lại: mỗi mẫu 1 chip (KQGD · CLT02 có số file), nút ✕ đóng, cột Ngày GD, ô chưa có file có dấu + để nạp, hàng Số file theo tháng", ""],
+  ["Điểm đổi tên (vd Phường Gò Dầu → Gò Dầu) gộp về 1 hàng; điểm đã bỏ / đổi lịch xuống nhóm cuối; file khác ngày GD thường lệ tô cam", ""],
   ["Tên file KQGD bỏ chữ Xã / Phường / Thị trấn đầu tên điểm: “Phường Gò Dầu” → KQGD_GoDau_<ngày>.pdf", ""],
   ["Tên chuẩn file KQGD chỉ ghi tên điểm giao dịch như trên Mẫu 31 (viết liền không dấu như tên hồ sơ lưu), bỏ mã điểm: KQGD_GiaLoc_2026-11-25.pdf", ""],
   ["🗂 Ma trận PDF › xem trước: tên file máy xuất ghi ngày khác ngày giao dịch trong file → ⚠ báo (app lưu theo ngày trong file) để anh kiểm lại file xuất", ""],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.585', ds:[
   ["📥 Nạp nhiều file PDF tên máy xuất: app đọc điểm + ngày giao dịch trong file, xem trước tên chuẩn KQGD_<mã điểm>_<ngày>.pdf rồi ghi", ""],
   ["📥 Nạp cả bộ nhanh hơn: đọc 2 file Excel cùng lúc (bộ giả 25.000 món: 11,3 → 6,1 giây); file hỏng chỉ báo lỗi riêng file đó", ""],
   ["Sao kê toàn PGD mở nhanh: khung xem dựng 20 trang đầu (báo “Xem nhanh 20 trang đầu / khoảng N trang”), bấm “Xem đủ” để xem hết", ""],
-  ["🖨 In / 💾 PDF / Excel vẫn đủ mọi trang — khung tự dựng đủ rồi mới in", ""],
-  ["Ô KHĐ › Phân nhóm A/B/C: số tháng lãi luôn tính lãi suất Mẫu 31 là %/năm (luật QT-C-23), không còn đoán lãi suất nhỏ là %/tháng", ""],
-  ["Ô 🎯 Chỉ tiêu VB 180 có thêm 2 chỉ tiêu: Lãi tồn giảm so đầu năm, Món giải ngân từ 01/01 có lãi tồn = 0", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🖨 In / 💾 PDF / Excel vẫn đủ mọi trang — khung tự dựng đủ rồi mới in", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.586 · Tủ tài liệu › 🗂 Ma trận PDF → chip KQGD / CLT02, ✕ đóng, + ở ô trống",
+    "3.586 · Điểm Phường Gò Dầu (tháng cũ) và Gò Dầu (T11) cùng 1 hàng; 2 điểm ngày 7, 12 ở nhóm cuối",
     "3.585 · Ma trận PDF › nạp KQGD điểm Phường Gò Dầu → tên chuẩn KQGD_GoDau_<ngày>.pdf",
     "3.584 · 🗂 Ma trận PDF › 📥 Nạp nhiều file → cột Tên chuẩn: KQGD_<TênĐiểm>_<ngày>.pdf (không còn mã TXN…)",
     "3.583 · Nạp KQGD có tên ghi ngày khác ngày trong file → dòng xem trước có ⚠ Tên file ghi ngày …, trong file là ngày giao dịch …",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.585', ds:[
     "3.575 · Sao kê › 🎯 Chỉ tiêu VB 180 → 2 cột mới Lãi tồn / Món GN từ 01/01 có lãi tồn",
     "3.575 · Đối chiếu tổng lãi tồn Toàn PGD với Mẫu 31 (lãi tồn TH + QH)",
     "3.574 · ⋯ Nạp & KT › 🔄 Bật tự quét hộp đến → đồng ý quyền đọc Drive → có dòng “Hộp đến có n file mới”",
-    "3.574 · 📁 Thêm thư mục tự quét: chọn 03_DU_LIEU_GOC/KQGD → báo đủ file cũ chưa nạp → Nạp → ghi",
-    "3.573 · Sao kê › 📋 Kết quả giao dịch › theo Hội: so mục 1 giao ban tháng",
-    "3.573 · Biến động so tháng trước: dư nợ / tiền gửi / lãi tồn ± khớp giao ban"],
+    "3.574 · 📁 Thêm thư mục tự quét: chọn 03_DU_LIEU_GOC/KQGD → báo đủ file cũ chưa nạp → Nạp → ghi"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",
