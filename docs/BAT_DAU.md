@@ -25,7 +25,7 @@
 - Gộp xong: `git fetch -q origin main && git checkout -q -B <nhánh> origin/main && git push -q -f -u origin <nhánh>`.
 
 ## 3. Trạng thái — BẮT ĐẦU Ở ĐÂY (cập nhật 15/10/2026)
-- **`main` = 3.578** — TK 1: Nạp cả bộ đọc song song 2 file (bộ giả 25k món 11,3 → 6,1 s; js/22k, js/22). Trước: 3.577.
+- **`main` = 3.579** — TK 2: 🗂 Ma trận PDF (KQGD theo điểm × tháng, xem PDF / đối chiếu, nạp nhiều file tên máy xuất → tên chuẩn; js/99i). Trước: 3.578 (TK 1).
 - **Sổ chung App ↔ Giao ban** (tên cũ "Tèo" bỏ 01/11; vai + nhật ký vai `docs/nhat_ky/`): đọc `docs/PHOI_HOP_CHUNG.md` trước khi đụng nạp file / luật số liệu chung / điểm GD từ 11/2026.
 - **20/10 — 2 tài khoản làm song song:** TK chính làm **🎯 Phân bổ KH** (`docs/KE_HOACH_PHAN_BO_KH.md` — đọc **mục 7 phân công file** trước khi sửa chỗ chung); TK phụ làm tiếp các việc dưới.
 - **Việc tiếp (thứ tự):**

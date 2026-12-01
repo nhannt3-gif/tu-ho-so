@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 11:00 — TK 2 · PHIÊN
+- Đã làm: 3.579 🗂 Ma trận PDF (js/99i MTP) — anh 01/12 "khôi phục ma trận … nạp sẵn PDF chương trình TW, ban đầu KQGD làm chuẩn" → "code ma trận". Màn xem trên kho Số liệu sẵn có (tên chuẩn KQGD_<mã điểm>_<ngày>.pdf từ 3.400 / 3.566), KHÔNG dựng lại tab Tháng (3.144 đã bỏ, dữ liệu đã dọn). t427 mới, t143 sửa (Tủ tài liệu 5 mục).
+- Đang dở: —
+- Bước tiếp: anh thử nạp KQGD tháng 11 vào ma trận; khi anh duyệt → thêm hàng PDF khác (CLT02…) ở MTP.LOAI.
+- Chờ ai: anh — thử máy thật; TK 1 — K5 / K7 / K8.
+- Lưu ý / bẫy: ma trận chỉ đọc kho + ghi qua slGhi — không đổi nạp / lưu của Kho (TK 1). Nhiều file cùng điểm cùng ngày → thay (bản cũ vào Thùng rác), khác ngày → 2 ô ngày.
+
 ### 28/11/2026 12:40 — TK 2 · PHIÊN
 - Đã làm: dừng A1 (anh "dừng A1"; ct 2,6–3,6 s); đề xuất khuôn C11 Biến động tổ → anh "Phần này em không làm" → A5 bỏ (VIEC_CHUNG, hộp thư C11). Ghi nhận anh: VB 958 hết hiệu lực (app chỉ còn 958 làm ví dụ đọc số hiệu, không phải luật).
 - Đang dở: —
