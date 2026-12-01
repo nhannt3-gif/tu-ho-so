@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 12:20 — TK 2 · PHIÊN
+- Đã làm: hồi quy 3.581 (19/20, t427 trượt chập chờn) → tìm ra `slSauNap` bật hộp hỏi xóa sao kê cũ đè ma trận → 3.582 bỏ lời gọi; t427 chờ đủ dòng, 5/5 đạt. Thư TK 1 về `slSauNap` + KQGD ở Nạp & KT.
+- Đang dở: —
+- Bước tiếp: chờ anh thử ma trận với số liệu tháng 11; loại PDF khác khi anh gửi mẫu.
+- Chờ ai: anh; TK 1 (xem dòng hộp thư slSauNap).
+- Lưu ý / bẫy: phép thử mở hộp nối tiếp nên chờ phần tử có dòng (tbody tr), không chỉ chờ bảng.
+
 ### 01/12/2026 11:50 — TK 2 · PHIÊN
 - Đã làm: 3.581 Ma trận PDF thêm CLT02 (js/99i: M.LOAI khung / khoa / nhãn; nút KQGD | CLT02; hàng xã, ô T / ĐK) — anh "tiếp theo KH". t427 10/10, t405 + t418 đạt.
 - Đang dở: —
