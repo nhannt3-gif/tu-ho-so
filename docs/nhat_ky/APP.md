@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 13:50 — TK 2 · PHIÊN
+- Đã làm: 3.584 tên chuẩn KQGD chỉ tên điểm như Mẫu 31 (anh chốt), bỏ mã; PHOI_HOP mục 4 + thư TK 1 (K3 nhận cả 3 dạng tên). A7 ghi vào VIEC_CHUNG.
+- Đang dở: —
+- Bước tiếp: chờ anh "làm K7" (đề xuất TK 2 đọc phụ lục CV 180 → A3) hoặc việc khác.
+- Chờ ai: anh.
+- Lưu ý / bẫy: tên điểm lấy theo Mẫu 31 (M.tenApp) — chưa nạp Mẫu 31 thì theo tên trong PDF.
+
 ### 01/12/2026 12:50 — TK 2 · PHIÊN
 - Đã làm: CI 3.580–3.582 xanh. Chạy thử đọc + đặt tên trên 5 KQGD thật T11 (scratch, chỉ tên / số đếm): đọc đủ; 1 file tên ghi 23/11, trong file 25/11 → 3.583 ⚠ báo lệch ngày ở xem trước ma trận (luật PHOI_HOP mục 4). File thật đã xóa khỏi scratch.
 - Đang dở: —

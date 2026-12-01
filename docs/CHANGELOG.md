@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.584 — 01/12/2026 — Tên chuẩn KQGD chỉ tên điểm (TK 2)
+- **Nguồn:** anh 01/12 "tên em chỉ cần ghi tên điểm giao dịch như trên Mẫu 31 và các hồ sơ lưu".
+- **js/99b `KQPDF.dangKy`:** `SL_MA[kqgd_<mã>]` = `KQGD_<TênĐiểm>` — tên điểm lấy theo Mẫu 31 / File Tổ trưởng (`M.tenApp`, tổ có cùng mã điểm), chưa có thì theo tên trong file KQGD; viết liền không dấu (`M.tenKD`). Bỏ mã điểm (3.580 có mã). Loại trong kho vẫn `kqgd_<mã điểm>`. File đã lưu giữ tên cũ tới khi anh bấm 🏷 Chuẩn hóa tên. PHOI_HOP_CHUNG mục 4 + thư TK 1 đã ghi.
+- **Phép thử:** t418, t427 theo tên mới.
+
 ## 3.583 — 01/12/2026 — Ma trận PDF báo lệch ngày tên file / trong file (TK 2)
 - **Nguồn:** chạy thử đọc + đặt tên trên 5 file KQGD thật tháng 11 (chỉ in tên chuẩn / số đếm, không lưu repo): file tên ghi 23/11 nhưng trong file "Ngày giao dịch: 11/25/2026"; 4 file còn lại khớp. Luật nạp PHOI_HOP_CHUNG mục 4 (anh chốt): "ngày trong file khác ngày trong tên → báo, không tự sửa".
 - **js/99i:** `MTP.ngayTen` đọc ngày trong tên máy xuất (yyyy_mm_dd · dd-mm-yyyy · yyyymmdd); KQGD lệch ngày giao dịch trong file → dòng xem trước có ⚠ (vẫn lưu theo ngày trong file).
