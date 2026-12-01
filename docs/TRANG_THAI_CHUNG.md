@@ -1,14 +1,14 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 01/12/2026 14:17 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 01/12/2026 14:54 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
-| App | **3.588** |
+| App | **3.589** |
 | Sổ luật | bản 1.12 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 11 việc (mục 13) |
-| Hộp thư còn mở | 9 dòng |
+| Hộp thư còn mở | 10 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -51,12 +51,13 @@
 **→ TK 1, TK 2, anh** (1)
 - 28/11 · phiên đánh giá (TK chính) → TK…: Anh 28/11: "tối ưu phát triển app và kho dữ liệu chung, giao ban sẽ làm sau" → đề xuất chia việc ở docs/VIEC_CHUNG.md (c…
 
-**→ TK 1, anh** (5)
+**→ TK 1, anh** (6)
 - 28/11 · TK 2 → TK 1, anh: App 3.570–3.574 đã gộp main — nhờ TK 1 đánh giá + đề xuất chia việc (anh 28/11: "TK 1 đang đọc và đánh giá góp ý, 2 TK p…
 - 28/11 · TK 2 → TK 1, anh: Anh 28/11: "Hôm nay 2 TK tập trung làm APP trước tất cả các chức năng theo kế hoạch, giao ban sẽ làm sau" — thay đề xuất…
 - 28/11 · TK 2 → TK 1, anh: CHIA VIỆC CHỐT — anh 28/11: "Em cứ chia đều 2 TK và báo anh khi yêu cầu 2 bên cùng làm" — thay 2 dòng trên; theo vai ở d…
 - 01/12 · TK 2 → TK 1, anh: 3.579 🗂 Ma trận PDF + 3.580 tên chuẩn KQGD có tên điểm (anh 01/12): ma trận là màn xem trên kho Số liệu (js/99i, chỉ đọc…
 - 01/12 · TK 2 → TK 1, anh: Anh 01/12: KQGD, CLT02, DS 10C là file PHỤ — "loại hẳn không liên quan đến Nạp và KT"; mọi file PDF theo dõi sau này đưa…
+- 01/12 · TK 2 → TK 1, anh: Anh 01/12: "giao ban sẽ lấy số liệu KQGD và CLT tháng và định kỳ để làm báo cáo từ kho". Hiện trạng (app 3.589): file nạ…
 
 **→ TK 2, anh** (1)
 - 28/11 · TK 1 (Kho — phiên TK chính nhậ…: Đã cập nhật docs/VIEC_CHUNG.md theo dòng "CHIA VIỆC CHỐT" + việc tối ưu TOI_UU_2811.md. TK 1: K1 đọc Excel luồng nền · K…

@@ -78,6 +78,12 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    const ket = {nhom:g, nhan:tr ? (tr.querySelector('.nh-xam')||{}).textContent : null, cong4:tr ? !!tr.cells[5].querySelector('.mtp-them') : null, cong2:tr ? !!tr.cells[3].querySelector('.mtp-them') : null};
    MTP.nam = '2027'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); ket.nam27 = !![...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma===k.loai.slice(5)); MTP.nam = '2026'; dongHop(); return ket; });
  ok('3.587 điểm GD cũ (không còn trong Mẫu 31): năm 2026 nằm đúng nhóm xã, nhãn "đến T3", sau T3 không còn +; năm 2027 không hiện', /Gia L/i.test(r.nhom) && r.nhan==='đến T3' && r.cong4===false && r.cong2===true && r.nam27===false, JSON.stringify(r));
+ /* 3.589 ưu tiên PDF: 1 ô = 1 file, CLT02 máy xuất cả PDF lẫn Excel cùng số liệu */
+ r = await p.evaluate(async()=>{ const e = KHO.dsBang().find(x=>/^cltT_/.test(x.loai)); const ky = e.ky, L = e.loai, cu = e.tenFile;
+   const a = MTP.trangThai({loai:L, ky, ten:'CLT_T.pdf', hash:'khac1'}); e.tenFile = 'CLT_T.pdf'; const b = MTP.trangThai({loai:L, ky, ten:'CLT_T.xlsx', hash:'khac2'}); e.tenFile = cu;
+   MTP.NAP = [{loai:L, ky, ngay:e.ngay, ten:'CLT_T.xlsx', hash:'k3', rows:[1], tong:{}}, {loai:L, ky, ngay:e.ngay, ten:'CLT_T.pdf', hash:'k4', rows:[1], tong:{}}]; MTP.xemTruoc();
+   const c = [...document.querySelectorAll('.mtp-xt tbody tr')].map(tr=>tr.cells[5].textContent.trim()); MTP.NAP = []; dongHop(); return {a:a.chu, b:b.chu, c}; });
+ ok('3.589 ưu tiên PDF: ô có Excel + nạp PDF → thay bằng PDF; ô có PDF + nạp Excel → bỏ qua; cùng lần nạp có cả 2 → giữ PDF', /Thay bản Excel bằng bản PDF/.test(r.a) && /đã có bản PDF/.test(r.b) && /có bản PDF cùng ô/.test(r.c[0]) && /Thay bản Excel bằng bản PDF/.test(r.c[1]), JSON.stringify(r));
  /* 3.588: loại phụ (KQGD / CLT02 / 10C) loại hẳn khỏi Nạp & KT; DS 10C nạp ở ma trận (chip 10C) */
  r = await p.evaluate(async()=>{ const wb = XLSX.utils.book_new();
    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['DANH SÁCH KIỂM TRA MẪU 10C ĐÃ SCAN – TỔ TK&VV GIẢ'], ['Cập nhật: 21/11/2026. Nhận diện file scan theo mã tổ 7 số trong tên file.'], ['Điểm GD', 'Tổng số tổ', '10C cũ đã scan', '10C cũ còn thiếu', '10C mới đã scan', '10C mới còn thiếu'], ['GL', 1, 0, 1, 1, 0]]), 'Tong hop');
