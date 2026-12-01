@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 15:10 — TK 2 · PHIÊN
+- Đã làm: 3.586 Ma trận PDF gọn theo ảnh + góp ý anh (bỏ mã nhân đôi, Ngày GD, gộp điểm đổi tên, nhóm điểm đã bỏ cuối, + ô trống, chip mẫu, ✕ đóng) — dùng GD.chip / GD.nut / GD.hang / .nh 7 màu / hop.dong (anh "đồng bộ chức năng dùng chung").
+- Đang dở: —
+- Bước tiếp: anh thử lại ma trận trên máy thật.
+- Chờ ai: anh.
+- Lưu ý / bẫy: gộp điểm đổi tên theo KQPDF.tenKD (bỏ Xã/Phường) — 2 điểm khác nhau mà tên giống sau khi bỏ Xã/Phường sẽ bị gộp (chưa gặp).
+
 ### 01/12/2026 14:20 — TK 2 · PHIÊN
 - Đã làm: anh thử nạp KQGD (ảnh: GiaLoc2, PhuocTrach, PhuongGoDau) → "vẫn còn để Phường Gò Dầu" → 3.585 bỏ Xã / Phường / Thị trấn đầu tên điểm trong tên file (GoDau). K7 / A3 hoãn cùng giao ban (VIEC_CHUNG). Mốc hồi quy 3.584 20/20.
 - Đang dở: —

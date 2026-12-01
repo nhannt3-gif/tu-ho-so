@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.586)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 🗂 Ma trận PDF | chip KQGD n · CLT02 n; ✕ góc phải đóng hộp (Esc cũng đóng) | |
+| 2 | Hàng điểm | không còn mã viết hoa; cột Ngày GD; Phường Gò Dầu + Gò Dầu cùng 1 hàng (↺) | |
+| 3 | Điểm ngày 7, 12 | ở nhóm cuối "Điểm không còn trong Mẫu 31 hiện tại" | |
+| 4 | Ô trống | dấu + → chọn file nạp | |
+
 ### Danh sách thử trên máy thật (3.585)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

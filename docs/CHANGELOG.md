@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.586 — 01/12/2026 — Ma trận PDF gọn, dùng thành phần chung (TK 2)
+- **Nguồn:** anh 01/12 (ảnh ma trận thật): "bố trí ma trận còn thô chưa gọn đẹp, có 1 số thay đổi về ngày giao dịch… từ tháng 11 bỏ 2 điểm GD ngày 7 và 12" · "tên điểm giao dịch còn nhân đôi, nhìn còn thô chưa hiện đại" · "chưa có nút thoát, đóng, mỗi mẫu như KQGD hay CLT sẽ làm 1 nút chip" · "kỳ nào chưa có thì để dấu + để thêm vào" · "em nên đồng bộ các chức năng có thể dùng chung của app".
+- **js/99i:** bỏ mã viết hoa sau tên điểm (mã ở chú thích khi rê chuột) · cột **Ngày GD** (Mẫu 31; điểm cũ = ngày hay gặp) · file của điểm **đổi tên** (bỏ Xã / Phường, cùng quy tắc tên file — "Phường Gò Dầu" = "Gò Dầu") gộp 1 hàng, dấu ↺ + tên cũ ở chú thích · điểm không còn trong Mẫu 31 hiện tại xuống nhóm cuối "đã bỏ / đổi lịch" · ô tháng đến tháng hiện tại chưa có file có **+** để nạp · hàng **Số file** theo tháng · tháng hiện tại viền xanh · khung cuộn có tiêu đề / cột tên đứng yên.
+- **Dùng thành phần chung:** chip mẫu `GD.chip` (kèm số file), nút `GD.nut` / `GD.hang`, nút ✕ `hop.dong` (Esc), nhãn ngày `.nh .nh-luc` / `.nh-cam` (bảng 7 màu QUY_CHUAN mục 14) — bỏ kiểu riêng.
+- **Phép thử:** t427 (13 phép) theo bố cục mới + chip / ✕ / +.
+
 ## 3.585 — 01/12/2026 — Tên file KQGD bỏ Xã / Phường đầu tên điểm (TK 2)
 - **Nguồn:** anh 01/12 (ảnh màn xem trước: `KQGD_PhuongGoDau_2026-01-05.pdf`) "vẫn còn để Phường Gò Dầu".
 - **js/99b `KQPDF.tenKD`:** bỏ "Điểm giao dịch / ĐGD" rồi "Xã / Phường / Thị trấn / TT" đầu tên điểm trước khi viết liền không dấu → `GoDau`, `TruongMit`, `GiaLoc2`, `PhuocTrach`. PHOI_HOP_CHUNG mục 4 đã ghi.
