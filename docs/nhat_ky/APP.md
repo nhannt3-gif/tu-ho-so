@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 16:50 — TK 2 · PHIÊN
+- Đã làm: hồi quy đủ 3.588 307/307; kiểm 4 file CLT02 thật (T / ĐK × PDF / Excel cùng số liệu) → 3.589 ma trận ưu tiên PDF. Anh: giao ban lấy KQGD + CLT02 T / ĐK từ kho → đã có trong kho chung (file + sổ nạp); hộp thư nhờ TK 1 đưa vào gói K3 (sửa thư 3.588 ghi nhầm).
+- Đang dở: —
+- Bước tiếp: chờ anh / TK 1 (K3).
+- Chờ ai: TK 1 — K3 có KQGD + CLT02; anh — thử máy thật.
+- Lưu ý / bẫy: 1 ô kho = 1 file; PDF và Excel CLT02 cùng ô.
+
 ### 01/12/2026 16:20 — TK 2 · PHIÊN
 - Đã làm: mốc hồi quy 3.587; 3.588 — KQGD / CLT02 / 10C nhóm phụ P (ra khỏi Nạp & KT, xem trước Nạp & KT chặn), Ma trận PDF hàng theo Cây địa bàn (đúng xã, không phụ thuộc kỳ), nhãn đến Tn theo số liệu, chip 10C, hộp gọn. Thư TK 1.
 - Đang dở: —

@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.589 — 01/12/2026 — Ma trận PDF ưu tiên bản PDF (TK 2)
+- **Nguồn:** kiểm 4 file CLT02 thật T10 Truông Mít (tháng / định kỳ × PDF / Excel; chỉ số đếm, đã xóa bản tải về): app phân biệt đúng T / ĐK; PDF và Excel cùng bản cho cùng số liệu (48 tổ, cùng xếp loại) nhưng 1 ô chỉ giữ 1 file → nạp cả 2 thì file sau thay file trước. Anh 01/12 "code ưu tiên PDF".
+- **js/99i `MTP.trangThai` / `xemTruoc`:** ô đã có PDF + nạp Excel cùng kỳ → "bỏ qua"; ô có Excel + nạp PDF → thay bằng PDF; cùng lần nạp có cả 2 → giữ PDF.
+- **Kho chung / giao ban (anh 01/12 "giao ban sẽ lấy số liệu KQGD và CLT T và ĐK làm báo cáo từ kho"):** file nạp qua ma trận đã vào kho chung (Số liệu/<tháng>/ tên chuẩn + sổ DANH_MUC_NAP + bảng đã đọc). Hộp thư: nhờ TK 1 đưa bảng KQGD + CLT02 T / ĐK vào gói số liệu kỳ (K3); sửa thư 3.588 (ghi nhầm K3 không cần).
+- **Phép thử:** t427 thêm 1 phép.
+
 ## 3.588 — 01/12/2026 — File phụ ra khỏi Nạp & KT; Ma trận PDF đúng xã, gọn (TK 2)
 - **Nguồn:** anh 01/12: "phần KQGD và CLT và mẫu 10C này là phụ, không liên quan số liệu bên Nạp nên em bỏ hẳn tránh ảnh hưởng" · "loại hẳn không liên quan đến Nạp và KT" · "sau này các chỗ theo dõi PDF sẽ thêm vào chỗ này, chỉ lưu để xem và xuất file khi cần" · (ảnh "Chưa rõ xã") "em xem lại đưa các điểm giao dịch vào đúng xã" · "thu gọn lại không cần full hết màn hình".
 - **Loại phụ ra khỏi Nạp & KT:** KQGD (js/99b), CLT02 (bọc `CLT.dangKy` từ js/99b — không sửa js/95), DS 10C (js/99-10c) vào nhóm `P` — ma trận Nạp & KT chỉ vẽ nhóm B · A · D · K nên không còn dòng (không dùng cờ `an` vì Dọn kho coi là loại đã bỏ). js/99i bọc `slXemTruoc`: file phụ nạp ở Nạp & KT (Nạp file, hộp đến, tự quét) → báo "nạp ở Tủ tài liệu › 🗂 Ma trận PDF", không ghi. Dữ liệu đã lưu giữ nguyên.
