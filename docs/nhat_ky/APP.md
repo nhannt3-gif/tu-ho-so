@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 01/12/2026 17:40 — TK 2 · PHIÊN
+- Đã làm: rà kho chung qua 12 sổ DANH_MUC_NAP (12/25–11/26): T11 thiếu BCDHTD 01.1/01.2 + BC0437/0438 (TW chưa xuất đủ); CLT02 chưa nạp tháng nào; File Tổ trưởng chỉ từ T9; gói số liệu (B1/K3) chưa có. So chéo App ↔ GB 30/09, 31/10 (File 1 + 2): khớp gần hết — 1 tổ ma_diem 4 số (app), 30 món ngày hết khoanh GB trống (31/10). Hộp thư cho TK 1. File thật đã xóa khỏi scratch.
+- Đang dở: —
+- Bước tiếp: anh xuất lại 📤 File đối chiếu 30/09, 31/10 bằng 3.589 → so lần cuối; TK 1 sửa 2 điểm.
+- Chờ ai: anh; TK 1.
+- Lưu ý / bẫy: sổ T4 có "xuất 31/04/2026" (ngày không có thật) — phần đọc ngày xuất (Kho) — đã nêu ở báo cáo.
+
 ### 01/12/2026 17:00 — TK 2 · PHIÊN
 - Đã làm: ghi quyết định anh 01/12 — KQGD + CLT02 T / ĐK đọc từ PDF máy xuất, bỏ Excel (PHOI_HOP mục 4 + thư TK 1).
 - Đang dở: hồi quy 3.589.
