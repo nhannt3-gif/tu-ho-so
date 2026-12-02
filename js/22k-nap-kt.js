@@ -1059,7 +1059,7 @@ function slKTAp(K, them){
 var SL_DC_COT = ['khoa', 'ma_xa', 'ma_ap', 'ma_diem', 'hoi', 'so_tv', 'so_tv_du_no', 'du_no', 'nqh', 'khoanh', 'lai_ton', 'tien_gui', 'cho_vay', 'thu_no', 'so_mon_khd', 'so_mon_lech_ap', 'so_mon_den_han_thang_toi'];
 var SL_DC_HOI = {'11':'HND', '12':'HPN', '13':'HCCB', '14':'ĐTN'};
 /* 3.538 → 3.540: anh chốt 15/11 "mã điểm phải ghi đầy đủ TXN" (khuôn chung 1.1 mục 5.1, thay quyết định 4 số cuối) — ghi đủ mã hệ thống như trước 3.538, chỉ bỏ khoảng trắng thừa */
-function slDCDiem(d){ return String(d||'').trim(); }
+function slDCDiem(d){ var x = String(d||'').trim(); return /^\d{4}$/.test(x) ? 'TXN054'+x : x; }   /* 3.590 (so chéo App ↔ GB 30/09, 01/12: 1 tổ ghi "3501"): mã điểm 4 số → ghi đủ TXN054 + 4 số (khuôn chung 1.0 mục 5.1, anh chốt 15/11) */
 function slDCNut(ky){ slDCDK(); return '<button class="nho" data-lenh="sldc.xuat" data-ky="'+coChuHTML(ky)+'" title="File đối chiếu số liệu với giao ban (kỳ đối chiếu): 1 dòng 1 tổ + món vay trực tiếp theo ấp, lưu vào Số liệu/'+coChuHTML(ky)+'/">📤 File đối chiếu giao ban (DOI_CHIEU_APP)</button>'; }
 function slDCDK(){ if(slDCDK.xong || typeof GD==='undefined') return; slDCDK.xong = 1; GD.dangKy('sldc', {xuat:function(el){ dongHop(); slDCXuat(el.getAttribute('data-ky')); }}); }
 function slDCGBTinh(K){   /* → {ngay, dong:[[…17 cột]]} */

@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 02/12/2026 08:30 — TK 2 · PHIÊN
+- Đã làm: 3.590 file đối chiếu ghi đủ mã điểm TXN054 (js/22k slDCDiem — file Kho, đã báo hộp thư trước). t325, t343, t347 đạt.
+- Đang dở: —
+- Bước tiếp: anh xuất lại 📤 file đối chiếu 30/09, 31/10 bằng 3.590 → TK 2 so lần cuối.
+- Chờ ai: anh; TK 1 (ngày hết khoanh 31/10 phía giao ban).
+- Lưu ý / bẫy: —
+
 ### 01/12/2026 17:40 — TK 2 · PHIÊN
 - Đã làm: rà kho chung qua 12 sổ DANH_MUC_NAP (12/25–11/26): T11 thiếu BCDHTD 01.1/01.2 + BC0437/0438 (TW chưa xuất đủ); CLT02 chưa nạp tháng nào; File Tổ trưởng chỉ từ T9; gói số liệu (B1/K3) chưa có. So chéo App ↔ GB 30/09, 31/10 (File 1 + 2): khớp gần hết — 1 tổ ma_diem 4 số (app), 30 món ngày hết khoanh GB trống (31/10). Hộp thư cho TK 1. File thật đã xóa khỏi scratch.
 - Đang dở: —

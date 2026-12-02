@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.590 — 02/12/2026 — File đối chiếu ghi đủ mã điểm (TK 2)
+- **Nguồn:** so chéo App ↔ Giao ban 30/09 (anh 01/12 "căn cứ tháng 9, 10 làm trước và cùng TK 1 so sánh chéo"): 383 tổ khớp, riêng 1 tổ app ghi `ma_diem` = `3501`, giao ban `TXN0543501`. Khuôn chung 1.0 mục 5.1 (anh chốt 15/11): ghi đủ `TXN054` + 4 số.
+- **js/22k `slDCDiem`** (file Kho — đã ghi hộp thư TK 1 01/12 trước khi sửa): mã điểm 4 số → `TXN054`+4 số; mã đủ / trống / dạng khác giữ nguyên. Áp cho cả File 1 (tổ) và File 2 (món).
+- **Phép thử:** t325 thêm 1 phép; t343, t347 đạt.
+
 ## 3.589 — 01/12/2026 — Ma trận PDF ưu tiên bản PDF (TK 2)
 - **Nguồn:** kiểm 4 file CLT02 thật T10 Truông Mít (tháng / định kỳ × PDF / Excel; chỉ số đếm, đã xóa bản tải về): app phân biệt đúng T / ĐK; PDF và Excel cùng bản cho cùng số liệu (48 tổ, cùng xếp loại) nhưng 1 ô chỉ giữ 1 file → nạp cả 2 thì file sau thay file trước. Anh 01/12 "code ưu tiên PDF".
 - **js/99i `MTP.trangThai` / `xemTruoc`:** ô đã có PDF + nạp Excel cùng kỳ → "bỏ qua"; ô có Excel + nạp PDF → thay bằng PDF; cùng lần nạp có cả 2 → giữ PDF.
