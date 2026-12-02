@@ -17,6 +17,7 @@
 | File | Khi nào |
 |---|---|
 | `PHOI_HOP_CHUNG.md` · `QUY_TAC_SO_LIEU.md` | Nạp file, kho số liệu, luật số liệu chung (App ↔ Giao ban), hộp thư |
+| `TO_VIEN_TAT_NO.md` | 02/12: cách app tính tổ viên đã tất nợ còn trong tổ theo Mẫu 31 (QT-03/04/05, QT-18, QT-C-14) — gửi TK 1 |
 | `PHOI_HOP_TK2_TK3.md` | Số bản / phân file khi 2 TK cùng làm app |
 | `COT_FILE_MAU.md` (tự sinh) · `DU_LIEU_THANG.md` · `FILE_XUAT_HANG_THANG.md` | Tên cột file hệ thống, bộ file tháng |
 | `TU_DIEN_TRUONG.md` | Ma trận món chuẩn (3.564): trường bổ sung ngoài Mẫu 31 — nguồn, khóa ghép |
