@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 02/12/2026 09:10 — TK 2 · PHIÊN
+- Đã làm: 3.591 ngày trong tên file chỉ nhận ngày có thật (slNgayXuat — file Kho, đã báo hộp thư; MTP.ngayTen). t427 đạt.
+- Đang dở: hồi quy 3.590.
+- Bước tiếp: chờ anh xuất lại file đối chiếu / nạp CLT02.
+- Chờ ai: anh; TK 1.
+- Lưu ý / bẫy: —
+
 ### 02/12/2026 08:30 — TK 2 · PHIÊN
 - Đã làm: 3.590 file đối chiếu ghi đủ mã điểm TXN054 (js/22k slDCDiem — file Kho, đã báo hộp thư trước). t325, t343, t347 đạt.
 - Đang dở: —
