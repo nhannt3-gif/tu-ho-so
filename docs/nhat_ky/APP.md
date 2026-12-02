@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 02/12/2026 10:00 — TK 2 · PHIÊN
+- Đã làm: `docs/TO_VIEN_TAT_NO.md` — cách app tính tổ viên tất nợ còn trong tổ (anh nhờ gửi TK 1) + hộp thư. Hồi quy 3.590 57/57.
+- Đang dở: hồi quy 3.591.
+- Bước tiếp: chờ TK 1 áp / phản hồi; anh xuất lại file đối chiếu.
+- Chờ ai: TK 1; anh.
+- Lưu ý / bẫy: —
+
 ### 02/12/2026 09:10 — TK 2 · PHIÊN
 - Đã làm: 3.591 ngày trong tên file chỉ nhận ngày có thật (slNgayXuat — file Kho, đã báo hộp thư; MTP.ngayTen). t427 đạt.
 - Đang dở: hồi quy 3.590.
