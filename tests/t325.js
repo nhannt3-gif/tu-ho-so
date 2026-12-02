@@ -58,6 +58,7 @@ const fs=require('fs'), path=require('path');
    slDCXuat('2026-08'); for(let i=0;i<40 && ghi.length<2;i++) await w(150);
    ok('lưu Drive: Số liệu/2026-08/DOI_CHIEU_APP_2026-08-31.csv + 3.539 DOI_CHIEU_MON_APP_2026-08-31.csv cùng thư mục', ghi.length===2 && ghi[0].ten==='DOI_CHIEU_APP_2026-08-31.csv' && ghi[1].ten==='DOI_CHIEU_MON_APP_2026-08-31.csv' && ghi.every(g=>/\/Số liệu\/2026-08$/.test(g.idTM)), JSON.stringify(ghi));
    slNapThem('2026-08'); await w(200);
+   ok('3.590 mã điểm 4 số → ghi đủ TXN054 + 4 số; mã đủ / trống giữ nguyên (khuôn 5.1)', slDCDiem('3501')==='TXN0543501' && slDCDiem(' TXN0543405 ')==='TXN0543405' && slDCDiem('')==='' && slDCDiem('D05')==='D05', [slDCDiem('3501'), slDCDiem('D05')].join());
    ok('⋯ Nạp & KT có nút 📤 File đối chiếu giao ban', !!document.querySelector('[data-lenh="sldc.xuat"][data-ky="2026-08"]')); dongHop();
    return o;
  }, files);
