@@ -280,7 +280,7 @@ function slKieuNgay(sheet, r, tenFile){
 }
 function slNgayTrongChu(t){
   t = String(t||'');
-  var hl = function(y, m, d){ y = +y; m = +m; d = +d; return (y>2000 && y<2100 && m>=1 && m<=12 && d>=1 && d<=31) ? y+'-'+hai(m)+'-'+hai(d) : ''; };
+  var hl = function(y, m, d){ y = +y; m = +m; d = +d; return (y>2000 && y<2100 && m>=1 && m<=12 && d>=1 && d<=new Date(y, m, 0).getDate()) ? y+'-'+hai(m)+'-'+hai(d) : ''; };   /* 3.591 (rà sổ nạp 01/12: "xuất 31/04/2026"): chỉ nhận ngày có thật trên lịch */
   var x, ra = '';
   if((x = t.match(/(\d{4})[-_. ](\d{1,2})[-_. ](\d{1,2})(?!\d)/))) ra = hl(x[1], x[2], x[3]);
   if(!ra && (x = t.match(/(?:^|\D)(\d{1,2})[-_. \/](\d{1,2})[-_. \/](\d{4})(?!\d)/))) ra = hl(x[3], x[2], x[1]);
@@ -291,7 +291,7 @@ function slNgayTrongChu(t){
 /* 3.87: ngày XUẤT file — tên file có 2 ngày (vd QUERY…_02092026_…_31-08-2026): ngày lớn hơn ngày số liệu là ngày xuất */
 function slNgayXuat(tenFile, ngay){
   var t = String(tenFile||''), ra = '', x, ds = [];
-  var hl = function(y, m, d){ y = +y; m = +m; d = +d; return (y>2000 && y<2100 && m>=1 && m<=12 && d>=1 && d<=31) ? y+'-'+hai(m)+'-'+hai(d) : ''; };
+  var hl = function(y, m, d){ y = +y; m = +m; d = +d; return (y>2000 && y<2100 && m>=1 && m<=12 && d>=1 && d<=new Date(y, m, 0).getDate()) ? y+'-'+hai(m)+'-'+hai(d) : ''; };   /* 3.591 (rà sổ nạp 01/12: "xuất 31/04/2026"): chỉ nhận ngày có thật trên lịch */
   var re1 = /(\d{4})[-_. ](\d{1,2})[-_. ](\d{1,2})(?!\d)/g, re2 = /(?:^|\D)(\d{1,2})[-_. ](\d{1,2})[-_. ](\d{4})(?!\d)/g, re3 = /(?:^|\D)(\d{2})(\d{2})(\d{4})(?!\d)/g;
   while((x = re1.exec(t))) ds.push(hl(x[1], x[2], x[3]));
   while((x = re2.exec(t))) ds.push(hl(x[3], x[2], x[1]));

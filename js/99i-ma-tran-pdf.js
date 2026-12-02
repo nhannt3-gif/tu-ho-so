@@ -132,7 +132,7 @@ var MTP = (function(){
     return g ? {k:'thay', chu:!M.laPDF(g.tenFile) && M.laPDF(kq.ten) ? 'Thay bản Excel bằng bản PDF (cùng số liệu, xem được; bản cũ vào 🗑 Thùng rác)' : 'Thay file cũ cùng ô (bản cũ vào 🗑 Thùng rác)'} : {k:'moi', chu:'Mới'}; };
   M.laPDF = function(ten){ return /\.pdf$/i.test(String(ten||'')); };
   /* 3.583 (luật nạp PHOI_HOP_CHUNG mục 4 "ngày trong file khác ngày trong tên → báo, không tự sửa"; file thật 01/12: tên ghi 23/11, trong file 25/11): ngày trong tên máy xuất */
-  M.ngayTen = function(ten){ var t = String(ten||''), m, d = null, ok = function(y, mo, n){ y = +y; mo = +mo; n = +n; return y>2000 && y<2100 && mo>=1 && mo<=12 && n>=1 && n<=31 ? y+'-'+hai(mo)+'-'+hai(n) : null; };
+  M.ngayTen = function(ten){ var t = String(ten||''), m, d = null, ok = function(y, mo, n){ y = +y; mo = +mo; n = +n; return y>2000 && y<2100 && mo>=1 && mo<=12 && n>=1 && n<=new Date(y, mo, 0).getDate() ? y+'-'+hai(mo)+'-'+hai(n) : null; };
     if((m = /(20\d{2})[_\-. ](\d{1,2})[_\-. ](\d{1,2})(?!\d)/.exec(t))) d = ok(m[1], m[2], m[3]);
     if(!d && (m = /(?:^|\D)(\d{1,2})[_\-. ](\d{1,2})[_\-. ](20\d{2})(?!\d)/.exec(t))) d = ok(m[3], m[2], m[1]);
     if(!d && (m = /(?:^|\D)(20\d{2})(\d{2})(\d{2})(?!\d)/.exec(t))) d = ok(m[1], m[2], m[3]);

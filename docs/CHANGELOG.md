@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.591 — 02/12/2026 — Ngày trong tên file chỉ nhận ngày có thật (TK 2)
+- **Nguồn:** rà 12 sổ `DANH_MUC_NAP` (01/12): sổ tháng 4 ghi "xuất 31/04/2026 sau ngày số liệu" — ngày không có thật; tên file có cụm 31-04-2026 nên app hiểu là ngày xuất (kiểm chỉ ≤ 31).
+- **js/22-so-lieu `slNgayXuat`** (phần nạp — file Kho, đã ghi hộp thư TK 1) và **js/99i `MTP.ngayTen`**: ngày phải ≤ số ngày thật của tháng.
+- **Phép thử:** t427 thêm 1 phép.
+
 ## 3.590 — 02/12/2026 — File đối chiếu ghi đủ mã điểm (TK 2)
 - **Nguồn:** so chéo App ↔ Giao ban 30/09 (anh 01/12 "căn cứ tháng 9, 10 làm trước và cùng TK 1 so sánh chéo"): 383 tổ khớp, riêng 1 tổ app ghi `ma_diem` = `3501`, giao ban `TXN0543501`. Khuôn chung 1.0 mục 5.1 (anh chốt 15/11): ghi đủ `TXN054` + 4 số.
 - **js/22k `slDCDiem`** (file Kho — đã ghi hộp thư TK 1 01/12 trước khi sửa): mã điểm 4 số → `TXN054`+4 số; mã đủ / trống / dạng khác giữ nguyên. Áp cho cả File 1 (tổ) và File 2 (món).
