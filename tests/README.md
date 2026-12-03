@@ -286,7 +286,8 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t410.js` | 3.556 Bản photo CCCD / CCCD nhận PDF (js/81b): hộp chọn file có PDF + chữ nút (Tài liệu như cũ); PDF tờ photo nền xám 1 trang → 2 mặt thẻ đúng tỉ lệ, 2 trang → 4; PDF hỏng báo tên, ảnh kèm vẫn vào; 🪪 CCCD + PDF vẫn lối js/81 — PDF giả. |
 | `node tests/t411.js` | 3.557 Rà soát gọn code: `PDFA` (mở File / ArrayBuffer, vẽ theo rong / canh / toiDa / xoay, PDF hỏng báo lỗi, `docChuPDF`); nút data-lenh mới gọi đúng hàm + tham số (số, chữ, đúng / sai, bật tắt, ô tích); hàm thay hẳn đã xóa — bản thay vẫn chạy, Quét gì? mở được. |
 | `node tests/t426.js` | 3.578 Nạp cả bộ đọc song song (K1): xem trước đủ file đúng thứ tự, file hỏng báo riêng, ≤ 2 file cùng lúc, 1 blob luồng nền, đọc lại cùng số dòng. |
-| `node tests/t428.js` | 3.593 A8 điểm GD theo Mẫu 31: tổ lạc → theo Mẫu 31 + báo Kiểm tra kỳ, tổ đúng giữ, tổ chưa có điểm / ngày mới, tổ hết dư nợ giữ, 2 điểm cùng ngày giữ file, món trực tiếp không đụng, đọc Ngày GDXA, Ma trận PDF hàng theo Mẫu 31. |
+| `node tests/t428.js` | 3.593 A8 điểm GD theo Mẫu 31: tổ lạc → theo Mẫu 31 + báo Kiểm tra kỳ, tổ đúng giữ, tổ chưa có điểm / ngày mới, tổ hết dư nợ giữ, 2 điểm cùng ngày giữ file, món trực tiếp không đụng, đọc Ngày GDXA, Ma trận PDF hàng theo Mẫu 31; 3.594 loại phụ không vào Xóa bản theo ngày cũ / cột ngày Nạp & KT. |
+
 
 
 

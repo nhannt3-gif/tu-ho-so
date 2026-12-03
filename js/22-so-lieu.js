@@ -111,7 +111,8 @@ function slLaHS(loai){ return loai==='hstd'; }   /* bảng món vay chi tiết: 
 function slThang(ky){ return String(ky||'').slice(0,7); }
 function slKyChu(ky){ return String(ky||'').length>7 ? 'ngày '+ngayVNsl(ky) : kyVN(ky); }
 function slThuTu(ky){ ky = String(ky||''); return ky.length===7 ? tdnCuoiKy(ky)+'b' : ky+'a'; }   /* xếp cũ → mới; cùng ngày thì số chốt tháng (Mẫu 31) tính là mới hơn */
-function slTuy(loai){ var L = slLoai(loai); return !!(L && L.tuy); }   /* 3.90: Mẫu 31 + file TW — cuối tháng vào ô tháng, ngày khác vào ô theo ngày */
+function slTuy(loai){ var L = slLoai(loai); return !!(L && L.tuy); }
+function slPhu(L){ return !!(L && L.nhom==='P'); }   /* 3.594: loại phụ (KQGD / CLT02 / DS 10C — 🗂 Ma trận PDF) không vào cột ngày / xóa bản theo ngày cũ của Nạp & KT (anh 03/12: DS 10C đã nạp bị mất) */   /* 3.90: Mẫu 31 + file TW — cuối tháng vào ô tháng, ngày khác vào ô theo ngày */
 function slChonNgay(loai){ return slLaNgay(loai) || slTuy(loai); }   /* ô nhập kỳ là NGÀY */
 function slKyTu(L, ngay){ if(!ngay) return ''; if(L.ngay) return ngay; if(L.tuy && ngay!==tdnCuoiKy(ngay.slice(0,7))) return ngay; return ngay.slice(0,7); }
 function slKyHopLe(loai, ky){ var d = /^\d{4}-\d{2}-\d{2}$/.test(ky||''), m = /^\d{4}-\d{2}$/.test(ky||''); return slLaNgay(loai) ? d : slTuy(loai) ? (d || m) : m; }
@@ -1177,7 +1178,7 @@ function slGanNhat(){ SL_KY = slKyMoi() || ngayISO(nay()).slice(0, 7); SL_DAI = 
 function slCotNap(kyXem, mt){
   if(mt==='tq'){ var th = {}; th[kyXem] = 1; Object.keys(SLM.bang).forEach(function(k){ th[slThang(SLM.bang[k].ky)] = 1; });
     return Object.keys(th).sort().map(function(k){ return {ky:k, chot:true}; }); }
-  var ng = {}; Object.keys(SLM.bang).forEach(function(k){ var e = SLM.bang[k], L = slLoai(e.loai); if(L && !L.bo && String(e.ky).length>7 && slThang(e.ky)===kyXem && e.ky!==tdnCuoiKy(kyXem)) ng[e.ky] = 1; });   /* 3.205: ngày = ngày chốt cuối tháng → đã hiện ở cột chốt, không mở cột riêng */
+  var ng = {}; Object.keys(SLM.bang).forEach(function(k){ var e = SLM.bang[k], L = slLoai(e.loai); if(L && !L.bo && !slPhu(L) && String(e.ky).length>7 && slThang(e.ky)===kyXem && e.ky!==tdnCuoiKy(kyXem)) ng[e.ky] = 1; });   /* 3.205: ngày = ngày chốt cuối tháng → đã hiện ở cột chốt, không mở cột riêng */
   return [{ky:kyLui(kyXem, -1), chot:true}].concat(Object.keys(ng).sort().map(function(k){ return {ky:k}; }), [{ky:kyXem, chot:true}]);
 }
 function slTenNgan(L){ return L.ten.replace(/ · [^()]*$/, ''); }   /* 3.163: không cắt giữa ngoặc ("Nợ đến hạn phân kỳ (NOXH · cho vay trực tiếp)") */
