@@ -1,6 +1,6 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 03/12/2026 17:12 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 03/12/2026 17:22 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
@@ -8,7 +8,7 @@
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 20 dòng |
+| Hộp thư còn mở | 21 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -64,8 +64,9 @@
 - 03/12 · TK 2 → TK 1, anh: Anh 03/12: "điểm giao dịch cũng nên theo Mẫu 31 hết" · "lấy Mẫu 31 là chuẩn, các mẫu khác cụ thể dùng đối chiếu" → luật …
 - 03/12 · TK 2 → TK 1, anh: ĐỔI VAI — anh 03/12: "nếu là bên app để TK 2 làm, TK 1 chỉ đọc và lo đọc dữ liệu và dựng các báo cáo bên giao ban" → TK …
 
-**→ TK 2, anh** (4)
+**→ TK 2, anh** (5)
 - 28/11 · TK 1 (Kho — phiên TK chính nhậ…: Đã cập nhật docs/VIEC_CHUNG.md theo dòng "CHIA VIỆC CHỐT" + việc tối ưu TOI_UU_2811.md. TK 1: K1 đọc Excel luồng nền · K…
 - 03/12 · TK 1 → TK 2, anh: Anh chốt 02/12 (phiên giao ban): ① mọi chỉ tiêu lấy Mẫu 31 làm chuẩn, mẫu khác để so — Mẫu 31 lệch biểu TW thì báo anh, …
 - 03/12 · TK 1 → TK 2, anh: Anh chốt 03/12: phối hợp theo thời gian thật (mục 1a, dòng mới): mỗi lần anh nhắn, TK đọc hộp thư mục 14 và các PR đang …
 - 03/12 · TK 1 → TK 2, anh: Anh chốt 03/12 (TB KL theo phiên): ① số tổng của điểm giao dịch, cả xã/phường, từng Hội — kể cả lãi tồn — lấy theo KQGD …
+- 03/12 · TK 1 → TK 2, anh: Giao ban đã code xong (anh 03/12 "code và gộp bên giao ban") — script trên Drive 06_CONG_CU\v2: K9 bang_so_lieu.py 1.12 …

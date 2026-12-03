@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 03/12/2026 18:15 — TK 1 · PHIÊN (code K9, K12, lãi tồn, TB KL theo KQGD)
+- Đã làm: anh "code và gộp bên giao ban" → Drive `06_CONG_CU\v2`: `bang_so_lieu.py` 1.12 (K9 tổ viên như app, K12 điểm theo Mẫu 31), `tong_hop.py` 2.26 (K12), `lai_ton_kqgd.py` 1.1 (chỉ ghi cột so), `tb_kl.py` 3.4 + `chung.py` (TB KL số tổng theo KQGD). Bản cũ `99_LUU_TRU\CLAUDE`. Chạy thử 30/11 + TB KL Truông Mít 2 19/11; phép thử chung 41/41. PR #640 gộp; CLT02 tháng 11 chép vào `03_DU_LIEU_GOC\CLT02`.
+- Đang dở: ND họp tháng 12 kỳ 30/11; TB KL Gia Lộc 23/11, Truông Mít 25/11 (dùng Mẫu 31 cuối tháng + đối chiếu KQGD, anh 03/12).
+- Bước tiếp: anh chốt cách ghi NQH khi danh sách (Mẫu 31) lệch tổng KQGD; rồi chạy bộ văn bản.
+- Chờ ai: anh (điểm NQH trên); TK 2 (A1, A2; áp số tổng KQGD nếu app làm TB KL).
+- Lưu ý / bẫy: TB KL 19/11 thử lại — HCCB NQH Mẫu 31 38,6 / KQGD 18,6: món chuyển quá hạn ngày 19/11 sau phiên. Kỳ theo ngày tổ viên không bù 01/TV → thấp hơn cuối tháng ~250–300 người là đúng luật, không phải lỗi.
+
 ### 03/12/2026 09:50 — TK 1 · PHIÊN (Mẫu 31 chuẩn, tổ viên như app)
 - Đã làm: đọc bàn giao 01/12 (vai TK 1 = Giao ban, TK 2 = App); anh chốt 02/12 Mẫu 31 chuẩn mọi chỉ tiêu + lãi tồn Mẫu 31 chuẩn, KQGD so + tổ viên giao ban tính như app → ghi `PHOI_HOP_CHUNG.md` mục 14, `QUY_TAC_SO_LIEU.md` 1.13, `KHUON_SO_LIEU_CHUNG.md` mục 1 (PR nhánh `giao-ban/0312-mau31-chuan-to-vien`). Kiểm cách tính tổ viên của app trên 3 kỳ cuối tháng 9, 10, 11 (khớp, không thừa). Soát script giao ban theo hộp thư 03/12 Phước Trạch không gộp: không phải sửa. `_TOM_TAT` thêm CV 5312, QĐ 5337 (HSSV: sản phẩm P00202 từ 01/01/2027, mã QĐ 47).
 - Đang dở: TB KL Gia Lộc 23/11, Truông Mít 25/11 (thiếu Mẫu 31 + File Tổ trưởng đúng ngày); ND họp tháng 12 kỳ 30/11 (thiếu CLT02 tháng 11, BC0437 30/11); `ngay_het_khoanh` 31/10 vào DOI_CHIEU_MON_GB.
