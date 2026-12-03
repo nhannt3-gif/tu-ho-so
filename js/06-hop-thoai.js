@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.594', ds:[
+var CO_GI_MOI = {ban:'3.595', ds:[
+  ["📍 Điểm GD theo Mẫu 31 an toàn hơn: xã + ngày có 2 điểm thật thì giữ điểm theo file; tổ đúng điểm giữ ngày GD của điểm (QT-C-12)", "slDoiTab('to');doiNgan(7)"],
   ["🛡 Sửa lỗi mất DS 10C: file phụ (DS 10C, KQGD, CLT02) không còn bị đưa vào “🗑 Xóa bản theo ngày cũ”; Nạp & KT không còn cột ngày trống theo ngày KQGD (05, 13, 15 …)", "slDoiTab('nkt')"],
   ["📍 Điểm giao dịch của tổ lấy theo Mẫu 31 (xã + ngày GDXA các món còn dư nợ); File Tổ trưởng chỉ đặt tên điểm + đối chiếu — tổ ghi lệch hiện ở Kiểm tra kỳ", "slDoiTab('to');doiNgan(7)"],
   ["🗂 Ma trận PDF lấy hàng điểm / xã theo Mẫu 31 kỳ mới nhất, không lấy danh mục ⚙ Cài đặt", "dhSL('mtp')"],
@@ -1071,8 +1072,7 @@ var CO_GI_MOI = {ban:'3.594', ds:[
   ["🗂 Ma trận PDF gọn lại: mỗi mẫu 1 chip (KQGD · CLT02 có số file), nút ✕ đóng, cột Ngày GD, ô chưa có file có dấu + để nạp, hàng Số file theo tháng", ""],
   ["Điểm đổi tên (vd Phường Gò Dầu → Gò Dầu) gộp về 1 hàng; điểm đã bỏ / đổi lịch xuống nhóm cuối; file khác ngày GD thường lệ tô cam", ""],
   ["Tên file KQGD bỏ chữ Xã / Phường / Thị trấn đầu tên điểm: “Phường Gò Dầu” → KQGD_GoDau_<ngày>.pdf", ""],
-  ["Tên chuẩn file KQGD chỉ ghi tên điểm giao dịch như trên Mẫu 31 (viết liền không dấu như tên hồ sơ lưu), bỏ mã điểm: KQGD_GiaLoc_2026-11-25.pdf", ""],
-  ["🗂 Ma trận PDF › xem trước: tên file máy xuất ghi ngày khác ngày giao dịch trong file → ⚠ báo (app lưu theo ngày trong file) để anh kiểm lại file xuất", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["Tên chuẩn file KQGD chỉ ghi tên điểm giao dịch như trên Mẫu 31 (viết liền không dấu như tên hồ sơ lưu), bỏ mã điểm: KQGD_GiaLoc_2026-11-25.pdf", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
     "3.594 · Nạp & KT › T11: không còn các cột ngày trống 05/11, 13/11, 15/11, 18/11, 19/11, 23/11, 25/11",
     "3.594 · Số liệu › 🗑 Thùng rác (hoặc Thùng rác Drive): khôi phục DS10C_2026-11-21 → Tra cứu KH có lại cột 10C mới",
