@@ -1,13 +1,13 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 03/12/2026 07:34 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 03/12/2026 08:13 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
 | App | **3.592** |
 | Sổ luật | bản 1.12 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
-| Chờ anh quyết | 11 việc (mục 13) |
+| Chờ anh quyết | 10 việc (mục 13) |
 | Hộp thư còn mở | 15 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
@@ -34,13 +34,12 @@
 - **C2** Cách tính: chat linh hoạt ↔ app ghi cứng — duyệt "chat là phòng thử luật, app là nơi luật đã chốt; số đi văn bản phải đố… _(cần: TK 1, TK 2)_
 - **C3** Ngày giao dịch Phước Thạnh sau khi gộp Phước Trạch _(cần: TK 1, TK 2)_
 - **C4** Ngoại lệ ngưỡng ≤ 30 tổ / điểm sau gộp (Gia Lộc ≈ 46 ✓ 02/11: Gia Lộc sau gộp 30 tổ — không cần ngoại lệ; Phước Thạnh ≈ … _(cần: TK 1)_
-- **C5** File mẫu CLT02, LEN18 (anh gửi sau) — để app nhận dạng + MÃ _(cần: TK 2)_
+- **C5** File mẫu CLT02, LEN18 (anh gửi sau) — để app nhận dạng + MÃ — CLT02 ✓ (app nhận dạng T / ĐK, kiểm file thật 01/12: PDF =… _(cần: TK 2)_
 - **C6** Sao kê nợ đến hạn mẫu cột mới: file Excel hệ thống + công thức số tháng còn gia hạn / ngày gia hạn cuối _(cần: TK 2)_
 - **C7** Vai trò + quyền GitHub của Gemini — ✓ 01/11 anh chốt: Gemini tham gia khi cần, không quyền repo cố định; 23:07 chốt thêm… _(cần: tất cả)_
 - **C8** Ngày khách chuyển khoản vào TK 105: cần file sao kê giao dịch chi tiết _(cần: TK 2)_
 - **C9** Văn bản về gia hạn nợ — ✓ 15/11: anh chỉ QĐ 54 trên Drive (kèm VB 7442) → QT-C-20 chốt (sổ luật 1.12), app 3.540 _(cần: TK 1, TK 2)_
 - **C10** Duyệt quy tắc dùng số cho văn bản tháng 11 (KE_HOACH_KY_DOI_CHIEU.md mục 6) _(cần: TK 1, TK 2)_
-- **C11** Màn Biến động tổ — làm lại từ đầu, đơn giản (3.410 đã gỡ 📉 Diễn biến tổ, 📅 Biến động cả năm, cột Mới vào / 105 tăng giảm… _(cần: TK 2)_
 
 ## Hộp thư còn mở — theo bên nhận
 
