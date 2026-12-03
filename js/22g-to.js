@@ -162,6 +162,25 @@ function toSuyDiem(K){   /* 3.98: tổ không có điểm GD (không có trong T
     t.diem = g.diem; t.tenDiem = g.tenDiem; if(!t.ngayGD && (g.ngayGD || n)) t.ngayGD = g.ngayGD || n; t.diemSuy = ly;
   });
 }
+/* 3.593 A8 (anh 03/12: "điểm giao dịch cũng nên theo Mẫu 31 hết" · "lấy Mẫu 31 là chuẩn, các mẫu khác cụ thể dùng đối chiếu"; VIEC_CHUNG A8 / K12):
+   Mẫu 31 không có cột điểm GD → điểm của tổ CÒN DƯ NỢ = xã + Ngày GDXA (cột 38) chiếm đa số các món còn dư nợ của tổ.
+   Tên / mã điểm lấy theo File Tổ trưởng (đa số tổ cùng xã + cùng ngày) — file chỉ đặt tên + đối chiếu: tổ mà file ghi điểm khác → theo Mẫu 31, giữ t.diemFile để báo (Kiểm tra kỳ).
+   Tổ hết dư nợ (tổ cũ) giữ cách cũ. Kiểm file thật 31/10, 30/11: khớp 254/254, 253/253. */
+function toNgayGDXA(v){ var s = String(v==null ? '' : v).trim(), m = s.match(/^(\d{4})-(\d{2})-(\d{2})/) || s.match(/^(\d{1,2})\/\d{1,2}\/\d{4}/); return m ? String(+(m[3] || m[1])) : (/^\d{1,2}$/.test(s) && +s ? String(+s) : ''); }
+function toDiem31(K){
+  var T = K.to, nh = function(o){ var b = '', n = 0; Object.keys(o).forEach(function(k){ if(o[k]>n){ n = o[k]; b = k; } }); return b; }, ds = [];
+  Object.keys(T).forEach(function(ma){ var t = T[ma]; if(!t || t.trucTiep) return; var c = {};
+    (K.kh[ma]||[]).forEach(function(o){ if(!((o.dn||0)>0)) return; var n = toNgayGDXA(o.ngayGD || o.c_ngay_gdxa); if(n) c[n] = (c[n]||0)+1; });
+    var n = nh(c); if(n){ t.ngay31 = n; ds.push(t); } });
+  var g = {}; ds.forEach(function(t){ if(!t.diem || t.diemSuy) return; var k = t.xa+'|'+t.ngay31; g[k] = g[k] || {}; g[k][t.diem] = (g[k][t.diem]||0)+1; });
+  var ten = {}; ds.forEach(function(t){ if(t.diem && !t.diemSuy && t.tenDiem && !ten[t.diem]) ten[t.diem] = t.tenDiem; });
+  ds.forEach(function(t){ var n = t.ngay31, k = t.xa+'|'+n, d = g[k] ? nh(g[k]) : '';
+    if(!d){ if(!t.diem || t.diemSuy){ t.diem = 'N'+t.xa+'_'+hai(+n); t.tenDiem = 'Điểm GD ngày '+hai(+n); t.diemTu = 'Mẫu 31 (ngày GDXA '+hai(+n)+', chưa có tên trên File Tổ trưởng)'; delete t.diemSuy; } }
+    else if(String(t.diem)!==String(d) && !(t.diem && !t.diemSuy && (g[k][t.diem]||0)>=2 && g[k][t.diem]*5>=g[k][d])){   /* cùng xã + cùng ngày có ≥ 2 điểm thật (mỗi điểm ≥ 2 tổ, ≥ 20%) → Mẫu 31 không phân biệt được, giữ điểm theo file */
+      if(t.diem && !t.diemSuy) t.diemFile = {diem:t.diem, tenDiem:t.tenDiem||'', tu:t.diemTu||'File Tổ trưởng'};
+      t.diem = d; t.tenDiem = ten[d] || t.tenDiem; t.diemTu = 'Mẫu 31 (ngày GDXA '+hai(+n)+')'; delete t.diemSuy; }
+    t.ngayGD = hai(+n); });
+}
 var TO_NAP_DANG = {};   /* 3.422: như SL_BO_DANG — 2 nơi cùng dựng 1 kỳ → dùng chung (cùng lứa TO_KS) */
 function toNap(ky){
   if(TO_KS[ky]){ slDung(ky); return Promise.resolve(TO_KS[ky]); }
@@ -218,6 +237,7 @@ function toNap0(ky){
     var T = K.to;
     toDanhBaDiem(K);   /* 3.107: bảng tháng trước không mở được → danh bạ tổ (lưu từ các lần nạp Thông tin tổ trưởng) */
     toSuyDiem(K);   /* 3.98: tổ chưa có trong Thông tin tổ trưởng → suy điểm GD theo ấp / ngày GDXA */
+    toDiem31(K);   /* 3.593 A8: Mẫu 31 là chuẩn — điểm tổ còn dư nợ = xã + ngày GDXA */
     toGanTrucTiep(K, Bm);   /* 3.92: món vay trực tiếp (không mã tổ) → mục "Vay trực tiếp" ở đúng xã / điểm GD */
     toTenXa(K);   /* 3.409 */
     var ngD = {}; Object.keys(T).forEach(function(ma){ var t = T[ma]; if(t.diem && t.ngayGD && !ngD[t.diem]) ngD[t.diem] = t.ngayGD; });
@@ -361,6 +381,7 @@ function toKiemAp(K){
     if(!t.xa) ly.push('chưa rõ xã');
     if(!t.diem) ly.push('chưa rõ điểm GD');
     else if(t.diemSuy) ly.push('điểm GD suy ('+t.diemSuy+') — không có trên File Tổ trưởng');
+    if(t.diemFile) ly.push('File Tổ trưởng ghi điểm '+(t.diemFile.tenDiem || t.diemFile.diem)+' — Mẫu 31 (ngày GDXA '+(t.ngay31||'')+') thuộc điểm '+(t.tenDiem || t.diem)+' (theo Mẫu 31)');   /* 3.593 A8 */
     if(t.ngoaiDS) ly.push('không có trên Danh sách tổ (File Tổ trưởng)');
     if(!t.thon) ly.push('chưa rõ ấp');
     var ka = t.xa+'|'+t.thon, d0 = t.thon && apD[ka] ? nh(apD[ka]) : '';

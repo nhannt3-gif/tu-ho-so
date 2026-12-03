@@ -224,6 +224,21 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.594)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Nạp & KT › T11 | Không còn cột ngày trống theo ngày KQGD; còn cột ngày Mẫu 31 thật (nếu có) | |
+| 2 | Khôi phục DS 10C (🗑 Thùng rác của app hoặc Thùng rác Drive) → Tra cứu KH | Cột 10C mới hiện lại | |
+
+### Danh sách thử trên máy thật (3.593)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Số liệu › Tổ TK&VV (kỳ 30/11) | 10 điểm, Phước Trạch ngày 06; số tổ mỗi điểm như trước | |
+| 2 | Nạp & KT › Kiểm tra kỳ | Không có (hoặc ít) dòng "File Tổ trưởng ghi điểm … — Mẫu 31 …"; nếu có thì đúng tổ đã chuyển điểm | |
+| 3 | 🗂 Ma trận PDF › KQGD | Hàng theo Mẫu 31 mới nhất; không còn "Chưa có trong cây địa bàn" cho điểm đang chạy | |
+
+**Ghi chú kỹ thuật 3.593:** cây 🗺 Địa bàn (js/82) dựng từ `KHO.dsToKy` nên tự theo điểm mới. Danh mục ⚙ Cài đặt › Địa bàn vẫn còn dùng cho văn bản cấp điểm / Scan chọn địa bàn / gán món trực tiếp khi ấp chưa có tổ — đồng bộ bằng nút ⟳ Cập nhật danh mục theo số liệu (js/82) như cũ.
+
 ### Danh sách thử trên máy thật (3.592)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 03/12/2026 16:45 — TK 2 · PHIÊN
+- Đã làm: Phước Trạch không gộp (sổ chung mục 5, gạch C3/C4, hộp thư). Kiểm file thật điểm GD theo Mẫu 31 (31/10 254/254, 30/11 253/253) → K12 / A8 + hộp thư TK 1. **3.593 A8** điểm GD theo Mẫu 31 (`toDiem31` js/22g, Ma trận PDF hàng theo Mẫu 31 mới nhất); t428 mới, t113 / t410 đạt.
+- Đang dở: hồi quy đủ 3.593 (đụng lõi dựng tổ).
+- Bước tiếp: TK 1 làm K12 (cùng luật cho `ma_diem`); anh thử máy thật 3.593.
+- Chờ ai: TK 1 (K9–K12, K3); anh (nạp DS 10C qua Ma trận PDF; xuất lại file đối chiếu).
+- Lưu ý / bẫy: cột "10C mới" ở Tra cứu KH chỉ hiện khi kho có bảng `ds10c` — kho thật chưa có (03/12); từ 3.588 chỉ nạp được ở 🗂 Ma trận PDF › 10C. Dữ liệu giả gianho31 có 2 điểm cùng xã cùng ngày 19 → `toDiem31` có chốt "2 điểm thật thì giữ file".
+
 ### 03/12/2026 07:40 — TK 2 · PHIÊN
 - Đã làm: 3.592 Ma trận PDF có ☁ Lấy từ hộp đến (`KQPDF.hopDenVao` → `MTP.doc`) — vá chỗ hở do 3.588 chặn KQGD/CLT02/10C ở Nạp & KT. t427, t418 đạt. Hồi quy 3.591 266/266 (PR mốc #634).
 - Đang dở: hồi quy 3.592 (doi).
