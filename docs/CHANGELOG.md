@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.596 — 03/12/2026 — KQGD: kho riêng của Ma trận PDF (A9a, TK 2)
+- **Nguồn:** anh 03/12 "phần KQGD và CLT em nên rút ra không gắn chỗ Nạp và KT, coi như đây là 1 chức năng lưu VB PDF" · "em cứ lưu trong ma trận PDF, mỗi loại là 1 nút chip" · "ma trận PDF đang ở Tủ tài liệu như hiện tại" · "em cứ phát triển hoàn chỉnh ma trận KQGD trước".
+- **Gói mới js/99ia `KPDF`:** sổ riêng (IDB `kpdf_so` + Drive `<Tủ hồ sơ>/Ma trận PDF/so_ma_tran_pdf.json`, gộp theo `luc` + `xoa`), PDF `<Tủ hồ sơ>/Ma trận PDF/KQGD/<năm>/<tên chuẩn>` (IDB `kpdf_g_*`). Cửa `ds` · `bang` · `docBang` (→ bảng nén, slMoBang) · `layGoc` · `ghi` · `dongBo`.
+- **Chuyển 1 lần** (`KPDF.chuyen`, khi nối Drive): ô KQGD ở kho Số liệu → sổ riêng (bảng đọc lại từ kho), PDF trên Drive **dời** thư mục + tên chuẩn (không tải lại, không xóa), ô bỏ khỏi kho Số liệu bằng dấu `SLM.xoa` (máy khác chỉ bỏ bản trong máy), bảng đọc nhanh cũ vào Thùng rác Drive. Ô lỗi để nguyên, lần sau chuyển tiếp.
+- **js/29-kho:** cửa mới `KHO.boO(loai, ky, luc)` (bỏ ô khỏi kho Số liệu, không đụng file Drive) + `KHO.luuSo()` — KPDF không đọc thẳng `SLM` (kiem.py trong mốc).
+- **js/99b:** `KQPDF.dsBang / docBang / layGoc` (kho riêng trước, ô chưa chuyển vẫn đọc kho Số liệu) — đăng ký loại, đối chiếu KQGD ↔ Mẫu 31 dùng cửa này. **js/99i:** ma trận đọc / ghi KQGD qua KPDF (CLT02, 10C vẫn kho Số liệu — bước sau); mở ma trận → đồng bộ sổ.
+- **Phép thử:** t427 sửa 1 ý + thêm phép chuyển 1 lần (giả Drive). t205, t313, t314, t418, t422, t423, t425, t428 đạt.
+
 ## 3.595 — 03/12/2026 — Siết luật điểm GD theo Mẫu 31 (sửa hồi quy 3.593, TK 2)
 - **Nguồn:** hồi quy đủ 3.593: 302/308 — t123, t179, t276, t325, t328 (ca chung C12-12e QT-C-12), t344 trượt: bộ giả có nhiều điểm cùng xã cùng ngày GDXA 19; tổ đúng điểm bị gán ngày GD theo món (tổ mới chuyển điểm còn mang GDXA cũ).
 - **js/22g `toDiem31`:** xã + ngày có ≥ 2 điểm thật (mỗi điểm ≥ 2 tổ, ≥ 20%) → không đổi tổ nào của nhóm; tổ có điểm suy mà ngày chưa có điểm → giữ suy (không tạo "Điểm GD ngày n"); tổ đúng điểm → không đổi ngày GD (ngày điểm tính theo đa số như cũ). File thật 31/10, 30/11 không có trường hợp nào ở trên → kết quả như 3.593.

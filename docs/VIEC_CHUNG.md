@@ -51,6 +51,9 @@
 | **A6** (V10) | CSP, sau K8 | TK 2 | K8 | chờ |
 | **A7** | 🗂 Ma trận PDF (anh 01/12 "khôi phục ma trận … nạp sẵn PDF chương trình TW, KQGD làm chuẩn"): KQGD theo điểm × tháng, CLT02 theo xã × tháng, xem PDF / đối chiếu, nạp nhiều file tên máy xuất → tên chuẩn có tên điểm, ⚠ lệch ngày tên / trong file | TK 2 | — | ✓ 3.579–3.583 · loại PDF khác khi anh gửi mẫu |
 | **A8** | **Điểm GD theo Mẫu 31 trong app** (cùng luật K12): dựng tổ (js/22g) lấy điểm = xã + Ngày GDXA Mẫu 31; File Tổ trưởng / ⚙ Địa bàn / KQGD chỉ đặt tên + đối chiếu (lệch → danh sách kiểm tra); 🗂 Ma trận PDF + 🗺 Địa bàn lấy điểm từ Mẫu 31. Kiểm file thật 31/10, 30/11 trước: khớp 254/254, 253/253 | TK 2 | — | **✓ 3.593** (anh 03/12 "code và gộp") |
+| **A9** | **Ma trận PDF kho riêng** (anh 03/12 "rút ra không gắn chỗ Nạp và KT, coi như 1 chức năng lưu VB PDF" · "lưu trong ma trận PDF, mỗi loại 1 chip"): **A9a KQGD** · A9b CLT02 · A9c 10C mỗi tổ 1 mẫu (chờ quy tắc tên anh gửi + chốt bỏ / giữ DS 10C giao ban) | TK 2 | anh (10C) | **A9a ✓ 3.596** |
+| **A10** | **Nạp & KT gọn lại** (anh 03/12 "hiện đang hơi rối · lên KH trước, lọc bỏ các chức năng không cần thiết") | TK 2 | anh duyệt KH | lập KH |
+| **A11** | **Mở app hết đơ** (chỉ dựng sẵn kỳ đang dùng + tháng trước; B: lưu bộ đã dựng) | TK 2 | anh "code" | chờ anh |
 | — | ~~C1 giao việc tự chấm~~: anh 28/11 *"Để bên giao ban"*, **hoãn ở app** | — | Giao ban mở lại | hoãn |
 | **V1** | Anh thử máy thật 30 phút: Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone | anh | — | mở |
 

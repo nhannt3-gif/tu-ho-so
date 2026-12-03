@@ -224,6 +224,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.596)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở app (đã nối Drive), chờ ~10 giây | Báo "đã chuyển n file KQGD" (1 lần) | |
+| 2 | 🗂 Ma trận PDF › KQGD | Đủ các ô như trước; bấm ngày xem PDF; ☁ / 📥 nạp file mới vẫn được | |
+| 3 | Drive › Tủ hồ sơ › Ma trận PDF | Có so_ma_tran_pdf.json + KQGD/2026/KQGD_<điểm>_<ngày>.pdf; Số liệu/<tháng> không còn file KQGD | |
+| 4 | Sao kê › Đối chiếu KQGD ↔ Mẫu 31 (nút 📊 Đối chiếu trong ma trận) | Ra số như trước | |
+
+**Ghi chú kỹ thuật 3.596:** máy thứ 2 mở app: dấu xóa ở sổ kho Số liệu bỏ ô KQGD trong máy, sổ riêng kéo về khi mở ma trận / sau 8 giây. Cắm rút js/99ia: KQGD quay về kho Số liệu (ô đã chuyển nằm ở sổ riêng, không mất).
+
 ### Danh sách thử trên máy thật (3.595)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

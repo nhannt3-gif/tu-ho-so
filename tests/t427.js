@@ -38,9 +38,22 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  ok('PDF không phải KQGD → báo lỗi, không có ô tích', r[2] && r[2][2]==='—' && /không phải KQGD/i.test(r[2][5]), JSON.stringify(r[2]));
  /* 3. ghi → ma trận */
  r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang tbody tr');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 200));
-   const kho = KHO.dsBang('kqgd_TXN0543405').map(e=>e.ky).sort(), tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma==='TXN0543405');
-   return {kho, ngay:tr ? [...tr.cells[9].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null, ten:KHO.dsBang('kqgd_TXN0543405').map(e=>e.tenFile)}; });
- ok('Ghi → kho 2 file; ô T8 của điểm Gia Lộc có 2 ngày giao dịch (15, 31)', r.kho.join()==='2026-08-15,2026-08-31' && r.ngay && r.ngay.join()==='15,31', JSON.stringify(r));
+   const kho = KQPDF.dsBang('kqgd_TXN0543405').map(e=>e.ky).sort(), soLieu = KHO.dsBang('kqgd_TXN0543405').length, tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma==='TXN0543405');
+   return {kho, ngay:tr ? [...tr.cells[9].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null, ten:KQPDF.dsBang('kqgd_TXN0543405').map(e=>e.tenFile), soLieu, kp:KPDF.ds(e=>e.loai==='kqgd_TXN0543405').length}; });
+ ok('Ghi → kho 2 file (3.596: kho riêng Ma trận PDF, KHÔNG vào kho Số liệu); ô T8 của điểm Gia Lộc có 2 ngày giao dịch (15, 31)', r.kho.join()==='2026-08-15,2026-08-31' && r.kp===2 && r.soLieu===0 && r.ngay && r.ngay.join()==='15,31', JSON.stringify(r));
+ /* 3.596 chuyển 1 lần: ô KQGD cũ ở kho Số liệu → kho riêng, PDF trên Drive dời thư mục + đổi tên chuẩn, ô bỏ khỏi kho Số liệu */
+ r = await p.evaluate(async()=>{ const kq = await slDocFile(new File([F1], 'rptKQGD_cu.pdf')); kq.ky = '2026-07-20'; kq.ngay = '2026-07-20'; await slGhi(kq);
+   const k = slKhoa(kq.loai, kq.ky); SLM.bang[k].goc = 'GOC1'; SLM.bang[k].dl = 'DL1'; const truoc = !!SLM.bang[k];
+   const goi = [], xoa = [], cu = {c:window.coTheNoiDrive, g:window.goiDrive, b:window.baoDamDuong, x:window.xoaFileDrive, s:DR.sanSang};
+   window.coTheNoiDrive = ()=>true; DR.sanSang = true; window.baoDamDuong = d=>Promise.resolve('TM_MOI');
+   window.goiDrive = (u, o)=>{ goi.push([u, o && o.body || '']); return Promise.resolve(/fields=parents/.test(u) ? {parents:['TM_CU']} : {id:'GOC1'}); };
+   window.xoaFileDrive = id=>{ xoa.push(id); return Promise.resolve(); };
+   const n = await KPDF.chuyen();
+   Object.assign(window, {coTheNoiDrive:cu.c, goiDrive:cu.g, baoDamDuong:cu.b, xoaFileDrive:cu.x}); DR.sanSang = cu.s;
+   const e = KPDF.bang(kq.loai, kq.ky), b = await KPDF.docBang(kq.loai, kq.ky), patch = goi.find(x=>/addParents=TM_MOI&removeParents=TM_CU/.test(x[0]));
+   const mtp = !!MTP.bang(kq.loai, kq.ky); delete KPDF.S.muc[KPDF.khoa(kq.loai, kq.ky)];   /* dọn để các phép sau đếm như cũ */
+   return {truoc, n, conSL:!!SLM.bang[k], xoaDau:!!SLM.xoa[k], id:e && e.id, dong:b ? slMoBang(b).length : 0, soDong:e && e.soDong, ten:patch ? JSON.parse(patch[1]).name : '', xoa, mtp}; });
+ ok('3.596 chuyển 1 lần: ô KQGD ở kho Số liệu → kho riêng (đủ bảng), PDF dời thư mục Ma trận PDF + tên chuẩn, bỏ khỏi kho Số liệu (dấu xóa), bảng đọc nhanh cũ vào Thùng rác Drive; ma trận vẫn thấy', r.truoc && r.n===1 && !r.conSL && r.xoaDau && r.id==='GOC1' && r.dong>0 && r.dong===r.soDong && /^KQGD_.*_2026-07-20\.pdf$/.test(r.ten) && r.xoa.join()==='DL1' && r.mtp, JSON.stringify(r));
  r = await p.evaluate(async()=>{ MTP.doc([F1]); for(let i=0;i<100 && !document.querySelector('.mtp-xt tbody tr');i++) await new Promise(z=>setTimeout(z, 100));
    const c = [...document.querySelector('.mtp-xt tbody tr').cells].map(td=>td.textContent.trim()); return {c, tich:document.querySelectorAll('.mtp-tich').length}; });
  ok('nạp lại cùng file → "Trùng nội dung", không ghi', /Trùng/.test(r.c[5]) && r.tich===0, JSON.stringify(r));

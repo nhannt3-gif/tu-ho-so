@@ -73,7 +73,14 @@ var KQPDF = (function(){
     var ma = k.slice(5), t = M.tenKD(M.tenApp(ma) || ten); if(t || !SL_MA[k]) SL_MA[k] = 'KQGD_'+(t || ma); };   /* 3.584 (anh 01/12 "tên chỉ cần ghi tên điểm giao dịch như trên Mẫu 31 và các hồ sơ lưu"): KQGD_<TênĐiểm>_<ngày>.pdf — bỏ mã (3.580 có mã) */
   M.tenApp = function(ma){ var t = (M.dsTo() || []).find(function(x){ return x && String(x.diem||'')===String(ma) && x.tenDiem; }); return t ? String(t.tenDiem).trim() : ''; };   /* tên điểm theo Mẫu 31 / File Tổ trưởng */
   M.tenKD = function(s){ return typeof boDauTen==='function' ? boDauTen(String(s||'').trim().replace(/^([ĐD]i[ểe]m\s+(giao d[ịi]ch\s+)?|[ĐD]GD\s+)/i, '').replace(/^(x[ãa]|ph[ưu][ờo]ng|th[ịi]\s*tr[ấa]n|TT)\s+/i, '')).replace(/\s+/g, '') : ''; };   /* 3.585 (anh 01/12 "vẫn còn để Phường Gò Dầu"): bỏ "Xã / Phường / Thị trấn" đầu tên → GoDau */   /* tên điểm viết liền, không dấu: "Gia Lộc" → GiaLoc */
-  M.dongBo = function(){ KHO.dsBang().forEach(function(e){ if(e && M.laLoai(e.loai)) M.dangKy(e.loai, e.tong && e.tong.diem); }); };
+  /* 3.596 A9a: KQGD nằm ở kho riêng Ma trận PDF (js/99ia KPDF) — cửa chung: kho riêng trước, còn ô chưa chuyển ở kho Số liệu thì vẫn đọc */
+  M.kp = function(e){ return typeof KPDF!=='undefined' && !!e && KPDF.bang(e.loai, e.ky)===e; };
+  M.dsBang = function(loai){ var ds = typeof KPDF!=='undefined' ? KPDF.ds(function(e){ return !loai || e.loai===loai; }) : [], co = {};
+    ds.forEach(function(e){ co[e.loai+'|'+e.ky] = 1; });
+    return ds.concat((loai ? KHO.dsBang(loai) : KHO.dsBang()).filter(function(e){ return e && (!loai ? true : e.loai===loai) && !co[e.loai+'|'+e.ky]; })); };
+  M.docBang = function(e){ return M.kp(e) ? KPDF.docBang(e.loai, e.ky) : KHO.docBang(e.loai, e.ky); };
+  M.layGoc = function(e){ return M.kp(e) ? KPDF.layGoc(e) : slLayGoc(e); };
+  M.dongBo = function(){ M.dsBang().forEach(function(e){ if(e && M.laLoai(e.loai)) M.dangKy(e.loai, e.tong && e.tong.diem); }); };
   /* 3.588 (anh 01/12 "phần KQGD và CLT và mẫu 10C này là phụ, không liên quan số liệu bên Nạp nên em bỏ hẳn tránh ảnh hưởng"): loại KQGD / CLT02 vào nhóm 'P' (phụ) —
      ma trận Nạp & KT chỉ vẽ nhóm trong SL_NHOM (B · A · D · K) nên không còn dòng; dữ liệu giữ nguyên trong kho, xem ở 🗂 Ma trận PDF. Không dùng cờ `an` (Dọn kho coi là loại đã bỏ). */
   if(typeof CLT!=='undefined' && CLT.dangKy){ var cuDK = CLT.dangKy; CLT.dangKy = function(k){ var r = cuDK.apply(this, arguments); SL_LOAI.forEach(function(L){ if(L.k===k && L.clt) L.nhom = 'P'; }); return r; }; }
@@ -146,10 +153,10 @@ var KQPDF = (function(){
   /* ---------- 6. Sao kê › Đối chiếu KQGD ↔ Mẫu 31 ---------- */
   M.BANG = {}; M.daNap = false;
   M.chon = function(ns){ var g = {};   /* mỗi điểm: KQGD đúng ngày Mẫu 31, không có thì phiên gần nhất trước đó */
-    KHO.dsBang().forEach(function(e){ if(!e || !M.laLoai(e.loai) || !(e.ngay || e.ky)) return; var n = e.ngay || e.ky; if(n>ns) return; var c = g[e.loai]; if(!c || n>(c.ngay || c.ky)) g[e.loai] = e; });
+    M.dsBang().forEach(function(e){ if(!e || !M.laLoai(e.loai) || !(e.ngay || e.ky)) return; var n = e.ngay || e.ky; if(n>ns) return; var c = g[e.loai]; if(!c || n>(c.ngay || c.ky)) g[e.loai] = e; });
     return Object.keys(g).map(function(k){ return g[k]; }); };
   M.napHet = function(ns){ return Promise.all(M.chon(ns).map(function(e){ var k = e.loai+'|'+e.ky; if(M.BANG[k]) return M.BANG[k];
-      return KHO.docBang(e.loai, e.ky).then(function(b){ return M.BANG[k] = {e:e, rows:b ? slMoBang(b) : []}; }); })); };
+      return M.docBang(e).then(function(b){ return M.BANG[k] = {e:e, rows:b ? slMoBang(b) : []}; }); })); };
   M.lap = function(){
     var N = skNen31('kqgd31'); if(N.can) return N.can;
     var ns = N.e31.ngay, ds = M.chon(ns).map(function(e){ return M.BANG[e.loai+'|'+e.ky]; }).filter(Boolean);

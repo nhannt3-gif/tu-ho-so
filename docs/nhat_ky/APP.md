@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 03/12/2026 17:30 — TK 2 · PHIÊN
+- Đã làm: 3.594 sửa xóa nhầm file phụ (DS 10C mất — nằm Thùng rác Drive, anh khôi phục) + cột ngày KQGD ở Nạp & KT; đổi vai (TK 2 giữ toàn bộ app); 3.595 siết luật điểm GD Mẫu 31 (hồi quy 3.593 302/308 → 6 phép đạt lại); **3.596 A9a KQGD kho riêng Ma trận PDF** (js/99ia KPDF, chuyển 1 lần, KHO.boO).
+- Đang dở: hồi quy đủ 3.595 (nền) → sau đó hồi quy đủ 3.596.
+- Bước tiếp: A10 KH Nạp & KT gọn (anh yêu cầu lập KH trước); A11 mở app hết đơ (chờ "code"); A9b CLT02; A9c 10C (chờ quy tắc tên).
+- Chờ ai: anh (khôi phục DS 10C; quy tắc tên 10C; "code" A11); TK 1 đọc KQGD chỗ mới (hộp thư 03/12).
+- Lưu ý / bẫy: luật phối hợp mới (TK 1 ghi 03/12): mỗi lượt anh nhắn đọc hộp thư + PR đang mở của bên kia. Chuyển KQGD cần nối Drive — chạy 8 giây sau mở app hoặc khi mở ma trận.
+
 ### 03/12/2026 16:45 — TK 2 · PHIÊN
 - Đã làm: Phước Trạch không gộp (sổ chung mục 5, gạch C3/C4, hộp thư). Kiểm file thật điểm GD theo Mẫu 31 (31/10 254/254, 30/11 253/253) → K12 / A8 + hộp thư TK 1. **3.593 A8** điểm GD theo Mẫu 31 (`toDiem31` js/22g, Ma trận PDF hàng theo Mẫu 31 mới nhất); t428 mới, t113 / t410 đạt.
 - Đang dở: hồi quy đủ 3.593 (đụng lõi dựng tổ).
