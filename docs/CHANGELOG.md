@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.595 — 03/12/2026 — Siết luật điểm GD theo Mẫu 31 (sửa hồi quy 3.593, TK 2)
+- **Nguồn:** hồi quy đủ 3.593: 302/308 — t123, t179, t276, t325, t328 (ca chung C12-12e QT-C-12), t344 trượt: bộ giả có nhiều điểm cùng xã cùng ngày GDXA 19; tổ đúng điểm bị gán ngày GD theo món (tổ mới chuyển điểm còn mang GDXA cũ).
+- **js/22g `toDiem31`:** xã + ngày có ≥ 2 điểm thật (mỗi điểm ≥ 2 tổ, ≥ 20%) → không đổi tổ nào của nhóm; tổ có điểm suy mà ngày chưa có điểm → giữ suy (không tạo "Điểm GD ngày n"); tổ đúng điểm → không đổi ngày GD (ngày điểm tính theo đa số như cũ). File thật 31/10, 30/11 không có trường hợp nào ở trên → kết quả như 3.593.
+- **Phép thử:** t428 sửa 1 ý; 7 phép trượt đạt lại.
+
 ## 3.594 — 03/12/2026 — Sửa lỗi xóa nhầm file phụ + cột ngày thừa ở Nạp & KT (TK 2)
 - **Nguồn:** anh 03/12 "anh đã nạp rồi nhưng bị mất dữ liệu đó" (cột 10C mới ở Tra cứu KH) + ảnh Nạp & KT T11 có cột ngày trống 05, 13, 15, 18, 19, 23, 25/11. Tra Drive: `DS10C_2026-11-21.xlsx` + `ds10c_2026-11-21.json.gz` nằm trong Thùng rác.
 - **Nguyên nhân:** DS 10C (`tuy`, kỳ theo ngày 21/11) bị `slDsNgay` coi là bản Mẫu 31 theo ngày → nạp Mẫu 31 ngày mới hỏi "Xóa bản theo ngày cũ" kèm DS 10C. KQGD (`ngay`, mỗi điểm 1 loại) — `slDsSkCu` coi tháng trước là sao kê cũ (chưa xóa, nhưng sẽ xóa lần tới); `slCotNap` vẽ cột ngày theo ngày KQGD.

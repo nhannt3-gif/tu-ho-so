@@ -35,7 +35,7 @@ const path=require('path'), G=path.resolve(__dirname,'..');
      nd:[toNgayGDXA('2026-11-05'), toNgayGDXA('05/11/2026'), toNgayGDXA('5'), toNgayGDXA(''), toNgayGDXA('0')] };
  });
  ok('tổ lạc (File Tổ trưởng ghi A, món còn dư nợ ngày 10) → điểm B theo Mẫu 31, giữ điểm file để báo, ngày GD 10', r.lac.join()==='B,A,10,Mẫu 31 (ngày GDXA 10)', JSON.stringify(r.lac));
- ok('tổ đúng giữ nguyên điểm, không báo lệch; món đã hết dư nợ không tính ngày', r.dung.join()==='A,A,A,B,B,false,05', JSON.stringify(r.dung));
+ ok('tổ đúng giữ nguyên điểm + ngày (ngày điểm tính sau theo đa số — QT-C-12), không báo lệch; món hết dư nợ không tính', r.dung.join()==='A,A,A,B,B,false,', JSON.stringify(r.dung));
  ok('tổ chưa có điểm trên file → điểm của xã + ngày (tên theo file)', r.moi.join()==='B,Điểm B', JSON.stringify(r.moi));
  ok('ngày chưa có điểm nào → điểm "Điểm GD ngày 21"', r.la.join()==='NX1_21,Điểm GD ngày 21,21', JSON.stringify(r.la));
  ok('tổ hết dư nợ (tổ cũ) giữ cách cũ, không đổi ngày', r.cu.join()==='A,true,true', JSON.stringify(r.cu));

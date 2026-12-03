@@ -174,12 +174,14 @@ function toDiem31(K){
     var n = nh(c); if(n){ t.ngay31 = n; ds.push(t); } });
   var g = {}; ds.forEach(function(t){ if(!t.diem || t.diemSuy) return; var k = t.xa+'|'+t.ngay31; g[k] = g[k] || {}; g[k][t.diem] = (g[k][t.diem]||0)+1; });
   var ten = {}; ds.forEach(function(t){ if(t.diem && !t.diemSuy && t.tenDiem && !ten[t.diem]) ten[t.diem] = t.tenDiem; });
+  /* xã + ngày có ≥ 2 điểm thật (mỗi điểm ≥ 2 tổ, ≥ 20% điểm đông nhất) → Mẫu 31 không phân biệt được → giữ nguyên mọi tổ của nhóm (file thật 31/10, 30/11: không có) */
+  var mo = function(k){ var o = g[k] || {}, d = nh(o), b = o[d] || 0; return Object.keys(o).filter(function(x){ return o[x]>=2 && o[x]*5>=b; }).length>1; };
   ds.forEach(function(t){ var n = t.ngay31, k = t.xa+'|'+n, d = g[k] ? nh(g[k]) : '';
-    if(!d){ if(!t.diem || t.diemSuy){ t.diem = 'N'+t.xa+'_'+hai(+n); t.tenDiem = 'Điểm GD ngày '+hai(+n); t.diemTu = 'Mẫu 31 (ngày GDXA '+hai(+n)+', chưa có tên trên File Tổ trưởng)'; delete t.diemSuy; } }
-    else if(String(t.diem)!==String(d) && !(t.diem && !t.diemSuy && (g[k][t.diem]||0)>=2 && g[k][t.diem]*5>=g[k][d])){   /* cùng xã + cùng ngày có ≥ 2 điểm thật (mỗi điểm ≥ 2 tổ, ≥ 20%) → Mẫu 31 không phân biệt được, giữ điểm theo file */
-      if(t.diem && !t.diemSuy) t.diemFile = {diem:t.diem, tenDiem:t.tenDiem||'', tu:t.diemTu||'File Tổ trưởng'};
-      t.diem = d; t.tenDiem = ten[d] || t.tenDiem; t.diemTu = 'Mẫu 31 (ngày GDXA '+hai(+n)+')'; delete t.diemSuy; }
-    t.ngayGD = hai(+n); });
+    if(!d){ if(!t.diem){ t.diem = 'N'+t.xa+'_'+hai(+n); t.tenDiem = 'Điểm GD ngày '+hai(+n); t.diemTu = 'Mẫu 31 (ngày GDXA '+hai(+n)+', chưa có tên trên File Tổ trưởng)'; t.ngayGD = hai(+n); } return; }   /* có điểm suy thì giữ suy */
+    if(String(t.diem)===String(d)) return;   /* đúng điểm: ngày GD vẫn là ngày của điểm (đa số tổ — dưới) — QT-C-12 C12-12e: tổ mới chuyển đến còn mang GDXA điểm cũ */
+    if(mo(k)) return;
+    if(t.diem && !t.diemSuy) t.diemFile = {diem:t.diem, tenDiem:t.tenDiem||'', tu:t.diemTu||'File Tổ trưởng'};
+    t.diem = d; t.tenDiem = ten[d] || t.tenDiem; t.diemTu = 'Mẫu 31 (ngày GDXA '+hai(+n)+')'; delete t.diemSuy; t.ngayGD = hai(+n); });
 }
 var TO_NAP_DANG = {};   /* 3.422: như SL_BO_DANG — 2 nơi cùng dựng 1 kỳ → dùng chung (cùng lứa TO_KS) */
 function toNap(ky){
