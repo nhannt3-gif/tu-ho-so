@@ -133,14 +133,16 @@ var KQPDF = (function(){
       new P.PickerBuilder().addView(xem).enableFeature(P.Feature.MULTISELECT_ENABLED).setOAuthToken(DR.token).setDeveloperKey(key).setAppId(layClientId().split('-')[0])
         .setTitle('Hộp đến — chọn file cần nạp (Ctrl+A chọn hết; file gốc giữ nguyên)').setCallback(M.daChon).build().setVisible(true);
     }).catch(function(e){ baoLoi('Không mở được Google Picker: '+(e && e.message || e)); }); };
-  M.daChon = function(data){ var P = google.picker; if(data[P.Response.ACTION]!==P.Action.PICKED) return;
+  M.daChon = function(data){ var P = google.picker; if(data[P.Response.ACTION]==='cancel') M.dich = null; if(data[P.Response.ACTION]!==P.Action.PICKED) return;
+    var dich = M.dich || slDocNhieu; M.dich = null;   /* 3.592: nơi nhận file tải về — mặc định xem trước Nạp & KT; Ma trận PDF gọi M.hopDenVao(MTP.doc) */
     var ds = (data[P.Response.DOCUMENTS]||[]).filter(function(d){ return d[P.Document.MIME_TYPE]!=='application/vnd.google-apps.folder'; });
     if(ds[0] && ds[0][P.Document.PARENT_ID]){ D.cauHinh.hopDenId = ds[0][P.Document.PARENT_ID]; luu(); }
     batChay(true, 'Đang tải '+ds.length+' file từ hộp đến…');
     Promise.all(ds.map(function(d){ return canToken().then(function(){ return fetch('https://www.googleapis.com/drive/v3/files/'+d[P.Document.ID]+'?alt=media', {headers:{'Authorization':'Bearer '+DR.token}}); })
       .then(function(r){ if(!r.ok) throw new Error(d[P.Document.NAME]+': Drive báo lỗi '+r.status); return r.blob(); }).then(function(b){ return new File([b], d[P.Document.NAME]); }); }))
-      .then(function(f){ tatChay(); if(f.length) slDocNhieu(f); }, function(e){ tatChay(); baoLoi('Không tải được file: '+(e && e.message || e)); }); };
-  if(typeof gdDangKy==='function') gdDangKy('kqpdf', {hopDen:function(){ M.hopDen(); }});
+      .then(function(f){ tatChay(); if(f.length) dich(f); }, function(e){ tatChay(); baoLoi('Không tải được file: '+(e && e.message || e)); }); };
+  M.hopDenVao = function(fn){ M.dich = fn || null; M.hopDen(); };   /* 3.592 (KQGD / CLT02 / 10C ra khỏi Nạp & KT từ 3.588 → hộp đến phải nạp được vào Ma trận PDF) */
+  if(typeof gdDangKy==='function') gdDangKy('kqpdf', {hopDen:function(){ M.dich = null; M.hopDen(); }});
   /* ---------- 6. Sao kê › Đối chiếu KQGD ↔ Mẫu 31 ---------- */
   M.BANG = {}; M.daNap = false;
   M.chon = function(ns){ var g = {};   /* mỗi điểm: KQGD đúng ngày Mẫu 31, không có thì phiên gần nhất trước đó */

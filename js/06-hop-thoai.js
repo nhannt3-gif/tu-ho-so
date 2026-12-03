@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.591', ds:[
+var CO_GI_MOI = {ban:'3.592', ds:[
+  ["🗂 Ma trận PDF có nút ☁ Lấy từ hộp đến — chọn file KQGD / CLT02 / 10C trên Drive, app tải về đọc, xem trước rồi lưu vào ma trận", "dhSL('mtp')"],
   ["Đọc ngày trong tên file chỉ nhận ngày có thật trên lịch — tên có “31-04-2026” không còn bị báo “xuất sau ngày số liệu”", ""],
   ["File đối chiếu với giao ban (📤): mã điểm chỉ có 4 số được ghi đủ TXN054 + 4 số như khuôn chung", ""],
   ["🗂 Ma trận PDF ưu tiên bản PDF: ô đã có PDF thì bản Excel cùng kỳ bỏ qua; ô có Excel thì bản PDF thay vào (CLT02 máy xuất cả 2 dạng cùng số liệu)", ""],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.591', ds:[
   ["🗂 Ma trận PDF › xem trước: tên file máy xuất ghi ngày khác ngày giao dịch trong file → ⚠ báo (app lưu theo ngày trong file) để anh kiểm lại file xuất", ""],
   ["🗂 Ma trận PDF: ghi file xong không còn bật hộp hỏi “xóa sao kê ngày cũ” đè lên ma trận", ""],
   ["🗂 Ma trận PDF có thêm loại CLT02 (chấm điểm chất lượng tổ): nút KQGD | CLT02; hàng = xã, ô = T (tháng) / ĐK (định kỳ) theo tháng", ""],
-  ["📥 Nạp nhiều file nhận cả CLT02 (PDF / Excel): xem trước tên chuẩn CLT02T_<xã>_<ngày> / CLT02DK_<xã>_<ngày> rồi ghi", ""],
-  ["Tên chuẩn file KQGD có thêm tên điểm GD: KQGD_<mã điểm>_<TênĐiểm>_<ngày>.pdf (vd KQGD_TXN0543405_GiaLoc_2026-11-19.pdf) — mở Drive nhìn là biết điểm nào", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📥 Nạp nhiều file nhận cả CLT02 (PDF / Excel): xem trước tên chuẩn CLT02T_<xã>_<ngày> / CLT02DK_<xã>_<ngày> rồi ghi", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.592 · Tủ tài liệu › 🗂 Ma trận PDF › ☁ Lấy từ hộp đến: chọn file KQGD trên Drive → hiện bảng xem trước của ma trận (không sang Nạp & KT) → Lưu → ô tháng có ngày",
     "3.591 · Nạp lại Mẫu 31 tháng 4 (tên có 31-04-2026) → cột Kiểm sổ nạp không còn “xuất 31/04/2026”",
     "3.590 · Nạp & KT › ⋯ › 📤 File đối chiếu 30/09, 31/10 → cột ma_diem đều dạng TXN054xxxx",
     "3.589 · Ma trận PDF › CLT02: nạp cả PDF lẫn Excel cùng bản → xem trước: Excel “bỏ qua”, PDF ghi",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.591', ds:[
     "3.580 · Drive: Số liệu/2026-11/ → file KQGD mới có tên điểm",
     "3.579 · Tủ tài liệu › 🗂 Ma trận PDF → 📥 Nạp nhiều file PDF: chọn các file KQGD tháng 11 (tên máy xuất) → xem trước tên chuẩn → 💾 Ghi",
     "3.579 · Bấm số ngày trong ô → xem PDF; 📊 Đối chiếu Mẫu 31",
-    "3.578 · ⋯ Nạp & KT › 📥 Nạp cả bộ: chọn cả bộ file tháng — bảng xem trước hiện đủ file, đúng thứ tự, nhanh hơn trước",
-    "3.577 · Sao kê › Theo chương trình › Toàn PGD → hiện nhanh, dòng “Xem nhanh … / khoảng N trang”"],
+    "3.578 · ⋯ Nạp & KT › 📥 Nạp cả bộ: chọn cả bộ file tháng — bảng xem trước hiện đủ file, đúng thứ tự, nhanh hơn trước"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

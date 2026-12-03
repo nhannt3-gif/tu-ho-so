@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.592 — 03/12/2026 — Ma trận PDF lấy file từ hộp đến (TK 2)
+- **Nguồn:** từ 3.588 file KQGD / CLT02 / 10C bị chặn ở Nạp & KT (cả 📥 Lấy từ hộp đến và tự quét), còn Ma trận PDF chỉ nạp được file trong máy → file đã nằm trên Drive không có đường vào ma trận.
+- **js/99b `KQPDF.hopDenVao(fn)`**: dùng lại Google Picker hộp đến, file tải về đưa cho `fn` (mặc định vẫn `slDocNhieu` — nút ở Nạp & KT không đổi); hủy chọn thì trả nơi nhận mặc định.
+- **js/99i**: nút `☁ Lấy từ hộp đến` (`mtp.hopDen`) cạnh 📥 Nạp nhiều file → `MTP.doc` (xem trước, ưu tiên PDF, cảnh báo lệch ngày như cũ). Chỉ tải về đọc, không dời / xóa file gốc trên Drive.
+- **Phép thử:** t427 thêm 1 phép (giả Picker + fetch); t418 đạt.
+
 ## 3.591 — 02/12/2026 — Ngày trong tên file chỉ nhận ngày có thật (TK 2)
 - **Nguồn:** rà 12 sổ `DANH_MUC_NAP` (01/12): sổ tháng 4 ghi "xuất 31/04/2026 sau ngày số liệu" — ngày không có thật; tên file có cụm 31-04-2026 nên app hiểu là ngày xuất (kiểm chỉ ≤ 31).
 - **js/22-so-lieu `slNgayXuat`** (phần nạp — file Kho, đã ghi hộp thư TK 1) và **js/99i `MTP.ngayTen`**: ngày phải ≤ số ngày thật của tháng.

@@ -102,6 +102,16 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    const o = tr ? [...tr.cells[12].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null; dongHop(); return {coDong, nap, xt, bat, o}; });
  ok('3.588 Nạp & KT: không còn dòng KQGD / CLT02 / 10C; nạp KQGD, DS 10C ở Nạp & KT → báo "nạp ở 🗂 Ma trận PDF", không ghi', !r.coDong && r.nap.length===2 && r.nap.every(x=>/không nạp ở Nạp & KT; nạp ở Tủ tài liệu › 🗂 Ma trận PDF/.test(x.loi)), JSON.stringify(r.nap));
  ok('3.588 chip 10C: nạp DS 10C ở ma trận (tên chuẩn DS10C_<ngày>), ô T11 = ngày 21', /^DS10C_2026-11-21/.test(r.xt[2]) && /^10C/.test(r.bat) && r.o && r.o.join()==='21', JSON.stringify(r));
+ /* 3.592 hộp đến → Ma trận PDF */
+ r = await p.evaluate(async()=>{ const P = {Response:{ACTION:'action', DOCUMENTS:'docs'}, Action:{PICKED:'picked'}, Document:{ID:'id', NAME:'name', MIME_TYPE:'mimeType', PARENT_ID:'parentId'}};
+   window.google = {picker:P}; const cuTok = window.canToken, cuF = window.fetch; window.canToken = ()=>Promise.resolve(true); DR.token = 'gia';
+   window.fetch = (u)=>Promise.resolve(new Response(new Blob([F1], {type:'application/pdf'})));
+   let nhan = null; KQPDF.dich = f=>{ nhan = f; }; KQPDF.daChon({action:'picked', docs:[{id:'X1', name:'KQGD_hopden.pdf', mimeType:'application/pdf', parentId:'HOP'}]});
+   for(let i=0;i<50 && !nhan;i++) await new Promise(z=>setTimeout(z, 100));
+   const conDich = KQPDF.dich; window.fetch = cuF; window.canToken = cuTok; delete window.google;
+   MTP.mo1(); await new Promise(z=>setTimeout(z, 100)); const nut = !!document.querySelector('[data-lenh="mtp.hopDen"]'); dongHop();
+   return {n:nhan ? nhan.length : 0, ten:nhan && nhan[0] ? nhan[0].name : '', conDich:conDich===null, nut}; });
+ ok('3.592 ☁ Lấy từ hộp đến trong ma trận: file chọn trên Drive đi vào xem trước ma trận (không sang Nạp & KT), xong trả nơi nhận mặc định', r.n===1 && r.ten==='KQGD_hopden.pdf' && r.conDich && r.nut, JSON.stringify(r));
  /* 5. rút js/99i */
  const q = await mo(true); r = await q.evaluate(()=>({k:typeof MTP, muc:!!dhMuc('mtp'), nhom:DH_NHOM.find(n=>n.g==='tu').con.join(), kq:typeof KQPDF}));
  ok('rút js/99i: mất mục Ma trận PDF, nhóm Tủ tài liệu như cũ, KQGD PDF vẫn chạy', r.k==='undefined' && !r.muc && r.nhom==='1,5,4,3' && r.kq==='object', JSON.stringify(r));

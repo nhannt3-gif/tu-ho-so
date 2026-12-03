@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 03/12/2026 07:40 — TK 2 · PHIÊN
+- Đã làm: 3.592 Ma trận PDF có ☁ Lấy từ hộp đến (`KQPDF.hopDenVao` → `MTP.doc`) — vá chỗ hở do 3.588 chặn KQGD/CLT02/10C ở Nạp & KT. t427, t418 đạt. Hồi quy 3.591 266/266 (PR mốc #634).
+- Đang dở: hồi quy 3.592 (doi).
+- Bước tiếp: chờ anh thử nút trên máy thật; chờ anh chốt cách lưu CLT02.
+- Chờ ai: anh (xuất lại file đối chiếu 30/09, 31/10; chốt lưu CLT02); TK 1 (K9, K10, K11, K3).
+- Lưu ý / bẫy: `KQPDF.dich` là nơi nhận tạm 1 lần — nút ở Nạp & KT luôn đặt lại null.
+
 ### 02/12/2026 10:00 — TK 2 · PHIÊN
 - Đã làm: `docs/TO_VIEN_TAT_NO.md` — cách app tính tổ viên tất nợ còn trong tổ (anh nhờ gửi TK 1) + hộp thư. Hồi quy 3.590 57/57.
 - Đang dở: hồi quy 3.591.

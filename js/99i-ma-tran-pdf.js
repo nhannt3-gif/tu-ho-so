@@ -80,7 +80,7 @@ var MTP = (function(){
       GD.hang(M.LOAI.map(function(x){ var c = M.ds(x).filter(function(e){ return M.ngay(e).slice(0, 4)===String(nam); }).length;   /* 3.586 (anh 01/12 "mỗi mẫu như KQGD hay CLT làm 1 nút chip") */
           return GD.chip(x.ten+' <small>'+c+'</small>', x.k===L.k, 'mtp.loai', {a1:x.k}, x.dai); }).concat([
         '<label class="mtp-phu">Năm <select data-lenh="mtp.nam" data-su="change">'+chonNam.map(function(y){ return '<option'+(y===nam ? ' selected' : '')+'>'+y+'</option>'; }).join('')+'</select></label>',
-        GD.nut({chu:'📥 Nạp nhiều file', lenh:'mtp.chon', chinh:1}), '<span class="mtp-phu">'+n+' file '+L.ten+' năm '+nam+'</span>']))+
+        GD.nut({chu:'📥 Nạp nhiều file', lenh:'mtp.chon', chinh:1}), GD.nut({chu:'☁ Lấy từ hộp đến', lenh:'mtp.hopDen', tit:'Chọn file trên Drive (thư mục hộp đến) — app chỉ tải về đọc, không dời / xóa file gốc'}),   /* 3.592 */ '<span class="mtp-phu">'+n+' file '+L.ten+' năm '+nam+'</span>']))+
       (H.length ? '<div class="cuon mtp-khung"><table class="mtp-bang"><thead><tr><th class="mtp-diem">'+L.cot+'</th><th class="mtp-gd">'+(L.k==='kqgd' ? 'Ngày GD' : '')+'</th>'+th+'</tr></thead><tbody>'+body+tong+'</tbody></table></div>'
         : '<div class="rong">Chưa có địa bàn / file '+L.ten+' nào. Bấm <b>📥 Nạp nhiều file</b>.</div>')+
       '<div class="mtp-chu">'+(L.k==='kqgd' ? '<span class="nh nh-luc">23</span> có file (số = ngày giao dịch, bấm để xem PDF / đối chiếu) · <span class="nh nh-cam">16</span> khác ngày GD thường lệ · <span class="mtp-them">+</span> chưa có file, bấm để nạp · ↺ điểm đổi tên (gộp file tên cũ). Tên chuẩn Số liệu/&lt;tháng&gt;/KQGD_&lt;tên điểm&gt;_&lt;ngày&gt;.pdf.'
@@ -167,7 +167,7 @@ var MTP = (function(){
       if(typeof SL_NAP!=='undefined') SL_NAP.forEach(function(kq){ if(kq && !kq.loi && kq.loai && M.PHU(kq.loai)) kq.loi = 'File phụ ('+(M.loaiCua({loai:kq.loai}) || {}).dai+') — không nạp ở Nạp & KT; nạp ở Tủ tài liệu › 🗂 Ma trận PDF.'; });
       return cuXT.apply(this, arguments); }; }
   if(typeof gdDangKy==='function') gdDangKy('mtp', {mo:function(el){ M.moFile(gdA(el, 1), gdA(el, 2)); }, dc:function(el){ M.doiChieu(gdA(el, 1), gdA(el, 2)); }, tai:function(el){ M.taiFile(gdA(el, 1), gdA(el, 2)); },
-    tab:function(){ if(M.url) window.open(M.url, '_blank'); }, ve:function(){ M.mo1(); }, chon:function(){ var f = document.getElementById('mtp-file'); if(f) f.click(); }, ghi:function(){ M.ghi(); },
+    tab:function(){ if(M.url) window.open(M.url, '_blank'); }, ve:function(){ M.mo1(); }, chon:function(){ var f = document.getElementById('mtp-file'); if(f) f.click(); }, ghi:function(){ M.ghi(); }, hopDen:function(){ KQPDF.hopDenVao(function(f){ M.mo1(); M.doc(f); }); },
     nam:function(el){ M.nam = el.value; M.mo1(); }, loai:function(el){ M.lk = gdA(el, 1); M.mo1(); }});
   return M;
 })();
