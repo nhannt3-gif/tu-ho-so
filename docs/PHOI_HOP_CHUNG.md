@@ -222,13 +222,13 @@ Luật làm chung:
 | C2 | Cách tính: chat linh hoạt ↔ app ghi cứng — duyệt "chat là phòng thử luật, app là nơi luật đã chốt; số đi văn bản phải đối chiếu được với app" | TK 1, TK 2 | anh 28/10: "tận dụng tối đa suy luận linh hoạt của chat" |
 | C3 | Ngày giao dịch Phước Thạnh sau khi gộp Phước Trạch | TK 1, TK 2 | mục 5 |
 | C4 | Ngoại lệ ngưỡng ≤ 30 tổ / điểm sau gộp (~~Gia Lộc ≈ 46~~ ✓ 02/11: Gia Lộc sau gộp 30 tổ — không cần ngoại lệ; Phước Thạnh ≈ 54 còn chờ) | TK 1 | mục 5 |
-| C5 | File mẫu CLT02, LEN18 (anh gửi sau) — để app nhận dạng + MÃ | TK 2 | `FILE_XUAT_HANG_THANG.md` mục F |
+| C5 | File mẫu ~~CLT02~~, LEN18 (anh gửi sau) — để app nhận dạng + MÃ — **CLT02 ✓** (app nhận dạng T / ĐK, kiểm file thật 01/12: PDF = Excel 48 tổ; lưu ở 🗂 Ma trận PDF); **còn LEN18** | TK 2 | `FILE_XUAT_HANG_THANG.md` mục F |
 | C6 | Sao kê nợ đến hạn mẫu cột mới: file Excel hệ thống + công thức số tháng còn gia hạn / ngày gia hạn cuối | TK 2 | `BAN_GIAO_TK3_2710.md` mục 9.1 |
 | C7 | ~~Vai trò + quyền GitHub của Gemini~~ — ✓ 01/11 anh chốt: **Gemini tham gia khi cần**, không quyền repo cố định; 23:07 chốt thêm: **vai Kiểm toán và đề xuất** (mục 1, 1c) | tất cả | mục 12 |
 | C8 | Ngày khách chuyển khoản vào TK 105: cần file sao kê giao dịch chi tiết | TK 2 | `BAN_GIAO_TK3_2710.md` mục 5 |
 | C9 | ~~Văn bản về gia hạn nợ~~ — ✓ 15/11: anh chỉ QĐ 54 trên Drive (kèm VB 7442) → **QT-C-20 chốt** (sổ luật 1.12), app 3.540 | TK 1, TK 2 | mục 5, `QUY_TAC_SO_LIEU.md` |
 | C10 | Duyệt **quy tắc dùng số cho văn bản tháng 11** (`KE_HOACH_KY_DOI_CHIEU.md` mục 6) | TK 1, TK 2 | kỳ đối chiếu 31/10 |
-| C11 | **Màn Biến động tổ — làm lại từ đầu, đơn giản** (3.410 đã gỡ 📉 Diễn biến tổ, 📅 Biến động cả năm, cột Mới vào / 105 tăng giảm): anh 31/10 "sẽ bàn lại làm sau" — cần: mục đích dùng, mẫu biểu (vd KH 958 củng cố tổ), mốc so; số so sánh theo QT-C-21 (vị trí hiện nay của khế ước), cùng 1 ngày | TK 2 | ✗ bỏ — anh 28/11 "Phần này em không làm" |
+| ~~C11~~ | **Màn Biến động tổ — làm lại từ đầu, đơn giản** (3.410 đã gỡ 📉 Diễn biến tổ, 📅 Biến động cả năm, cột Mới vào / 105 tăng giảm): anh 31/10 "sẽ bàn lại làm sau" — cần: mục đích dùng, mẫu biểu (vd KH 958 củng cố tổ), mốc so; số so sánh theo QT-C-21 (vị trí hiện nay của khế ước), cùng 1 ngày | TK 2 | ✗ bỏ — anh 28/11 "Phần này em không làm" |
 
 ## 14. Hộp thư chung (chỉ thêm dòng ở cuối · trạng thái: mở / ✓ xong — **bên nhận làm xong sửa riêng ô trạng thái thành "✓ ngày — ghi chú"**, không sửa nội dung dòng; TK 2 áp 31/10)
 
