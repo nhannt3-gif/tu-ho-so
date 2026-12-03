@@ -11,6 +11,9 @@
 
 ## 1. Vai và file mỗi bên giữ (Giao ban hoãn)
 
+> **Đổi vai 03/12 (anh: "nếu là bên app để TK 2 làm, TK 1 chỉ đọc và lo đọc dữ liệu và dựng các báo cáo bên giao ban")**: **TK 2 giữ toàn bộ `js/` + `css/`** (kể cả kho, nạp, lưu, đồng bộ, tốc độ — các file ghi tên TK 1 ở bảng dưới chuyển sang TK 2). **TK 1 chỉ đọc** repo / kho / gói số liệu và làm **script + báo cáo giao ban** (K9–K12). Việc K mang tính app (K2, K3 xuất gói, K4, K5, K6, K8) chuyển TK 2 — bảng mục 2 ghi theo. Bảng dưới giữ để tra lịch sử.
+
+
 | Vai | Ai | File giữ (chủ sửa) |
 |---|---|---|
 | **Kho dữ liệu chung**: nạp, kiểm, lưu, đồng bộ, tốc độ nạp, dọn rác, kiểm logic | **TK 1** | `js/22k-nap-kt`, `29-kho`, `32-kho-luu`, `36-dong-bo-khoi`, `73-kho-chuan`, `93-moc-vang`, `94-may-that`, `95-clt02`, `99h-tu-quet`, phần nạp của `22-so-lieu`; `docs/COT_FILE_MAU.md`, `TU_DIEN_TRUONG.md`; `tests/taogia.py` + phép thử mới của TK 1 |
@@ -29,13 +32,13 @@
 | Mã | Việc | Chủ | Chờ | Trạng thái |
 |---|---|---|---|---|
 | **K1** (V3 + T2) | **Đọc Excel ở luồng nền** (Web Worker) + thanh tiến độ. Hiện 11 s / bộ 25k món, mục tiêu ≤ 5 s và không đứng màn | TK 1 | — | **3.578 xong** — đọc song song 2 file: 11,3 → 6,1 s. App đã có luồng nền; phần còn lại là thư viện SheetJS 0.18.5 (bản mới không có trên CDN đã duyệt) |
-| **K2** (V4) | Liên kết khóa KH · món · tổ · điểm giữa các file trong kho; báo dòng mồ côi ở Nạp & KT | TK 1 | anh | **đề xuất đóng 29/11** — Nạp & KT đã kiểm NQH / khoanh / KHĐ ↔ Mẫu 31 theo KU, tổ ↔ danh sách tổ trưởng; chỉ còn thiếu khách TK 105 không có trong Mẫu 31 (bình thường: khách chỉ gửi) |
-| **K3** (B1 / V5) | Gói số liệu kỳ `GOI_SO_LIEU_<ngày>.json.gz` theo `KHUON_SO_LIEU_CHUNG.md` | TK 1 | — | mở — **01/12 anh: gói phải có KQGD + CLT02 tháng / định kỳ** (giao ban làm báo cáo từ kho; hộp thư 01/12) |
-| **K4** | QT-C-09: phép thử chung C09-1 đo ở 📤 file đối chiếu | TK 1 | — | mở |
-| **K5** (T4) | **Kiểm logic**: bổ sung bộ giả (lãi suất, file hạn, PDF KQGD) cho 8 báo cáo đang ra rỗng; phép thử "khớp tổng" dư nợ / QH / khoanh / KHĐ ở mọi báo cáo = TONG bộ giả. Lỗi tìm ra → hộp thư, TK 2 sửa | TK 1 | — | **phần 1 xong 28/11** — `tests/t425.js` 20/20 đạt, **không thấy lệch**. Còn: 8 báo cáo ra rỗng trên bộ giả (`cgn`, `m105`, `tk0`, `kqgd31`, `kn_hh`, `noxh`, `pkto`, `dh_kq`) chưa kiểm |
-| **K6** (T3) | **Dọn rác**: tài liệu cũ sang `docs/luu_tru/`; cắt `BAN_GIAO_VIEC_CON_LAI.md` (580 KB); hộp thư (V11); rà phép thử trùng / phép thử của chức năng đã gỡ; 6 hàm chỉ phép thử gọi (hàm ở file TK 2 thì báo TK 2) | TK 1 | — | **phần 1 xong 29/11** — `BAN_GIAO_VIEC_CON_LAI.md` 580 → 123 KB (mục máy thật / ghi chú kỹ thuật trước 3.540 → `luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md`); hộp thư 99 → 5 dòng, `PHOI_HOP_CHUNG.md` 113 → 42 KB (→ `luu_tru/HOP_THU_DEN_2811.md`). 6 hàm chỉ phép thử gọi: **giữ** (là hàm kiểm của phép thử, 5/6 ở file TK 2, bỏ không lợi). Còn: rà phép thử trùng |
+| **K2** (V4) | Liên kết khóa KH · món · tổ · điểm giữa các file trong kho; báo dòng mồ côi ở Nạp & KT | **TK 2** (đổi 03/12) | anh | **đề xuất đóng 29/11** — Nạp & KT đã kiểm NQH / khoanh / KHĐ ↔ Mẫu 31 theo KU, tổ ↔ danh sách tổ trưởng; chỉ còn thiếu khách TK 105 không có trong Mẫu 31 (bình thường: khách chỉ gửi) |
+| **K3** (B1 / V5) | Gói số liệu kỳ `GOI_SO_LIEU_<ngày>.json.gz` theo `KHUON_SO_LIEU_CHUNG.md` (app xuất — TK 1 đọc) | **TK 2** (đổi 03/12) | — | mở — **01/12 anh: gói phải có KQGD + CLT02 tháng / định kỳ** (giao ban làm báo cáo từ kho; hộp thư 01/12) |
+| **K4** | QT-C-09: phép thử chung C09-1 đo ở 📤 file đối chiếu | **TK 2** (đổi 03/12) | — | mở |
+| **K5** (T4) | **Kiểm logic**: bổ sung bộ giả (lãi suất, file hạn, PDF KQGD) cho 8 báo cáo đang ra rỗng; phép thử "khớp tổng" dư nợ / QH / khoanh / KHĐ ở mọi báo cáo = TONG bộ giả. Lỗi tìm ra → hộp thư, TK 2 sửa | **TK 2** (đổi 03/12) | — | **phần 1 xong 28/11** — `tests/t425.js` 20/20 đạt, **không thấy lệch**. Còn: 8 báo cáo ra rỗng trên bộ giả (`cgn`, `m105`, `tk0`, `kqgd31`, `kn_hh`, `noxh`, `pkto`, `dh_kq`) chưa kiểm |
+| **K6** (T3) | **Dọn rác**: tài liệu cũ sang `docs/luu_tru/`; cắt `BAN_GIAO_VIEC_CON_LAI.md` (580 KB); hộp thư (V11); rà phép thử trùng / phép thử của chức năng đã gỡ; 6 hàm chỉ phép thử gọi (hàm ở file TK 2 thì báo TK 2) | **TK 2** (đổi 03/12) | — | **phần 1 xong 29/11** — `BAN_GIAO_VIEC_CON_LAI.md` 580 → 123 KB (mục máy thật / ghi chú kỹ thuật trước 3.540 → `luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md`); hộp thư 99 → 5 dòng, `PHOI_HOP_CHUNG.md` 113 → 42 KB (→ `luu_tru/HOP_THU_DEN_2811.md`). 6 hàm chỉ phép thử gọi: **giữ** (là hàm kiểm của phép thử, 5/6 ở file TK 2, bỏ không lợi). Còn: rà phép thử trùng |
 | **K7** | Soát số thật các ô Sao kê 3.570–3.575 trên Drive (chỉ số đếm) + số chỉ tiêu Gò Dầu ở phụ lục CV 180 → hộp thư | TK 1 | — | phần **số chỉ tiêu Gò Dầu (CV 180) hoãn** — anh 01/12 "phần chỉ tiêu K7 sẽ làm sau cùng giao ban"; phần soát số thật ô Sao kê vẫn mở |
-| **K8** (V2, V7) | Làm lại đáp án Kiểm mốc nếu đỏ; tìm nguyên nhân lỗi lưu iPhone | TK 1 | V1 | chờ |
+| **K8** (V2, V7) | Làm lại đáp án Kiểm mốc nếu đỏ; tìm nguyên nhân lỗi lưu iPhone | **TK 2** (đổi 03/12) | V1 | chờ |
 | **K9** | **Áp cách tính tổ viên tất nợ còn trong tổ** vào script giao ban (cột `so_tv`, quy mô tổ) theo `docs/TO_VIEN_TAT_NO.md` (anh 02/12 "gửi TK 1 … biết làm"); lệch với app thì báo lại hộp thư | TK 1 | — | mở (02/12) |
 | **K10** | **So chéo 30/09, 31/10 còn 1 lỗi phía giao ban:** `ngay_het_khoanh` 31/10 để trống 30 món khoanh — lấy từ Sao kê nợ khoanh `NOKHOANH_2026-10-31` (khuôn chung mục 3). Lỗi mã điểm 4 số phía app đã sửa (3.590) | TK 1 | anh xuất lại 📤 file đối chiếu bằng 3.590+ | mở (01/12) |
 | **K11** | **KQGD + CLT02 tháng / định kỳ: giao ban đọc số từ kho, bỏ đọc xls** (anh chốt 01/12 — PDF máy xuất, app đọc chính xác; `PHOI_HOP_CHUNG` mục 4). Gắn với K3: gói số liệu kỳ phải có bảng KQGD + CLT02 T / ĐK | TK 1 | K3 | mở (01/12) |
