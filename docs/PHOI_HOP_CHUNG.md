@@ -108,9 +108,9 @@ Toàn PGD **giảm 3 điểm (12 → 9)** — bỏ các điểm giao dịch **ng
 |---|---|
 | Gia Lộc 2 (07) | **Gia Lộc**, giao dịch ngày **23** |
 | Gia Bình (12) | **Thanh Phước** |
-| Phước Trạch (06) | **Phước Thạnh** (ngày giao dịch: chờ anh cho) |
+| ~~Phước Trạch (06)~~ | ~~**Phước Thạnh** (ngày giao dịch: chờ anh cho)~~ — **anh 03/12: "Phước Trạch không có gộp"** → vẫn là điểm riêng, ngày 06 |
 
-Còn 9 điểm: Gia Lộc · Truông Mít · Truông Mít 2 · Phước Thạnh · Phước Thạnh 2 · Thạnh Đức · Cẩm Giang · Phường Gò Dầu · Thanh Phước.
+~~Còn 9 điểm~~ — **sửa 03/12 (anh: Phước Trạch không gộp): bỏ 2 điểm ngày 07, 12 → còn 10 điểm**: Gia Lộc · Truông Mít · Truông Mít 2 · Phước Trạch · Phước Thạnh · Phước Thạnh 2 · Thạnh Đức · Cẩm Giang · Phường Gò Dầu · Thanh Phước. App vẫn lấy điểm theo File Tổ trưởng + Mẫu 31 từng kỳ (anh chốt 29/10), không theo bảng này.
 
 - **Quy tắc điểm giao dịch (anh chốt 28/10/2026, ghi bởi TK 1) — một chuỗi duy nhất: món vay → mã tổ → ấp của tổ → điểm GD; 1 ấp chỉ thuộc 1 điểm** (QT-C-10).
   - Ấp của tổ = mã thôn (MADP) trên File Tổ trưởng; điểm của tổ đối chiếu mã điểm trên File Tổ trưởng cùng ngày.
@@ -127,7 +127,7 @@ Còn 9 điểm: Gia Lộc · Truông Mít · Truông Mít 2 · Phước Thạnh 
 - **Anh chốt 29/10 (ghi bởi TK 2): "về gộp điểm em lấy theo Mẫu 31 và DS tổ cho chuẩn, không phải 12 gộp còn 9 — sẽ theo tiến độ"** → **không dùng bảng "điểm bỏ → điểm nhận" ở trên để tính** (chỉ để biết kế hoạch); điểm GD của tổ / ấp = đúng File Tổ trưởng + Mẫu 31 của kỳ đó, gộp tới đâu file hệ thống thể hiện tới đó. Không cài cứng mốc "từ kỳ 11/2026 bỏ Gia Lộc 2" trong code / script.
 - So file Tổ trưởng 27/10 với DSTO 10/10: 49 tổ đã đổi điểm (Gia Lộc 2 → Gia Lộc 18 · Gia Bình → Thanh Phước 21 · Thanh Phước → Phường Gò Dầu 10); Phước Trạch lúc đó chưa chuyển. Phần lớn chênh lệch giữa hai file là do **khác ngày**, không phải lỗi dữ liệu.
 - **Anh xác nhận 02/11/2026 (ghi bởi TK 1): tháng 11/2026 Phường Gia Lộc gộp 2 điểm còn 1 điểm Gia Lộc, giao dịch ngày 23** — File Tổ trưởng 31/10: Gia Lộc 30 tổ, Gia Lộc 2 không còn tổ; không còn phiên ngày 07. Giao ban từ tháng 11/2026 làm 3 điểm: Truông Mít 2 (19) · Gia Lộc (23) · Truông Mít (25) (Quy chuẩn giao ban 2.6 mục 1).
-- **Lưu ý ngưỡng ≤ 30 tổ / điểm (TB 1006):** sau gộp, Gia Lộc ≈ 46 tổ, Phước Thạnh ≈ 54 tổ → đèn đỏ; báo cáo nêu "sau gộp điểm, tiếp tục sắp xếp Tổ theo hướng dẫn" (chờ anh xác nhận có văn bản cho ngoại lệ hay không).
+- **Lưu ý ngưỡng ≤ 30 tổ / điểm (TB 1006):** sau gộp, Gia Lộc ≈ 46 tổ, ~~Phước Thạnh ≈ 54 tổ~~ (03/12: Phước Trạch không gộp — bỏ) → đèn đỏ; báo cáo nêu "sau gộp điểm, tiếp tục sắp xếp Tổ theo hướng dẫn" (chờ anh xác nhận có văn bản cho ngoại lệ hay không).
 
 ## 6. Luật số liệu — bảng đối chiếu (bước B1, 28/10/2026)
 
@@ -220,8 +220,8 @@ Luật làm chung:
 |---|---|---|---|
 | C1 | Chốt K1–K9 (luật số liệu lệch giữa app ↔ giao ban) — **K2, K3, K6 đã chốt 28/10 (TK 1 ghi); K7 chốt 30/10 (QT-C-17); K8 chốt 31/10 (QT-C-18); K1 chốt 31/10 (QT-C-14)**; K4 + K9 anh chốt hướng 01/11 (QT-C-15, QT-C-19 — chờ trường hợp mẫu); còn K5 (chạy cả hai trên kỳ mới rồi chốt) | TK 1, TK 2 | mục 6B, có khuyến nghị từng dòng |
 | C2 | Cách tính: chat linh hoạt ↔ app ghi cứng — duyệt "chat là phòng thử luật, app là nơi luật đã chốt; số đi văn bản phải đối chiếu được với app" | TK 1, TK 2 | anh 28/10: "tận dụng tối đa suy luận linh hoạt của chat" |
-| C3 | Ngày giao dịch Phước Thạnh sau khi gộp Phước Trạch | TK 1, TK 2 | mục 5 |
-| C4 | Ngoại lệ ngưỡng ≤ 30 tổ / điểm sau gộp (~~Gia Lộc ≈ 46~~ ✓ 02/11: Gia Lộc sau gộp 30 tổ — không cần ngoại lệ; Phước Thạnh ≈ 54 còn chờ) | TK 1 | mục 5 |
+| ~~C3~~ | ✓ 03/12 anh: **"Phước Trạch không có gộp"** — ~~Ngày giao dịch Phước Thạnh sau khi gộp Phước Trạch~~ | TK 1, TK 2 | mục 5 |
+| C4 | Ngoại lệ ngưỡng ≤ 30 tổ / điểm sau gộp (~~Gia Lộc ≈ 46~~ ✓ 02/11: Gia Lộc sau gộp 30 tổ — không cần ngoại lệ; ~~Phước Thạnh ≈ 54 còn chờ~~ 03/12: Phước Trạch không gộp → không cần) | TK 1 | mục 5 |
 | C5 | File mẫu ~~CLT02~~, LEN18 (anh gửi sau) — để app nhận dạng + MÃ — **CLT02 ✓** (app nhận dạng T / ĐK, kiểm file thật 01/12: PDF = Excel 48 tổ; lưu ở 🗂 Ma trận PDF); **còn LEN18** | TK 2 | `FILE_XUAT_HANG_THANG.md` mục F |
 | C6 | Sao kê nợ đến hạn mẫu cột mới: file Excel hệ thống + công thức số tháng còn gia hạn / ngày gia hạn cuối | TK 2 | `BAN_GIAO_TK3_2710.md` mục 9.1 |
 | C7 | ~~Vai trò + quyền GitHub của Gemini~~ — ✓ 01/11 anh chốt: **Gemini tham gia khi cần**, không quyền repo cố định; 23:07 chốt thêm: **vai Kiểm toán và đề xuất** (mục 1, 1c) | tất cả | mục 12 |
@@ -251,3 +251,4 @@ Luật làm chung:
 | 02/12 | TK 2 → TK 1 | **Đã sửa điểm ① của dòng so chéo 01/12** (TK 1 chưa nhận, TK 2 làm để kịp so lần cuối): app 3.590 `slDCDiem` (js/22k) ghi mã điểm 4 số thành `TXN054`+4 số (khuôn 5.1). Còn điểm ② (`ngay_het_khoanh` 31/10 phía giao ban) và ③ (anh xuất lại file đối chiếu bằng 3.590). | mở |
 | 02/12 | TK 2 → TK 1 | **Đã sửa lỗi ngày "31/04/2026" ở sổ nạp tháng 4** (rà sổ 01/12): `slNgayXuat` (js/22-so-lieu, phần nạp) nhận ngày ≤ 31 mọi tháng → tên file có "31-04-2026" bị hiểu là ngày xuất. App 3.591: chỉ nhận ngày có thật. Sổ tháng 4 tự đúng khi anh nạp lại / thay file tháng đó. | mở |
 | 02/12 | TK 2 → TK 1, anh | **Anh 02/12: "gửi cho TK 1 cách tính các hộ vay đã tất nợ theo Mẫu 31 nhưng vẫn còn tính là thành viên trong tổ"** → `docs/TO_VIEN_TAT_NO.md`: cột Mẫu 31 dùng, thuật toán từng khách (món đã đóng / hủy / chưa giải ngân · tất nợ mà TK 105 còn gắn tổ = còn trong tổ · không gắn tổ / đã đóng TK 105 = ra khỏi tổ · vay món mới ở tổ khác = ra khỏi tổ cũ), bù Mẫu 01/TV (chỉ kỳ cuối tháng), dùng số nào ở đâu (QT-C-14), hàm app tham chiếu. Kiểm file thật 30/09: khớp 01/TV 18.816 / 18.816 TV, 370 / 370 tổ. TK 1 áp vào script giao ban (cột `so_tv`, quy mô tổ) — lệch thì báo lại. | mở |
+| 03/12 | TK 2 → TK 1, anh | **Anh 03/12: "Phước Trạch không có gộp"** — điểm Phước Trạch (ngày 06) vẫn giữ; tháng 11 chỉ bỏ 2 điểm ngày 07 (Gia Lộc 2) và 12 (Gia Bình) → **10 điểm**, không phải 9. Đã sửa mục 5 + gạch C3, phần Phước Thạnh của C4. App không đổi (điểm theo File Tổ trưởng + Mẫu 31 từng kỳ). Nhờ TK 1 soát script giao ban / Quy chuẩn giao ban có chỗ nào tính 9 điểm hoặc gộp Phước Trạch vào Phước Thạnh thì sửa. | mở |
