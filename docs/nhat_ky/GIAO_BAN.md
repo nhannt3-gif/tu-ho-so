@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 03/12/2026 09:50 — TK 1 · PHIÊN (Mẫu 31 chuẩn, tổ viên như app)
+- Đã làm: đọc bàn giao 01/12 (vai TK 1 = Giao ban, TK 2 = App); anh chốt 02/12 Mẫu 31 chuẩn mọi chỉ tiêu + lãi tồn Mẫu 31 chuẩn, KQGD so + tổ viên giao ban tính như app → ghi `PHOI_HOP_CHUNG.md` mục 14, `QUY_TAC_SO_LIEU.md` 1.13, `KHUON_SO_LIEU_CHUNG.md` mục 1 (PR nhánh `giao-ban/0312-mau31-chuan-to-vien`). Kiểm cách tính tổ viên của app trên 3 kỳ cuối tháng 9, 10, 11 (khớp, không thừa). Soát script giao ban theo hộp thư 03/12 Phước Trạch không gộp: không phải sửa. `_TOM_TAT` thêm CV 5312, QĐ 5337 (HSSV: sản phẩm P00202 từ 01/01/2027, mã QĐ 47).
+- Đang dở: TB KL Gia Lộc 23/11, Truông Mít 25/11 (thiếu Mẫu 31 + File Tổ trưởng đúng ngày); ND họp tháng 12 kỳ 30/11 (thiếu CLT02 tháng 11, BC0437 30/11); `ngay_het_khoanh` 31/10 vào DOI_CHIEU_MON_GB.
+- Bước tiếp: khi anh nhắn "code" — sửa `bang_so_lieu.py` (so_tv như app, ma_diem theo K12), `tong_hop.py` (lãi tồn Mẫu 31 + cột so KQGD); soát mã HSSV (P00201 + P00202, mã QĐ 47) trước Mẫu 31 tháng 01/2027.
+- Chờ ai: anh ("code"; duyệt câu chữ Quy chuẩn giao ban 5.1, 5.3, mục 1 — 10 điểm); TK 2 (A1, A2 ở hộp thư 03/12).
+- Lưu ý / bẫy: shell máy anh không gắn được `H:\My Drive` (Google Drive Streaming; bật offline thư mục cũng không đổi) — làm qua cầu nối chép file. Quy chuẩn giao ban (Google Docs) còn bản 2.8, câu "lệch thì TW trọng tài" ở 5.1 đã cũ.
+
 ### 01/11/2026 23:15 — TK 1 · PHIÊN (rà kiểm toán Gemini, vai Gemini)
 - Đã làm: rà 3 góp ý code + đợt kiểm toán Gemini 01/11 trên file Drive thật (kết quả hộp thư mục 14); anh chốt vai Gemini = kiểm toán và đề xuất, phối hợp ghi ở repo → `PHOI_HOP_CHUNG.md` 1.4 (mục 1, 1b, 1c), `GEMINI.md`, `nhat_ky/GEMINI.md`. Chạy thử `cap_nhat_QTC14.py` trên bản sao `tb_kl.py` / `nd_hop_m08.py` lấy từ Drive: khớp MD5 đích cả 2.
 - **Sửa mục NHẬN VAI 08:10:** `tb_kl.py` trên Drive vẫn **3.2**, `nd_hop_m08.py` **chưa vá QT-C-14** (ghi 3.3 / 1.10 là nhầm) — chờ anh chạy `python cap_nhat_QTC14.py` trong `06_CONG_CU\v2`.

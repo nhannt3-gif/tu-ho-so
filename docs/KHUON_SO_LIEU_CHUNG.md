@@ -6,6 +6,7 @@
 - **App cố định, Giao ban linh hoạt.** Khi làm văn bản, **Giao ban là bên chính**. **Hai bên đều làm được** cùng một việc, bên này trục trặc thì bên kia làm thay.
 - Hai bộ tính **độc lập**, dùng **chung luật** ghi trong sổ `docs/QUY_TAC_SO_LIEU.md` (QT-C-xx), xuất **chung khuôn file** theo bản này.
 - Mỗi kỳ (cuối tháng và mỗi phiên) so hai file. Lệch thì lấy **biểu TW cuối tháng** làm trọng tài: BC0438 theo Hội, Mẫu 01/TV cho tổ viên, BCDHTD 01.1 cho cho vay và thu nợ, danh sách TW cho món 3 tháng KHĐ. Bên khớp TW là bên đúng, TK tự kết luận.
+- **Bổ sung 02/12 (anh chốt): Mẫu 31 là chuẩn của mọi chỉ tiêu, biểu TW để so.** Hai bên lệch nhau là lỗi tính trên cùng Mẫu 31: biểu TW giúp chỉ ra bên sai, TK tự sửa code. **Mẫu 31 lệch biểu TW** thì báo anh, không tự chọn bên nào.
 - Đổi luật thì ghi sổ QT-C trước, hai bên cùng sửa theo. Đổi khuôn file thì tăng số phiên bản ở mục 6.
 
 ## 2. File 1 — Số liệu theo tổ (ĐÃ CÓ, giữ nguyên)

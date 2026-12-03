@@ -8,6 +8,7 @@
    `https://raw.githubusercontent.com/nhannt3-gif/tu-ho-so/main/docs/PHOI_HOP_CHUNG.md`
 2. Làm app: `docs/BAT_DAU.md` (luật, lệnh, trạng thái) · `docs/QUY_CHUAN_KIEN_TRUC.md` (luật kiến trúc) · `docs/BAN_DO_MA.md` (tìm code — không đọc cả `index.html`, `docs/CHANGELOG.md`).
 
+- **Phối hợp thời gian thật (anh 03/12):** mỗi lần anh nhắn, đọc hộp thư `PHOI_HOP_CHUNG.md` mục 14 + các PR đang mở của bên kia trước khi trả lời; việc cho bên kia ghi hộp thư ngay khi phát sinh (`PHOI_HOP_CHUNG.md` 1a).
 - **Nhật ký vai (bắt buộc, anh 01/11):** cuối mỗi phiên ghi 1 mục ở đầu `docs/nhat_ky/<VAI>.md` (đã làm · đang dở · bước tiếp · chờ ai · bẫy); đổi vai → mục BÀN GIAO / NHẬN VAI (`PHOI_HOP_CHUNG.md` 1a). Tên "Tèo" đã bỏ (01/11) — gọi App, Giao ban, TK 1, 2, 3, Gemini.
 - **Nhìn nhanh trạng thái chung:** `docs/TRANG_THAI_CHUNG.md` (tự sinh mỗi bản — `python3 tools/trang_thai_chung.py`; luật chốt / chờ, phép thử chung, chờ anh, hộp thư mở theo bên nhận).
 
