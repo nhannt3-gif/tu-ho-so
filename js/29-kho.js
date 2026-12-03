@@ -54,6 +54,9 @@ var KHO = (function(){
     bang: function(loai, ky){ return (typeof SLM!=='undefined' && SLM.bang && SLM.bang[slKhoa(loai, ky)]) || null; },
     dsBang: function(loai){ if(typeof SLM==='undefined' || !SLM.bang) return []; return Object.keys(SLM.bang).map(function(k){ return SLM.bang[k]; }).filter(function(e){ return !loai || e.loai===loai; }); },
     docBang: function(loai, ky){ return slDocBang(loai, ky); },
+    /* 3.596 (A9a): bỏ 1 ô khỏi kho Số liệu KHÔNG đụng file trên Drive (file đã dời sang kho khác — Ma trận PDF): dấu xóa SLM.xoa để máy khác bỏ bản trong máy; gọi xong lưu sổ bằng KHO.luuSo() */
+    boO: function(loai, ky, luc){ var k = slKhoa(loai, ky); if(typeof SLM==='undefined' || !SLM.bang[k]) return false; SLM.xoa[k] = luc || new Date().toISOString(); delete SLM.bang[k]; xoaFile(slIDB(loai, ky)); xoaFile('sl_g_'+loai+'_'+ky); return true; },
+    luuSo: function(){ return slLuuMeta(); },
     dsToDanhBa: function(){ return (typeof SL_DB!=='undefined' && SL_DB && SL_DB.to) || {}; },
     chiMuc: function(){ return typeof SL_TIM!=='undefined' ? SL_TIM : []; },
     phu: function(){ return typeof SL_PHU!=='undefined' ? SL_PHU : []; },

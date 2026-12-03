@@ -1,0 +1,91 @@
+/* ===== 3.596 A9a (anh 03/12/2026: "phần KQGD và CLT em nên rút ra không gắn chỗ Nạp và KT, coi như đây là 1 chức năng lưu văn bản PDF" ·
+   "em cứ lưu trong ma trận PDF, mỗi loại là 1 nút chip" · "ma trận PDF đang ở Tủ tài liệu như hiện tại" · "em cứ phát triển hoàn chỉnh ma trận KQGD trước"):
+   🗄 KPDF — KHO RIÊNG CỦA 🗂 MA TRẬN PDF (bước 1: KQGD) =====
+   - Lý do: KQGD lưu chung kho Số liệu (SLM) → dính Nạp & KT (cột ngày thừa, "Xóa bản theo ngày cũ" — DS 10C bị xóa nhầm 3.594). Kho riêng: không vào sổ kho Số liệu,
+     DANH_MUC_NAP, Dọn kho, xóa bản theo ngày cũ, đồng bộ số liệu.
+   - Drive: <Tủ hồ sơ>/Ma trận PDF/so_ma_tran_pdf.json (sổ: danh mục + bảng đọc từ PDF, nén như kho) · <Tủ hồ sơ>/Ma trận PDF/KQGD/<năm>/<tên chuẩn>.pdf.
+     Máy: khóa IDB kpdf_so (sổ) + kpdf_g_<loại>_<kỳ> (bản PDF) — xem được khi chưa nối Drive.
+   - Đồng bộ: sổ gộp theo luc (mới hơn thắng) + xoa; PDF chưa đẩy (choDay) đẩy khi nối Drive.
+   - Chuyển 1 lần: ô KQGD đang ở kho Số liệu → sổ này (bảng đọc lại từ kho), file PDF trên Drive DỜI sang thư mục mới (không tải lại, không xóa),
+     rồi bỏ ô khỏi kho Số liệu (dấu SLM.xoa — máy khác chỉ bỏ bản trong máy, js/22-so-lieu slGopMeta). Cần nối Drive; chưa nối thì để nguyên chờ lần sau.
+   - Cửa: KPDF.ds(fn) · KPDF.bang(loai, ky) · KPDF.docBang(loai, ky) → {v, n, cot} (slMoBang đọc) · KPDF.layGoc(e) → Blob · KPDF.ghi(kq) · KPDF.dongBo() · KPDF.la(loai).
+   ES5, 1 không gian tên (QUY_CHUAN mục 13). Cắm rút: bỏ dòng <script> → KQGD quay về kho Số liệu như 3.595 (dữ liệu đã chuyển nằm ở sổ riêng, không mất). */
+var KPDF = (function(){
+  var M = {S:{v:1, muc:{}, xoa:{}}, da:false, dang:null, dongDang:null, THU:'Ma trận PDF', SO:'so_ma_tran_pdf.json'};
+  M.la = function(loai){ return typeof KQPDF!=='undefined' && KQPDF.laLoai(loai); };   /* bước 1: chỉ KQGD */
+  M.khoa = function(loai, ky){ return loai+'|'+ky; };
+  M.thuMuc = function(){ return D.cauHinh.thumuc+'/'+M.THU; };
+  M.thuMucLoai = function(e){ return M.thuMuc()+'/KQGD/'+String(e.ngay || e.ky).slice(0, 4); };
+  M.ten = function(e){ return slTenGoc(e); };   /* tên chuẩn KQGD_<TênĐiểm>_<ngày>.pdf (SL_MA từ js/99b) */
+  M.nap = function(){ if(M.da) return Promise.resolve(M.S); if(M.dang) return M.dang;
+    return M.dang = docFile('kpdf_so').then(function(s){ if(s && s.muc) M.S = s; M.S.xoa = M.S.xoa || {}; M.da = true; M.dang = null; return M.S; }, function(){ M.da = true; M.dang = null; return M.S; }); };
+  M.luu = function(){ return luuFile('kpdf_so', M.S); };
+  M.ds = function(fn){ return Object.keys(M.S.muc).map(function(k){ return M.S.muc[k]; }).filter(function(e){ return e && (!fn || fn(e)); }); };
+  M.bang = function(loai, ky){ return M.S.muc[M.khoa(loai, ky)] || null; };
+  M.docBang = function(loai, ky){ var e = M.bang(loai, ky); return Promise.resolve(e && e.b ? {v:1, loai:loai, ky:ky, ngay:e.ngay, n:e.b.n, cot:e.b.cot} : null); };
+  M.layGoc = function(e){ return docFile('kpdf_g_'+e.loai+'_'+e.ky).then(function(b){ if(b) return b; if(e.id && coTheNoiDrive()) return slTaiBlob(e.id); return null; }).catch(function(){ return null; }); };
+  /* ghi 1 file đã đọc (kq của slDocFile) — thay bản cũ cùng ô: bản PDF cũ trên Drive vào Thùng rác Drive (lấy lại được) */
+  M.ghi = function(kq){
+    if(!kq || kq.loi || !M.la(kq.loai) || !kq.ky || !kq.rows) return Promise.reject(new Error('File chưa đọc được hoặc chưa có kỳ'));
+    return M.nap().then(function(){
+      var k = M.khoa(kq.loai, kq.ky), cu = M.S.muc[k];
+      slNen.them = kq.them || {}; var b = {n:kq.rows.length, cot:slNen(kq.rows, kq.truong)}; slNen.them = null;
+      var e = {loai:kq.loai, ky:kq.ky, ngay:kq.ngay || kq.ky, tenFile:kq.ten, kich:kq.kich, hash:kq.hash, soDong:kq.rows.length, tong:kq.tong, b:b,
+        luc:new Date().toISOString(), may:maMayCua(), ban:APP_BAN, choDay:true, id:''};
+      if(cu && cu.id) e.cuId = [cu.id, cu.cuId].filter(Boolean).join(',');
+      M.S.muc[k] = e; delete M.S.xoa[k];
+      return luuFile('kpdf_g_'+kq.loai+'_'+kq.ky, kq.file).then(M.luu).then(function(){ setTimeout(function(){ M.dongBo().catch(function(){}); }, 50); return e; });
+    });
+  };
+  /* ---------- Drive ---------- */
+  M.timSo = function(idTM){ return goiDrive('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+idTM+"' in parents and name='"+M.SO+"' and trashed=false")+'&fields=files(id,modifiedTime)')
+    .then(function(r){ return (r && r.files || [])[0] || null; }); };
+  M.gop = function(r){ var doi = false; if(!r || !r.muc) return false;
+    Object.keys(r.xoa || {}).forEach(function(k){ if(!M.S.xoa[k] || r.xoa[k]>M.S.xoa[k]){ M.S.xoa[k] = r.xoa[k]; doi = true; } });
+    Object.keys(r.muc).forEach(function(k){ var a = M.S.muc[k], b = r.muc[k]; if(b && (!a || (b.luc||'')>(a.luc||''))){ M.S.muc[k] = b; doi = true; } });
+    Object.keys(M.S.xoa).forEach(function(k){ var a = M.S.muc[k]; if(a && (a.luc||'')<M.S.xoa[k]){ delete M.S.muc[k]; xoaFile('kpdf_g_'+a.loai+'_'+a.ky); doi = true; } });
+    return doi; };
+  M.day1 = function(e){ return M.layGoc(e).then(function(blob){ if(!blob) return;
+    return baoDamDuong(M.thuMucLoai(e)).then(function(idTM){ return slGhiBlob(M.ten(e), idTM, blob, '', {description:'Tên gốc: '+(e.tenFile||'')}); })
+      .then(function(r){ e.id = r.id; delete e.choDay; (e.cuId ? String(e.cuId).split(',') : []).forEach(function(id){ if(id) xoaFileDrive(id).catch(function(){}); }); delete e.cuId; }); }); };
+  M.dongBo = function(){
+    if(!coTheNoiDrive() || !DR.sanSang) return M.nap();
+    if(M.dongDang) return M.dongDang;
+    var idTM = '', so = null;
+    return M.dongDang = M.nap().then(function(){ return baoDamDuong(M.thuMuc()); }).then(function(id){ idTM = id; return M.timSo(idTM); }).then(function(f){ so = f;
+      return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(r){ M.gop(r); }).catch(function(){}) : null; })
+      .then(M.chuyen)
+      .then(function(){ var cho = M.ds(function(e){ return e.choDay; }); return cho.reduce(function(p, e){ return p.then(function(){ return M.day1(e).catch(function(){}); }); }, Promise.resolve()); })
+      .then(function(){ M.S.luc = new Date().toISOString(); return M.luu(); })
+      .then(function(){ return slGhiBlob(M.SO, idTM, new Blob([JSON.stringify(M.S)], {type:'application/json'}), so ? so.id : ''); })
+      .then(function(){ M.dongDang = null; return M.S; }, function(er){ M.dongDang = null; throw er; });
+  };
+  /* ---------- chuyển 1 lần từ kho Số liệu ---------- */
+  M.cu = function(){ return typeof KHO==='undefined' ? [] : KHO.dsBang().filter(function(e){ return e && M.la(e.loai); }); };
+  M.doi = function(id, cha, ten){ return goiDrive('https://www.googleapis.com/drive/v3/files/'+id+'?fields=parents').then(function(r){
+      var bo = (r && r.parents || []).filter(function(p){ return p!==cha; }).join(',');
+      return goiDrive('https://www.googleapis.com/drive/v3/files/'+id+'?addParents='+cha+(bo ? '&removeParents='+bo : '')+'&fields=id', {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name:ten})}); }); };
+  M.chuyen = function(){
+    var ds = M.cu(); if(!ds.length || !coTheNoiDrive() || !DR.sanSang) return Promise.resolve(0);
+    var n = 0, luc = new Date().toISOString();
+    return ds.reduce(function(p, e){ return p.then(function(){
+      var k = M.khoa(e.loai, e.ky), co = M.S.muc[k], dich = null;
+      return KHO.docBang(e.loai, e.ky).then(function(b){
+        if(!b || !b.cot) throw new Error('chưa đọc được bảng');
+        dich = {loai:e.loai, ky:e.ky, ngay:e.ngay || e.ky, tenFile:e.tenFile, kich:e.kich, hash:e.hash, soDong:e.soDong, tong:e.tong, b:{n:b.n, cot:b.cot},
+          luc:e.luc || luc, may:e.may, ban:e.ban, id:e.goc || '', tuKho:luc};
+        return docFile('sl_g_'+e.loai+'_'+e.ky).then(function(g){ return g ? luuFile('kpdf_g_'+e.loai+'_'+e.ky, g) : null; });
+      }).then(function(){ if(!e.goc){ dich.choDay = true; return; } return baoDamDuong(M.thuMucLoai(dich)).then(function(cha){ return M.doi(e.goc, cha, M.ten(dich)); }); })
+      .then(function(){ if(!co || (co.luc||'')<=(dich.luc||'')) M.S.muc[k] = dich;
+        KHO.boO(e.loai, e.ky, luc);
+        if(e.dl) xoaFileDrive(e.dl).catch(function(){});   /* bảng đọc nhanh của kho Số liệu — đã chép vào sổ riêng; vào Thùng rác Drive (lấy lại được) */
+        n++; }).catch(function(er){ console.warn('KPDF chuyển '+k+' chưa được', er); });   /* lỗi 1 ô: để nguyên ô ở kho Số liệu, lần sau chuyển tiếp */
+    }); }, Promise.resolve()).then(function(){ if(!n) return 0; return M.luu().then(KHO.luuSo).then(function(){ bao('🗂 Ma trận PDF: đã chuyển '+n+' file KQGD sang kho riêng của ma trận (Tủ hồ sơ › Ma trận PDF) — không còn trong kho Số liệu / Nạp & KT.', 8); return n; }); });
+  };
+  /* mở app: đọc sổ trong máy; nối Drive xong thì đồng bộ (+ chuyển 1 lần) */
+  M.batDau = function(){ M.nap().then(function(){ if(typeof KQPDF!=='undefined') M.ds().forEach(function(e){ KQPDF.dangKy(e.loai, e.tong && e.tong.diem); }); });
+    var lan = 0, thu = function(){ if(coTheNoiDrive() && DR.sanSang && typeof KHO!=='undefined') return M.dongBo().catch(function(er){ console.warn('KPDF đồng bộ', er); }); if(++lan<40) setTimeout(thu, 15000); };
+    setTimeout(thu, 8000); };
+  if(typeof document!=='undefined') setTimeout(M.batDau, 0);
+  return M;
+})();
