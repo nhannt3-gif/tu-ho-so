@@ -4,6 +4,10 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.597 — 03/12/2026 — Thứ tự nạp js/99ia (TK 2)
+- **Nguồn:** hồi quy đủ 3.596: 307/308 — t138 "nạp đủ file js theo thứ tự tên" (99ia đặt trước 99i).
+- **index.html:** `js/99ia-kho-pdf.js` nạp sau `js/99i-ma-tran-pdf.js` (KPDF chỉ gọi lúc chạy — không phụ thuộc thứ tự). t138, t427 đạt.
+
 ## 3.596 — 03/12/2026 — KQGD: kho riêng của Ma trận PDF (A9a, TK 2)
 - **Nguồn:** anh 03/12 "phần KQGD và CLT em nên rút ra không gắn chỗ Nạp và KT, coi như đây là 1 chức năng lưu VB PDF" · "em cứ lưu trong ma trận PDF, mỗi loại là 1 nút chip" · "ma trận PDF đang ở Tủ tài liệu như hiện tại" · "em cứ phát triển hoàn chỉnh ma trận KQGD trước".
 - **Gói mới js/99ia `KPDF`:** sổ riêng (IDB `kpdf_so` + Drive `<Tủ hồ sơ>/Ma trận PDF/so_ma_tran_pdf.json`, gộp theo `luc` + `xoa`), PDF `<Tủ hồ sơ>/Ma trận PDF/KQGD/<năm>/<tên chuẩn>` (IDB `kpdf_g_*`). Cửa `ds` · `bang` · `docBang` (→ bảng nén, slMoBang) · `layGoc` · `ghi` · `dongBo`.
