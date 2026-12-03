@@ -47,7 +47,7 @@
 | **A5** | ~~C11 Biến động tổ làm lại đơn giản~~: anh 28/11 *"Phần này em không làm"* (sau khi TK 2 đề xuất khuôn 3 bảng theo QĐ 70 / VB 1047) — **bỏ ở app** | — | — | bỏ |
 | **A6** (V10) | CSP, sau K8 | TK 2 | K8 | chờ |
 | **A7** | 🗂 Ma trận PDF (anh 01/12 "khôi phục ma trận … nạp sẵn PDF chương trình TW, KQGD làm chuẩn"): KQGD theo điểm × tháng, CLT02 theo xã × tháng, xem PDF / đối chiếu, nạp nhiều file tên máy xuất → tên chuẩn có tên điểm, ⚠ lệch ngày tên / trong file | TK 2 | — | ✓ 3.579–3.583 · loại PDF khác khi anh gửi mẫu |
-| **A8** | **Điểm GD theo Mẫu 31 trong app** (cùng luật K12): dựng tổ (js/22g) lấy điểm = xã + Ngày GDXA Mẫu 31; File Tổ trưởng / ⚙ Địa bàn / KQGD chỉ đặt tên + đối chiếu (lệch → danh sách kiểm tra); 🗂 Ma trận PDF + 🗺 Địa bàn lấy điểm từ Mẫu 31. Kiểm file thật 31/10, 30/11 trước: khớp 254/254, 253/253 | TK 2 | anh "code" | chờ anh |
+| **A8** | **Điểm GD theo Mẫu 31 trong app** (cùng luật K12): dựng tổ (js/22g) lấy điểm = xã + Ngày GDXA Mẫu 31; File Tổ trưởng / ⚙ Địa bàn / KQGD chỉ đặt tên + đối chiếu (lệch → danh sách kiểm tra); 🗂 Ma trận PDF + 🗺 Địa bàn lấy điểm từ Mẫu 31. Kiểm file thật 31/10, 30/11 trước: khớp 254/254, 253/253 | TK 2 | — | **✓ 3.593** (anh 03/12 "code và gộp") |
 | — | ~~C1 giao việc tự chấm~~: anh 28/11 *"Để bên giao ban"*, **hoãn ở app** | — | Giao ban mở lại | hoãn |
 | **V1** | Anh thử máy thật 30 phút: Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone | anh | — | mở |
 
