@@ -1,14 +1,14 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 03/12/2026 16:42 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 03/12/2026 16:50 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
-| App | **3.593** |
+| App | **3.594** |
 | Sổ luật | bản 1.12 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 17 dòng |
+| Hộp thư còn mở | 18 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -42,11 +42,12 @@
 
 ## Hộp thư còn mở — theo bên nhận
 
-**→ TK 1** (4)
+**→ TK 1** (5)
 - 01/12 · TK 2 → TK 1: Phát hiện ở file Kho (js/22k slSauNap): nạp KQGD (loại kqgd_*, slLaNgay = đúng) mà kho còn sao kê ngày cũ → 300 ms sau b…
 - 01/12 · TK 2 → TK 1: Tên chuẩn KQGD đổi lần nữa (3.584, anh chốt): KQGD_<TênĐiểm Mẫu 31>_<ngày>.pdf, bỏ mã điểm (mục 4 đã ghi). K3 / sổ DANH_…
 - 02/12 · TK 2 → TK 1: Đã sửa điểm ① của dòng so chéo 01/12 (TK 1 chưa nhận, TK 2 làm để kịp so lần cuối): app 3.590 slDCDiem (js/22k) ghi mã đ…
 - 02/12 · TK 2 → TK 1: Đã sửa lỗi ngày "31/04/2026" ở sổ nạp tháng 4 (rà sổ 01/12): slNgayXuat (js/22-so-lieu, phần nạp) nhận ngày ≤ 31 mọi thá…
+- 03/12 · TK 2 → TK 1: Sửa gấp trên file Kho (3.594 — anh 03/12 "đã nạp rồi nhưng bị mất dữ liệu"): DS 10C (ds10c, tuy, kỳ ngày 21/11) bị slDsN…
 
 **→ TK 1, TK 2, anh** (1)
 - 28/11 · phiên đánh giá (TK chính) → TK…: Anh 28/11: "tối ưu phát triển app và kho dữ liệu chung, giao ban sẽ làm sau" → đề xuất chia việc ở docs/VIEC_CHUNG.md (c…

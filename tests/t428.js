@@ -53,6 +53,14 @@ const path=require('path'), G=path.resolve(__dirname,'..');
    const L = MTP.LOAI.find(x=>x.k==='kqgd'), C = MTP.LOAI.find(x=>x.k==='clt'), h = L.khung(), c = C.khung(); MTP.to31 = null;
    return {kq:h.map(x=>x.ten).join('|'), clt:c.map(x=>x.ten).join('|'), ham:typeof MTP.nap31}; });
  ok('Ma trận PDF: hàng KQGD / CLT02 theo Mẫu 31 kỳ mới nhất, không còn điểm chỉ có ở ⚙ Cài đặt', mt.kq==='Điểm Mẫu Ba Mốt' && mt.clt==='Xã Một' && mt.ham==='function', JSON.stringify(mt));
+ /* 3.594: loại phụ không vào "Xóa bản theo ngày cũ" / cột ngày Nạp & KT (anh 03/12 "đã nạp rồi nhưng bị mất dữ liệu") */
+ const xn = await p.evaluate(()=>{ KQPDF.dangKy('kqgd_THU9', 'Điểm Thử');
+   const lk = SL_LOAI.find(L=>/^kqgd_/.test(L.k)) || {}, them = [['ds10c','2026-11-21'], ['hstd','2026-11-19'], ['hstd','2026-11-25'], [lk.k,'2026-10-23'], [lk.k,'2026-11-23']], k = [];
+   them.forEach(([l, ky])=>{ const kk = slKhoa(l, ky); k.push(kk); SLM.bang[kk] = {loai:l, ky, soDong:1}; });
+   const ds = slDsXoaNgay().map(e=>e.loai+' '+e.ky), cot = slCotNap('2026-11').map(c=>c.ky);
+   k.forEach(kk=>delete SLM.bang[kk]);
+   return {ds:ds.join(','), cot:cot.join(','), kq:lk.k||'', nhom:[slLoai('ds10c').nhom, lk.nhom]}; });
+ ok('3.594 Xóa bản theo ngày cũ: chỉ Mẫu 31 19/11 (không DS 10C 21/11, không KQGD tháng trước); cột ngày Nạp & KT không có ngày của DS 10C / KQGD', xn.ds==='hstd 2026-11-19' && !/21|23/.test(xn.cot) && /19/.test(xn.cot) && xn.kq && xn.nhom.join()==='P,P', JSON.stringify(xn));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t428 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0);

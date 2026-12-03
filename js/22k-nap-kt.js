@@ -167,13 +167,13 @@ function slNapHoi(){
     '<div class="hang-nut"><button class="nho" data-lenh="hop.dong">Đóng (Esc)</button></div>');
 }
 /* 3.136 (anh chốt): cột 📅 Theo ngày — mọi bản theo ngày (loại tùy kỳ), xóa ngày cũ cho nhẹ máy */
-function slDsNgay(loai){ return Object.keys(SLM.bang).map(function(k){ return SLM.bang[k]; }).filter(function(e){ var L = slLoai(e.loai); return L && L.tuy && !L.ngay && String(e.ky).length>7 && (!loai || e.loai===loai); })
+function slDsNgay(loai){ return Object.keys(SLM.bang).map(function(k){ return SLM.bang[k]; }).filter(function(e){ var L = slLoai(e.loai); return L && L.tuy && !L.ngay && !slPhu(L) && String(e.ky).length>7 && (!loai || e.loai===loai); })   /* 3.594: bỏ loại phụ (DS 10C kỳ 21/11 bị coi là bản theo ngày cũ → xóa) */
   .sort(function(a, b){ return a.ky<b.ky ? -1 : a.ky>b.ky ? 1 : 0; }); }
 function slNgayMoi(){ var ds = slDsNgay(); return ds.length ? ds[ds.length-1].ky : ''; }
 /* 3.554 (anh 16/11 "xóa dữ liệu cũ không phải cuối tháng và có sao kê mới"): sao kê lưu theo ngày (TK 104, TK 105, phân kỳ) — bản KHÔNG phải cuối tháng mà đã có bản mới hơn cùng loại
    → thừa (app luôn dùng bản mới nhất) → vào danh sách "Xóa bản theo ngày cũ". Bản cuối tháng giữ nguyên. Trước đây nút này bỏ qua loại theo ngày → cột ngày cũ (vd 25/10) còn mãi "2 file". */
 function slDsSkCu(){
-  var ds = Object.keys(SLM.bang).map(function(k){ return SLM.bang[k]; }).filter(function(e){ var L = slLoai(e.loai); return L && L.ngay && !L.bo && String(e.ky).length>7; });
+  var ds = Object.keys(SLM.bang).map(function(k){ return SLM.bang[k]; }).filter(function(e){ var L = slLoai(e.loai); return L && L.ngay && !L.bo && !slPhu(L) && String(e.ky).length>7; });   /* 3.594: KQGD (ngay) các tháng trước không phải sao kê cũ */
   return ds.filter(function(e){ return e.ky!==tdnCuoiKy(slThang(e.ky)) && ds.some(function(x){ return x.loai===e.loai && x.ky>e.ky; }); })
     .sort(function(a, b){ return a.ky<b.ky ? -1 : a.ky>b.ky ? 1 : 0; });
 }
