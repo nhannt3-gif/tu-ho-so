@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.593 — 03/12/2026 — Điểm GD theo Mẫu 31 (A8, TK 2)
+- **Nguồn:** anh 03/12 "điểm giao dịch cũng nên theo Mẫu 31 hết" · "lấy Mẫu 31 là chuẩn, các mẫu khác cụ thể dùng đối chiếu" · "code và gộp như em đề xuất". Kiểm file thật trước (số đếm): 31/10 khớp 254/254 tổ còn dư nợ, 30/11 khớp 253/253; 10 điểm, mỗi ngày GDXA chỉ ở 1 xã. Giao ban cùng luật: VIEC_CHUNG K12 (hộp thư 03/12).
+- **js/22g `toDiem31(K)`** (sau `toSuyDiem`): Mẫu 31 không có cột điểm → điểm của tổ **còn dư nợ** = xã + Ngày GDXA đa số món còn dư nợ (`toNgayGDXA` đọc ngày đủ / dd/mm/yyyy / số). Tên, mã điểm = điểm đa số tổ cùng xã + ngày trên File Tổ trưởng. Tổ file ghi lệch → theo Mẫu 31, giữ `t.diemFile` → Kiểm tra kỳ (`toKiemAp` → `q.toLech`) ghi lý do. Ngày chưa có điểm nào → "Điểm GD ngày n". Chốt an toàn: cùng xã + ngày có ≥ 2 điểm thật (mỗi điểm ≥ 2 tổ, ≥ 20%) → giữ điểm file. Tổ hết dư nợ, món trực tiếp (QT-C-11) không đổi.
+- **js/99i:** hàng KQGD / CLT02 theo tổ Mẫu 31 kỳ mới nhất (`MTP.dsTo31` / `MTP.nap31` — nạp 1 lần rồi vẽ lại), bỏ danh mục ⚙ Cài đặt làm nguồn hàng.
+- **Phép thử:** t428 (mới, 12). t113, t410 đạt (dữ liệu giả có 2 điểm cùng ngày → chốt an toàn).
+
 ## 3.592 — 03/12/2026 — Ma trận PDF lấy file từ hộp đến (TK 2)
 - **Nguồn:** từ 3.588 file KQGD / CLT02 / 10C bị chặn ở Nạp & KT (cả 📥 Lấy từ hộp đến và tự quét), còn Ma trận PDF chỉ nạp được file trong máy → file đã nằm trên Drive không có đường vào ma trận.
 - **js/99b `KQPDF.hopDenVao(fn)`**: dùng lại Google Picker hộp đến, file tải về đưa cho `fn` (mặc định vẫn `slDocNhieu` — nút ở Nạp & KT không đổi); hủy chọn thì trả nơi nhận mặc định.

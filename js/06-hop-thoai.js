@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.592', ds:[
+var CO_GI_MOI = {ban:'3.593', ds:[
+  ["📍 Điểm giao dịch của tổ lấy theo Mẫu 31 (xã + ngày GDXA các món còn dư nợ); File Tổ trưởng chỉ đặt tên điểm + đối chiếu — tổ ghi lệch hiện ở Kiểm tra kỳ", "slDoiTab('to');doiNgan(7)"],
+  ["🗂 Ma trận PDF lấy hàng điểm / xã theo Mẫu 31 kỳ mới nhất, không lấy danh mục ⚙ Cài đặt", "dhSL('mtp')"],
   ["🗂 Ma trận PDF có nút ☁ Lấy từ hộp đến — chọn file KQGD / CLT02 / 10C trên Drive, app tải về đọc, xem trước rồi lưu vào ma trận", "dhSL('mtp')"],
   ["Đọc ngày trong tên file chỉ nhận ngày có thật trên lịch — tên có “31-04-2026” không còn bị báo “xuất sau ngày số liệu”", ""],
   ["File đối chiếu với giao ban (📤): mã điểm chỉ có 4 số được ghi đủ TXN054 + 4 số như khuôn chung", ""],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.592', ds:[
   ["Tên file KQGD bỏ chữ Xã / Phường / Thị trấn đầu tên điểm: “Phường Gò Dầu” → KQGD_GoDau_<ngày>.pdf", ""],
   ["Tên chuẩn file KQGD chỉ ghi tên điểm giao dịch như trên Mẫu 31 (viết liền không dấu như tên hồ sơ lưu), bỏ mã điểm: KQGD_GiaLoc_2026-11-25.pdf", ""],
   ["🗂 Ma trận PDF › xem trước: tên file máy xuất ghi ngày khác ngày giao dịch trong file → ⚠ báo (app lưu theo ngày trong file) để anh kiểm lại file xuất", ""],
-  ["🗂 Ma trận PDF: ghi file xong không còn bật hộp hỏi “xóa sao kê ngày cũ” đè lên ma trận", ""],
-  ["🗂 Ma trận PDF có thêm loại CLT02 (chấm điểm chất lượng tổ): nút KQGD | CLT02; hàng = xã, ô = T (tháng) / ĐK (định kỳ) theo tháng", ""],
-  ["📥 Nạp nhiều file nhận cả CLT02 (PDF / Excel): xem trước tên chuẩn CLT02T_<xã>_<ngày> / CLT02DK_<xã>_<ngày> rồi ghi", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🗂 Ma trận PDF: ghi file xong không còn bật hộp hỏi “xóa sao kê ngày cũ” đè lên ma trận", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.593 · Số liệu › Tổ TK&VV: các tổ vẫn đúng điểm (10 điểm, có Phước Trạch ngày 06); Kiểm tra kỳ: tổ nào File Tổ trưởng ghi điểm khác Mẫu 31 thì có dòng \"File Tổ trưởng ghi điểm … — Mẫu 31 (ngày GDXA …) thuộc điểm …\"",
+    "3.593 · Tủ tài liệu › 🗂 Ma trận PDF › KQGD: hàng là 10 điểm theo Mẫu 31 mới nhất (Phước Trạch có), điểm cũ Gia Lộc 2 / Gia Bình chỉ còn ở tháng có file",
     "3.592 · Tủ tài liệu › 🗂 Ma trận PDF › ☁ Lấy từ hộp đến: chọn file KQGD trên Drive → hiện bảng xem trước của ma trận (không sang Nạp & KT) → Lưu → ô tháng có ngày",
     "3.591 · Nạp lại Mẫu 31 tháng 4 (tên có 31-04-2026) → cột Kiểm sổ nạp không còn “xuất 31/04/2026”",
     "3.590 · Nạp & KT › ⋯ › 📤 File đối chiếu 30/09, 31/10 → cột ma_diem đều dạng TXN054xxxx",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.592', ds:[
     "3.581 · 🗂 Ma trận PDF › 📥 Nạp nhiều file: chọn các file CLT02 tháng 11 của các xã → xem trước → 💾 Ghi → ma trận chuyển CLT02, ô T11 có T / ĐK",
     "3.580 · 🗂 Ma trận PDF › 📥 Nạp nhiều file PDF → cột Tên chuẩn có tên điểm",
     "3.580 · Drive: Số liệu/2026-11/ → file KQGD mới có tên điểm",
-    "3.579 · Tủ tài liệu › 🗂 Ma trận PDF → 📥 Nạp nhiều file PDF: chọn các file KQGD tháng 11 (tên máy xuất) → xem trước tên chuẩn → 💾 Ghi",
-    "3.579 · Bấm số ngày trong ô → xem PDF; 📊 Đối chiếu Mẫu 31",
-    "3.578 · ⋯ Nạp & KT › 📥 Nạp cả bộ: chọn cả bộ file tháng — bảng xem trước hiện đủ file, đúng thứ tự, nhanh hơn trước"],
+    "3.579 · Tủ tài liệu › 🗂 Ma trận PDF → 📥 Nạp nhiều file PDF: chọn các file KQGD tháng 11 (tên máy xuất) → xem trước tên chuẩn → 💾 Ghi"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

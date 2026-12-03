@@ -17,13 +17,13 @@ var MTP = (function(){
       khung:function(){ var ds = [], co = {}, ghi = function(h){ var b = KQPDF.tenKD(h.ten); if(co[h.ma] || co[b]) return; co[h.ma] = co[b] = 1; ds.push(h); };
         /* 3.588 (anh 01/12 ảnh "Chưa rõ xã" + điểm đang chạy mang "đến T11": "em xem lại đưa các điểm giao dịch vào đúng xã"): hàng lấy theo CÂY ĐỊA BÀN đã khai
            (⚙ Địa bàn: xã › điểm GD › ngày GD — luôn có, không phụ thuộc kỳ Mẫu 31 đang mở), bổ sung điểm của Mẫu 31 nếu cây chưa có */
-        (D.cauHinh.diaBan || []).forEach(function(x){ (x.diem || []).forEach(function(d){ ghi({nhom:String(x.ma || x.xa), nhomTen:x.xa, ma:String(d.ma || KQPDF.tenKD(d.ten).toUpperCase()), ten:d.ten, ngay:d.ngay ? hai(+d.ngay) : ''}); }); });
-        (KQPDF.dsTo() || []).forEach(function(t){ if(t && t.diem && !t.trucTiep) ghi({nhom:String(t.xa || ''), nhomTen:t.tenXa || '', ma:String(t.diem), ten:M.tenDiem(t), ngay:t.ngayGD ? hai(+t.ngayGD) : ''}); });
+        /* 3.593 A8 (anh 03/12 "lấy Mẫu 31 là chuẩn"): hàng = điểm của Mẫu 31 KỲ MỚI NHẤT (M.to31 — không phụ thuộc kỳ đang mở, không lấy danh mục ⚙ Cài đặt); điểm cũ chỉ hiện khi năm có file */
+        M.dsTo31().forEach(function(t){ if(t && t.diem && !t.trucTiep) ghi({nhom:String(t.xa || ''), nhomTen:t.tenXa || '', ma:String(t.diem), ten:M.tenDiem(t), ngay:t.ngayGD ? hai(+t.ngayGD) : ''}); });
         return ds; },
       khoa:function(e){ var t = e.tong || {}; return {ma:e.loai.slice(5), ten:t.diem || e.loai.slice(5), nhomTen:t.xa ? 'Xã '+t.xa : ''}; }, nhan:function(e){ return M.ngay(e).slice(8, 10); }},
     {k:'clt', ten:'CLT02', dai:'Chấm điểm chất lượng tổ (CLT02)', cot:'Xã', la:function(e){ return typeof CLT!=='undefined' && CLT.laLoai(e.loai); },
-      khung:function(){ if(typeof CLT==='undefined') return []; var g = {}; (D.cauHinh.diaBan || []).forEach(function(x){ if(x && x.xa) g[CLT.ma(x.xa)] = x.xa; });   /* 3.588: xã theo cây địa bàn */
-        (KQPDF.dsTo() || []).forEach(function(t){ if(t && t.tenXa && !t.trucTiep && !g[CLT.ma(t.tenXa)]) g[CLT.ma(t.tenXa)] = t.tenXa; });
+      khung:function(){ if(typeof CLT==='undefined') return []; var g = {};   /* 3.593: xã theo Mẫu 31 kỳ mới nhất */
+        M.dsTo31().forEach(function(t){ if(t && t.tenXa && !t.trucTiep && !g[CLT.ma(t.tenXa)]) g[CLT.ma(t.tenXa)] = t.tenXa; });
         return Object.keys(g).map(function(m){ return {nhom:'*', nhomTen:'Các xã', ma:m, ten:g[m]}; }); },
       khoa:function(e){ return {ma:String(e.loai).replace(/^clt(T|DK)_/, ''), ten:(e.tong && e.tong.xa) || String(e.loai).replace(/^clt(T|DK)_/, ''), nhomTen:'Các xã'}; },
       nhan:function(e){ return /^cltT_/.test(e.loai) ? 'T' : 'ĐK'; }},
@@ -97,7 +97,11 @@ var MTP = (function(){
     '.mtp-bang .mtp-cu td{color:var(--cam,#b54708)}.mtp-bang .mtp-tong td{font-weight:700;color:var(--chu-phu,#475467);border-top:2px solid var(--vien,#d0d5dd);border-bottom:0}'+
     '.mtp-ngay{min-width:28px;justify-content:center;margin:1px;cursor:pointer;font-weight:700}.mtp-them{display:inline-block;width:24px;height:20px;border:1px dashed transparent;border-radius:6px;background:transparent;color:var(--chu-phu,#98a2b3);opacity:.45;cursor:pointer;font-size:14px;line-height:16px}.mtp-them:hover{opacity:1;border-color:var(--xanh,#185FA5);color:var(--xanh,#185FA5)}.mtp-chu{margin-top:6px;font-size:12px;color:var(--chu-phu,#667085);line-height:1.8}'+
     '.mtp-xt td,.mtp-xt th{border:1px solid var(--vien,#d0d5dd);padding:3px 6px;font-size:13px}.mtp-xt{border-collapse:collapse;width:100%}.mtp-pdf{width:100%;height:70vh;border:1px solid var(--vien,#d0d5dd)}';
-  M.mo1 = function(){ if(!document.getElementById('mtp-css')){ var s = document.createElement('style'); s.id = 'mtp-css'; s.textContent = M.CSS; document.head.appendChild(s); }
+  /* 3.593 A8: tổ của Mẫu 31 kỳ mới nhất (nạp 1 lần, xong vẽ lại); chưa nạp xong / không có → tổ kỳ đang mở như cũ */
+  M.dsTo31 = function(){ return M.to31 || KQPDF.dsTo() || []; };
+  M.nap31 = function(){ var ds = typeof KHO!=='undefined' && KHO.dsKyHS ? KHO.dsKyHS() : []; if(!ds.length || M.ky31===ds[0]) return; M.ky31 = ds[0];
+    KHO.nap(ds[0]).then(function(K){ M.to31 = KHO.dsToKy(K) || []; if(document.querySelector('.mtp-bang')) M.mo1(); }, function(){ M.ky31 = ''; }); };
+  M.mo1 = function(){ M.nap31(); if(!document.getElementById('mtp-css')){ var s = document.createElement('style'); s.id = 'mtp-css'; s.textContent = M.CSS; document.head.appendChild(s); }
     KQPDF.dongBo(); if(typeof CLT!=='undefined' && CLT.dongBo) CLT.dongBo(); moHop(M.html(), true); M.ganFile(); };   /* 3.588 (anh 01/12 "thu gọn lại không cần full hết màn hình"): hộp rộng vừa (≤ 1000 px), chỉ khung xem PDF mới mở rộng */
   M.ganFile = function(){ var f = document.getElementById('mtp-file'); if(f) f.onchange = function(){ var ds = [].slice.call(this.files || []); this.value = ''; if(ds.length) M.doc(ds); }; };
   /* ---------- 3. 1 file: xem PDF · đối chiếu · tải ---------- */
