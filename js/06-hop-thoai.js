@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.601', ds:[
+var CO_GI_MOI = {ban:'3.602', ds:[
+  ["📥 Nạp & KT gọn (bước 4/4): thanh công cụ 1 hàng — tháng · 📥 Nạp file · ☁ Hộp đến · 🔍 Kiểm tra lại · ⋯ · ❓; ⇔ Tổng quan, ▾ Thu gọn, 📋 File cần xuất vào ⋯ (đang Tổng quan / Thu gọn thì có 1 nút để về); ⋯ chia 4 phần Kiểu xem · Tải & xuất · Dọn · Nâng cao — không bỏ nút nào", "slDoiTab('nkt')"],
   ["📥 Nạp & KT gọn (bước 3/4): Kết quả kiểm tra gập sẵn, tóm tắt 1 dòng ngắn (✅ Đạt · khớp hết / ⚠ n chênh lệch), mở ra chỉ hiện mục ⚠ chênh lệch (chip ⓘ Lưu ý / Tất cả vẫn còn), bảng đối chiếu chéo gập — app vẫn tự kiểm như cũ", "slDoiTab('nkt')"],
   ["📥 Nạp & KT gọn (bước 2/4): ô ma trận chỉ dòng Mẫu 31 ghi số dư nợ + tăng giảm; dòng khác chỉ ✓ / ⚠ — rê chuột thấy số, bấm ô xem chi tiết như cũ", "slDoiTab('nkt')"],
   ["📥 Nạp & KT gọn (bước 1/4): mở app luôn gập nhóm Ⓐ Ⓓ Ⓚ thành 1 dòng tóm tắt, Ⓑ mở; bấm dòng nhóm để mở — đủ mọi dòng, chỉ nhớ trong phiên", "slDoiTab('nkt')"],
@@ -1071,9 +1072,10 @@ var CO_GI_MOI = {ban:'3.601', ds:[
   ["🗂 Ma trận PDF có nút ☁ Lấy từ hộp đến — chọn file KQGD / CLT02 / 10C trên Drive, app tải về đọc, xem trước rồi lưu vào ma trận", "dhSL('mtp')"],
   ["Đọc ngày trong tên file chỉ nhận ngày có thật trên lịch — tên có “31-04-2026” không còn bị báo “xuất sau ngày số liệu”", ""],
   ["File đối chiếu với giao ban (📤): mã điểm chỉ có 4 số được ghi đủ TXN054 + 4 số như khuôn chung", ""],
-  ["🗂 Ma trận PDF ưu tiên bản PDF: ô đã có PDF thì bản Excel cùng kỳ bỏ qua; ô có Excel thì bản PDF thay vào (CLT02 máy xuất cả 2 dạng cùng số liệu)", ""],
-  ["KQGD, CLT02, DS 10C là file phụ: bỏ hẳn khỏi Nạp & KT (không còn dòng, nạp ở Nạp & KT sẽ báo chuyển sang 🗂 Ma trận PDF); Ma trận PDF thêm chip 10C", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🗂 Ma trận PDF ưu tiên bản PDF: ô đã có PDF thì bản Excel cùng kỳ bỏ qua; ô có Excel thì bản PDF thay vào (CLT02 máy xuất cả 2 dạng cùng số liệu)", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.602 · Nạp & KT: thanh công cụ còn Nạp file · ☁ Hộp đến · Kiểm tra lại · ⋯ · ❓",
+    "3.602 · ⋯: 4 phần; bấm ⇔ Tổng quan → ma trận tổng quan + nút \"⇔ Tổng quan ✕\" trên thanh để về",
     "3.601 · Nạp & KT: dòng \"🔍 Kết quả kiểm tra\" gập, ngắn; mở ra chỉ thấy mục ⚠; bấm chip \"Tất cả\" vẫn thấy đủ",
     "3.600 · Nạp & KT: dòng Mẫu 31 ghi số; các dòng khác chỉ ✓ (khớp / có file) hoặc ⚠ (lệch); rê chuột vào ô thấy số",
     "3.599 · Nạp & KT: nhóm Ⓐ / Ⓓ / Ⓚ gập 1 dòng; bấm mở → đủ dòng; đóng / mở lại app → gập lại",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.601', ds:[
     "3.588 · Nạp & KT: không còn các dòng KQGD / CLT02 / DS 10C",
     "3.588 · Nạp & KT › Nạp file KQGD → báo nạp ở Ma trận PDF",
     "3.588 · Tủ tài liệu › 🗂 Ma trận PDF: các điểm đúng xã; chip 10C nạp DS 10C",
-    "3.587 · Ma trận PDF năm 2026 → 2 điểm ngày 7, 12 nằm trong nhóm xã của mình, nhãn “đến T10”; T11, T12 trống",
-    "3.586 · Tủ tài liệu › 🗂 Ma trận PDF → chip KQGD / CLT02, ✕ đóng, + ở ô trống",
-    "3.586 · Điểm Phường Gò Dầu (tháng cũ) và Gò Dầu (T11) cùng 1 hàng; 2 điểm ngày 7, 12 ở nhóm cuối"],
+    "3.587 · Ma trận PDF năm 2026 → 2 điểm ngày 7, 12 nằm trong nhóm xã của mình, nhãn “đến T10”; T11, T12 trống"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

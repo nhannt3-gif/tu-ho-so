@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 04/12/2026 09:15 — TK 2 · PHIÊN
+- Đã làm: 3.597 thứ tự nạp js/99ia (hồi quy 3.596 307/308 → t138); 3.598 A11 mở app chỉ dựng sẵn 2 kỳ (đo: nút Nạp & KT 1–10 ms, đơ do dựng ngầm 11 tháng); 3.599–3.602 A10 Nạp & KT gọn (gập nhóm trong phiên · ô gọn · kiểm tra gọn · thanh + ⋯ 4 phần). t429, t430 mới.
+- Đang dở: hồi quy đủ 3.598 → sau đó hồi quy đủ 3.602.
+- Bước tiếp: chờ anh thử máy thật 3.598–3.602; A9b CLT02 kho riêng; A9c 10C (chờ quy tắc tên).
+- Chờ ai: anh (thử máy thật; quy tắc tên 10C; khôi phục DS 10C 21/11).
+- Lưu ý / bẫy: anh 04/12 "trước khi làm gì cũng báo anh cách làm, đánh giá theo kế hoạch gốc rồi mới làm". Giữ sẵn: giá trị mới 'nhanh' (dựng 2, giữ 12); số = cách cũ.
+
 ### 03/12/2026 17:30 — TK 2 · PHIÊN
 - Đã làm: 3.594 sửa xóa nhầm file phụ (DS 10C mất — nằm Thùng rác Drive, anh khôi phục) + cột ngày KQGD ở Nạp & KT; đổi vai (TK 2 giữ toàn bộ app); 3.595 siết luật điểm GD Mẫu 31 (hồi quy 3.593 302/308 → 6 phép đạt lại); **3.596 A9a KQGD kho riêng Ma trận PDF** (js/99ia KPDF, chuyển 1 lần, KHO.boO).
 - Đang dở: hồi quy đủ 3.595 (nền) → sau đó hồi quy đủ 3.596.

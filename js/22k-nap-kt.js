@@ -96,11 +96,10 @@ function slNapThanhHTML(kyXem){   /* 3.156: ‹ T7 · T8/2026 ▾ · T9 › · �
     slDaiLich(kyXem)+
     '<button class="nho chinh" data-lenh="nkt.napBo" title="Chọn nhiều file Excel một lần (Mẫu 31, Danh sách tổ, file TW, KHĐ… và BC0437 / BC0438 của KTGS; 1 hay nhiều tháng) — app tự nhận loại và kỳ, xem trước rồi mới ghi nhận">📥 Nạp file</button>'+
     (slCoFileChinh(kyXem) ? '<button class="nho sl-kt-nut" data-lenh="nkt.kiem" data-a="'+kyXem+'" title="App tự kiểm sau mỗi lần nạp / xóa / thay file — bấm để kiểm lại cho chắc">🔍 Kiểm tra lại</button>' : '')+
-    '<button class="nho" data-lenh="nkt.fileXuat" data-a="'+kyXem+'" title="Danh sách file cần xuất hằng tháng, mẫu cần chọn khi xuất, ✓ file tháng đang xem đã có">📋 File cần xuất</button>'+
-    '<span class="sl-mt-nhom"><button class="sl-mt-k'+(mt==='tq' ? ' bat' : '')+'" data-lenh="nkt.tongQuan" title="'+(mt==='tq' ? 'Bấm để về kiểu xem theo ngày' : 'Chỉ cột chốt tháng của mọi tháng có số liệu')+'">⇔ Tổng quan</button>'+
-      '<button class="sl-mt-k'+(mt==='thu' ? ' bat' : '')+'" data-lenh="nkt.thuGon" title="'+(mt==='thu' ? 'Mở lại ma trận' : 'Thu ma trận còn 1 dòng tóm tắt')+'">'+(mt==='thu' ? '▴ Bung ra' : '▾ Thu gọn')+'</button></span>'+
+    (typeof KQPDF!=='undefined' ? '<button class="nho" data-lenh="kqpdf.hopDen" title="Lấy file từ hộp đến trên Drive (chỉ chép, file gốc giữ nguyên)">☁ Hộp đến</button>' : '')+   /* 3.602 A10d: cạnh 📥 Nạp file */
+    (mt==='tq' ? '<button class="nho sl-mt-dang" data-lenh="nkt.tongQuan" title="Đang xem Tổng quan — bấm để về kiểu xem theo ngày">⇔ Tổng quan ✕</button>' : mt==='thu' ? '<button class="nho sl-mt-dang" data-lenh="nkt.thuGon" title="Đang thu gọn — bấm để mở lại ma trận">▴ Bung ra</button>' : '')+   /* 3.602: Tổng quan / Thu gọn / File cần xuất vào ⋯; đang bật thì hiện 1 nút để về */
     '<span class="sl-gian"></span>'+(cho ? '<span class="sl-db" title="Ô số liệu chưa lên Drive">☁ '+cho+' chờ</span>' : '')+
-    '<button class="nho" data-lenh="nkt.napThem" data-a="'+kyXem+'" title="Tải file gốc cả tháng · Xóa cả bộ tháng · Xóa ngày cũ · Làm sạch & nạp lại · Giữ sẵn · Tóm tắt file · Tìm rác">⋯</button>'+
+    '<button class="nho" data-lenh="nkt.napThem" data-a="'+kyXem+'" title="Kiểu xem (Tổng quan · Thu gọn) · File cần xuất · Tải / xuất · Dọn · Nâng cao">⋯</button>'+
     '<button class="nho" data-lenh="nkt.napHoi" title="Giải thích tab Nạp & KT">❓</button></div>';
 }
 /* ma trận thu gọn: 1 dòng tóm tắt tháng đang chọn — bấm để mở */
@@ -146,18 +145,24 @@ function slTuKiem(){
    mặc định chỉ hiện mục ⚠ chênh lệch (chip ⓘ Lưu ý / Tất cả vẫn còn); bảng đối chiếu chéo gập; tóm tắt 1 dòng ngắn. App vẫn tự kiểm như cũ. */
 var SL_KQ_MO = false;
 function slKqMo(){ var d = document.getElementById('sl-kq'); if(d){ d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); } }
-function slNapThem(ky){   /* ⋯ việc phụ của tab Nạp & KT */
-  var coFile = Object.keys(SLM.bang).some(function(k){ return slThang(SLM.bang[k].ky)===ky; }), soBang = Object.keys(SLM.bang).length;
-  moHop('<div class="hop-tit">⋯ Nạp &amp; KT · '+kyVN(ky)+'</div><div class="sl-them-ds">'+(typeof KQPDF!=='undefined' ? KQPDF.nut() : '')+   /* 3.566: 📥 Lấy từ hộp đến (js/99b) — trong ⋯ để thanh công cụ giữ 1 hàng (3.524) */
-    (coFile ? '<button class="nho" data-lenh="nkt.taiGocThang" data-dong="1" data-a="'+ky+'">⬇ Tải file gốc cả tháng</button><button class="nho" data-lenh="nkt.xoaThang" data-dong="1" data-a="'+ky+'">🗑 Xóa cả bộ tháng '+kyVN(ky)+'</button>' : '')+
-    (slDsNgay().length>1 || slDsSkCu().length ? '<button class="nho" data-lenh="nkt.xoaNgayCu" data-dong="1">🗑 Xóa bản theo ngày cũ (giữ ngày mới nhất)</button>' : '')+
-    (soBang ? '<button class="nho" data-lenh="nkt.tomTat" data-dong="1" data-a="'+ky+'">📄 Tóm tắt chi tiết các file '+kyVN(ky)+'</button>' : '')+
-    '<button class="nho" data-lenh="nkt.napLai" data-dong="1">🧹 Làm sạch &amp; nạp lại (dựng lại từ file đã lưu)</button>'+
-    (laDT() ? '' : '<label class="sl-giu">⚡ Giữ sẵn <select data-lenh="nkt.giu" data-su="change"><option value="nhanh"'+(!D.cauHinh.slGiu || D.cauHinh.slGiu==='nhanh' ? ' selected' : '')+'>2 tháng (mở app nhanh)</option><option value="12"'+(D.cauHinh.slGiu==='12' ? ' selected' : '')+'>12 tháng</option><option value="all"'+(D.cauHinh.slGiu==='all' ? ' selected' : '')+'>tất cả</option></select> <small id="sl-giu-ds">'+coChuHTML(slGiuChu())+'</small></label>')+
-    '<button class="nho" data-lenh="nkt.timRac" data-dong="1">🧹 Tìm file rác của Số liệu</button>'+
-    (soBang ? slTenNut() : '')+
-    (coFile ? slDCNut(ky) : '')+
-    (soBang ? '<button class="nho xau" data-lenh="nkt.lamMoi" data-dong="1">♻ Làm mới toàn bộ số liệu</button>' : '')+
+function slNapThem(ky){   /* ⋯ việc phụ của tab Nạp & KT — 3.602 A10d (anh 04/12 "gọn", không bỏ nút): 4 phần Xem · Tải & xuất · Dọn · Nâng cao */
+  var coFile = Object.keys(SLM.bang).some(function(k){ return slThang(SLM.bang[k].ky)===ky; }), soBang = Object.keys(SLM.bang).length, mt = slMtKieu();
+  var phan = function(ten, nut){ nut = nut.filter(Boolean).join(''); return nut ? '<div class="sl-them-phan"><div class="sl-them-tit">'+ten+'</div><div class="sl-them-nut">'+nut+'</div></div>' : ''; };
+  moHop('<div class="hop-tit">⋯ Nạp &amp; KT · '+kyVN(ky)+'</div><div class="sl-them-ds">'+
+    phan('Kiểu xem', ['<button class="nho'+(mt==='tq' ? ' chinh' : '')+'" data-lenh="nkt.tongQuan" data-dong="1" title="Chỉ cột chốt tháng của mọi tháng có số liệu">⇔ Tổng quan'+(mt==='tq' ? ' (đang xem — bấm để về)' : '')+'</button>',
+      '<button class="nho'+(mt==='thu' ? ' chinh' : '')+'" data-lenh="nkt.thuGon" data-dong="1" title="Thu ma trận còn 1 dòng tóm tắt">'+(mt==='thu' ? '▴ Bung ra' : '▾ Thu gọn')+'</button>']).replace('class="sl-them-nut"', 'class="sl-them-nut ngang"')+
+    phan('Tải &amp; xuất', ['<button class="nho" data-lenh="nkt.fileXuat" data-dong="1" data-a="'+ky+'" title="Danh sách file cần xuất hằng tháng, mẫu cần chọn khi xuất, ✓ file tháng đang xem đã có">📋 File cần xuất</button>',
+      typeof KQPDF!=='undefined' ? KQPDF.nut() : '',
+      coFile ? '<button class="nho" data-lenh="nkt.taiGocThang" data-dong="1" data-a="'+ky+'">⬇ Tải file gốc cả tháng</button>' : '',
+      coFile ? slDCNut(ky) : '',
+      soBang ? '<button class="nho" data-lenh="nkt.tomTat" data-dong="1" data-a="'+ky+'">📄 Tóm tắt chi tiết các file '+kyVN(ky)+'</button>' : ''])+
+    phan('Dọn', [slDsNgay().length>1 || slDsSkCu().length ? '<button class="nho" data-lenh="nkt.xoaNgayCu" data-dong="1">🗑 Xóa bản theo ngày cũ (giữ ngày mới nhất)</button>' : '',
+      coFile ? '<button class="nho" data-lenh="nkt.xoaThang" data-dong="1" data-a="'+ky+'">🗑 Xóa cả bộ tháng '+kyVN(ky)+'</button>' : '',
+      '<button class="nho" data-lenh="nkt.timRac" data-dong="1">🧹 Tìm file rác của Số liệu</button>',
+      soBang ? slTenNut() : ''])+
+    phan('Nâng cao', ['<button class="nho" data-lenh="nkt.napLai" data-dong="1">🧹 Làm sạch &amp; nạp lại (dựng lại từ file đã lưu)</button>',
+      laDT() ? '' : '<label class="sl-giu">⚡ Giữ sẵn <select data-lenh="nkt.giu" data-su="change"><option value="nhanh"'+(!D.cauHinh.slGiu || D.cauHinh.slGiu==='nhanh' ? ' selected' : '')+'>2 tháng (mở app nhanh)</option><option value="12"'+(D.cauHinh.slGiu==='12' ? ' selected' : '')+'>12 tháng</option><option value="all"'+(D.cauHinh.slGiu==='all' ? ' selected' : '')+'>tất cả</option></select> <small id="sl-giu-ds">'+coChuHTML(slGiuChu())+'</small></label>',
+      soBang ? '<button class="nho xau" data-lenh="nkt.lamMoi" data-dong="1">♻ Làm mới toàn bộ số liệu</button>' : ''])+
     '</div><div class="hang-nut"><button class="nho" data-lenh="hop.dong">Đóng (Esc)</button></div>');
 }
 function slTomTatXem(ky){ batChay(true, 'Đang mở tóm tắt '+kyVN(ky)+'…'); slBo(ky).then(function(B){ tatChay(); moHop('<div class="hop-tit">📄 Tóm tắt các file '+kyVN(ky)+'</div><div class="sl-ky">'+slKyHTML(B)+

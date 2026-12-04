@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.602 — 04/12/2026 — Nạp & KT gọn bước 4: thanh công cụ + ⋯ (A10d, TK 2)
+- **Nguồn:** anh 03/12 "Nạp và KT gọn lại" · 04/12 "không nên bỏ" → kế hoạch bước 5 → "code và gộp".
+- **js/22k `slNapThanhHTML`:** thanh còn dải tháng · 📥 Nạp file · ☁ Hộp đến (`kqpdf.hopDen`, trước nằm trong ⋯) · 🔍 Kiểm tra lại · ⋯ · ❓; ⇔ Tổng quan / ▾ Thu gọn / 📋 File cần xuất chuyển vào ⋯; đang ở kiểu Tổng quan / Thu gọn thì thanh có 1 nút `sl-mt-dang` để về.
+- **`slNapThem` (⋯):** 4 phần Kiểu xem (Tổng quan, Thu gọn) · Tải & xuất (File cần xuất, Lấy từ hộp đến, Tải file gốc cả tháng, 📤 File đối chiếu, Tóm tắt) · Dọn (Xóa bản theo ngày cũ, Xóa cả bộ tháng, Tìm file rác, 🏷 Chuẩn hóa tên) · Nâng cao (Làm sạch & nạp lại, ⚡ Giữ sẵn, ♻ Làm mới toàn bộ). Kế hoạch ghi 3 phần — thêm phần "Kiểu xem" cho 2 nút đổi kiểu xem. Không bỏ nút nào. **css:** `.sl-them-phan / -tit / -nut`, `.sl-mt-dang`.
+- **Phép thử:** t430 thêm 2 phép; t100, t127, t140, t146, t152, t158, t398, t418, t423 đạt.
+
 ## 3.601 — 04/12/2026 — Nạp & KT gọn bước 3: kết quả kiểm tra gọn (A10c, TK 2)
 - **Nguồn:** anh 04/12 "các phần hiển thị kiểm tra nên gọn hoặc ẩn bớt đi, vì lúc này các chức năng đã chạy ổn không cần quá nhiều kiểm tra" → kế hoạch bước 4 → "code và gộp".
 - **js/22k:** khối Kết quả kiểm tra mặc định gập, mở chỉ nhớ trong phiên (`SL_KQ_MO`, trước nhớ mãi `D.cauHinh.slKqMo`); tóm tắt "✅ Đạt · khớp hết / ⚠ n chênh lệch" (bỏ đếm khớp / lưu ý); lọc mặc định `lech` (trước `lc` = ⚠ + ⓘ) — chip anh đã chọn vẫn nhớ; bảng đối chiếu chéo gập trong `details.sl-dc-gon`. Không bỏ bước kiểm nào, dấu ⚠ trên ô như cũ.
