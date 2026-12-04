@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.606 — 04/12/2026 — Thứ tự nút Hộp đến + sửa 3 phép thử theo thanh công cụ mới (TK 2)
+- **Nguồn:** hồi quy đủ 3.605: 307/310 — t100, t146, t152 dừng giữa chừng (còn bấm / chờ nút Tổng quan · Thu gọn trên thanh, đã vào ⋯ từ 3.602). Lúc chạy sau 3.602 bộ lọc của TK 2 chỉ bắt dấu ✗ nên sót lỗi dừng (nay xem cả dòng kết quả cuối).
+- **js/22k:** ☁ Hộp đến ngay sau 📥 Nạp file (kế hoạch A10d: "Nạp file gộp ☁ Hộp đến"), trước 🔍 Kiểm tra lại.
+- **Phép thử:** t100 chờ nút ⋯; t146 mở ⋯ theo `data-lenh`; t152 hàng nút mới + Tổng quan / Thu gọn bấm trong ⋯, nút về `.sl-mt-dang`. t100 6/6, t146 12/12, t152 18/18, t430 đạt.
+
 ## 3.605 — 04/12/2026 — Ma trận PDF thành tab của Tủ tài liệu (TK 2)
 - **Nguồn:** anh 04/12 "em nên cho ma trận PDF thành 1 tab chức năng như tab Văn bản cho đồng bộ" → phương án (tab trong vùng chính, gọn ≤ 1000 px, hộp nổi chỉ còn xem PDF / xem trước) → "code và gộp".
 - **js/99i:** `MTP.veTab(e)` vẽ ma trận vào ngăn 7 khi `slTab='mtp'` (cùng cách Giao dịch xã / Phân bổ KH), `MTP.chuanBi()` (nạp Mẫu 31 mới nhất, đồng bộ KPDF, CSS, đăng ký loại), `MTP.veLai()` vẽ lại tab khi dữ liệu nạp xong (không đóng hộp đang mở), `MTP.mo1()` = đóng hộp + về / vẽ lại tab. Mục thanh bên mở `dhSL('mtp')`. Tiêu đề trang thay tiêu đề hộp, bỏ ✕; `.mtp-trang` ≤ 1000 px. Chú thích nơi lưu KQGD theo 3.596. **js/22k `veSoLieu`:** thêm nhánh `mtp`.
