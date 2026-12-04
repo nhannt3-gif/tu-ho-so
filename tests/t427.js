@@ -89,6 +89,10 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    MTP.bangTh = 'all'; MTP.mo1(); await new Promise(z=>setTimeout(z, 300)); const tr = document.querySelectorAll('#tr7 .mtp-sl tbody tr:not(.mtp-file)').length, th = [...document.querySelectorAll('#tr7 .mtp-sl thead th')].map(x=>x.textContent).join('|'), loai = [...new Set(rows.map(x=>x.loai))].join(), fd = [...document.querySelectorAll('#tr7 .mtp-sl tr.mtp-file')].map(x=>x.textContent).join('|'); MTP.bangTh = undefined;
    MTP.xem = 'mt'; MTP.lk = 'kqgd'; return {rows:rows.length, n, tr, th, loai, khop:rows.filter(x=>x.mato).length, fd}; });
  ok('3.610 Ma trận PDF › CLT02 › 📋 Bảng số liệu: mọi dòng tổ của các file (tháng + định kỳ), cột Tháng · Loại · Xã · Hội · Tổ trưởng · Mã tổ · Điểm GD · Xếp loại · Điểm', r.rows===r.n && r.tr===r.n && r.n>0 && /STT\|Hội\|Tổ trưởng\|Mã tổ \(Mẫu 31\)\|Điểm GD\|Tốt\|Khá/.test(r.th) && /CLT02 THÁNG \d\d\/\d{4} — /.test(r.fd) && /CLT02 ĐỊNH KỲ \d\d\/\d\d\/\d{4} – \d\d\/\d\d\/\d{4} — /.test(r.fd), JSON.stringify(r).slice(0, 900));   /* 3.611: nhóm theo file + tiêu đề cột theo mẫu */
+ /* 3.612 nút vừa bấm đổi màu (anh 04/12 "khi chọn phải có đổi màu để biết") */
+ r = await p.evaluate(async()=>{ MTP.lk = 'clt'; MTP.xem = 'mt'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); const b = document.querySelector('.mtp-bang .mtp-doi button.co'); b.click(); await new Promise(z=>setTimeout(z, 200));
+   const dangNgay = b.classList.contains('dang'); dongHop(); MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); const sau = document.querySelectorAll('.mtp-bang .mtp-doi .dang').length; MTP.lk = 'kqgd'; return {dangNgay, sau}; });
+ ok('3.612 viên T │ ĐK: nửa vừa bấm đổi màu ngay, vẽ lại tab vẫn giữ (1 nút)', r.dangNgay && r.sau===1, JSON.stringify(r));
  /* 3.611 đọc lại 1 lần file nạp trước (chưa có tiêu đề cột / đủ cột) — từ bản gốc trong máy */
  r = await p.evaluate(async()=>{ const e = KPDF.ds(x=>/^cltT_/.test(x.loai))[0], cu = JSON.stringify(e.tong.cot || null); delete e.tong.cot; const b0 = e.b;
    const n = await KPDF.docLai(), e2 = KPDF.bang(e.loai, e.ky), dong = KPDF.dong(e2)[0] || {};
@@ -96,9 +100,9 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  ok('3.611 file nạp trước chưa có tiêu đề cột → app tự đọc lại 1 lần từ bản gốc (đủ cột c3…c16 + tiêu đề), lần sau không đọc nữa', r.n>=1 && r.cot && r.c7 && r.lan2===0, JSON.stringify(r));
  /* 3.608 viên đôi: thứ tự T │ ĐK cố định dù file ĐK ghi trước; thiếu 1 nửa → nửa mờ bấm để nạp */
  r = await p.evaluate(async()=>{ const ma = MTP.LOAI.find(x=>x.k==='clt'); MTP.lk = 'clt'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200));
-   const o = [...document.querySelectorAll('.mtp-bang .mtp-doi')].map(sp=>[...sp.querySelectorAll('button')].map(b=>b.className+':'+b.textContent).join('|'));
+   const o = [...document.querySelectorAll('.mtp-bang .mtp-doi')].map(sp=>[...sp.querySelectorAll('button')].map(b=>b.className.replace(' dang', '')+':'+b.textContent).join('|'));
    const dsT = KPDF.ds(e=>/^cltT_/.test(e.loai))[0]; const tam = dsT; delete KPDF.S.muc[KPDF.khoa(tam.loai, tam.ky)]; MTP.mo1(); await new Promise(z=>setTimeout(z, 200));
-   const thieu = [...document.querySelectorAll('.mtp-bang .mtp-doi')].map(sp=>[...sp.querySelectorAll('button')].map(b=>b.className+':'+b.textContent+':'+(b.dataset.lenh||'')).join('|'));
+   const thieu = [...document.querySelectorAll('.mtp-bang .mtp-doi')].map(sp=>[...sp.querySelectorAll('button')].map(b=>b.className.replace(' dang', '')+':'+b.textContent+':'+(b.dataset.lenh||'')).join('|'));
    KPDF.S.muc[KPDF.khoa(tam.loai, tam.ky)] = tam; MTP.mo1(); MTP.lk = 'kqgd'; return {o, thieu, hang:document.querySelectorAll('.mtp-bang .mtp-o .mtp-ngay').length}; });
  ok('3.608 CLT02 ô = viên đôi T │ ĐK, T luôn trái; thiếu T → nửa T mờ bấm để nạp (mtp.chon), ĐK vẫn xem được', r.o.length && r.o.every(x=>x==='co:T|co:ĐK') && r.thieu.some(x=>x==='thieu:T:mtp.chon|co:ĐK:mtp.mo'), JSON.stringify(r));
  /* 3.607 A9b: CLT02 ở kho riêng, không vào kho Số liệu; vẫn vào bộ số liệu kỳ (thẻ tổ / phiếu phiên / CT180 đọc qua CLT.cua) */

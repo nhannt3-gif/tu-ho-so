@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.612 — 04/12/2026 — Ma trận số liệu chốt tháng (b1) + viên T │ ĐK (TK 2)
+- **Nguồn:** anh 04/12 "cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như Mẫu 31 dạng dễ đọc, app có thể truy vấn dễ dàng tất cả số liệu" · "kỹ thuật lưu trữ là của em đề xuất" → cách làm b1 → "code và gộp"; giữa lúc làm: "làm nút T ĐK cho mượt và đẹp hơn chút, nhìn còn thô quá, khi chọn phải có đổi màu để biết".
+- **Gói mới js/99k `MTT`:** chốt tháng = 3 bảng nén cột (slNen) — MÓN (món Mẫu 31 cuối tháng bỏ hủy qua `kcGoc`, đủ cột + trường `MCH.TRUONG` gộp món), TỔ (địa bàn, điểm GD, tổ viên `tvChuan`, dư nợ / QH / khoanh / lãi tồn, CLT02 T + ĐK, KQGD từng phiên), ĐIỂM (KQGD dòng Hội) + dấu nguồn (file chốt tháng kho Số liệu + KQGD / CLT02 của tháng ở KPDF, kỳ + lúc nạp) + tổng kiểm. Lưu máy `mtt_<tháng>` (+ `_truoc`), Drive `_Hệ thống/ma_tran/MT_<tháng>.json.gz`, sổ `mtt_so` / `ma_tran_so.json`. Chạy từng phần (1.500 món, 15 cột / lần) nhường máy; tự chốt ngầm từng tháng 1 khi Mẫu 31 chốt tháng + Kiểm tra Đạt + tháng đã dựng sẵn (không dựng thêm tháng cũ — A11); dấu nguồn đổi → ⟳. Đo bộ giả: ~100 ms / tháng (300 món; bộ thật ~28.800 món — ước vài giây, chạy từng phần).
+- **js/29-kho:** `KHO.maTran(tháng)`. **js/22k:** tiêu đề cột chốt tháng thêm 🔒 / ⟳ + rê chuột (lúc chốt, tổng kiểm); ⋯ › Nâng cao › 🔒 Chốt lại ma trận.
+- **js/99i:** viên `.mtp-doi` kiểu viên trượt (2 nửa trên nền xám, bo tròn, rê / bấm có hiệu ứng); nút vừa bấm (`MTP.chon`) lớp `dang` xanh đậm — đổi ngay khi bấm, giữ khi vẽ lại; cả nút ngày KQGD. Chú thích nơi lưu CLT02 theo 3.607.
+- **Phép thử:** t431 (mới, 6); t427 thêm phép nút đổi màu; t430, t152, t146, t141, t127, t429, t418 đạt.
+
 ## 3.611 — 04/12/2026 — Bảng số liệu KQGD / CLT02 chi tiết như mẫu (TK 2)
 - **Nguồn:** anh 04/12 "bảng CLT bên bảng số liệu mới có đến tháng 9, chưa biết là ĐK hay tháng, nên có chi tiết, có số điểm tối đa ở tiêu đề như mẫu … nên thể hiện chi tiết nhất có thể, như ánh xạ PDF thành số liệu truy vấn được" → cách làm 6 điểm → "code và gộp".
 - **Nguyên nhân:** bảng chỉ hiện 300 dòng đầu cả năm (thấy tới T9); dòng các file liền nhau không tách; đọc CLT02 chỉ 12/16 cột, không lấy chữ tiêu đề cột; KQGD hiện 9/14 cột.

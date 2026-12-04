@@ -159,7 +159,7 @@
 | `slMt` | 22-so-lieu.js | 6 | 22-so-lieu.js | gon · tq (tổng quan) · thu (thu gọn 1 dòng) |
 | `slMtTruoc` | 22-so-lieu.js | 2 | 22-so-lieu.js |  |
 | `slNdtTen` | 74-sk-ndt.js | 5 | 74-sk-ndt.js |  |
-| `slTab` | 04-giao-dien.js | 54 | 04-giao-dien.js · 17-dong-bo-cai-dat.js · 22b-ktgs.js · 22f-tra-cuu.js · 22g-to.js · 22gb-to-giao-dien.js …+13 | 3.163: mở tab Nạp & KT → ⦿ Gần nhất |
+| `slTab` | 04-giao-dien.js | 57 | 04-giao-dien.js · 17-dong-bo-cai-dat.js · 22b-ktgs.js · 22f-tra-cuu.js · 22g-to.js · 22gb-to-giao-dien.js …+14 | 3.163: mở tab Nạp & KT → ⦿ Gần nhất |
 | `slTabBC` | 04-giao-dien.js | 2 | 04-giao-dien.js · 22f-tra-cuu.js |  |
 | `slTQ` | 22f-tra-cuu.js | 1 | 22f-tra-cuu.js |  |
 | `soKyBang` | 04c-van-ban-thang.js | 1 | 04c-van-ban-thang.js |  |
@@ -174,7 +174,7 @@
 | `tcTim` | 22f-tra-cuu.js | 2 | 22f-tra-cuu.js |  |
 | `tenCauTruc` | 03-doc-pdf.js | 1 | 03-doc-pdf.js |  |
 | `thTK` | 22i-tong-hop.js | 2 | 22i-tong-hop.js |  |
-| `thumuc` | 03-doc-pdf.js | 69 | 03-doc-pdf.js · 04b2-hom-nay-ghi-chu.js · 04b3-hom-nay-lich-viec.js · 04d-bo-ho-so.js · 06-hop-thoai.js · 06a-dong-bo-cai-dat.js …+18 | mục trong thùng rác → file nằm ở _ThungRac |
+| `thumuc` | 03-doc-pdf.js | 70 | 03-doc-pdf.js · 04b2-hom-nay-ghi-chu.js · 04b3-hom-nay-lich-viec.js · 04d-bo-ho-so.js · 06-hop-thoai.js · 06a-dong-bo-cai-dat.js …+19 | mục trong thùng rác → file nằm ở _ThungRac |
 | `tk104Tay` | 28-tv-tk.js | 3 | 28-tv-tk.js |  |
 | `tkChon` | 28-tv-tk.js | 5 | 28-tv-tk.js · 72-ho-vay.js | TK chính: anh đã chọn (js/28) → số dư lớn nhất |
 | `toCot` | 22gb-to-giao-dien.js | 1 | 22gb-to-giao-dien.js |  |
