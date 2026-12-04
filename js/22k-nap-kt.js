@@ -91,7 +91,7 @@ function veSoLieu(){
 /* ---------- 3.150: tab Nạp & KT gọn ---------- */
 function slNapThanhHTML(kyXem){   /* 3.156: ‹ T7 · T8/2026 ▾ · T9 › · 📥 Nạp file · 🔍 Kiểm tra lại · 📋 File cần xuất · [▾ Thu gọn][2 tháng][⇔ Tổng quan] · ☁ · ⋯ · ❓ */
   var cho = Object.keys(SLM.bang).filter(function(k){ return SLM.bang[k].choDay; }).length, tr = kyLui(kyXem, -1), sau = kyLui(kyXem, 1), mt = slMtKieu();
-  var ngan = function(k){ return 'T'+(+k.slice(5, 7)); }, kieu = function(v, chu, tit){ return '<button class="sl-mt-k'+(mt===v ? ' bat' : '')+'" data-lenh="nkt.datMt" data-a="'+v+'" title="'+tit+'">'+chu+'</button>'; };
+  var ngan = function(k){ return 'T'+(+k.slice(5, 7)); };
   return '<div class="sl-con-nap sl-thanh-nap">'+
     slDaiLich(kyXem)+
     '<button class="nho chinh" data-lenh="nkt.napBo" title="Chọn nhiều file Excel một lần (Mẫu 31, Danh sách tổ, file TW, KHĐ… và BC0437 / BC0438 của KTGS; 1 hay nhiều tháng) — app tự nhận loại và kỳ, xem trước rồi mới ghi nhận">📥 Nạp file</button>'+
