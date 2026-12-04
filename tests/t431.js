@@ -1,4 +1,4 @@
-// t431 (3.612 b1 — anh 04/12 "cuối mỗi tháng chốt 1 ma trận số liệu đầy đủ như Mẫu 31 … truy vấn dễ dàng tất cả số liệu" → cách làm b1 → "code và gộp"):
+// t431 (3.612 b1 · 3.614 b2 Excel dễ đọc — anh 04/12 "cuối mỗi tháng chốt 1 ma trận số liệu đầy đủ như Mẫu 31 … truy vấn dễ dàng tất cả số liệu" → cách làm b1 → "code và gộp"):
 //   🔒 ma trận số liệu chốt tháng (js/99k MTT): chốt T8 → 3 bảng món · tổ · điểm + dấu nguồn + tổng kiểm; KHO.maTran đọc lại; dấu nguồn đổi → ⟳ cần chốt lại, chốt lại giữ bản trước;
 //   tự chốt chỉ tháng có Mẫu 31 chốt tháng + Kiểm tra Đạt; Nạp & KT tiêu đề cột 🔒 / ⟳, ⋯ có nút chốt lại. Dữ liệu GIẢ gianho31.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
@@ -34,6 +34,16 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  ok('3.613 máy rảnh ≥ 60 giây → tự chốt tháng cũ (T7), báo ở thanh trạng thái; đang thao tác → không chốt', r.banDau==='chua' && r.sau==='chot' && /Đã chốt ma trận số liệu T7\/2026/.test(r.tin), JSON.stringify(r));
  r = await p.evaluate(async()=>({khong:await KHO.maTran('2026-01'), so:Object.keys(await MTT.napSo()).filter(k=>/^\d/.test(k)).join()}));
  ok('KHO.maTran tháng chưa chốt → null; sổ mục lục có tháng đã chốt', r.khong===null && r.so.split(',').sort().join()==='2026-07,2026-08', JSON.stringify(r));
+ /* 3.614 b2: Excel dễ đọc */
+ r = await p.evaluate(async()=>{ const b = await MTT.xlsx('2026-08'), wb = XLSX.read(new Uint8Array(await b.arrayBuffer()), {type:'array'}), m = await KHO.maTran('2026-08');
+   const aoa = n=>XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, defval:''}); const mon = aoa('Món'), to = aoa('Tổ'), tt = aoa('Thông tin'), dm = aoa('Điểm KQGD');
+   const iDn = mon[0].indexOf('Dư nợ'), dn = mon.slice(2).reduce((a, r)=>a+(+r[iDn]||0), 0), iTo = mon[0].indexOf('Tổ');
+   slNapThem('2026-08'); const nut = !!document.querySelector('#hop-in [data-lenh="mtt.tai"]'); dongHop();
+   const rac = /MA_TRAN_.{0,30}xlsx/.test(slTimRac.toString());
+   return {sheet:wb.SheetNames.join(), nMon:mon.length-2, mMon:m.mon.length, nCot:mon[0].length, nguon:mon[1][1], dn, tdn:m.tong.dn, toCo:mon.slice(2).filter(r=>/^Tổ /.test(r[iTo])).length,
+     nTo:to.length-1, mTo:m.to.length, toDau:to[0].slice(0, 4).join(), tt:tt.map(r=>r[0]).join('|').slice(0, 300), dmDau:dm[0].join(), nut, rac, cho:MTT.choXL().join()}; });
+ ok('3.614 b2 Excel ma trận: 4 sheet Thông tin · Món · Tổ · Điểm KQGD; Món = số món bản chốt, dòng 2 nguồn, cộng dư nợ khớp tổng kiểm, có tên tổ; Tổ đủ tổ', r.sheet==='Thông tin,Món,Tổ,Điểm KQGD' && r.nMon===r.mMon && r.nguon==='Mẫu 31' && r.dn===r.tdn && r.toCo>0 && r.nTo===r.mTo && /TỔNG KIỂM/.test(r.tt) && /FILE NGUỒN/.test(r.tt) && r.nCot>=25 && r.nCot<=50 && /^Ngày phiên,Xã,Điểm GD,Hội/.test(r.dmDau), JSON.stringify(r));
+ ok('3.614 b2 ⋯ › Tải & xuất có 📊 Tải Excel ma trận; Tìm file rác bỏ qua MA_TRAN_<tháng>.xlsx; tháng đã chốt chờ lưu Excel lên Drive khi rảnh', r.nut && r.rac && /2026-08/.test(r.cho), JSON.stringify({nut:r.nut, rac:r.rac, cho:r.cho}));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t431 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0);

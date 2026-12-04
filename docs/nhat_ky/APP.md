@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 04/12/2026 17:05 — TK 2 · PHIÊN
+- Đã làm: **3.614 b2** Excel ma trận số liệu chốt tháng `Số liệu/<tháng>/MA_TRAN_<tháng>.xlsx` (4 sheet; lưu Drive khi rảnh; nút ⋯ › Tải & xuất; không phải rác); hộp thư TK 1 (K3 / K11 đọc file này).
+- Đang dở: hồi quy theo đổi 3.613 (chạy nền) → sau đó hồi quy theo đổi 3.614.
+- Bước tiếp: b3 báo cáo đọc bản chốt (lập KH, chờ anh duyệt); A9c 10C.
+- Chờ ai: anh (thử máy thật 3.592–3.614; quy tắc tên 10C; duyệt sửa Tìm rác bỏ qua DOI_CHIEU_MON_APP).
+- Lưu ý / bẫy: Excel ghi 1 lượt (XLSX.write đồng bộ) — chỉ chạy khi rảnh, đừng gắn vào lúc chốt.
+
 ### 04/12/2026 16:55 — TK 2 · PHIÊN
 - Đã làm: 3.603–3.611 (A10 sửa, KQGD / CLT02 kho Ma trận PDF + bảng truy vấn, 3.609 khôi phục chỉ tiêu cơ bản ô Nạp & KT); 3.612 b1 ma trận số liệu chốt tháng (js/99k MTT) + viên T │ ĐK; **3.613** tự chốt khi máy rảnh, bỏ nút / dấu 🔒, Nạp & KT báo tháng đủ ✓ / thiếu n.
 - Đang dở: hồi quy đủ 3.612 (chạy nền) → sau đó hồi quy theo đổi 3.613.

@@ -156,6 +156,7 @@ function slNapThem(ky){   /* ⋯ việc phụ của tab Nạp & KT — 3.602 A10
       typeof KQPDF!=='undefined' ? KQPDF.nut() : '',
       coFile ? '<button class="nho" data-lenh="nkt.taiGocThang" data-dong="1" data-a="'+ky+'">⬇ Tải file gốc cả tháng</button>' : '',
       coFile ? slDCNut(ky) : '',
+      typeof MTT!=='undefined' ? MTT.nut(ky) : '',   /* 3.614 b2 */
       soBang ? '<button class="nho" data-lenh="nkt.tomTat" data-dong="1" data-a="'+ky+'">📄 Tóm tắt chi tiết các file '+kyVN(ky)+'</button>' : ''])+
     phan('Dọn', [slDsNgay().length>1 || slDsSkCu().length ? '<button class="nho" data-lenh="nkt.xoaNgayCu" data-dong="1">🗑 Xóa bản theo ngày cũ (giữ ngày mới nhất)</button>' : '',
       coFile ? '<button class="nho" data-lenh="nkt.xoaThang" data-dong="1" data-a="'+ky+'">🗑 Xóa cả bộ tháng '+kyVN(ky)+'</button>' : '',
@@ -972,7 +973,7 @@ function slTimRac(){
     }); }, Promise.resolve());
   }).then(function(){
     if(!(coTheNoiDrive() && DR.sanSang)) return 'khongDrive';
-    var giu = /^(meta\.json|khach_hang\.json(\.gz)?)$/, soNap = new RegExp('^('+SL_DMN_TEN.replace('.', '\\.')+'|DOI_CHIEU_APP_\\d{4}-\\d{2}-\\d{2}\\.csv)$');   /* 3.405: + file đối chiếu Tèo */   /* 3.400: sổ nạp không phải rác */
+    var giu = /^(meta\.json|khach_hang\.json(\.gz)?)$/, soNap = new RegExp('^('+SL_DMN_TEN.replace('.', '\\.')+'|DOI_CHIEU_APP_\\d{4}-\\d{2}-\\d{2}\\.csv|MA_TRAN_\\d{4}-\\d{2}\\.xlsx)$');   /* 3.614: Excel ma trận chốt tháng không phải rác */   /* 3.405: + file đối chiếu Tèo */   /* 3.400: sổ nạp không phải rác */
     return Promise.all([baoDamDuong(slThuMuc()), baoDamDuong(D.cauHinh.thumuc+'/Số liệu')]).then(function(id){
       return Promise.all([slDSDrive(id[0], '_Hệ thống/so_lieu/'), slDSDrive(id[1], 'Số liệu/')]);
     }).then(function(r){ r[0].concat(r[1]).forEach(function(f){ if(dung[f.id] || (f.duong==='_Hệ thống/so_lieu/' && giu.test(f.ten)) || soNap.test(f.ten)) return;

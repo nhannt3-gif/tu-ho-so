@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.614 — 04/12/2026 — b2 Excel ma trận số liệu chốt tháng (TK 2)
+- **Nguồn:** anh 04/12 "cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như Mẫu 31 dạng dễ đọc" → cách làm b2 → "code và gộp".
+- **js/99k MTT:** `M.aoa(m)` dựng 4 sheet từ bản đã chốt (`KHO.maTran`, không dựng lại số): Thông tin (tháng, lúc chốt, bản app, tổng kiểm, file nguồn loại · kỳ · lúc nạp · kho, giải thích) · Món (cột Bảng món chuẩn `MCH.COT` + trường bổ sung `mc_*` có trong tháng, dòng 2 nguồn; Xã / Điểm / Hội / Tổ lấy từ bảng tổ của ma trận) · Tổ (24 cột, KQGD từng phiên ghi chữ) · Điểm KQGD (cột theo `SOPDF.THU_KQ` có số). `M.xlsx` / `M.tai` (nút ⋯ › Tải & xuất › 📊 Tải Excel ma trận) · `M.dayXL` lưu Drive `Số liệu/<tháng>/MA_TRAN_<tháng>.xlsx` ghi đè; chạy khi máy rảnh sau khi hết tháng cần chốt (`M.choXL`, sổ `SO[tháng].xl`).
+- **js/22k:** nút ở ⋯; 🧹 Tìm file rác bỏ qua `MA_TRAN_<tháng>.xlsx`.
+- **Hộp thư TK 1:** K3 / K11 đọc file Excel này (PHOI_HOP mục 4 + 14).
+- **Phép thử:** t431 +2 (4 sheet, số món, dư nợ khớp tổng kiểm, nút, rác).
+
 ## 3.613 — 04/12/2026 — Ma trận tự chốt hết + báo tháng đủ / thiếu (TK 2)
 - **Nguồn:** anh 04/12 "nút khóa chốt ở tab Nạp và KT có cần không … có tháng chốt khóa được có tháng không" · "cái gì làm tự động thì nên làm và chỉ báo không cần anh bấm chốt" · "tháng nào đã ổn, đủ số liệu thì báo đã đủ, còn thiếu thì báo anh bổ sung".
 - **js/99k MTT:** bỏ nút ⋯ › 🔒 Chốt lại và dấu 🔒 tiêu đề cột (chỉ còn ⟳ khi đang chờ chốt lại); `canChot(caCu)` + `M.ranh` — máy rảnh ≥ 60 giây (không phím / chuột) mỗi 30 giây chốt 1 tháng đủ điều kiện kể cả tháng cũ (dựng từng phần, không đơ — A11); chốt xong `ttTin` "Đã chốt ma trận số liệu T../….".

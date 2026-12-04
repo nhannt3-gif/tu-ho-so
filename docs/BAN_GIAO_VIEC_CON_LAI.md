@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.614)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11 | Tải về MA_TRAN_2026-11.xlsx, 4 sheet; cộng cột Dư nợ sheet Món = ô Mẫu 31 | |
+| 2 | Để máy rảnh vài phút (đã nối Drive) | Drive Số liệu/2026-11/MA_TRAN_2026-11.xlsx | |
+| 3 | 🧹 Tìm file rác | Không liệt kê MA_TRAN_… | |
+
+**Ghi chú kỹ thuật 3.614:** Excel chỉ lập từ bản đã chốt; ghi Excel cả tháng (~28.800 món) chạy liền 1 lượt nên chỉ làm khi máy rảnh, nút tải thì anh chủ động bấm (có vòng chờ). Lưu ý cũ chưa sửa: 🧹 Tìm file rác chưa bỏ qua `DOI_CHIEU_MON_APP_<ngày>.csv` (chờ anh duyệt).
+
 ### Danh sách thử trên máy thật (3.613)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
