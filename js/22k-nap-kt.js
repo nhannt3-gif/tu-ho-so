@@ -20,8 +20,11 @@ function slChonThangHop(nam){
     h += '<button class="'+(k===cur ? 'bat' : (co ? 'co' : ''))+'" data-lenh="nkt.chonThang" data-dong="1" data-a="'+k+'">Tháng '+m+(co ? ' ✓' : '')+'</button>'; }
   moHop(h+'</div><div class="hang-nut"><button class="nho chinh" data-lenh="hop.dong">Đóng</button></div>');
 }
-function slMoNhom(n){ var mo = D.cauHinh.slMo = D.cauHinh.slMo || {}; mo[n] = !slNhomMo(n); luu(); veSoLieu(); }
-function slNhomMo(n){ var mo = D.cauHinh.slMo || {}; return mo[n]!==undefined ? !!mo[n] : n==='B'; }   /* Ⓚ KTGS mặc định gập */   /* mặc định: Ⓑ sổ ra, nhóm khác thu gọn */
+/* 3.599 A10a (anh 03/12 "Nạp và KT gọn lại… cơ bản không nên bỏ dòng nào chỉ thu gọn"): mở / gập nhóm chỉ nhớ TRONG PHIÊN — mở app lại luôn gọn (Ⓑ mở, Ⓐ Ⓓ Ⓚ gập thành 1 dòng tóm tắt).
+   Trước: nhớ mãi trong cấu hình (D.cauHinh.slMo — nay bỏ qua) nên nhóm anh mở 1 lần cứ mở mãi. */
+var SL_MO = {};
+function slMoNhom(n){ SL_MO[n] = !slNhomMo(n); veSoLieu(); }
+function slNhomMo(n){ return SL_MO[n]!==undefined ? !!SL_MO[n] : n==='B'; }   /* Ⓚ KTGS mặc định gập */   /* mặc định: Ⓑ sổ ra, nhóm khác thu gọn */
 /* chip tóm tắt của 1 nhóm trong 1 tháng (dòng nhóm thu gọn) */
 function slChipNhom(N, dsL, k){
   var coThang = Object.keys(SLM.bang).some(function(x){ return slThang(SLM.bang[x].ky)===k; });

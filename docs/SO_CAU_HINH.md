@@ -155,7 +155,7 @@
 | `slGiu` | 22-so-lieu.js | 7 | 22-so-lieu.js · 22k-nap-kt.js |  |
 | `slKqMo` | 22k-nap-kt.js | 2 | 22k-nap-kt.js |  |
 | `slKtLoc` | 22k-nap-kt.js | 4 | 22k-nap-kt.js |  |
-| `slMo` | 22k-nap-kt.js | 3 | 22k-nap-kt.js | Ⓚ KTGS mặc định gập |
+| `slMo` | 22k-nap-kt.js | 1 | 22k-nap-kt.js | Ⓚ KTGS mặc định gập |
 | `slMt` | 22-so-lieu.js | 6 | 22-so-lieu.js | gon · tq (tổng quan) · thu (thu gọn 1 dòng) |
 | `slMtTruoc` | 22-so-lieu.js | 2 | 22-so-lieu.js |  |
 | `slNdtTen` | 74-sk-ndt.js | 5 | 74-sk-ndt.js |  |
