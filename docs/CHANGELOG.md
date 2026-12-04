@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.604 — 04/12/2026 — Ô gọn: số chính ở rê chuột (A10b, TK 2)
+- **Nguồn:** hồi quy đủ 3.603: 306/310 — t141 4 ý theo cách hiện cũ (số + mũi tên trên ô, nút File cần xuất trên thanh); rà lại thấy rê chuột ô Danh sách tổ chỉ ghi "31 dòng", mất "31 tổ".
+- **js/22k `slOMT`:** ô gọn (loại khác Mẫu 31) — title đầu ghi số chính `slChinh` (như trước hiện trên ô) rồi tóm tắt + tăng / giảm.
+- **Phép thử:** t141 theo cách hiện mới (ô gọn, số ở rê chuột; File cần xuất trong ⋯) 35/35; t430 đạt.
+
 ## 3.603 — 04/12/2026 — Dọn CSS chết sau A10d (TK 2)
 - **Nguồn:** kiem.py 3.602 "VƯỢT MỐC: lớp CSS chết" (`.sl-mt-nhom` — nhóm nút Tổng quan / Thu gọn trên thanh đã chuyển vào ⋯). 3.602 lỡ gộp trước khi đọc kết quả kiem.
 - **css:** bỏ 4 luật `.sl-mt-nhom`; **js/22k:** bỏ hàm phụ `kieu` không dùng. kiem.py trong mốc; t430 đạt. Hồi quy đủ 3.598: 309/309.
