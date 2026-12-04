@@ -47,9 +47,13 @@ var CLT = (function(){
         if(/^[IVX]+$/.test(c0)){ hoi = ten; continue; }
         if(!/^\d+$/.test(c0) || !ten) continue;
         var xl = ''; ['3', '4', '5', '6'].forEach(function(n, j){ if(/x/i.test(String(d[C[n]]||''))) xl = M.XL[j]; });
-        rows.push({hoi:hoi, hoiK:M.hoiK(hoi), stt:+c0, ten:ten, xl:xl, diem:M.so(d[C['7']]), tc1:M.so(d[C['8']]), tc2:M.so(d[C['9']]), tc3:M.so(d[C['10']]), tc4:M.so(d[C['11']]), tc5:M.so(d[C['12']])}); }
+        var o = {hoi:hoi, hoiK:M.hoiK(hoi), stt:+c0, ten:ten, xl:xl, diem:M.so(d[C['7']]), tc1:M.so(d[C['8']]), tc2:M.so(d[C['9']]), tc3:M.so(d[C['10']]), tc4:M.so(d[C['11']]), tc5:M.so(d[C['12']])};
+        Object.keys(C).forEach(function(n){ if(+n>2){ var v = String(d[C[n]]==null ? '' : d[C[n]]).trim(); o['c'+n] = /^-?[\d.,]+$/.test(v) ? M.so(v) : v; } });   /* 3.611: đủ cột của mẫu (c3…c16) */
+        rows.push(o); }
       var k = 'clt'+loai+'_'+M.ma(tenXa); M.dangKy(k, tenXa);
-      return {k:k, rows:rows, ngay:ngay, sheet:sh.ten, hang:hs+1, xa:tenXa, loaiKy:loai, tu:tu};
+      var cot = {}; Object.keys(C).forEach(function(n){ var t = [], i = C[n]; for(var r2 = 0; r2 < hs; r2++){ var v = String(((a[r2]||[])[i])==null ? '' : a[r2][i]).replace(/\s+/g, ' ').trim();   /* 3.611: chữ tiêu đề cột trong file (có điểm tối đa) */
+          if(v && !/m[aẫ]u s[oố]|t[aạ]i\s+x[aã]|^th[aá]ng\s+\d|^t[uừ]\s+\d|chi nh[aá]nh|ng[aâ]n h[aà]ng|bi[eể]u t[oổ]ng h[oợ]p/i.test(v) && t.indexOf(v)<0) t.push(v); } if(t.length) cot[n] = t.join(' · '); });
+      return {k:k, rows:rows, cot:cot, ngay:ngay, sheet:sh.ten, hang:hs+1, xa:tenXa, loaiKy:loai, tu:tu};
     }
     return null;
   };
@@ -75,7 +79,7 @@ var CLT = (function(){
     if(x.loi){ kq.loi = x.loi; return kq; }
     cuPT.apply(this, arguments); if(kq.loi) return kq;
     var dem = {}; M.XL.forEach(function(l){ dem[l] = 0; }); x.rows.forEach(function(o){ if(dem[o.xl]!==undefined) dem[o.xl]++; });
-    kq.nguonKy = 'dòng kỳ trong file'; kq.tong = {n:x.rows.length, rieng:1, xa:x.xa, loaiKy:x.loaiKy, tu:x.tu, xl:dem};
+    kq.nguonKy = 'dòng kỳ trong file'; kq.tong = {n:x.rows.length, rieng:1, xa:x.xa, loaiKy:x.loaiKy, tu:x.tu, cot:x.cot || {}, den:x.ngay || '', xl:dem};
     var kg = M.khongGhep(x.rows, x.xa, KHO.kyDung());
     if(kg && kg.length) kq.canhBao.push(kg.length+' tổ trong file chưa ghép được với tổ app cùng xã (theo Hội + tên tổ trưởng) — '+kg.slice(0, 5).map(function(o){ return o.ten+' ('+(o.hoi||'?')+')'; }).join(', ')+(kg.length>5 ? '…' : '')+'. Không đoán — thẻ tổ đó sẽ không hiện xếp loại.');
     return kq; }; }

@@ -8,6 +8,17 @@
 var SOPDF = (function(){
   var M = {};
   M.KQ = [['sokh', 'Số KH'], ['cv', 'Cho vay', 1], ['tn', 'Thu nợ', 1], ['dn', 'Dư nợ', 1], ['qh', 'Quá hạn', 1], ['kn', 'Nợ khoanh', 1], ['tl', 'Thu lãi', 1], ['lt', 'Lãi tồn', 1], ['tg', 'Tiền gửi', 1]];
+  /* 3.611 (anh 04/12 "bảng CLT … chưa biết là ĐK hay tháng, nên có chi tiết, có số điểm tối đa ở tiêu đề như mẫu … ánh xạ PDF thành số liệu truy vấn được"):
+     đủ cột của mẫu + chữ tiêu đề cột lấy trong file (e.tong.cot), thiếu thì tên chuẩn dưới; mỗi dòng ghi file (nhóm theo file khi hiện) */
+  M.TEN_KQ = {sokh:'Số KH còn dư nợ', cv:'Doanh số cho vay', tn:'Doanh số thu nợ', dn:'Tổng dư nợ', qh:'Nợ quá hạn', tlqh:'Tỷ lệ nợ quá hạn (%)', kn:'Nợ khoanh', tlkn:'Tỷ lệ nợ khoanh (%)',
+    tl:'Thu lãi', lt:'Lãi tồn', tg:'Tiền gửi tiết kiệm', ndh:'Nợ đến hạn', ndhpk:'Nợ đến hạn phân kỳ', ndhkc:'Nợ đến hạn (cột 14 mẫu 13/GDX)', thuTK:'Thu tiết kiệm', chiTK:'Chi tiết kiệm', ckGoc:'Chuyển khoản gốc', ckLai:'Chuyển khoản lãi'};
+  M.THU_KQ = ['sokh', 'cv', 'tn', 'dn', 'qh', 'tlqh', 'kn', 'tlkn', 'tl', 'lt', 'tg', 'ndh', 'ndhpk', 'ndhkc', 'thuTK', 'chiTK', 'ckGoc', 'ckLai'];
+  M.TEN_CLT = {'3':'Tốt', '4':'Khá', '5':'Trung bình', '6':'Yếu', '7':'Tổng điểm'};
+  M.cotBang = function(loai, ds, files){ var tieu = {}; (files||[]).forEach(function(e){ var c = (e.tong || {}).cot || {}; Object.keys(c).forEach(function(k){ if(!tieu[k] && c[k]) tieu[k] = c[k]; }); });
+    var mau = {}; (files||[]).forEach(function(e){ ((e.tong || {}).moi ? KQPDF.COT13 : KQPDF.COTCU).forEach(function(c){ mau[c[0]] = 1; }); });   /* đủ cột theo mẫu của các file (13/GDX hoặc mẫu cũ), cả cột trống */
+    if(loai==='kqgd') return M.THU_KQ.filter(function(k){ return mau[k] || ds.some(function(r){ return r[k]!==undefined; }); }).map(function(k){ return [tieu[k] || M.TEN_KQ[k], k, !/^(sokh|tlqh|tlkn)$/.test(k)]; });
+    var so = {}; ds.forEach(function(r){ Object.keys(r).forEach(function(k){ var m = /^c(\d+)$/.exec(k); if(m) so[m[1]] = 1; }); });
+    return Object.keys(so).sort(function(a, b){ return a-b; }).map(function(n){ return [tieu[n] || M.TEN_CLT[n] || 'Cột '+n, 'c'+n, false]; }); };
   M.kd = function(s){ return typeof KQPDF!=='undefined' ? KQPDF.tenKD(s||'') : slChuan(s||''); };
   M.file = function(la){ return typeof KPDF==='undefined' ? [] : KPDF.ds(function(e){ return e && e.b && la(e.loai); }); };
   M.ngay = function(e){ return String(e.ngay || e.ky).slice(0, 10); };
@@ -19,8 +30,9 @@ var SOPDF = (function(){
     M.file(function(l){ return typeof KQPDF!=='undefined' && KQPDF.laLoai(l); }).forEach(function(e){ var d = M.ngay(e); if(thang && d.slice(0, 7)!==thang) return;
       var t = e.tong || {}, A = M.toDiem(tos, t.diem || ''), rows = KPDF.dong(e);
       rows.forEach(function(o){ if(!o || (o.cap!=='to' && o.cap!=='hoi')) return; var b = o.cap==='to' ? KQPDF.toCua(o, o.hoi, A) : null;
-        var r = {ngay:d, xa:t.xa || '', diem:t.diem || '', loai:e.loai, cap:o.cap, hoi:o.hoi || '', ten:o.cap==='to' ? (o.ten || '') : '', mato:b ? b.t.ma : ''};
-        M.KQ.forEach(function(c){ r[c[0]] = o[c[0]] || 0; }); ra.push(r); }); });
+        var r = {ngay:d, xa:t.xa || '', diem:t.diem || '', loai:e.loai, cap:o.cap, hoi:o.hoi || '', ten:o.cap==='to' ? (o.ten || '') : '', mato:b ? b.t.ma : '',
+          file:e.loai+'|'+e.ky, tieuFile:'KQGD phiên '+ngayVNsl(d)+' — Điểm '+(t.diem || '')+(t.xa ? ' (xã '+t.xa+')' : '')};
+        M.KQ.forEach(function(c){ r[c[0]] = o[c[0]] || 0; }); M.THU_KQ.forEach(function(k){ if(o[k]!==undefined) r[k] = o[k]; }); ra.push(r); }); });
     return ra.sort(function(a, b){ return a.ngay<b.ngay ? -1 : a.ngay>b.ngay ? 1 : (a.diem<b.diem ? -1 : a.diem>b.diem ? 1 : (a.cap===b.cap ? 0 : a.cap==='hoi' ? -1 : 1)); });
   };
   M.clt = function(tos, thang){
@@ -29,7 +41,10 @@ var SOPDF = (function(){
     M.file(function(l){ return typeof CLT!=='undefined' && CLT.laLoai(l) && l!=='cltT_X'; }).forEach(function(e){ var th = String(e.ky).slice(0, 7); if(thang && th!==thang) return;
       var m = String(e.loai).match(/^clt(T|DK)_(.+)$/), ds = theoXa[m[2]] || [], t0 = e.tong || {};
       KPDF.dong(e).forEach(function(o){ var t = ds.filter(function(x){ return CLT.ghep(x, [o]); }); t = t.length===1 ? t[0] : null;
-        ra.push({thang:th, loai:m[1]==='T' ? 'Tháng' : 'Định kỳ', xa:t0.xa || m[2], hoi:o.hoi || '', ten:o.ten || '', mato:t ? t.ma : '', diemGD:t ? (t.tenDiem || '') : '', xl:o.xl || '', diem:o.diem}); }); });
+        var den = t0.den || String(e.ngay || '').slice(0, 10), ky = m[1]==='T' ? 'Tháng '+kyVN(th) : 'Định kỳ '+(t0.tu ? ngayVNsl(t0.tu) : '01/01/'+th.slice(0, 4))+' – '+(den ? ngayVNsl(den) : kyVN(th));
+        var r = {thang:th, loai:m[1]==='T' ? 'Tháng' : 'Định kỳ', ky:ky, xa:t0.xa || m[2], hoi:o.hoi || '', ten:o.ten || '', mato:t ? t.ma : '', diemGD:t ? (t.tenDiem || '') : '', xl:o.xl || '', diem:o.diem,
+          file:e.loai+'|'+e.ky, tieuFile:'CLT02 '+(m[1]==='T' ? 'THÁNG '+th.slice(5)+'/'+th.slice(0, 4) : 'ĐỊNH KỲ '+ky.replace(/^Định kỳ /, ''))+' — '+(t0.xa || m[2])};
+        Object.keys(o).forEach(function(k){ if(/^c\d+$/.test(k)) r[k] = o[k]; }); ra.push(r); }); });
     return ra.sort(function(a, b){ return a.thang<b.thang ? -1 : a.thang>b.thang ? 1 : (a.xa<b.xa ? -1 : a.xa>b.xa ? 1 : (a.loai<b.loai ? 1 : a.loai>b.loai ? -1 : 0)); });
   };
   M.phienTo = function(tos, thang){ var g = {}; M.kqgd(tos, thang).forEach(function(r){ if(r.cap==='to' && r.mato) (g[r.mato] = g[r.mato] || []).push(r); }); return g; };

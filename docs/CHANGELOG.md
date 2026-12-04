@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.611 — 04/12/2026 — Bảng số liệu KQGD / CLT02 chi tiết như mẫu (TK 2)
+- **Nguồn:** anh 04/12 "bảng CLT bên bảng số liệu mới có đến tháng 9, chưa biết là ĐK hay tháng, nên có chi tiết, có số điểm tối đa ở tiêu đề như mẫu … nên thể hiện chi tiết nhất có thể, như ánh xạ PDF thành số liệu truy vấn được" → cách làm 6 điểm → "code và gộp".
+- **Nguyên nhân:** bảng chỉ hiện 300 dòng đầu cả năm (thấy tới T9); dòng các file liền nhau không tách; đọc CLT02 chỉ 12/16 cột, không lấy chữ tiêu đề cột; KQGD hiện 9/14 cột.
+- **js/95 (CLT02):** dòng tổ giữ đủ cột `c3…c16`; `cot` = chữ tiêu đề từng cột trong file (bỏ dòng tiêu đề biểu) → `tong.cot`, `tong.den`. **js/99b:** CLT02 PDF giữ dòng tiêu đề cột (đặt đúng cột); KQGD đọc chữ tiêu đề cột theo vị trí (trang 1, trên dòng STT đầu) → `tong.cot`.
+- **js/99j `SOPDF`:** tên chuẩn cột KQGD (`TEN_KQ`, đủ cột theo mẫu của file — 13/GDX hoặc mẫu cũ, cả cột trống) + CLT02 (`TEN_CLT`), `cotBang`; dòng ghi `file` + `tieuFile`; CLT02 ghi kỳ định kỳ từ – đến.
+- **js/99i:** bảng nhóm theo file (dòng tiêu đề), tiêu đề cột theo mẫu, mặc định tháng mới nhất ("Cả năm" vẫn chọn được, màn hình 400 dòng), Excel cùng cấu trúc. **js/99ia `KPDF.docLai`:** đọc lại 1 lần file nạp trước (chưa có tiêu đề cột) từ bản gốc trong máy / Drive khi mở tab — không cần nạp lại.
+- **Phép thử:** t418, t427 cập nhật + thêm phép đọc lại; t405 đạt.
+
 ## 3.610 — 04/12/2026 — KQGD vào ma trận món chuẩn + bảng số liệu KQGD / CLT02 (bước a, TK 2)
 - **Nguồn:** anh 04/12 duyệt bước a (KQGD vào ma trận món chuẩn — KH 22/11 `TU_DIEN_TRUONG.md`) "code và gộp và ghi lại để khi truy vấn có thể biết được KQGD của các phiên, nếu có thể có thể theo dõi KQGD riêng 1 bảng, CLT cũng vậy".
 - **Gói mới js/99j `SOPDF`:** đọc bảng của mọi file KQGD / CLT02 trong kho riêng Ma trận PDF (`KPDF.dong`), ghép tổ (KQGD: `KQPDF.toCua` Hội + tên tổ trưởng trong điểm; CLT02: `CLT.ghep`), không ghép được → mã tổ trống. `kqgd(tos, tháng)`, `clt(tos, tháng)`, `phienTo`. **9 trường KQGD cấp tổ** vào `MCH.TRUONG` + 🧩 Báo cáo của tôi (món · khách · tổ): số phiên, từng phiên, ngày / số KH / dư nợ / lãi tồn / tiền gửi phiên cuối, cộng thu nợ / thu lãi trong tháng.

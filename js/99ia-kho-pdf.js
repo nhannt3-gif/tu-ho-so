@@ -92,6 +92,14 @@ var KPDF = (function(){
   M.bom = function(B){ if(!B || !B.co) return; var loai = {}; M.ds(function(e){ return M.laCLT(e.loai) && e.b; }).forEach(function(e){ loai[e.loai] = 1; });
     Object.keys(loai).forEach(function(l){ if(B.co[l]) return; var kd = M.kyDung(l, B.ky); if(!kd) return; var e = M.bang(l, kd); if(!e || !e.b) return; B.co[l] = M.dong(e); B.nguon[l] = kd; }); };
   if(typeof KHO!=='undefined' && KHO.boThem) KHO.boThem(M.bom);
+  /* 3.611: đọc lại 1 lần file đã lưu chưa có tiêu đề cột / đủ cột (nạp trước 3.611) — từ bản gốc trong máy / Drive, không cần anh nạp lại */
+  M.docLai = function(){ if(M.dangDocLai) return M.dangDocLai; var ds = M.ds(function(e){ return e.b && !(e.tong && e.tong.cot) && !e.khongDocLai; }), n = 0;
+    if(!ds.length || typeof slDocFile!=='function') return Promise.resolve(0);
+    return M.dangDocLai = ds.reduce(function(p, e){ return p.then(function(){ return M.layGoc(e).then(function(blob){ if(!blob){ e.khongDocLai = 1; return; }
+        return slDocFile(new File([blob], e.tenFile || M.ten(e))).then(function(kq){ if(!kq || kq.loi || kq.loai!==e.loai || !kq.rows){ e.khongDocLai = 1; return; }
+          slNen.them = kq.them || {}; e.b = {n:kq.rows.length, cot:slNen(kq.rows, kq.truong)}; slNen.them = null; e.tong = kq.tong; e.soDong = kq.rows.length; e.luc = new Date().toISOString(); e.docLai = APP_BAN; n++;
+          if(M.laCLT(e.loai)) KHO.boXoa(e.ky); }); }).catch(function(){ e.khongDocLai = 1; }); }); }, Promise.resolve())
+      .then(function(){ M.RAM = {}; M.dangDocLai = null; return n ? M.luu().then(function(){ setTimeout(function(){ M.dongBo().catch(function(){}); }, 50); return n; }) : n; }); };
   /* mở app: đọc sổ trong máy; nối Drive xong thì đồng bộ (+ chuyển 1 lần) */
   M.batDau = function(){ M.nap().then(function(){ M.ds().forEach(function(e){ if(typeof KQPDF!=='undefined' && KQPDF.laLoai(e.loai)) KQPDF.dangKy(e.loai, e.tong && e.tong.diem); else if(M.laCLT(e.loai) && CLT.dangKy) CLT.dangKy(e.loai, e.tong && e.tong.xa); }); });
     var lan = 0, thu = function(){ if(coTheNoiDrive() && DR.sanSang && typeof KHO!=='undefined') return M.dongBo().catch(function(er){ console.warn('KPDF đồng bộ', er); }); if(++lan<40) setTimeout(thu, 15000); };

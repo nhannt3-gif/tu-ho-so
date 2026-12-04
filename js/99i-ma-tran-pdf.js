@@ -90,7 +90,7 @@ var MTP = (function(){
         : L.k==='10c' ? '<span class="nh nh-luc">30</span> có file (số = ngày số liệu, bấm để tải Excel) · <span class="mtp-them">+</span> chưa có file, bấm để nạp. Tên chuẩn Số liệu/&lt;tháng&gt;/DS10C_&lt;ngày&gt;.xlsx.'
         : '<span class="nh nh-luc">T</span> CLT02 tháng · <span class="nh nh-luc">ĐK</span> định kỳ (theo tháng cuối kỳ) · <span class="mtp-them">+</span> chưa có file, bấm để nạp. Tên chuẩn Số liệu/&lt;tháng&gt;/CLT02T_&lt;xã&gt;_&lt;ngày&gt; · CLT02DK_&lt;xã&gt;_&lt;ngày&gt;.')+' Tên máy xuất giữ ở mô tả file + sổ nạp.</div>'+
       '<input type="file" id="mtp-file" accept=".pdf,application/pdf,.xlsx,.xls" multiple hidden>'; };
-  M.CSS = '.mtp-trang{max-width:1000px;padding:4px 2px}.mtp-trang-tit{font-size:calc(17px*var(--co,1));font-weight:700;margin:2px 0 8px}.mtp-trang-tit small{font-weight:500;color:var(--chu-phu,#667085)}.mtp-sl td,.mtp-sl th{white-space:nowrap;font-size:12.5px}.mtp-sl tr.mtp-hoi td{font-weight:700;background:var(--xam-nen,#f2f4f7)}.mtp-thanh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}.mtp-tit{position:relative;padding-right:40px}.mtp-tit .mtp-x{position:absolute;right:0;top:50%;transform:translateY(-50%);min-width:32px;font-size:16px}.mtp-phu{color:var(--chu-phu,#667085);font-size:12px}'+
+  M.CSS = '.mtp-trang{max-width:1000px;padding:4px 2px}.mtp-trang-tit{font-size:calc(17px*var(--co,1));font-weight:700;margin:2px 0 8px}.mtp-trang-tit small{font-weight:500;color:var(--chu-phu,#667085)}.mtp-sl td,.mtp-sl th{white-space:nowrap;font-size:12.5px}.mtp-sl th{white-space:normal;min-width:64px;max-width:150px;vertical-align:bottom}.mtp-sl tr.mtp-file td{font-weight:700;background:var(--xam-nen,#f2f4f7);color:var(--xanh,#1570ef);text-align:left;white-space:normal}.mtp-sl tr.mtp-hoi td{font-weight:700;background:var(--xam-nen,#f2f4f7)}.mtp-thanh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}.mtp-tit{position:relative;padding-right:40px}.mtp-tit .mtp-x{position:absolute;right:0;top:50%;transform:translateY(-50%);min-width:32px;font-size:16px}.mtp-phu{color:var(--chu-phu,#667085);font-size:12px}'+
     '.mtp-khung{max-height:68vh;overflow:auto;border:1px solid var(--vien,#d0d5dd);border-radius:8px}'+
     '.mtp-bang{border-collapse:separate;border-spacing:0;font-size:13px;width:100%;min-width:720px}.mtp-bang th,.mtp-bang td{border-bottom:1px solid var(--vien,#d0d5dd);padding:3px 4px;text-align:center;height:28px}'+
     '.mtp-bang thead th{position:sticky;top:0;z-index:2;background:var(--the,#fff);color:var(--chu-phu,#667085);font-weight:600;font-size:12px}.mtp-bang th.mtp-th{width:6.2%}'+
@@ -117,28 +117,35 @@ var MTP = (function(){
     return '<span class="mtp-doi">'+nua(/^cltT_/, 'T', 'CLT02 tháng')+nua(/^cltDK_/, 'ĐK', 'CLT02 định kỳ')+'</span>'; };
   /* 3.610 (anh 04/12 "theo dõi KQGD riêng 1 bảng, CLT cũng vậy"): 📋 Bảng số liệu — mọi dòng đọc từ file (KQGD: phiên · điểm · Hội / tổ; CLT02: tháng · loại · xã · tổ),
      lọc tháng, tổ ghép mã theo Mẫu 31 mới nhất (SOPDF js/99j), màn hình 300 dòng, 📊 Excel đủ dòng */
-  M.bangDu = function(L, nam){ var th = M.bangTh && M.bangTh.slice(0, 4)===String(nam) ? M.bangTh : '', tos = M.dsTo31();
-    var ds = (L.k==='kqgd' ? SOPDF.kqgd(tos, th) : SOPDF.clt(tos, th)).filter(function(r){ return String(r.ngay || r.thang).slice(0, 4)===String(nam); });
-    var cot = L.k==='kqgd' ? [['Ngày phiên', function(r){ return ngayVNsl(r.ngay); }], ['Xã', 'xa'], ['Điểm GD', 'diem'], ['Cấp', function(r){ return r.cap==='hoi' ? 'Hội' : 'Tổ'; }], ['Hội', 'hoi'], ['Tổ trưởng', 'ten'], ['Mã tổ', 'mato']]
-        .concat(SOPDF.KQ.map(function(c){ return [c[1], c[0], c[2]]; }))
-      : [['Tháng', function(r){ return kyVN(r.thang); }], ['Loại', 'loai'], ['Xã', 'xa'], ['Hội', 'hoi'], ['Tổ trưởng', 'ten'], ['Mã tổ', 'mato'], ['Điểm GD', 'diemGD'], ['Xếp loại', 'xl'], ['Điểm', 'diem']];
-    return {ds:ds, cot:cot, th:th}; };
+  M.bangDu = function(L, nam){ var tos = M.dsTo31(), het = L.k==='kqgd' ? SOPDF.kqgd(tos, '') : SOPDF.clt(tos, '');
+    het = het.filter(function(r){ return String(r.ngay || r.thang).slice(0, 4)===String(nam); });
+    var thang = {}; het.forEach(function(r){ thang[String(r.ngay || r.thang).slice(0, 7)] = 1; }); thang = Object.keys(thang).sort();
+    var th = M.bangTh==='all' ? '' : (M.bangTh && thang.indexOf(M.bangTh)>=0 ? M.bangTh : (thang[thang.length-1] || ''));   /* 3.611: mặc định tháng mới nhất */
+    var ds = th ? het.filter(function(r){ return String(r.ngay || r.thang).slice(0, 7)===th; }) : het;
+    var files = (L.k==='kqgd' ? KPDF.ds(function(e){ return KQPDF.laLoai(e.loai); }) : KPDF.ds(function(e){ return CLT.laLoai(e.loai); }));
+    var dau = L.k==='kqgd' ? [['Hội', 'hoi'], ['Tổ trưởng', 'ten'], ['Mã tổ (Mẫu 31)', 'mato']] : [['Hội', 'hoi'], ['Tổ trưởng', function(r){ return (r.c2 || r.ten || ''); }], ['Mã tổ (Mẫu 31)', 'mato'], ['Điểm GD', 'diemGD']];
+    if(L.k==='clt') dau.unshift(['STT', function(r){ return r.c1 || ''; }]);
+    var cot = dau.concat(SOPDF.cotBang(L.k, ds, files).filter(function(c){ return !(L.k==='clt' && /^c[12]$/.test(c[1])); }));
+    return {ds:ds, cot:cot, th:th, thang:thang}; };
   M.giaTri = function(c, r){ return typeof c[1]==='function' ? c[1](r) : r[c[1]]; };
-  M.bangHTML = function(L, nam){ var x = M.bangDu(L, nam), MAX = 300, thang = {};
-    (L.k==='kqgd' ? SOPDF.kqgd(M.dsTo31(), '') : SOPDF.clt(M.dsTo31(), '')).forEach(function(r){ var t = String(r.ngay || r.thang).slice(0, 7); if(t.slice(0, 4)===String(nam)) thang[t] = 1; });
-    var loc = '<div class="mtp-thanh"><label class="mtp-phu">Tháng <select data-lenh="mtp.thang" data-su="change"><option value="">Cả năm</option>'+Object.keys(thang).sort().map(function(t){ return '<option value="'+t+'"'+(t===x.th ? ' selected' : '')+'>'+kyVN(t)+'</option>'; }).join('')+'</select></label>'+
-      GD.nut({chu:'📊 Excel', lenh:'mtp.excel', tit:'Xuất đủ '+x.ds.length+' dòng'})+'<span class="mtp-phu">'+x.ds.length+' dòng'+(L.k==='kqgd' ? ' · '+x.ds.filter(function(r){ return r.cap==='to' && !r.mato; }).length+' dòng tổ chưa ghép mã (Hội + tên tổ trưởng)' : ' · '+x.ds.filter(function(r){ return !r.mato; }).length+' dòng chưa ghép mã tổ')+'</span></div>';
+  M.nhom = function(ds){ var g = [], cua = {}; ds.forEach(function(r){ if(!cua[r.file]){ cua[r.file] = {tieu:r.tieuFile, ds:[]}; g.push(cua[r.file]); } cua[r.file].ds.push(r); }); return g; };
+  M.oSo = function(c, v){ if(v==null || v==='') return ''; if(typeof v==='number') return c[2] ? tdnTien(v) : String(v).replace('.', ','); return coChuHTML(String(v)); };
+  M.bangHTML = function(L, nam){ var x = M.bangDu(L, nam), MAX = 400, n = 0;
+    var loc = '<div class="mtp-thanh"><label class="mtp-phu">Tháng <select data-lenh="mtp.thang" data-su="change"><option value="all"'+(!x.th ? ' selected' : '')+'>Cả năm</option>'+x.thang.map(function(t){ return '<option value="'+t+'"'+(t===x.th ? ' selected' : '')+'>'+kyVN(t)+'</option>'; }).join('')+'</select></label>'+
+      GD.nut({chu:'📊 Excel', lenh:'mtp.excel', tit:'Xuất đủ '+x.ds.length+' dòng'})+'<span class="mtp-phu">'+M.nhom(x.ds).length+' file · '+x.ds.length+' dòng · '+x.ds.filter(function(r){ return (L.k==='clt' || r.cap==='to') && !r.mato; }).length+' dòng tổ chưa ghép mã tổ</span></div>';
     if(!x.ds.length) return loc+'<div class="rong">Chưa có số liệu '+L.ten+' '+(x.th ? kyVN(x.th) : 'năm '+nam)+'.</div>';
-    var h = x.ds.slice(0, MAX).map(function(r){ return '<tr'+(r.cap==='hoi' ? ' class="mtp-hoi"' : '')+'>'+x.cot.map(function(c){ var v = M.giaTri(c, r); return '<td'+(c[2] ? ' class="s"' : '')+'>'+(c[2] ? tdnTien(v || 0) : coChuHTML(String(v==null ? '' : v)))+'</td>'; }).join('')+'</tr>'; }).join('');
-    return loc+'<div class="cuon mtp-khung"><table class="bc-bang mtp-sl"><thead><tr>'+x.cot.map(function(c){ return '<th>'+c[0]+'</th>'; }).join('')+'</tr></thead><tbody>'+h+'</tbody></table></div>'+
-      (x.ds.length>MAX ? '<div class="mtp-chu">Màn hình hiện '+MAX+' dòng đầu — <b>📊 Excel</b> đủ '+x.ds.length+' dòng.</div>' : ''); };
-  M.excel = function(){ var L = M.loai(), nam = M.nam || String(new Date().getFullYear()), x = M.bangDu(L, nam);
-    var aoa = [x.cot.map(function(c){ return c[0]; })].concat(x.ds.map(function(r){ return x.cot.map(function(c){ var v = M.giaTri(c, r); return v==null ? '' : v; }); }));
+    var h = M.nhom(x.ds).map(function(g){ if(n>=MAX) return ''; return '<tr class="mtp-file"><td colspan="'+x.cot.length+'">'+coChuHTML(g.tieu)+' <small>('+g.ds.length+' dòng)</small></td></tr>'+
+      g.ds.map(function(r){ if(n++>=MAX) return ''; return '<tr'+(r.cap==='hoi' ? ' class="mtp-hoi"' : '')+'>'+x.cot.map(function(c){ var v = M.giaTri(c, r); return '<td'+(typeof v==='number' ? ' class="s"' : '')+'>'+M.oSo(c, v)+'</td>'; }).join('')+'</tr>'; }).join(''); }).join('');
+    return loc+'<div class="cuon mtp-khung"><table class="bc-bang mtp-sl"><thead><tr>'+x.cot.map(function(c){ return '<th title="'+coChuHTML(c[0])+'">'+coChuHTML(c[0])+'</th>'; }).join('')+'</tr></thead><tbody>'+h+'</tbody></table></div>'+
+      (x.ds.length>MAX ? '<div class="mtp-chu">Màn hình hiện '+MAX+' dòng đầu — chọn 1 tháng hoặc <b>📊 Excel</b> đủ '+x.ds.length+' dòng.</div>' : ''); };
+  M.excel = function(){ var L = M.loai(), nam = M.nam || String(new Date().getFullYear()), x = M.bangDu(L, nam), aoa = [x.cot.map(function(c){ return c[0]; })];
+    M.nhom(x.ds).forEach(function(g){ aoa.push([g.tieu]); g.ds.forEach(function(r){ aoa.push(x.cot.map(function(c){ var v = M.giaTri(c, r); return v==null ? '' : v; })); }); });
     var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), L.ten); XLSX.writeFile(wb, (L.k==='kqgd' ? 'KQGD' : 'CLT02')+'_bang_so_lieu_'+(x.th || nam)+'.xlsx'); };
   M.dangTab = function(){ return typeof nganHienTai!=='undefined' && nganHienTai===7 && D.cauHinh.slTab==='mtp'; };
   M.chuanBi = function(){ M.nap31(); if(typeof KPDF!=='undefined' && !M.mo1.kp){ M.mo1.kp = 1; KPDF.nap().then(function(){ return KPDF.dongBo(); }).then(M.veLai, function(){}); }
     if(!document.getElementById('mtp-css')){ var s = document.createElement('style'); s.id = 'mtp-css'; s.textContent = M.CSS; document.head.appendChild(s); }
-    KQPDF.dongBo(); if(typeof CLT!=='undefined' && CLT.dongBo) CLT.dongBo(); };
+    KQPDF.dongBo(); if(typeof CLT!=='undefined' && CLT.dongBo) CLT.dongBo();
+    if(typeof KPDF!=='undefined' && KPDF.docLai && !M.chuanBi.dl){ M.chuanBi.dl = 1; KPDF.nap().then(KPDF.docLai).then(function(n){ if(n) M.veLai(); }, function(){}); } };   /* 3.611: đọc lại 1 lần file nạp trước (đủ cột + tiêu đề) */
   M.veTab = function(e){ M.chuanBi(); e.innerHTML = '<div class="mtp-trang">'+M.html()+'</div>'; M.ganFile(); };
   M.veLai = function(){ var e = document.getElementById('tr7'); if(e && M.dangTab()) M.veTab(e); };   /* vẽ lại tab khi dữ liệu nạp xong — không đóng hộp đang mở */
   M.mo1 = function(){ try{ dongHop(); }catch(er){} var e = document.getElementById('tr7'); if(e && M.dangTab()) return M.veTab(e); dhSL('mtp'); };

@@ -60,7 +60,12 @@ var KQPDF = (function(){
       else if(s0==='100' || s0==='101'){ r.cap = s0==='101' ? 'ctDiem' : 'ct'; }
       else r.cap = hoi==='TT' ? 'tt' : 'to'; });
     rows.forEach(function(r){ delete r._s; delete r._y; delete r._tr; delete r._co; delete r._p; });
-    return {moi:moi, ngay:ngay, diem:diem, xa:xa, rows:rows};
+    /* 3.611: chữ tiêu đề cột (dòng trên dòng STT đầu, trang 1, phần cột số) → gán cột gần nhất theo tâm (số căn phải ở mép cột) */
+    var tieu = {}, y0 = rows.length ? Math.min.apply(null, rows.filter(function(r){ return r._tr===rows[0]._tr; }).map(function(r){ return r._y; })) : 0;
+    L.forEach(function(d){ if(!rows.length || d.trang!==rows[0]._tr || d.y>=y0 || /Ng[àa]y giao|[ĐD]I[ỂE]M GIAO|M[ẫa]u s[ốo]|K[ẾE]T QU[ẢA]|[ĐD][ơo]n v[ịi]|Trang/i.test(d.chu)) return;
+      d.w.forEach(function(w){ if(w.x1<150) return; var c = (w.x0+w.x1)/2, k0 = null, g = 99; C.forEach(function(k){ var e = Math.abs(k[1]-22-c); if(e<g){ g = e; k0 = k[0]; } }); if(k0 && g<40) (tieu[k0] = tieu[k0] || []).push({y:d.y, x:w.x0, s:w.s}); }); });
+    var cot = {}; Object.keys(tieu).forEach(function(k){ cot[k] = tieu[k].sort(function(a, b){ return a.y-b.y || a.x-b.x; }).map(function(a){ return a.s; }).join(' ').replace(/\s+/g, ' ').trim(); });
+    return {moi:moi, ngay:ngay, diem:diem, xa:xa, rows:rows, cot:cot};
   };
   /* mã điểm của app (Mẫu 31 / File Tổ trưởng) theo tên điểm trên KQGD */
   M.maDiem = function(ten){ var c = slChuan(ten), kq = '';
@@ -96,6 +101,8 @@ var KQPDF = (function(){
     var oCua = function(w){ var c = (w.x0+w.x1)/2; if(b12!=null && c<b12) return 1; if(b23!=null && w.x0<b23) return 2;
       var j = 0; while(j<cot.length-1 && c>(cot[j][1]+cot[j+1][1])/2) j++; return cot[j][0]; };
     var rows = L.slice(0, i0).filter(function(d){ return /m[ẫa]u s[ốo] 02\s*\/\s*clt|t[ạa]i\s+x[ãa]|th[áa]ng\s+\d{1,2}\s*\/\s*\d{4}|t[ừu]\s+\d{1,2}\/\d{1,2}\/\d{4}/i.test(d.chu); }).map(function(d){ var m = /th[áa]ng\s+\d{1,2}\s*\/\s*\d{4}|t[ừu]\s+\d{1,2}\/\d{1,2}\/\d{4}\s+[đd][ếe]n\s+\d{1,2}\/\d{1,2}\/\d{4}/i.exec(d.chu); return m ? [d.chu, m[0]] : [d.chu]; });
+    L.slice(0, i0).forEach(function(d){ if(/m[ẫa]u s[ốo] 02\s*\/\s*clt|t[ạa]i\s+x[ãa]|th[áa]ng\s+\d{1,2}\s*\/\s*\d{4}|t[ừu]\s+\d{1,2}\/\d{1,2}\/\d{4}|chi nh[áa]nh|ng[âa]n h[àa]ng|bi[ểe]u t[ổo]ng h[ợo]p/i.test(d.chu)) return;   /* 3.611: dòng tiêu đề cột (có điểm tối đa) → đặt đúng cột */
+      var r = []; d.w.forEach(function(w){ var j = oCua(w); r[j] = r[j] ? r[j]+' '+w.s : w.s; }); if(r.length) rows.push(r); });
     var so = []; cot.forEach(function(c){ so[c[0]] = String(c[0]); }); rows.push(so);
     var R = [], phu = [];
     L.slice(i0+1).forEach(function(d){ if(M.laSoCot(d)) return; var r = []; d.w.forEach(function(w){ var j = oCua(w); r[j] = r[j] ? r[j]+' '+w.s : w.s; });
@@ -115,7 +122,7 @@ var KQPDF = (function(){
         slPhanTichRieng(kq, x); if(kq.loi) return kq;
         kq.nguonKy = 'tiêu đề trong file';
         var hoi = x.rows.filter(function(o){ return o.cap==='hoi'; }), to = x.rows.filter(function(o){ return o.cap==='to'; }), cong = x.rows.find(function(o){ return o.cap==='cong'; }) || {};
-        kq.tong = {n:x.rows.length, rieng:1, diem:M.tenDep(x.diem), xa:M.tenDep(x.xa), moi:x.moi?1:0, to:to.length, hoi:hoi.length, dn:cong.dn || hoi.reduce(function(s, o){ return s+(o.dn||0); }, 0)};
+        kq.tong = {n:x.rows.length, rieng:1, diem:M.tenDep(x.diem), xa:M.tenDep(x.xa), moi:x.moi?1:0, cot:x.cot || {}, to:to.length, hoi:hoi.length, dn:cong.dn || hoi.reduce(function(s, o){ return s+(o.dn||0); }, 0)};
         hoi.forEach(function(h){ if(h.hoi==='TT') return; var s = to.filter(function(o){ return o.hoi===h.hoi; }).reduce(function(a, o){ return a+(o.dn||0); }, 0);
           if(Math.abs(s-(h.dn||0))>1000) kq.canhBao.push('Dư nợ các tổ '+h.hoi+' cộng '+tdnTien(s)+' ≠ dòng Hội '+tdnTien(h.dn||0)+' — kiểm lại file (có thể dòng tổ bị tách trang).'); });
         if(!M.dsTo().some(function(t){ return String(t.diem||'')===ma; })) kq.canhBao.push('Chưa ghép được điểm "'+x.diem+'" với điểm GD của app (Mẫu 31 / File Tổ trưởng) — lưu theo tên điểm.');
