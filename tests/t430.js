@@ -24,6 +24,9 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  const r4 = await p.evaluate(()=>{ const hs = [...document.querySelectorAll('#tr7 td.sl-o.du')].filter(td=>/hstd/.test(td.dataset.a||'') || td.dataset.a==='hstd'), gon = [...document.querySelectorAll('#tr7 td.sl-o.gon')];
    return {hs:hs.length, hsSo:hs.filter(td=>td.querySelector('.sl-o-so')).length, gon:gon.length, gonSo:gon.filter(td=>td.querySelector('.sl-o-so')).length, gonDau:gon.filter(td=>/[✓⚠]/.test(td.textContent)).length, tit:gon.filter(td=>/\d/.test(td.title)).length}; });
  ok('A10b ô gọn: Mẫu 31 ghi số; dòng khác chỉ ✓ / ⚠ (số ở rê chuột)', r4.hs>0 && r4.hsSo===r4.hs && r4.gon>0 && r4.gonSo===0 && r4.gonDau===r4.gon && r4.tit===r4.gon, JSON.stringify(r4));
+ /* A10c: kết quả kiểm tra gọn */
+ const r5 = await p.evaluate(()=>{ const kq = document.getElementById('sl-kq'); return {mo:kq && kq.open, tom:kq ? kq.querySelector('summary').textContent : '', ham:typeof SL_KQ_MO, loc:slKTLoc({lech:1, canh:1})}; });
+ ok('A10c kết quả kiểm tra: gập sẵn, tóm tắt ngắn (không đếm khớp / lưu ý), mặc định lọc chỉ ⚠ chênh lệch', r5.mo===false && !/lưu ý|\d+ khớp/.test(r5.tom) && r5.ham==='boolean' && r5.loc==='lech', JSON.stringify(r5));
  await p.waitForTimeout(400); await p.close();
  const p2 = await mo(); const r3 = await ve(p2);
  ok('mở lại app → về gọn (nhóm mở chỉ nhớ trong phiên)', /B\+/.test(r3.nh) && /A-/.test(r3.nh) && /D-/.test(r3.nh), JSON.stringify(r3));
