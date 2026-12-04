@@ -3,7 +3,7 @@
 > Mỗi khóa: **chủ** = file khai đầu tiên theo thứ tự nạp · số chỗ dùng · các file dùng · mô tả (ghi ở `tests/cau_hinh.json`). Luật: `docs/QUY_CHUAN_KIEN_TRUC.md` mục 13 (08/11/2026).
 > Khóa động (`D.cauHinh[k]`) không quét được. Khóa có trong sổ mà code không còn dùng → cột "dùng" = 0 (xem có bỏ được không — dữ liệu cũ vẫn phải đọc được).
 
-**184 khóa** trong code · 185 khóa trong sổ.
+**183 khóa** trong code · 185 khóa trong sổ.
 
 | Khóa | Chủ | Dùng | File | Mô tả |
 |---|---|---|---|---|
@@ -153,7 +153,7 @@
 | `skTK` | 22h-cap-hoi-sao-ke.js | 2 | 22h-cap-hoi-sao-ke.js |  |
 | `slgbDaDoi` | 10-danh-sach.js | 2 | 10-danh-sach.js |  |
 | `slGiu` | 22-so-lieu.js | 7 | 22-so-lieu.js · 22k-nap-kt.js |  |
-| `slKqMo` | 22k-nap-kt.js | 2 | 22k-nap-kt.js |  |
+| `slKqMo` | — | 0 |  |  |
 | `slKtLoc` | 22k-nap-kt.js | 4 | 22k-nap-kt.js |  |
 | `slMo` | 22k-nap-kt.js | 1 | 22k-nap-kt.js | Ⓚ KTGS mặc định gập |
 | `slMt` | 22-so-lieu.js | 6 | 22-so-lieu.js | gon · tq (tổng quan) · thu (thu gọn 1 dòng) |

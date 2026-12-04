@@ -77,9 +77,9 @@ function veSoLieu(){
   }
   var kt = slCoFileChinh(kyXem) ? SLM.kt[kyXem] : null, kg = SLM.ktg && SLM.ktg[kyXem], coKT = !!(SLM.bang[slKhoa('k37', kyXem)] || SLM.bang[slKhoa('k38', kyXem)]);
   var tom = !slCoFileChinh(kyXem) ? 'chưa có file để kiểm' : !kt ? 'đang chờ kiểm…' : slKTCu(kyXem) ? '⟳ đang kiểm lại…' :
-    (slDanhGia(kyXem).dat ? '✅ Đạt' : 'chưa Đạt')+' · '+kt.dem.ok+' khớp'+(kt.dem.lech ? ' · '+kt.dem.lech+' chênh lệch' : '')+(kt.dem.canh ? ' · '+kt.dem.canh+' lưu ý' : '');
+    (slDanhGia(kyXem).dat ? '✅ Đạt' : 'chưa Đạt')+(kt.dem.lech ? ' · ⚠ '+kt.dem.lech+' chênh lệch' : ' · khớp hết');   /* 3.601: tóm tắt ngắn */
   if(coKT) tom += ' · KTGS: '+(!kg ? 'đang chờ kiểm…' : ktKTCu(kyXem) ? '⟳ đang kiểm lại…' : (kg.dem.k ? kg.dem.k+' mục lệch' : '✓ khớp'));
-  h += '<details class="sl-kq" id="sl-kq"'+(D.cauHinh.slKqMo ? ' open' : '')+' ontoggle="D.cauHinh.slKqMo=this.open;luu()"><summary>🔍 Kết quả kiểm tra '+kyVN(kyXem)+': <small>'+tom+'</small></summary><div id="sl-kt">'+slKTHTML(kyXem)+'</div>'+
+  h += '<details class="sl-kq" id="sl-kq"'+(SL_KQ_MO ? ' open' : '')+' ontoggle="SL_KQ_MO=this.open"><summary>🔍 Kết quả kiểm tra '+kyVN(kyXem)+': <small>'+tom+'</small></summary><div id="sl-kt">'+slKTHTML(kyXem)+'</div>'+
     (coKT ? '<div class="nhan-nhom">Ⓚ KTGS · BC0437 / BC0438</div><div class="kt-kt">'+ktKTHTML(kyXem)+'</div>' : '')+'</details>';
   if(typeof tkKhoiHTML==='function') h += tkKhoiHTML();   /* 3.201: bỏ 📚 danh mục tổ — nguồn TK 104 / 105 + nút TK cần đóng */
   if(!soBang) h += '<div class="rong">Chưa có số liệu. Bấm <b>📥 Nạp file</b> (chọn nhiều file Excel cùng lúc, kể cả BC0437 / BC0438) hoặc bấm ô trống trên ma trận · xem <b>📋 File cần xuất</b>.</div>';
@@ -142,6 +142,9 @@ function slTuKiem(){
     return ktKiemTra(k, true); }); }, Promise.resolve())
     .catch(function(){}).then(function(){ SL_KT_DANG = false; if(Object.keys(SL_KT_CHO).length) slHenKiem(); });
 }
+/* 3.601 A10c (anh 04/12 "các phần hiển thị kiểm tra nên gọn hoặc ẩn bớt đi, vì lúc này các chức năng đã chạy ổn"): khối Kết quả kiểm tra mặc định GẬP, mở chỉ nhớ trong phiên;
+   mặc định chỉ hiện mục ⚠ chênh lệch (chip ⓘ Lưu ý / Tất cả vẫn còn); bảng đối chiếu chéo gập; tóm tắt 1 dòng ngắn. App vẫn tự kiểm như cũ. */
+var SL_KQ_MO = false;
 function slKqMo(){ var d = document.getElementById('sl-kq'); if(d){ d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); } }
 function slNapThem(ky){   /* ⋯ việc phụ của tab Nạp & KT */
   var coFile = Object.keys(SLM.bang).some(function(k){ return slThang(SLM.bang[k].ky)===ky; }), soBang = Object.keys(SLM.bang).length;
@@ -347,7 +350,7 @@ function slKTHTML(ky){
   var cu = slKTCu(ky), h = '<div class="sl-kt-dau"><span title="Chênh lệch chỉ ghi nhận để biết — không ảnh hưởng Đạt, không sửa số">Đã kiểm '+ngayVNsl(k.luc.slice(0,10))+' '+k.luc.slice(11,16)+' · ✅ '+k.dem.ok+' khớp · ⚠ '+k.dem.lech+' chênh lệch · ⓘ '+k.dem.canh+' lưu ý</span>'+
     '<button class="nho'+(cu ? ' chinh' : '')+'" data-lenh="nkt.kiem" data-a="'+ky+'">🔍 Kiểm lại</button></div>';
   if(cu) h += '<div class="sl-bao vang">⟳ Dữ liệu tháng đã đổi sau lần kiểm (nạp / thay / xóa file) — kết quả dưới là của lần kiểm trước, bấm <b>Kiểm lại</b>.</div>';
-  h += slDCHTML(ky);   /* 3.90.1: bảng đối chiếu chéo */
+  var dc = slDCHTML(ky); if(dc) h += '<details class="sl-dc-gon"><summary>📊 Bảng đối chiếu chéo (bấm để mở)</summary>'+dc+'</details>';   /* 3.90.1 · 3.601: gập */
   /* 3.165 (anh chốt, BAN_GIAO_3161.md §2.4): kết quả gom theo từng file — cùng thứ tự dòng với ma trận (Ⓑ Ⓐ Ⓓ); mỗi file 1 dòng "✓ n · ⚠ n · ⓘ n", bấm mở các mục;
      mục so 2 file hiện ở file đứng trước, file kia ghi "↗ xem ở …"; chip lọc (mặc định ⚠ + ⓘ), ⊞ Mở hết / ⊟ Gập hết, 🔎 tìm mục */
   var kq = k.kq.filter(function(x){ return x.kq!=='bo'; }), dem = {ok:0, lech:0, canh:0}; kq.forEach(function(x){ if(dem[x.kq]!==undefined) dem[x.kq]++; });
@@ -389,7 +392,7 @@ function slDanhGia(ky){
 /* điện thoại: 2 khung vuốt ngang */
 /* 1 mục kiểm tra (có bảng chi tiết thì bấm mở); loc = chỉ lấy dòng có chữ này ở cột đầu (lọc theo xã) */
 function slKTFile(x){ var t = ' '+slChuan(x.ten+' '+(x.chu||''))+' '; return Object.keys(SL_KT_KHOP).filter(function(l){ return SL_KT_KHOP[l].some(function(w){ return t.indexOf(' '+w+' ')>=0; }); }); }   /* 3.165: mục kiểm tra → các file liên quan */
-function slKTLoc(dem){ var v = D.cauHinh.slKtLoc; return v && ['lc','all','ok','lech','canh'].indexOf(v)>=0 ? v : (dem.lech || dem.canh ? 'lc' : 'all'); }
+function slKTLoc(dem){ var v = D.cauHinh.slKtLoc; return v && ['lc','all','ok','lech','canh'].indexOf(v)>=0 ? v : 'lech'; }   /* 3.601: mặc định chỉ ⚠ chênh lệch */
 function slKTVe(ky){ var e = document.getElementById('sl-kt'); if(e) e.innerHTML = slKTHTML(ky); }
 function slKTMo(mo){ Array.prototype.forEach.call(document.querySelectorAll('#sl-kt details.sl-kt-file'), function(d){ d.open = !!mo; }); }
 function slKTTim(q){ q = slChuan(q||'');

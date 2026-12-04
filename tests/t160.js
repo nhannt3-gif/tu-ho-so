@@ -17,10 +17,10 @@ const path=require('path');
      {nhom:8, ten:'Mẫu 31 ↔ BCDHTD 01.1 từng xã', kq:'ok', chu:'khớp'},
      {nhom:5, ten:'Mẫu 31 ↔ Dư nợ chi tiết', kq:'lech', chu:'2 món lệch'},
      {nhom:6, ten:'Mẫu 31 · khách thiếu CCCD', kq:'canh', chu:'3 khách'}]};
-   D.cauHinh.slKqMo = true; delete D.cauHinh.slKtLoc; doiNgan(7); SL_KY = K; slDoiTab('nap'); SL_KY = K; veSoLieu(); await w(600);
+   SL_KQ_MO = true; delete D.cauHinh.slKtLoc; doiNgan(7); SL_KY = K; slDoiTab('nap'); SL_KY = K; veSoLieu(); await w(600);
    const kt = () => document.getElementById('sl-kt'), files = () => [...kt().querySelectorAll('details.sl-kt-file')];
    const ten = () => files().map(d=>d.querySelector('summary b').textContent);
-   ok('chip lọc: mặc định ⚠ + ⓘ (có chênh lệch)', /⚠ \+ ⓘ/.test(kt().querySelector('.sl-kt-loc .to-chip.bat').textContent));
+   ok('chip lọc: mặc định chỉ ⚠ Chênh lệch (3.601 A10c — anh 04/12 "ẩn bớt")', /⚠ Chênh lệch/.test(kt().querySelector('.sl-kt-loc .to-chip.bat').textContent));
    ok('gom theo file, thứ tự như dòng ma trận (Mẫu 31 trước 01.1 trước LEN_31 nếu có)', (i31 => i31>=0 && i31 < ten().findIndex(x=>/01\.1/.test(x)) && (ten().findIndex(x=>/LEN_31/.test(x)) < 0 || ten().findIndex(x=>/01\.1/.test(x)) < ten().findIndex(x=>/LEN_31/.test(x))))(ten().findIndex(x=>/^Mẫu 31/.test(x))), ten().join(' | '));   /* 3.547: file không còn mục riêng (chỉ có mục so ở file trước) thì không hiện */
    const f31 = document.getElementById('sl-kt-f-hstd');
    ok('dòng file có đếm ✓ / ⚠ / ⓘ', !!f31 && /⚠ 1/.test(f31.querySelector('.sl-kt-dem').textContent) && /ⓘ 1/.test(f31.querySelector('.sl-kt-dem').textContent), f31 && f31.querySelector('.sl-kt-dem').textContent);
@@ -32,7 +32,7 @@ const path=require('path');
    slKTTim('cccd'); const hien = files().filter(d=>d.style.display!=='none');
    ok('🔎 tìm "cccd" → chỉ còn file có mục khớp chữ, tự mở', hien.length===1 && hien[0].open && /CCCD/.test(hien[0].textContent), hien.map(d=>d.id).join());
    slKTTim('');
-   delete D.cauHinh.slKtLoc; veSoLieu(); await w(400); D.cauHinh.slKqMo = false;
+   delete D.cauHinh.slKtLoc; veSoLieu(); await w(400); SL_KQ_MO = false;
    const dau = document.querySelector('.sl-bang .sl-dau.lech');
    if(dau){ document.getElementById('sl-kq').open = false; dau.click(); await w(400); const f = document.querySelector('#sl-kt details.sl-kt-file[open]');
      ok('bấm ⚠ trên ô ma trận → mở Kết quả kiểm tra, mở đúng dòng file', document.getElementById('sl-kq').open && !!f, f && f.id); }

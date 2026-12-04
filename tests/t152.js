@@ -29,7 +29,7 @@ const fs=require('fs'), path=require('path');
    const dau = [...document.querySelectorAll('#tr7 .sl-bang .sl-dau')];
    ok('ô có dấu ✓ khớp / ⚠ chênh sau kiểm tra, rê chuột có giải thích', dau.length>0 && dau.every(x=>/✓|⚠/.test(x.textContent) && x.title.length>5), dau.map(x=>x.textContent).join(''));
    const kq = document.querySelector('#tr7 details.sl-kq');
-   ok('kết quả kiểm tra: 1 dòng, gập sẵn, tóm tắt khớp / chênh', kq && !kq.open && /khớp/.test(kq.querySelector('summary').textContent) && kq.querySelector('summary').getBoundingClientRect().height<=48, kq && kq.querySelector('summary').textContent.trim().slice(0, 80));
+   ok('kết quả kiểm tra: 1 dòng, gập sẵn, tóm tắt khớp / chênh', kq && !kq.open && /khớp|chênh lệch/.test(kq.querySelector('summary').textContent)   /* 3.601: tóm tắt ngắn — khớp hết / ⚠ n chênh lệch */ && kq.querySelector('summary').getBoundingClientRect().height<=48, kq && kq.querySelector('summary').textContent.trim().slice(0, 80));
    ok('dòng trạng thái không còn nút Kiểm tra (đã ở hàng nút)', !document.querySelector('#tr7 .sl-tt-1 button.nho'));
    ok('cả tab vừa 1 màn hình (không cuộn)', document.documentElement.scrollHeight<=window.innerHeight+2, document.documentElement.scrollHeight+' / '+window.innerHeight);
    /* xóa 1 ô → tự kiểm lại */

@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.601 — 04/12/2026 — Nạp & KT gọn bước 3: kết quả kiểm tra gọn (A10c, TK 2)
+- **Nguồn:** anh 04/12 "các phần hiển thị kiểm tra nên gọn hoặc ẩn bớt đi, vì lúc này các chức năng đã chạy ổn không cần quá nhiều kiểm tra" → kế hoạch bước 4 → "code và gộp".
+- **js/22k:** khối Kết quả kiểm tra mặc định gập, mở chỉ nhớ trong phiên (`SL_KQ_MO`, trước nhớ mãi `D.cauHinh.slKqMo`); tóm tắt "✅ Đạt · khớp hết / ⚠ n chênh lệch" (bỏ đếm khớp / lưu ý); lọc mặc định `lech` (trước `lc` = ⚠ + ⓘ) — chip anh đã chọn vẫn nhớ; bảng đối chiếu chéo gập trong `details.sl-dc-gon`. Không bỏ bước kiểm nào, dấu ⚠ trên ô như cũ.
+- **Phép thử:** t430 thêm 1 phép; t160, t152 theo cách hiện mới; 15 phép hiển thị kiểm tra khác đạt.
+
 ## 3.600 — 04/12/2026 — Nạp & KT gọn bước 2: ô ma trận gọn (A10b, TK 2)
 - **Nguồn:** anh 03/12 "Nạp và KT … đang hơi rối" (ảnh: mọi ô ghi lại "754,43 tỷ ▲10,75 tỷ") → kế hoạch bước 3 → "code và gộp".
 - **js/22k `slOMT`:** ô chốt tháng — chỉ Mẫu 31 (`hstd`) ghi số chính + mũi tên; loại khác lớp `gon`: dấu ✓ / ⚠ của kiểm tra (chưa kiểm → ✓ "đã có file"), số + tên file + kỳ ở rê chuột (title như cũ), bấm ô = thay / xem như cũ. **css:** `td.gon .sl-dau` giữa ô.
