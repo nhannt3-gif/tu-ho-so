@@ -288,7 +288,8 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t426.js` | 3.578 Nạp cả bộ đọc song song (K1): xem trước đủ file đúng thứ tự, file hỏng báo riêng, ≤ 2 file cùng lúc, 1 blob luồng nền, đọc lại cùng số dòng. |
 | `node tests/t428.js` | 3.593 A8 điểm GD theo Mẫu 31: tổ lạc → theo Mẫu 31 + báo Kiểm tra kỳ, tổ đúng giữ, tổ chưa có điểm / ngày mới, tổ hết dư nợ giữ, 2 điểm cùng ngày giữ file, món trực tiếp không đụng, đọc Ngày GDXA, Ma trận PDF hàng theo Mẫu 31; 3.594 loại phụ không vào Xóa bản theo ngày cũ / cột ngày Nạp & KT. |
 | `node tests/t429.js` | 3.598 A11 mở app chỉ dựng sẵn 2 kỳ (bộ giả 11 tháng), tháng khác mở tới vẫn dựng, ⚡ Giữ sẵn có "2 tháng (mở app nhanh)" mặc định, chọn 12 tháng → dựng như cũ. |
-| `node tests/t430.js` | 3.599+ A10 Nạp & KT gọn: nhóm Ⓐ Ⓓ Ⓚ gập mặc định, mở nhóm chỉ nhớ trong phiên, không mất dòng. |
+| `node tests/t430.js` | 3.599+ A10 Nạp & KT gọn: nhóm Ⓐ Ⓓ Ⓚ gập mặc định, mở nhóm chỉ nhớ trong phiên, không mất dòng; ô gọn (3.600). |
+
 
 
 

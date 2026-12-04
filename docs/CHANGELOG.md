@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.600 — 04/12/2026 — Nạp & KT gọn bước 2: ô ma trận gọn (A10b, TK 2)
+- **Nguồn:** anh 03/12 "Nạp và KT … đang hơi rối" (ảnh: mọi ô ghi lại "754,43 tỷ ▲10,75 tỷ") → kế hoạch bước 3 → "code và gộp".
+- **js/22k `slOMT`:** ô chốt tháng — chỉ Mẫu 31 (`hstd`) ghi số chính + mũi tên; loại khác lớp `gon`: dấu ✓ / ⚠ của kiểm tra (chưa kiểm → ✓ "đã có file"), số + tên file + kỳ ở rê chuột (title như cũ), bấm ô = thay / xem như cũ. **css:** `td.gon .sl-dau` giữa ô.
+- **Phép thử:** t430 thêm 1 phép; t102, t105, t106, t110, t152 đạt.
+
 ## 3.599 — 04/12/2026 — Nạp & KT gọn bước 1: gập nhóm (A10a, TK 2)
 - **Nguồn:** anh 03/12 "Nạp và KT gọn lại, hiện đang hơi rối" · 04/12 "cơ bản không nên bỏ dòng nào chỉ thu gọn" → kế hoạch bước 2 → "code và gộp".
 - **js/22k `slNhomMo` / `slMoNhom`:** mở / gập nhóm chỉ nhớ trong phiên (`SL_MO`) — trước nhớ mãi trong cấu hình (`D.cauHinh.slMo`, nay bỏ qua) nên nhóm Ⓐ anh mở 1 lần cứ mở mãi. Mặc định (đã có từ 3.91): Ⓑ mở, nhóm khác gập thành 1 dòng chip tóm tắt. Không bỏ dòng nào.
