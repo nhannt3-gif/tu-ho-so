@@ -7,7 +7,7 @@ const path=require('path');
  const p=await b.newPage(); p.on('pageerror',e=>loi.push(e.message));
  await p.route(/accounts\.google|apis\.google/, r=>r.abort()); await require('./tv.js')(p);
  await p.goto('file://'+path.resolve(__dirname,'..','index.html')); await p.waitForTimeout(1500);
- const R = await p.evaluate(async()=>{ await xongTV; try{dongHop()}catch(e){} const o=[], w=t=>new Promise(r=>setTimeout(r,t));
+ const R = await p.evaluate(async()=>{ await xongTV; try{dongHop()}catch(e){} const o=[], w=t=>new Promise(r=>setTimeout(r,t)); D.cauHinh.slGiu = '12';   /* 3.598 A11: mặc định chỉ dựng 2 kỳ (t429) — phép này kiểm cách dựng nhiều tháng khi anh chọn ⚡ Giữ sẵn 12 tháng */
    const ok = (ten, dk, chi) => o.push((dk ? '✓ ' : '✗ ')+ten+(chi!==undefined ? ' — '+chi : ''));
    const giuNap = toNap, giuKy = D.cauHinh.kyChung; let thu = [];
    const chay = async(bang, kyChung) => { Object.keys(SLM.bang).forEach(k=>delete SLM.bang[k]); bang.forEach(k=>SLM.bang[slKhoa('hstd', k)] = {loai:'hstd', ky:k});

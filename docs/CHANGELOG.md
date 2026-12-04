@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.598 — 04/12/2026 — Mở app nhanh: chỉ dựng sẵn 2 kỳ (A11, TK 2)
+- **Nguồn:** anh 03/12 "dữ liệu load bị chậm và đơ màn hình, trong cùng 1 ngày mà cứ đọc lại dữ liệu khi đóng trình duyệt và mở lại" · "các nút … đôi khi bấm đơ không thấy thay đổi gì" → kế hoạch bước 1 → anh 04/12 "code và gộp".
+- **Đo (bộ giả 11 tháng):** mỗi lần mở app `slNapSan` dựng lại cả 11 tháng (⚡ Giữ sẵn mặc định 12); nút Tổng quan / Thu gọn / File cần xuất chỉ 1–10 ms → máy đơ vì dựng ngầm (Mẫu 31 thật ~28.800 dòng ≈ 87 lần bộ giả — suy luận, chưa đo máy anh).
+- **js/22-so-lieu `slDungSanSo()`:** số kỳ dựng sẵn lúc mở = 2 (kỳ đang dùng + tháng liền trước) khi chưa chọn / chọn "2 tháng (mở app nhanh)" (`slGiu='nhanh'`); 12 tháng / tất cả → như cũ. Số kỳ GIỮ trong phiên (`slGiuToiDa`) không đổi (12). **js/22k:** ⋯ ⚡ Giữ sẵn thêm lựa chọn "2 tháng (mở app nhanh)" (mặc định).
+- **Phép thử:** t429 (mới, 4). t127, t332 đặt Giữ sẵn 12 tháng để vẫn kiểm cách dựng nhiều tháng.
+
 ## 3.597 — 03/12/2026 — Thứ tự nạp js/99ia (TK 2)
 - **Nguồn:** hồi quy đủ 3.596: 307/308 — t138 "nạp đủ file js theo thứ tự tên" (99ia đặt trước 99i).
 - **index.html:** `js/99ia-kho-pdf.js` nạp sau `js/99i-ma-tran-pdf.js` (KPDF chỉ gọi lúc chạy — không phụ thuộc thứ tự). t138, t427 đạt.

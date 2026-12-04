@@ -147,7 +147,7 @@ function slNapThem(ky){   /* ⋯ việc phụ của tab Nạp & KT */
     (slDsNgay().length>1 || slDsSkCu().length ? '<button class="nho" data-lenh="nkt.xoaNgayCu" data-dong="1">🗑 Xóa bản theo ngày cũ (giữ ngày mới nhất)</button>' : '')+
     (soBang ? '<button class="nho" data-lenh="nkt.tomTat" data-dong="1" data-a="'+ky+'">📄 Tóm tắt chi tiết các file '+kyVN(ky)+'</button>' : '')+
     '<button class="nho" data-lenh="nkt.napLai" data-dong="1">🧹 Làm sạch &amp; nạp lại (dựng lại từ file đã lưu)</button>'+
-    (laDT() ? '' : '<label class="sl-giu">⚡ Giữ sẵn <select data-lenh="nkt.giu" data-su="change"><option value="12"'+(D.cauHinh.slGiu==='all' ? '' : ' selected')+'>12 tháng</option><option value="all"'+(D.cauHinh.slGiu==='all' ? ' selected' : '')+'>tất cả</option></select> <small id="sl-giu-ds">'+coChuHTML(slGiuChu())+'</small></label>')+
+    (laDT() ? '' : '<label class="sl-giu">⚡ Giữ sẵn <select data-lenh="nkt.giu" data-su="change"><option value="nhanh"'+(!D.cauHinh.slGiu || D.cauHinh.slGiu==='nhanh' ? ' selected' : '')+'>2 tháng (mở app nhanh)</option><option value="12"'+(D.cauHinh.slGiu==='12' ? ' selected' : '')+'>12 tháng</option><option value="all"'+(D.cauHinh.slGiu==='all' ? ' selected' : '')+'>tất cả</option></select> <small id="sl-giu-ds">'+coChuHTML(slGiuChu())+'</small></label>')+
     '<button class="nho" data-lenh="nkt.timRac" data-dong="1">🧹 Tìm file rác của Số liệu</button>'+
     (soBang ? slTenNut() : '')+
     (coFile ? slDCNut(ky) : '')+

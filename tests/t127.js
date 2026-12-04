@@ -17,7 +17,7 @@ const fs=require('fs'), path=require('path');
    ok('bộ giả có 4 tháng Mẫu 31', thang.length===4, thang.join(', '));
    ok('máy tính: mặc định giữ 12 tháng; điện thoại 2 (mới nhất + đang xem)', slGiuToiDa()===12 && (()=>{ const g = laDT; laDT = ()=>true; const v = slGiuToiDa(); laDT = g; return v===2; })());
    /* 1. nạp ngầm khi vào tab Số liệu */
-   TO_KS = {}; SL_BO = {}; slNapSan.da = 0; D.cauHinh.slTab = 'nap'; doiNgan(7); await w(200);
+   D.cauHinh.slGiu = '12'; TO_KS = {}; SL_BO = {}; slNapSan.da = 0; D.cauHinh.slTab = 'nap'; doiNgan(7); await w(200);   /* 3.598 A11: chọn Giữ sẵn 12 tháng — mặc định 2 kỳ ở t429 */
    for(let i=0;i<120 && !(slNapSan.da && !SL_SAN_NAP.chay && SL_SAN_NAP.tong);i++) await w(250);
    ok('vào tab Số liệu → nạp ngầm đủ 4 tháng, ô trạng thái báo ⚡ tiến độ (3.148: không còn chip nổi)', thang.every(k=>!!TO_KS[k]) && SL_SAN_NAP.xong===4 && (/dựng sẵn|sẵn sàng/.test(TTB.chay||'') || TTB.ds.some(x=>/sẵn sàng/.test(x.t))), Object.keys(TO_KS).join(', '));
    /* 2. chuyển tháng không nạp lại */
@@ -28,7 +28,7 @@ const fs=require('fs'), path=require('path');
    /* 3. giới hạn + bỏ tháng lâu không xem, giữ tháng mới nhất */
    D.cauHinh.slGiu = '2'; await toNap(thang[1]); SL_DUNG[thang[1]] = Date.now()+5; slBot(TO_KS); slBot(SL_BO);
    ok('giới hạn 2 tháng → giữ tháng mới nhất + tháng vừa xem, bỏ tháng lâu không xem', Object.keys(TO_KS).sort().join()===[thang[1], thang[3]].join() && !!SL_BO[thang[3]], Object.keys(TO_KS).join(', '));
-   D.cauHinh.slGiu = 'all'; ok('chọn "Tất cả" → không giới hạn', slGiuToiDa()>=999); delete D.cauHinh.slGiu;
+   D.cauHinh.slGiu = 'all'; ok('chọn "Tất cả" → không giới hạn', slGiuToiDa()>=999); D.cauHinh.slGiu = '12';   /* 3.598: mặc định dựng 2 kỳ — phần dưới kiểm cách 12 tháng */
    /* 4. nạp lại tháng → bỏ bản đã dựng của tháng đó */
    await toNap(thang[3]); await thNap(thang[3]); ok('đã có sẵn tháng mới nhất (cây tổ + tổng hợp)', !!TO_KS[thang[3]] && !!TH_KS[thang[3]]);
    const kq = await slDocFile(mk(m31.b, m31.n)); await slGhi(kq);
