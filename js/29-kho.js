@@ -63,6 +63,16 @@ var KHO = (function(){
     boXoa: function(ky){ if(typeof slBoXoa==='function') slBoXoa(ky); },
     /* 3.612 (b1): ma trận số liệu chốt tháng (js/99k MTT) → {thang, luc, tong, nguon, mon, to, diem} | null */
     maTran: function(thang){ return typeof MTT!=='undefined' ? MTT.doc(thang) : Promise.resolve(null); },
+    /* 3.615 (anh 04/12 "phải tuân thủ quy tắc, cắm rút, mọi thứ phải qua kho, lưu trữ theo đúng quy định") — cửa cho gói mới, không đọc thẳng biến kho / kho khác / hàm của tab:
+       daDung(tháng) → true khi bộ kỳ đã dựng sẵn trong phiên (không dựng thêm) · kyDat(kỳ) → true khi Kiểm tra kỳ Đạt (luật kiểm ở lõi nạp js/22k slDanhGia; rút → false)
+       pdf.ds(lọc?) → [mục sổ kho Ma trận PDF {loai, ky, ngay, tong, b…}] · pdf.dong(mục) → [dòng bảng đã đọc] (kho riêng js/99ia KPDF; rút → [])
+       giuTen(re) — gói lập file trong Số liệu/ đăng ký mẫu tên để 🧹 Tìm file rác bỏ qua · laGiuTen(tên) → true / false */
+    daDung: function(ky){ return typeof TO_KS!=='undefined' && !!TO_KS && !!TO_KS[ky]; },
+    kyDat: function(ky){ try{ return typeof slDanhGia==='function' && !!slDanhGia(ky).dat; }catch(e){ return false; } },
+    pdf: {ds: function(fn){ return typeof KPDF!=='undefined' && KPDF.S ? KPDF.ds(fn) : []; }, dong: function(e){ return typeof KPDF!=='undefined' && e && e.b ? KPDF.dong(e) || [] : []; }},
+    GIU_TEN: [],
+    giuTen: function(re){ KHO.GIU_TEN.push(re); },
+    laGiuTen: function(ten){ return KHO.GIU_TEN.some(function(re){ return re.test(String(ten || '')); }); },
     dsToDanhBa: function(){ return (typeof SL_DB!=='undefined' && SL_DB && SL_DB.to) || {}; },
     chiMuc: function(){ return typeof SL_TIM!=='undefined' ? SL_TIM : []; },
     phu: function(){ return typeof SL_PHU!=='undefined' ? SL_PHU : []; },

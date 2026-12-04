@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.615 — 04/12/2026 — Ma trận số liệu tuân thủ quy tắc kho (TK 2)
+- **Nguồn:** anh 04/12 "phải tuân thủ quy tắc, cắm rút, mọi thứ phải qua kho, lưu trữ theo đúng quy định" → rà b1–b2 theo QUY_CHUAN 1a · 12 · 13 · 15 + PHOI_HOP mục 4: 5 chỗ chưa đúng → "code và gộp".
+- **js/29-kho — cửa mới:** `KHO.daDung(tháng)` (bộ kỳ đã dựng sẵn) · `KHO.kyDat(kỳ)` (Kiểm tra kỳ Đạt — luật ở lõi nạp `slDanhGia`) · `KHO.pdf.ds / dong` (kho Ma trận PDF) · `KHO.giuTen / laGiuTen` (gói lập file trong Số liệu/ đăng ký tên không phải rác). Chú ý: tên `KHO.datKy` đã có (đặt kỳ đang dùng) — cửa mới đặt `kyDat`.
+- **js/99k MTT:** bỏ đọc thẳng `TO_KS`, `slDanhGia`, `KPDF` → qua cửa KHO; Excel `MA_TRAN_<ngày cuối tháng>.xlsx` (quy tắc `<MÃ>_<ngày số liệu>`), mô tả file Drive + mã file ghi sổ `SO[tháng].xlId` (quy chuẩn mục 12); tự đăng ký tên qua `KHO.giuTen` (rút gói → không còn dấu vết ở js/22k).
+- **js/99j SOPDF:** đọc kho PDF qua `KHO.pdf`. **js/22k:** Tìm file rác bỏ mẫu tên ma trận ghi cứng, dùng `KHO.laGiuTen`; giữ thêm `DOI_CHIEU_MON_APP_<ngày>.csv` (trước bị liệt kê nhầm là rác).
+- **tests/kiem.py:** luật "đọc thẳng biến kho" dò thêm `TO_KS` — code cũ còn 7 chỗ (js/22gb, 23, 64, 68) đặt mốc 7, chưa sửa (chờ kế hoạch riêng).
+- **Phép thử:** t431 +1 (tên file, cửa KHO, `KHO.datKy` giữ nguyên), sửa phép rác; t427, t418, t430, t416, t113 đạt.
+
 ## 3.614 — 04/12/2026 — b2 Excel ma trận số liệu chốt tháng (TK 2)
 - **Nguồn:** anh 04/12 "cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như Mẫu 31 dạng dễ đọc" → cách làm b2 → "code và gộp".
 - **js/99k MTT:** `M.aoa(m)` dựng 4 sheet từ bản đã chốt (`KHO.maTran`, không dựng lại số): Thông tin (tháng, lúc chốt, bản app, tổng kiểm, file nguồn loại · kỳ · lúc nạp · kho, giải thích) · Món (cột Bảng món chuẩn `MCH.COT` + trường bổ sung `mc_*` có trong tháng, dòng 2 nguồn; Xã / Điểm / Hội / Tổ lấy từ bảng tổ của ma trận) · Tổ (24 cột, KQGD từng phiên ghi chữ) · Điểm KQGD (cột theo `SOPDF.THU_KQ` có số). `M.xlsx` / `M.tai` (nút ⋯ › Tải & xuất › 📊 Tải Excel ma trận) · `M.dayXL` lưu Drive `Số liệu/<tháng>/MA_TRAN_<tháng>.xlsx` ghi đè; chạy khi máy rảnh sau khi hết tháng cần chốt (`M.choXL`, sổ `SO[tháng].xl`).
