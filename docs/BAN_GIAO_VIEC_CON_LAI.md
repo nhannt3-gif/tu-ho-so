@@ -224,6 +224,13 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.607)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ma trận PDF › CLT02: nạp 1 file CLT02 tháng (PDF) → Lưu | Ô tháng có T; Drive Ma trận PDF/CLT02/2026 có file | |
+| 2 | Tổ TK&VV → thẻ 1 tổ của xã đó | Có "CLT02 tháng: <xếp loại> <điểm>" | |
+| 3 | Nạp & KT | Không có dòng / cột nào của CLT02 | |
+
 ### Danh sách thử trên máy thật (3.606)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

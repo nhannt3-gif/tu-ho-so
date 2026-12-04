@@ -1011,6 +1011,7 @@ function slBo0(ky){
       slNoGan(B); }   /* 3.563 (anh 22/11): QH · khoanh · KHĐ luôn tính từ Mẫu 31 — file riêng chỉ đối chiếu; tháng không có Mẫu 31 vẫn dùng file */
   }).then(function(){
     slXaTenChuan(B);   /* 3.470 */
+    if(typeof KHO!=='undefined' && KHO.BO_THEM) KHO.BO_THEM.forEach(function(f){ try{ f(B); }catch(er){ console.warn('BO_THEM', er); } });   /* 3.607 A9b: kho khác (Ma trận PDF — CLT02) bơm bảng vào bộ kỳ */
     SL_BO[ky] = B; slDung(ky); slBot(SL_BO); return B;
   });
 }
