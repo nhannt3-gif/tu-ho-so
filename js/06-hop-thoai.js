@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.609', ds:[
+var CO_GI_MOI = {ban:'3.610', ds:[
+  ["🧮 Ma trận món chuẩn có KQGD theo tổ: số phiên, từng phiên trong tháng (ngày · dư nợ · thu nợ · lãi tồn · tiền gửi), phiên cuối, cộng thu nợ / thu lãi — dùng ở Bảng món chuẩn + 🧩 Báo cáo của tôi", "dhSL('sk')"],
+  ["🗂 Ma trận PDF › KQGD / CLT02 › 📋 Bảng số liệu: theo dõi riêng mọi dòng (KQGD từng phiên · điểm · Hội / tổ; CLT02 tháng / định kỳ · xã · tổ · xếp loại), lọc tháng, 📊 Excel", "dhSL('mtp')"],
   ["📥 Nạp & KT: ô ghi lại số + bổ sung chỉ tiêu cơ bản — dòng 1 chỉ tiêu chính ▲▼ so đầu tháng (Mẫu 31 dư nợ · Danh sách tổ số tổ · KHĐ số món · QH / khoanh số tiền …), dòng 2 chỉ tiêu phụ (món · KH · tổ · QH · KN …); rê chuột thêm so đầu năm", "slDoiTab('nkt')"],
   ["🗂 Ma trận PDF › CLT02: mỗi ô 1 viên đôi T │ ĐK — T luôn bên trái, ĐK bên phải, mỗi xã 1 hàng; nửa có file xanh (bấm xem), nửa chưa có mờ (bấm để nạp)", "dhSL('mtp')"],
   ["🗄 CLT02 (tháng / định kỳ) lưu riêng trong 🗂 Ma trận PDF (Tủ hồ sơ › Ma trận PDF/CLT02/<năm>) như KQGD — ra khỏi kho Số liệu; thẻ tổ, phiếu phiên, CT180 vẫn thấy xếp loại CLT02", "dhSL('mtp')"],
@@ -1070,10 +1072,11 @@ var CO_GI_MOI = {ban:'3.609', ds:[
   ["📥 Nạp & KT gọn (bước 2/4): ô ma trận chỉ dòng Mẫu 31 ghi số dư nợ + tăng giảm; dòng khác chỉ ✓ / ⚠ — rê chuột thấy số, bấm ô xem chi tiết như cũ", "slDoiTab('nkt')"],
   ["📥 Nạp & KT gọn (bước 1/4): mở app luôn gập nhóm Ⓐ Ⓓ Ⓚ thành 1 dòng tóm tắt, Ⓑ mở; bấm dòng nhóm để mở — đủ mọi dòng, chỉ nhớ trong phiên", "slDoiTab('nkt')"],
   ["⚡ Mở app nhanh: chỉ dựng sẵn số liệu tháng đang dùng + tháng liền trước (trước: tới 12 tháng mỗi lần mở → máy đơ); tháng khác dựng khi mở tới. Muốn như cũ: Nạp & KT › ⋯ › ⚡ Giữ sẵn 12 tháng", "slDoiTab('nkt')"],
-  ["Sửa thứ tự nạp gói kho riêng Ma trận PDF (js/99ia sau js/99i — luật nạp theo tên file)", "dhSL('mtp')"],
-  ["🗄 KQGD lưu riêng trong 🗂 Ma trận PDF (Tủ hồ sơ › Ma trận PDF/KQGD/<năm>) — ra khỏi kho Số liệu và Nạp & KT; file cũ app tự dời sang (1 lần, khi nối Drive)", "dhSL('mtp')"],
-  ["📍 Điểm GD theo Mẫu 31 an toàn hơn: xã + ngày có 2 điểm thật thì giữ điểm theo file; tổ đúng điểm giữ ngày GD của điểm (QT-C-12)", "slDoiTab('to');doiNgan(7)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["Sửa thứ tự nạp gói kho riêng Ma trận PDF (js/99ia sau js/99i — luật nạp theo tên file)", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.610 · Tủ tài liệu › 🗂 Ma trận PDF › KQGD › 📋 Bảng số liệu: các phiên, dòng Hội đậm + dòng tổ có Mã tổ; chọn Tháng; 📊 Excel",
+    "3.610 · Chip CLT02 › 📋 Bảng số liệu: tháng · loại · xã · tổ · xếp loại · điểm",
+    "3.610 · Sao kê › Khách hàng › Bảng món chuẩn (hoặc 🧩 Báo cáo của tôi gộp theo tổ): có cột KQGD từng phiên, dư nợ phiên cuối…",
     "3.609 · Nạp & KT: ô Mẫu 31 \"758,90 tỷ ▲ …\" + dòng \"… món · … KH · … tổ · QH … · KN …\"; KHĐ \"n món\"; Nợ quá hạn / khoanh số tiền + số món",
     "3.609 · Rê chuột ô tháng: có \"so đầu năm (31/12/2025)\" hoặc \"(T1/2026 — chưa có số 31/12/2025)\"",
     "3.608 · Ma trận PDF › chip CLT02: mọi ô có file hiện \"T │ ĐK\" cùng thứ tự; tháng thiếu 1 loại thì nửa đó mờ",
@@ -1090,10 +1093,7 @@ var CO_GI_MOI = {ban:'3.609', ds:[
     "3.598 · Nạp & KT › ⋯ › ⚡ Giữ sẵn: \"2 tháng (mở app nhanh)\" đang chọn; mở 1 tháng cũ (vd T3) → chờ khoảng 1 giây rồi ra số",
     "3.596 · Mở app có nối Drive → thông báo \"🗂 Ma trận PDF: đã chuyển n file KQGD…\"; Tủ tài liệu › 🗂 Ma trận PDF › KQGD: đủ các tháng như trước, bấm ngày xem PDF được; Drive: thư mục Tủ hồ sơ/Ma trận PDF/KQGD/2026 có các file KQGD_<điểm>_<ngày>.pdf",
     "3.594 · Nạp & KT › T11: không còn các cột ngày trống 05/11, 13/11, 15/11, 18/11, 19/11, 23/11, 25/11",
-    "3.594 · Số liệu › 🗑 Thùng rác (hoặc Thùng rác Drive): khôi phục DS10C_2026-11-21 → Tra cứu KH có lại cột 10C mới",
-    "3.593 · Số liệu › Tổ TK&VV: các tổ vẫn đúng điểm (10 điểm, có Phước Trạch ngày 06); Kiểm tra kỳ: tổ nào File Tổ trưởng ghi điểm khác Mẫu 31 thì có dòng \"File Tổ trưởng ghi điểm … — Mẫu 31 (ngày GDXA …) thuộc điểm …\"",
-    "3.593 · Tủ tài liệu › 🗂 Ma trận PDF › KQGD: hàng là 10 điểm theo Mẫu 31 mới nhất (Phước Trạch có), điểm cũ Gia Lộc 2 / Gia Bình chỉ còn ở tháng có file",
-    "3.592 · Tủ tài liệu › 🗂 Ma trận PDF › ☁ Lấy từ hộp đến: chọn file KQGD trên Drive → hiện bảng xem trước của ma trận (không sang Nạp & KT) → Lưu → ô tháng có ngày"],
+    "3.594 · Số liệu › 🗑 Thùng rác (hoặc Thùng rác Drive): khôi phục DS10C_2026-11-21 → Tra cứu KH có lại cột 10C mới"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

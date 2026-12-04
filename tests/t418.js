@@ -52,6 +52,17 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  r = await p.evaluate(async()=>{ const kq = await slDocFile(new File([PDF13], 'ban sao.pdf')); return slTrangThai(kq); });
  ok('nạp lại cùng file (tên khác) → nhận ra "đã nạp", không tích sẵn', r.lop==='vang' && !r.ghi && /đã nạp/.test(r.chu), JSON.stringify(r));
  /* 2. đối chiếu KQGD ↔ Mẫu 31 */
+ /* 3.610: KQGD vào ma trận món chuẩn (các phiên) + 📋 Bảng số liệu ở Ma trận PDF */
+ r = await p.evaluate(async()=>{ const kq = await slDocFile(new File([PDF13], 'KQGD_GiaLoc_2026_08_31.pdf')); await KPDF.ghi(kq);
+   const K = await KHO.nap('2026-08'), tos = KHO.dsToKy(K), rows = SOPDF.kqgd(tos, '2026-08'), toR = rows.filter(x=>x.cap==='to'), khop = toR.filter(x=>x.mato);
+   const c = MCH.ctx(K), f = k=>MCH.TRUONG.find(x=>x.k===k), m0 = khop[0] ? khop[0].mato : '';
+   const phien = m0 ? f('mc_kqgdPhien').lay(c, {mato:m0}) : '', dn = m0 ? f('mc_kqgdDn').lay(c, {mato:m0}) : '', n = m0 ? f('mc_kqgdN').lay(c, {mato:m0}) : '';
+   const coBT = typeof BT_COT!=='undefined' && ['mon','kh','to'].every(g=>(BT_COT[g]||[]).some(x=>x.k==='mc_kqgdPhien'));
+   MTP.lk = 'kqgd'; MTP.nam = '2026'; MTP.xem = 'bang'; dhSL('mtp'); await new Promise(z=>setTimeout(z, 400));
+   const bang = document.querySelectorAll('#tr7 .mtp-sl tbody tr').length, nut = !!document.querySelector('#tr7 [data-lenh="mtp.excel"]'); MTP.xem = 'mt';
+   return {rows:rows.length, to:toR.length, khop:khop.length, phien, dn, n, coBT, bang, nut, khopDn:khop[0] ? khop[0].dn : 0}; });
+ ok('3.610 KQGD vào ma trận món chuẩn: dòng tổ ghép mã tổ; trường "KQGD từng phiên" ghi ngày + dư nợ …; dư nợ phiên cuối; số phiên; có ở 🧩 Báo cáo của tôi (món / khách / tổ)', r.to>0 && r.khop===r.to && /^31\/08: dư nợ /.test(r.phien) && r.dn===r.khopDn && r.n===1 && r.coBT, JSON.stringify(r).slice(0, 500));
+ ok('3.610 Ma trận PDF › KQGD › 📋 Bảng số liệu: đủ dòng (Hội + tổ) mọi phiên, có 📊 Excel', r.bang===r.rows && r.nut, JSON.stringify({bang:r.bang, rows:r.rows, nut:r.nut}));
  r = await p.evaluate(async()=>{ const C = skCH(); C.bc = {kqgd31:1}; C.man = 'xem'; await skXem(); await new Promise(z=>setTimeout(z, 300));
    const x = [].concat(SK_XEM||[]).find(y=>/ĐỐI CHIẾU KQGD/.test(y.tieuDe||'')) || {}, h = x.html || '';
    return {co:SK_BC.some(b=>b.k==='kqgd31' && b.nhom===(typeof OKQ!=='undefined' && OKQ.b1 ? 'kq3' : 'tt'))   /* 3.573: sang ô Kết quả giao dịch */, tieu:x.tieuDe, lech:(/(\d+) ô lệch/.exec(h)||[])[1], chua:/chưa ghép tổ app/.test(h), n:(x.aoa||[]).length, do:(h.match(/class="s do"/g)||[]).length}; });
