@@ -224,6 +224,13 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.605)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tủ tài liệu › 🗂 Ma trận PDF | Mở tab (như Văn bản), tiêu đề "Tủ tài liệu › Ma trận PDF" | |
+| 2 | Bấm ô ngày → "← Ma trận" | Hộp xem PDF đóng, về tab | |
+| 3 | 📊 Đối chiếu → nút ← trên thanh trên | Về lại ma trận | |
+
 ### Danh sách thử trên máy thật (3.604)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

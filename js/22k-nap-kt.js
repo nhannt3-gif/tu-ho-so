@@ -47,7 +47,8 @@ function veSoLieu(){
   if(D.cauHinh.slTab==='th') return veTongHop();   /* 3.90 */
   if(D.cauHinh.slTab==='kt') return veKTGS();   /* 3.93 */
   if(D.cauHinh.slTab==='hst' || D.cauHinh.slTab==='hsv') return veHoSo();   /* 3.170: 📝 Hồ sơ Tổ · 📄 Hồ sơ vay (js/25-ho-so.js) */
-  if(D.cauHinh.slTab==='pb' && typeof pbVe==='function') return pbVe();   /* 3.288 P2: 🎯 Phân bổ KH (js/48-phan-bo-gd.js) */
+  if(D.cauHinh.slTab==='pb' && typeof pbVe==='function') return pbVe();
+  if(D.cauHinh.slTab==='mtp' && typeof MTP!=='undefined') return MTP.veTab(e);   /* 3.605: 🗂 Ma trận PDF — tab của Tủ tài liệu (js/99i) */   /* 3.288 P2: 🎯 Phân bổ KH (js/48-phan-bo-gd.js) */
   var ky = slDsKy(), kyXem = SL_KY || slKyMoi() || ngayISO(nay()).slice(0,7), soBang = Object.keys(SLM.bang).length;
   SL_KY = kyXem;
   /* 3.156 (anh chốt): 1 hàng công cụ (1 nút Nạp file cho mọi file kể cả BC0437 / 0438, chuyển tháng 1 chỗ, 🔍 Kiểm tra lại, kiểu ma trận) · 1 dòng trạng thái ·

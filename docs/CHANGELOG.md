@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.605 — 04/12/2026 — Ma trận PDF thành tab của Tủ tài liệu (TK 2)
+- **Nguồn:** anh 04/12 "em nên cho ma trận PDF thành 1 tab chức năng như tab Văn bản cho đồng bộ" → phương án (tab trong vùng chính, gọn ≤ 1000 px, hộp nổi chỉ còn xem PDF / xem trước) → "code và gộp".
+- **js/99i:** `MTP.veTab(e)` vẽ ma trận vào ngăn 7 khi `slTab='mtp'` (cùng cách Giao dịch xã / Phân bổ KH), `MTP.chuanBi()` (nạp Mẫu 31 mới nhất, đồng bộ KPDF, CSS, đăng ký loại), `MTP.veLai()` vẽ lại tab khi dữ liệu nạp xong (không đóng hộp đang mở), `MTP.mo1()` = đóng hộp + về / vẽ lại tab. Mục thanh bên mở `dhSL('mtp')`. Tiêu đề trang thay tiêu đề hộp, bỏ ✕; `.mtp-trang` ≤ 1000 px. Chú thích nơi lưu KQGD theo 3.596. **js/22k `veSoLieu`:** thêm nhánh `mtp`.
+- **Phép thử:** t427 thay phép bố cục 3.586 bằng 2 phép tab (tab · không ✕ · chip · + · điều hướng; xem PDF → ← Ma trận về tab), sửa 1 phép đọc nhầm bảng xem trước cũ; t418, t428, t143 đạt.
+
 ## 3.604 — 04/12/2026 — Ô gọn: số chính ở rê chuột (A10b, TK 2)
 - **Nguồn:** hồi quy đủ 3.603: 306/310 — t141 4 ý theo cách hiện cũ (số + mũi tên trên ô, nút File cần xuất trên thanh); rà lại thấy rê chuột ô Danh sách tổ chỉ ghi "31 dòng", mất "31 tổ".
 - **js/22k `slOMT`:** ô gọn (loại khác Mẫu 31) — title đầu ghi số chính `slChinh` (như trước hiện trên ô) rồi tóm tắt + tăng / giảm.
