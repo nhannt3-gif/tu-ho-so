@@ -159,7 +159,7 @@
 | `slMt` | 22-so-lieu.js | 6 | 22-so-lieu.js | gon · tq (tổng quan) · thu (thu gọn 1 dòng) |
 | `slMtTruoc` | 22-so-lieu.js | 2 | 22-so-lieu.js |  |
 | `slNdtTen` | 74-sk-ndt.js | 5 | 74-sk-ndt.js |  |
-| `slTab` | 04-giao-dien.js | 52 | 04-giao-dien.js · 17-dong-bo-cai-dat.js · 22b-ktgs.js · 22f-tra-cuu.js · 22g-to.js · 22gb-to-giao-dien.js …+12 | 3.163: mở tab Nạp & KT → ⦿ Gần nhất |
+| `slTab` | 04-giao-dien.js | 54 | 04-giao-dien.js · 17-dong-bo-cai-dat.js · 22b-ktgs.js · 22f-tra-cuu.js · 22g-to.js · 22gb-to-giao-dien.js …+13 | 3.163: mở tab Nạp & KT → ⦿ Gần nhất |
 | `slTabBC` | 04-giao-dien.js | 2 | 04-giao-dien.js · 22f-tra-cuu.js |  |
 | `slTQ` | 22f-tra-cuu.js | 1 | 22f-tra-cuu.js |  |
 | `soKyBang` | 04c-van-ban-thang.js | 1 | 04c-van-ban-thang.js |  |

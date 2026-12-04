@@ -76,18 +76,18 @@ var MTP = (function(){
           '<td class="mtp-gd">'+(d.ngay ? coChuHTML(d.ngay) : '')+'</td>'+o+'</tr>'; }).join(''); }).join('');
     var tong = '<tr class="mtp-tong"><td class="mtp-diem" colspan="2">Số file</td>'; for(var t = 1; t <= 12; t++) tong += '<td class="'+lop(t).trim()+'">'+(dem[t] || '')+'</td>'; tong += '</tr>';
     var chonNam = M.namCo(); if(chonNam.indexOf(nam)<0) chonNam.push(nam);
-    return '<div class="hop-tit mtp-tit">🗂 Ma trận PDF — '+coChuHTML(L.dai)+M.x+'</div>'+
+    return '<div class="mtp-trang-tit">🗂 Ma trận PDF <small>— '+coChuHTML(L.dai)+'</small></div>'+   /* 3.605: tab của Tủ tài liệu — bỏ nút ✕ */
       GD.hang(M.LOAI.map(function(x){ var c = M.ds(x).filter(function(e){ return M.ngay(e).slice(0, 4)===String(nam); }).length;   /* 3.586 (anh 01/12 "mỗi mẫu như KQGD hay CLT làm 1 nút chip") */
           return GD.chip(x.ten+' <small>'+c+'</small>', x.k===L.k, 'mtp.loai', {a1:x.k}, x.dai); }).concat([
         '<label class="mtp-phu">Năm <select data-lenh="mtp.nam" data-su="change">'+chonNam.map(function(y){ return '<option'+(y===nam ? ' selected' : '')+'>'+y+'</option>'; }).join('')+'</select></label>',
         GD.nut({chu:'📥 Nạp nhiều file', lenh:'mtp.chon', chinh:1}), GD.nut({chu:'☁ Lấy từ hộp đến', lenh:'mtp.hopDen', tit:'Chọn file trên Drive (thư mục hộp đến) — app chỉ tải về đọc, không dời / xóa file gốc'}),   /* 3.592 */ '<span class="mtp-phu">'+n+' file '+L.ten+' năm '+nam+'</span>']))+
       (H.length ? '<div class="cuon mtp-khung"><table class="mtp-bang"><thead><tr><th class="mtp-diem">'+L.cot+'</th><th class="mtp-gd">'+(L.k==='kqgd' ? 'Ngày GD' : '')+'</th>'+th+'</tr></thead><tbody>'+body+tong+'</tbody></table></div>'
         : '<div class="rong">Chưa có địa bàn / file '+L.ten+' nào. Bấm <b>📥 Nạp nhiều file</b>.</div>')+
-      '<div class="mtp-chu">'+(L.k==='kqgd' ? '<span class="nh nh-luc">23</span> có file (số = ngày giao dịch, bấm để xem PDF / đối chiếu) · <span class="nh nh-cam">16</span> khác ngày GD thường lệ · <span class="mtp-them">+</span> chưa có file, bấm để nạp · ↺ điểm đổi tên (gộp file tên cũ). Tên chuẩn Số liệu/&lt;tháng&gt;/KQGD_&lt;tên điểm&gt;_&lt;ngày&gt;.pdf.'
+      '<div class="mtp-chu">'+(L.k==='kqgd' ? '<span class="nh nh-luc">23</span> có file (số = ngày giao dịch, bấm để xem PDF / đối chiếu) · <span class="nh nh-cam">16</span> khác ngày GD thường lệ · <span class="mtp-them">+</span> chưa có file, bấm để nạp · ↺ điểm đổi tên (gộp file tên cũ). Lưu ở Tủ hồ sơ/Ma trận PDF/KQGD/&lt;năm&gt;/KQGD_&lt;tên điểm&gt;_&lt;ngày&gt;.pdf (3.596). Tên máy xuất giữ ở mô tả file.'
         : L.k==='10c' ? '<span class="nh nh-luc">30</span> có file (số = ngày số liệu, bấm để tải Excel) · <span class="mtp-them">+</span> chưa có file, bấm để nạp. Tên chuẩn Số liệu/&lt;tháng&gt;/DS10C_&lt;ngày&gt;.xlsx.'
         : '<span class="nh nh-luc">T</span> CLT02 tháng · <span class="nh nh-luc">ĐK</span> định kỳ (theo tháng cuối kỳ) · <span class="mtp-them">+</span> chưa có file, bấm để nạp. Tên chuẩn Số liệu/&lt;tháng&gt;/CLT02T_&lt;xã&gt;_&lt;ngày&gt; · CLT02DK_&lt;xã&gt;_&lt;ngày&gt;.')+' Tên máy xuất giữ ở mô tả file + sổ nạp.</div>'+
       '<input type="file" id="mtp-file" accept=".pdf,application/pdf,.xlsx,.xls" multiple hidden>'; };
-  M.CSS = '.mtp-thanh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}.mtp-tit{position:relative;padding-right:40px}.mtp-tit .mtp-x{position:absolute;right:0;top:50%;transform:translateY(-50%);min-width:32px;font-size:16px}.mtp-phu{color:var(--chu-phu,#667085);font-size:12px}'+
+  M.CSS = '.mtp-trang{max-width:1000px;padding:4px 2px}.mtp-trang-tit{font-size:calc(17px*var(--co,1));font-weight:700;margin:2px 0 8px}.mtp-trang-tit small{font-weight:500;color:var(--chu-phu,#667085)}.mtp-thanh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}.mtp-tit{position:relative;padding-right:40px}.mtp-tit .mtp-x{position:absolute;right:0;top:50%;transform:translateY(-50%);min-width:32px;font-size:16px}.mtp-phu{color:var(--chu-phu,#667085);font-size:12px}'+
     '.mtp-khung{max-height:68vh;overflow:auto;border:1px solid var(--vien,#d0d5dd);border-radius:8px}'+
     '.mtp-bang{border-collapse:separate;border-spacing:0;font-size:13px;width:100%;min-width:720px}.mtp-bang th,.mtp-bang td{border-bottom:1px solid var(--vien,#d0d5dd);padding:3px 4px;text-align:center;height:28px}'+
     '.mtp-bang thead th{position:sticky;top:0;z-index:2;background:var(--the,#fff);color:var(--chu-phu,#667085);font-weight:600;font-size:12px}.mtp-bang th.mtp-th{width:6.2%}'+
@@ -100,9 +100,16 @@ var MTP = (function(){
   /* 3.593 A8: tổ của Mẫu 31 kỳ mới nhất (nạp 1 lần, xong vẽ lại); chưa nạp xong / không có → tổ kỳ đang mở như cũ */
   M.dsTo31 = function(){ return M.to31 || KQPDF.dsTo() || []; };
   M.nap31 = function(){ var ds = typeof KHO!=='undefined' && KHO.dsKyHS ? KHO.dsKyHS() : []; if(!ds.length || M.ky31===ds[0]) return; M.ky31 = ds[0];
-    KHO.nap(ds[0]).then(function(K){ M.to31 = KHO.dsToKy(K) || []; if(document.querySelector('.mtp-bang')) M.mo1(); }, function(){ M.ky31 = ''; }); };
-  M.mo1 = function(){ M.nap31(); if(typeof KPDF!=='undefined' && !M.mo1.kp){ M.mo1.kp = 1; KPDF.nap().then(function(){ return KPDF.dongBo(); }).then(function(){ if(document.querySelector('.mtp-bang')) M.mo1(); }, function(){}); } if(!document.getElementById('mtp-css')){ var s = document.createElement('style'); s.id = 'mtp-css'; s.textContent = M.CSS; document.head.appendChild(s); }
-    KQPDF.dongBo(); if(typeof CLT!=='undefined' && CLT.dongBo) CLT.dongBo(); moHop(M.html(), true); M.ganFile(); };   /* 3.588 (anh 01/12 "thu gọn lại không cần full hết màn hình"): hộp rộng vừa (≤ 1000 px), chỉ khung xem PDF mới mở rộng */
+    KHO.nap(ds[0]).then(function(K){ M.to31 = KHO.dsToKy(K) || []; M.veLai(); }, function(){ M.ky31 = ''; }); };
+  /* 3.605 (anh 04/12 "em nên cho ma trận PDF thành 1 tab chức năng như tab Văn bản cho đồng bộ" → "code và gộp"): ma trận là TAB của Tủ tài liệu (ngăn 7, slTab 'mtp' — cùng cách
+     Giao dịch xã / Phân bổ KH), bề rộng gọn ≤ 1000 px (anh 01/12 "không cần full hết màn hình"); hộp nổi chỉ còn xem 1 file PDF + xem trước khi nạp. Trước: cả ma trận là hộp nổi. */
+  M.dangTab = function(){ return typeof nganHienTai!=='undefined' && nganHienTai===7 && D.cauHinh.slTab==='mtp'; };
+  M.chuanBi = function(){ M.nap31(); if(typeof KPDF!=='undefined' && !M.mo1.kp){ M.mo1.kp = 1; KPDF.nap().then(function(){ return KPDF.dongBo(); }).then(M.veLai, function(){}); }
+    if(!document.getElementById('mtp-css')){ var s = document.createElement('style'); s.id = 'mtp-css'; s.textContent = M.CSS; document.head.appendChild(s); }
+    KQPDF.dongBo(); if(typeof CLT!=='undefined' && CLT.dongBo) CLT.dongBo(); };
+  M.veTab = function(e){ M.chuanBi(); e.innerHTML = '<div class="mtp-trang">'+M.html()+'</div>'; M.ganFile(); };
+  M.veLai = function(){ var e = document.getElementById('tr7'); if(e && M.dangTab()) M.veTab(e); };   /* vẽ lại tab khi dữ liệu nạp xong — không đóng hộp đang mở */
+  M.mo1 = function(){ try{ dongHop(); }catch(er){} var e = document.getElementById('tr7'); if(e && M.dangTab()) return M.veTab(e); dhSL('mtp'); };
   M.ganFile = function(){ var f = document.getElementById('mtp-file'); if(f) f.onchange = function(){ var ds = [].slice.call(this.files || []); this.value = ''; if(ds.length) M.doc(ds); }; };
   /* ---------- 3. 1 file: xem PDF · đối chiếu · tải ---------- */
   M.bang = function(loai, ky){ return KQPDF.dsBang(loai).find(function(e){ return e.ky===ky; }); };   /* 3.596: KQGD ở kho riêng (KPDF) + ô chưa chuyển */
@@ -164,7 +171,7 @@ var MTP = (function(){
       bao('Đã ghi '+xong+' file vào kho (tên chuẩn, lên Drive khi đồng bộ).', 5); M.mo1(); }, function(er){ tatChay(); baoLoi('Ghi lỗi: '+(er && er.message || er)); M.mo1(); }); };
   /* ---------- 5. lối vào: thanh bên (nhóm Tủ tài liệu) ---------- */
   if(typeof DH_MUC!=='undefined' && !DH_MUC.some(function(m){ return m.k==='mtp'; })){
-    DH_MUC.push({k:'mtp', bt:'🗂', ten:'Ma trận PDF', nhom:'tu', mo:function(){ M.mo1(); }});
+    DH_MUC.push({k:'mtp', bt:'🗂', ten:'Ma trận PDF', nhom:'tu', mo:function(){ dhSL('mtp'); }});   /* 3.605: mở tab */
     var g = (typeof DH_NHOM!=='undefined' ? DH_NHOM : []).find(function(n){ return n.g==='tu'; }); if(g && g.con.indexOf('mtp')<0) g.con.unshift('mtp'); }
   /* 3.588: Nạp & KT (Nạp file · hộp đến · tự quét đều qua slXemTruoc) không nhận loại phụ — báo nạp ở ma trận, không ghi */
   if(typeof slXemTruoc==='function'){ var cuXT = slXemTruoc; slXemTruoc = function(){
