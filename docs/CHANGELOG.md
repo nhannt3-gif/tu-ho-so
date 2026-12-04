@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.599 — 04/12/2026 — Nạp & KT gọn bước 1: gập nhóm (A10a, TK 2)
+- **Nguồn:** anh 03/12 "Nạp và KT gọn lại, hiện đang hơi rối" · 04/12 "cơ bản không nên bỏ dòng nào chỉ thu gọn" → kế hoạch bước 2 → "code và gộp".
+- **js/22k `slNhomMo` / `slMoNhom`:** mở / gập nhóm chỉ nhớ trong phiên (`SL_MO`) — trước nhớ mãi trong cấu hình (`D.cauHinh.slMo`, nay bỏ qua) nên nhóm Ⓐ anh mở 1 lần cứ mở mãi. Mặc định (đã có từ 3.91): Ⓑ mở, nhóm khác gập thành 1 dòng chip tóm tắt. Không bỏ dòng nào.
+- **Phép thử:** t430 (mới, 3). t105, t106 đổi sang `SL_MO`.
+
 ## 3.598 — 04/12/2026 — Mở app nhanh: chỉ dựng sẵn 2 kỳ (A11, TK 2)
 - **Nguồn:** anh 03/12 "dữ liệu load bị chậm và đơ màn hình, trong cùng 1 ngày mà cứ đọc lại dữ liệu khi đóng trình duyệt và mở lại" · "các nút … đôi khi bấm đơ không thấy thay đổi gì" → kế hoạch bước 1 → anh 04/12 "code và gộp".
 - **Đo (bộ giả 11 tháng):** mỗi lần mở app `slNapSan` dựng lại cả 11 tháng (⚡ Giữ sẵn mặc định 12); nút Tổng quan / Thu gọn / File cần xuất chỉ 1–10 ms → máy đơ vì dựng ngầm (Mẫu 31 thật ~28.800 dòng ≈ 87 lần bộ giả — suy luận, chưa đo máy anh).

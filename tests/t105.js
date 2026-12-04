@@ -137,7 +137,7 @@ const fs=require('fs'), path=require('path');
    { const C = toCH(), giu = C.to; C.to = ''; toVeThe(); await w(800); o.bangTo = document.querySelectorAll('#to-the .to-bang.chon tbody tr').length+' dòng bảng tổ (gồm dòng cộng) · '+((document.querySelector('#to-the .to-bang.chon thead')||{}).textContent||'').slice(0,60); C.to = giu; toVeThe(); }
    o.cccd = [toCCCDHan('123456789','1980-01-01','2015-01-01').kq, toCCCDHan('079085000001','1985-03-10','2021-01-01').kq+' '+toCCCDHan('079085000001','1985-03-10','2021-01-01').chu, toCCCDHan('079085000001','1985-03-10','2024-01-01').kq, toCCCDHan('079050000001','1950-05-05','2021-06-01').kq, toCCCDHan('079085000001','','').kq].join(' | ');
    /* 3.91: nhóm ma trận sổ / gọn + chip · chọn tháng chữ Việt · kiểm tra & chốt khóa */
-   slDoiTab('nap'); SL_KY = '2026-07'; D.cauHinh.slMo = {}; veSoLieu(); await w(500);
+   slDoiTab('nap'); SL_KY = '2026-07'; SL_MO = {}; veSoLieu(); await w(500);
    o.nhom = Array.from(document.querySelectorAll('.sl-nh-dong')).map(tr=>tr.cells[0].textContent.trim()+(tr.classList.contains('mo') ? '(sổ)' : '')+': '+Array.from(tr.querySelectorAll('.sl-chipn')).map(x=>x.textContent).filter(t=>t!=='—').join(' ')).join(' / ');
    slMoNhom('A'); await w(300); o.soA = document.querySelectorAll('.sl-bang tbody tr').length+' dòng khi sổ Ⓐ';
    o.thangVN = ((document.querySelector('.sl-dai .sl-dl.bat')||{}).textContent||'')+' · ô month: '+document.querySelectorAll('.sl-dau input[type=month]').length;
