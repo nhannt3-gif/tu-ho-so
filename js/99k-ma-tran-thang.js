@@ -5,7 +5,7 @@
      Kèm DẤU NGUỒN (file chốt tháng của kho Số liệu + file KQGD / CLT02 của tháng ở Ma trận PDF, mỗi file kỳ + lúc nạp) và TỔNG KIỂM (dư nợ, món, KH, tổ).
    - Lưu nén cột như kho (slNen): máy `mtt_<YYYY-MM>` (+ `_truoc` = bản chốt trước) · Drive `_Hệ thống/ma_tran/MT_<YYYY-MM>.json.gz` · sổ mục lục `mtt_so` / `ma_tran_so.json`.
    - Tự chốt (ngầm, từng tháng 1, khi rảnh) khi tháng có Mẫu 31 chốt tháng + Kiểm tra kỳ Đạt; dấu nguồn đổi (nạp / thay / xóa file, nạp KQGD / CLT02) → ⟳ tự chốt lại.
-     Nạp & KT: tiêu đề cột chốt tháng 🔒 (đã chốt, còn đúng) / ⟳ (cần chốt lại); ⋯ › Nâng cao › 🔒 Chốt lại ma trận tháng.
+     Nạp & KT: tiêu đề cột ⟳ khi cần chốt lại (3.613 bỏ 🔒 + nút — tự động hết, xong báo ở thanh trạng thái).
    - Cửa: KHO.maTran(tháng) → {thang, luc, tong, nguon, mon:[…], to:[…], diem:[…]} | null. Chỉ đọc kho qua KHO / SOPDF / MCH. ES5, 1 không gian tên. Cắm rút: bỏ dòng <script>. */
 var MTT = (function(){
   var M = {SO:null, dangChot:null, hen:null, TEN:'MT_', SO_TEN:'ma_tran_so.json'};
@@ -67,18 +67,24 @@ var MTT = (function(){
       return slTaiBlob(s.id).then(slMoGZ).then(function(chu){ var o = JSON.parse(chu); return luuFile('mtt_'+thang, o).then(function(){ return o; }); }).catch(function(){ return null; }); })
     .then(function(obj){ if(!obj) return null; return {thang:obj.thang, luc:obj.luc, ban:obj.ban, tong:obj.tong, nguon:obj.nguon, dau:obj.dau, mon:slMoBang(obj.mon), to:slMoBang(obj.to), diem:slMoBang(obj.diem)}; }); };
   /* ---------- tự chốt ngầm (từng tháng 1, khi rảnh) ---------- */
-  M.canChot = function(){ return KHO.dsBang('hstd').filter(function(e){ return String(e.ky).length===7; }).map(function(e){ return e.ky; }).sort().reverse()
-    .filter(function(th){ return M.trangThai(th)!=='chot' && M.coTheChot(th) && typeof TO_KS!=='undefined' && !!TO_KS[th]; }); };   /* chỉ tháng đã dựng sẵn (A11: không dựng thêm tháng cũ) — tháng cũ chốt khi anh mở tới / 🔒 Chốt lại */
-  M.henChot = function(){ clearTimeout(M.hen); M.hen = setTimeout(function(){ M.napSo().then(function(){ var ds = M.canChot(); if(!ds.length || M.dangChot) return;
-      M.chot(ds[0]).then(function(){ if(typeof nganHienTai!=='undefined' && nganHienTai===7 && D.cauHinh.slTab==='nap') veSoLieu(); M.henChot(); }, function(er){ console.warn('MTT chốt', ds[0], er); }); }); }, 6000); };
+  /* 3.613 (anh 04/12 "cái gì làm tự động thì nên làm và chỉ báo, không cần anh bấm chốt"): tự chốt mọi tháng Đạt —
+     tháng đã dựng sẵn: chốt ngay (6 giây sau khi vẽ Nạp & KT); tháng cũ (phải dựng lại): chỉ khi máy RẢNH ≥ 60 giây không thao tác, mỗi lần 1 tháng, mới → cũ. Xong báo ở thanh trạng thái. */
+  M.canChot = function(caCu){ return KHO.dsBang('hstd').filter(function(e){ return String(e.ky).length===7; }).map(function(e){ return e.ky; }).sort().reverse()
+    .filter(function(th){ return M.trangThai(th)!=='chot' && M.coTheChot(th) && (caCu || (typeof TO_KS!=='undefined' && !!TO_KS[th])); }); };
+  M.bao = function(s, th){ var t = '🔒 Đã chốt ma trận số liệu '+kyVN(th)+' ('+s.n.mon+' món · '+s.n.to+' tổ · dư nợ '+tdnTr(s.tong.dn)+')'; if(typeof ttTin==='function') ttTin(t); else bao(t, 4); };
+  M.chot1 = function(th){ return M.chot(th).then(function(s){ M.bao(s, th); if(typeof nganHienTai!=='undefined' && nganHienTai===7 && D.cauHinh.slTab==='nap') veSoLieu(); return s; }); };
+  M.henChot = function(){ clearTimeout(M.hen); M.hen = setTimeout(function(){ M.napSo().then(function(){ var ds = M.canChot(false); if(!ds.length || M.dangChot) return;
+      M.chot1(ds[0]).then(function(){ M.henChot(); }, function(er){ console.warn('MTT chốt', ds[0], er); }); }); }, 6000); };
+  M.luc = Date.now(); M.RANH = 60000;
+  if(typeof document!=='undefined') ['pointerdown', 'keydown', 'wheel', 'touchstart', 'mousemove'].forEach(function(ev){ document.addEventListener(ev, function(){ M.luc = Date.now(); }, {passive:true, capture:true}); });
+  M.ranh = function(){ if(M.dangChot || window.SL_KHONG_TU_KIEM || typeof KHO==='undefined' || !KHO.soBang || !KHO.soBang()) return; if(Date.now()-M.luc < M.RANH) return;
+    M.napSo().then(function(){ var ds = M.canChot(true); if(!ds.length || M.dangChot || Date.now()-M.luc < M.RANH) return; M.chot1(ds[0]).catch(function(er){ console.warn('MTT chốt rảnh', ds[0], er); }); }); };
+  if(typeof setInterval!=='undefined') setInterval(M.ranh, 30000);
   /* ---------- hiển thị ở Nạp & KT ---------- */
-  M.dauCot = function(ky){ if(!M.SO || String(ky).length!==7) return ''; var t = M.trangThai(ky); return t==='chot' ? ' 🔒' : t==='cu' ? ' ⟳' : ''; };
+  M.dauCot = function(ky){ if(!M.SO || String(ky).length!==7) return ''; return M.trangThai(ky)==='cu' ? ' ⟳' : ''; };   /* 3.613: chỉ ⟳ (đã chốt, số liệu vừa đổi — app tự chốt lại); trạng thái ở rê chuột */
   M.titCot = function(ky){ var s = M.SO && M.SO[ky]; if(!s) return ''; var t = M.trangThai(ky);
     return ' · Ma trận số liệu: '+(t==='chot' ? '🔒 đã chốt' : '⟳ số liệu đổi sau lần chốt — app tự chốt lại')+' '+ngayVNsl(s.luc.slice(0, 10))+' '+s.luc.slice(11, 16)+' (dư nợ '+tdnTr(s.tong.dn)+' · '+s.tong.mon+' món · '+s.tong.kh+' KH · '+s.tong.to+' tổ)'; };
-  M.nut = function(ky){ return '<button class="nho" data-lenh="mtt.chot" data-dong="1" data-a1="'+ky+'" title="Chốt lại ma trận số liệu tháng (món · tổ · điểm) — lưu trong máy + Drive _Hệ thống/ma_tran">🔒 Chốt lại ma trận '+kyVN(ky)+'</button>'; };
-  if(typeof gdDangKy==='function') gdDangKy('mtt', {chot:function(el){ var ky = gdA(el, 1); batChay(true, 'Đang chốt ma trận số liệu '+kyVN(ky)+'…');
-    M.chot(ky).then(function(s){ tatChay(); bao('🔒 Đã chốt ma trận số liệu '+kyVN(ky)+': '+s.n.mon+' món · '+s.n.to+' tổ · '+s.n.diem+' dòng KQGD điểm · dư nợ '+tdnTr(s.tong.dn)+'.', 6); if(nganHienTai===7) veSoLieu(); },
-      function(er){ tatChay(); baoLoi('Chưa chốt được: '+(er && er.message || er)); }); }});
+  /* 3.613: bỏ nút 🔒 Chốt lại ở ⋯ (anh: không cần anh bấm) */
   if(typeof veSoLieu==='function'){ var cuVe = veSoLieu; veSoLieu = function(){ var r = cuVe.apply(this, arguments); if(D.cauHinh.slTab==='nap' && !window.SL_KHONG_TU_KIEM){ if(!M.SO) M.napSo().then(function(){ var e = document.getElementById('tr7'); if(e && D.cauHinh.slTab==='nap') cuVe(); }); M.henChot(); } return r; }; }
   return M;
 })();

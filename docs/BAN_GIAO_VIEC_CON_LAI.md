@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.613)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở Nạp & KT | Tiêu đề cột tháng ghi đủ ✓ hoặc thiếu n (đỏ); thanh trạng thái báo 1 lần còn thiếu gì | |
+| 2 | Để máy rảnh 1–2 phút | Thanh trạng thái: Đã chốt ma trận số liệu T../2026; không còn nút 🔒 ở ⋯ | |
+
+**Ghi chú kỹ thuật 3.613:** tự chốt khi rảnh lấy `MTT.luc` (lần phím / chuột cuối); chỉ chốt tháng Mẫu 31 chốt tháng + Kiểm tra Đạt; mỗi lượt 1 tháng.
+
 ### Danh sách thử trên máy thật (3.612)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

@@ -38,6 +38,11 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    return {thanh:thanh.join(), hop:hop.join(), phan:phan.join('|'), tq}; });
  ok('A10d thanh công cụ: 📥 Nạp file · ☁ Hộp đến · ⋯ · ❓ — Tổng quan / Thu gọn / File cần xuất không trên thanh (đang Tổng quan thì có 1 nút về)', /nkt\.napBo/.test(r6.thanh) && /kqpdf\.hopDen/.test(r6.thanh) && /nkt\.napThem/.test(r6.thanh) && !/nkt\.(tongQuan|thuGon|fileXuat)/.test(r6.thanh) && r6.tq, JSON.stringify(r6));
  ok('A10d ⋯ chia 4 phần Kiểu xem · Tải & xuất · Dọn · Nâng cao, đủ nút cũ (Tổng quan, Thu gọn, File cần xuất, hộp đến, Tìm rác, Chuẩn hóa tên, Làm sạch, Giữ sẵn, Làm mới)', r6.phan==='Kiểu xem|Tải & xuất|Dọn|Nâng cao' && ['nkt.tongQuan','nkt.thuGon','nkt.fileXuat','kqpdf.hopDen','nkt.timRac','slten.xem','nkt.napLai','nkt.giu','nkt.lamMoi'].every(k=>r6.hop.indexOf(k)>=0), JSON.stringify(r6));
+ /* 3.613 báo đủ / thiếu từng tháng */
+ const r7 = await p.evaluate(async()=>{ const tin = [], cu = window.ttTin; window.ttTin = (t)=>tin.push(t); SL_BAO_THIEU = {}; D.cauHinh.slMt = 'gon'; SL_KY = '2026-08'; veSoLieu(); veSoLieu(); await new Promise(z=>setTimeout(z, 200)); window.ttTin = cu;
+   const th = [...document.querySelectorAll('#tr7 .sl-bang thead th')].find(x=>/31\/08\/2026/.test(x.textContent)), g = slDanhGia('2026-08');
+   return {chu:th ? th.textContent : '', tit:th ? th.title : '', n:g.thieu.length, tin:tin.join('|')}; });
+ ok('3.613 tiêu đề cột tháng: "thiếu n" + rê chuột tên file thiếu "— anh bổ sung"; mở Nạp & KT báo 1 lần ở thanh trạng thái', r7.n>0 && new RegExp('thiếu '+r7.n).test(r7.chu) && /Còn thiếu .*anh bổ sung/.test(r7.tit) && (r7.tin.match(/còn thiếu/g)||[]).length===1, JSON.stringify(r7));
  await p.waitForTimeout(400); await p.close();
  const p2 = await mo(); const r3 = await ve(p2);
  ok('mở lại app → về gọn (nhóm mở chỉ nhớ trong phiên)', /B\+/.test(r3.nh) && /A-/.test(r3.nh) && /D-/.test(r3.nh), JSON.stringify(r3));

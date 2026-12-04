@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 04/12/2026 16:55 — TK 2 · PHIÊN
+- Đã làm: 3.603–3.611 (A10 sửa, KQGD / CLT02 kho Ma trận PDF + bảng truy vấn, 3.609 khôi phục chỉ tiêu cơ bản ô Nạp & KT); 3.612 b1 ma trận số liệu chốt tháng (js/99k MTT) + viên T │ ĐK; **3.613** tự chốt khi máy rảnh, bỏ nút / dấu 🔒, Nạp & KT báo tháng đủ ✓ / thiếu n.
+- Đang dở: hồi quy đủ 3.612 (chạy nền) → sau đó hồi quy theo đổi 3.613.
+- Bước tiếp: b2 Excel ma trận dễ đọc (chờ "code"); b3 báo cáo đọc bản chốt; A9c 10C (chờ quy tắc tên).
+- Chờ ai: anh (thử máy thật 3.592–3.613; quy tắc tên 10C; khôi phục DS 10C 21/11; Làm sạch & nạp lại).
+- Lưu ý / bẫy: anh "cái gì làm tự động thì nên làm và chỉ báo không cần anh bấm chốt" — không thêm nút chốt tay. t146 đếm "thiếu " bỏ phần tiêu đề bảng.
+
 ### 04/12/2026 09:15 — TK 2 · PHIÊN
 - Đã làm: 3.597 thứ tự nạp js/99ia (hồi quy 3.596 307/308 → t138); 3.598 A11 mở app chỉ dựng sẵn 2 kỳ (đo: nút Nạp & KT 1–10 ms, đơ do dựng ngầm 11 tháng); 3.599–3.602 A10 Nạp & KT gọn (gập nhóm trong phiên · ô gọn · kiểm tra gọn · thanh + ⋯ 4 phần). t429, t430 mới.
 - Đang dở: hồi quy đủ 3.598 → sau đó hồi quy đủ 3.602.
