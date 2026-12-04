@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.613 — 04/12/2026 — Ma trận tự chốt hết + báo tháng đủ / thiếu (TK 2)
+- **Nguồn:** anh 04/12 "nút khóa chốt ở tab Nạp và KT có cần không … có tháng chốt khóa được có tháng không" · "cái gì làm tự động thì nên làm và chỉ báo không cần anh bấm chốt" · "tháng nào đã ổn, đủ số liệu thì báo đã đủ, còn thiếu thì báo anh bổ sung".
+- **js/99k MTT:** bỏ nút ⋯ › 🔒 Chốt lại và dấu 🔒 tiêu đề cột (chỉ còn ⟳ khi đang chờ chốt lại); `canChot(caCu)` + `M.ranh` — máy rảnh ≥ 60 giây (không phím / chuột) mỗi 30 giây chốt 1 tháng đủ điều kiện kể cả tháng cũ (dựng từng phần, không đơ — A11); chốt xong `ttTin` "Đã chốt ma trận số liệu T../….".
+- **js/22k:** `slDuThieu(g)` — tiêu đề cột chốt tháng: "thiếu n" (đỏ) hoặc "đủ ✓" khi Kiểm tra Đạt; rê chuột: "Còn thiếu: … — anh bổ sung"; `slBaoThieu(ky)` báo 1 lần / tháng / phiên ở thanh trạng thái.
+- **Phép thử:** t430 (+1 đủ / thiếu), t431 (sửa: không nút, tự chốt khi rảnh); t146 bỏ đếm chữ "thiếu" ở tiêu đề cột.
+
 ## 3.612 — 04/12/2026 — Ma trận số liệu chốt tháng (b1) + viên T │ ĐK (TK 2)
 - **Nguồn:** anh 04/12 "cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như Mẫu 31 dạng dễ đọc, app có thể truy vấn dễ dàng tất cả số liệu" · "kỹ thuật lưu trữ là của em đề xuất" → cách làm b1 → "code và gộp"; giữa lúc làm: "làm nút T ĐK cho mượt và đẹp hơn chút, nhìn còn thô quá, khi chọn phải có đổi màu để biết".
 - **Gói mới js/99k `MTT`:** chốt tháng = 3 bảng nén cột (slNen) — MÓN (món Mẫu 31 cuối tháng bỏ hủy qua `kcGoc`, đủ cột + trường `MCH.TRUONG` gộp món), TỔ (địa bàn, điểm GD, tổ viên `tvChuan`, dư nợ / QH / khoanh / lãi tồn, CLT02 T + ĐK, KQGD từng phiên), ĐIỂM (KQGD dòng Hội) + dấu nguồn (file chốt tháng kho Số liệu + KQGD / CLT02 của tháng ở KPDF, kỳ + lúc nạp) + tổng kiểm. Lưu máy `mtt_<tháng>` (+ `_truoc`), Drive `_Hệ thống/ma_tran/MT_<tháng>.json.gz`, sổ `mtt_so` / `ma_tran_so.json`. Chạy từng phần (1.500 món, 15 cột / lần) nhường máy; tự chốt ngầm từng tháng 1 khi Mẫu 31 chốt tháng + Kiểm tra Đạt + tháng đã dựng sẵn (không dựng thêm tháng cũ — A11); dấu nguồn đổi → ⟳. Đo bộ giả: ~100 ms / tháng (300 món; bộ thật ~28.800 món — ước vài giây, chạy từng phần).

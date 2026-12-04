@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.612', ds:[
+var CO_GI_MOI = {ban:'3.613', ds:[
+  ["🔒 Ma trận số liệu tự chốt hết — không còn nút / dấu 🔒: máy rảnh (≥ 60 giây không thao tác) tự chốt cả tháng cũ đủ điều kiện, chốt xong báo ở thanh trạng thái", "slDoiTab('nkt')"],
+  ["📋 Nạp & KT báo tháng đủ / thiếu: tiêu đề cột chốt tháng ghi \"đủ ✓\" hoặc \"thiếu n\" (rê chuột thấy tên file thiếu); mở tab báo 1 lần \"còn thiếu … — anh bổ sung\"", "slDoiTab('nkt')"],
   ["🔒 Ma trận số liệu chốt tháng (b1): mỗi tháng 1 bản 3 bảng món · tổ · điểm (Mẫu 31 + trường bổ sung + tổ viên + CLT02 + KQGD), dấu nguồn + tổng kiểm; tự chốt khi tháng có Mẫu 31 chốt tháng + Kiểm tra Đạt, nạp / thay file → tự chốt lại; Nạp & KT: tiêu đề cột 🔒 / ⟳, ⋯ › 🔒 Chốt lại ma trận", "slDoiTab('nkt')"],
   ["🗂 Ma trận PDF: viên T │ ĐK mềm, gọn hơn; nút vừa bấm (T / ĐK / ngày KQGD) đổi màu xanh để biết đang xem file nào", "dhSL('mtp')"],
   ["📋 Bảng số liệu KQGD / CLT02 chi tiết như mẫu: đủ cột (CLT02 16 cột — xếp loại, tổng điểm, từng tiêu chí; KQGD đủ cột mẫu 13/GDX gồm tỷ lệ QH, nợ đến hạn…), tiêu đề cột lấy đúng chữ trên mẫu (có điểm tối đa), nhóm theo file (\"CLT02 THÁNG 09/2026 — Xã …\" / \"CLT02 ĐỊNH KỲ 01/01/2026 – 30/09/2026 — …\" / \"KQGD phiên … — Điểm …\"), mặc định tháng mới nhất", "dhSL('mtp')"],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.612', ds:[
   ["🗂 Ma trận PDF thành 1 tab của Tủ tài liệu (như Văn bản): mở trong vùng chính, tiêu đề \"Tủ tài liệu › Ma trận PDF\", nút ← → dùng được; hộp nổi chỉ còn khi xem 1 file PDF / xem trước khi nạp", "dhSL('mtp')"],
   ["Ô gọn Nạp & KT: rê chuột ghi luôn số chính trước đây hiện trên ô (vd \"31 tổ\", \"3 món · …\")", "slDoiTab('nkt')"],
   ["Dọn lớp CSS cũ của nhóm nút Tổng quan / Thu gọn (đã chuyển vào ⋯ ở 3.602)", "slDoiTab('nkt')"],
-  ["📥 Nạp & KT gọn (bước 4/4): thanh công cụ 1 hàng — tháng · 📥 Nạp file · ☁ Hộp đến · 🔍 Kiểm tra lại · ⋯ · ❓; ⇔ Tổng quan, ▾ Thu gọn, 📋 File cần xuất vào ⋯ (đang Tổng quan / Thu gọn thì có 1 nút để về); ⋯ chia 4 phần Kiểu xem · Tải & xuất · Dọn · Nâng cao — không bỏ nút nào", "slDoiTab('nkt')"],
-  ["📥 Nạp & KT gọn (bước 3/4): Kết quả kiểm tra gập sẵn, tóm tắt 1 dòng ngắn (✅ Đạt · khớp hết / ⚠ n chênh lệch), mở ra chỉ hiện mục ⚠ chênh lệch (chip ⓘ Lưu ý / Tất cả vẫn còn), bảng đối chiếu chéo gập — app vẫn tự kiểm như cũ", "slDoiTab('nkt')"],
-  ["📥 Nạp & KT gọn (bước 2/4): ô ma trận chỉ dòng Mẫu 31 ghi số dư nợ + tăng giảm; dòng khác chỉ ✓ / ⚠ — rê chuột thấy số, bấm ô xem chi tiết như cũ", "slDoiTab('nkt')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📥 Nạp & KT gọn (bước 4/4): thanh công cụ 1 hàng — tháng · 📥 Nạp file · ☁ Hộp đến · 🔍 Kiểm tra lại · ⋯ · ❓; ⇔ Tổng quan, ▾ Thu gọn, 📋 File cần xuất vào ⋯ (đang Tổng quan / Thu gọn thì có 1 nút để về); ⋯ chia 4 phần Kiểu xem · Tải & xuất · Dọn · Nâng cao — không bỏ nút nào", "slDoiTab('nkt')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.613 · Nạp & KT: tiêu đề cột tháng ghi đủ ✓ / thiếu n; rê chuột thấy tên file thiếu",
+    "3.613 · Để máy rảnh 1–2 phút → thanh trạng thái báo đã chốt ma trận tháng cũ",
     "3.612 · Nạp & KT: cột chốt tháng mới nhất (đã Đạt) sau vài giây có 🔒; rê chuột thấy lúc chốt + dư nợ · món · KH · tổ; ⋯ › Nâng cao › 🔒 Chốt lại ma trận",
     "3.612 · Ma trận PDF › CLT02: viên T │ ĐK mới; bấm 1 nửa → nửa đó xanh đậm, quay lại tab vẫn giữ",
     "3.611 · Ma trận PDF › CLT02 › 📋 Bảng số liệu: mặc định tháng mới nhất (T11); mỗi file 1 dòng tiêu đề Tháng / Định kỳ từ – đến; cột tiêu chí ghi điểm tối đa như mẫu",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.612', ds:[
     "3.605 · Bấm 1 ô ngày → hộp xem PDF; \"← Ma trận\" về tab; 📊 Đối chiếu → Sao kê, bấm ← về lại ma trận",
     "3.602 · Nạp & KT: thanh công cụ còn Nạp file · ☁ Hộp đến · Kiểm tra lại · ⋯ · ❓",
     "3.602 · ⋯: 4 phần; bấm ⇔ Tổng quan → ma trận tổng quan + nút \"⇔ Tổng quan ✕\" trên thanh để về",
-    "3.601 · Nạp & KT: dòng \"🔍 Kết quả kiểm tra\" gập, ngắn; mở ra chỉ thấy mục ⚠; bấm chip \"Tất cả\" vẫn thấy đủ",
-    "3.600 · Nạp & KT: dòng Mẫu 31 ghi số; các dòng khác chỉ ✓ (khớp / có file) hoặc ⚠ (lệch); rê chuột vào ô thấy số",
-    "3.599 · Nạp & KT: nhóm Ⓐ / Ⓓ / Ⓚ gập 1 dòng; bấm mở → đủ dòng; đóng / mở lại app → gập lại"],
+    "3.601 · Nạp & KT: dòng \"🔍 Kết quả kiểm tra\" gập, ngắn; mở ra chỉ thấy mục ⚠; bấm chip \"Tất cả\" vẫn thấy đủ"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",
