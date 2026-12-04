@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.599', ds:[
+var CO_GI_MOI = {ban:'3.600', ds:[
+  ["📥 Nạp & KT gọn (bước 2/4): ô ma trận chỉ dòng Mẫu 31 ghi số dư nợ + tăng giảm; dòng khác chỉ ✓ / ⚠ — rê chuột thấy số, bấm ô xem chi tiết như cũ", "slDoiTab('nkt')"],
   ["📥 Nạp & KT gọn (bước 1/4): mở app luôn gập nhóm Ⓐ Ⓓ Ⓚ thành 1 dòng tóm tắt, Ⓑ mở; bấm dòng nhóm để mở — đủ mọi dòng, chỉ nhớ trong phiên", "slDoiTab('nkt')"],
   ["⚡ Mở app nhanh: chỉ dựng sẵn số liệu tháng đang dùng + tháng liền trước (trước: tới 12 tháng mỗi lần mở → máy đơ); tháng khác dựng khi mở tới. Muốn như cũ: Nạp & KT › ⋯ › ⚡ Giữ sẵn 12 tháng", "slDoiTab('nkt')"],
   ["Sửa thứ tự nạp gói kho riêng Ma trận PDF (js/99ia sau js/99i — luật nạp theo tên file)", "dhSL('mtp')"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.599', ds:[
   ["File đối chiếu với giao ban (📤): mã điểm chỉ có 4 số được ghi đủ TXN054 + 4 số như khuôn chung", ""],
   ["🗂 Ma trận PDF ưu tiên bản PDF: ô đã có PDF thì bản Excel cùng kỳ bỏ qua; ô có Excel thì bản PDF thay vào (CLT02 máy xuất cả 2 dạng cùng số liệu)", ""],
   ["KQGD, CLT02, DS 10C là file phụ: bỏ hẳn khỏi Nạp & KT (không còn dòng, nạp ở Nạp & KT sẽ báo chuyển sang 🗂 Ma trận PDF); Ma trận PDF thêm chip 10C", ""],
-  ["Ma trận PDF: điểm GD xếp đúng xã theo Cây địa bàn (không cần mở kỳ Mẫu 31), nhãn “đến Tn” chỉ ở điểm đã thôi, hộp gọn hơn", ""],
-  ["🗂 Ma trận PDF: năm 2026 điểm GD cũ (đã bỏ từ T11) vẫn nằm đúng nhóm xã, nhãn xám “đến T10”, sau đó không còn dấu +; năm 2027 tự bỏ", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["Ma trận PDF: điểm GD xếp đúng xã theo Cây địa bàn (không cần mở kỳ Mẫu 31), nhãn “đến Tn” chỉ ở điểm đã thôi, hộp gọn hơn", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.600 · Nạp & KT: dòng Mẫu 31 ghi số; các dòng khác chỉ ✓ (khớp / có file) hoặc ⚠ (lệch); rê chuột vào ô thấy số",
     "3.599 · Nạp & KT: nhóm Ⓐ / Ⓓ / Ⓚ gập 1 dòng; bấm mở → đủ dòng; đóng / mở lại app → gập lại",
     "3.598 · Đóng trình duyệt, mở lại app → bấm các tab / nút Nạp & KT ngay: không còn đơ; ô trạng thái chỉ \"dựng sẵn 2 kỳ\"",
     "3.598 · Nạp & KT › ⋯ › ⚡ Giữ sẵn: \"2 tháng (mở app nhanh)\" đang chọn; mở 1 tháng cũ (vd T3) → chờ khoảng 1 giây rồi ra số",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.599', ds:[
     "3.587 · Ma trận PDF năm 2026 → 2 điểm ngày 7, 12 nằm trong nhóm xã của mình, nhãn “đến T10”; T11, T12 trống",
     "3.586 · Tủ tài liệu › 🗂 Ma trận PDF → chip KQGD / CLT02, ✕ đóng, + ở ô trống",
     "3.586 · Điểm Phường Gò Dầu (tháng cũ) và Gò Dầu (T11) cùng 1 hàng; 2 điểm ngày 7, 12 ở nhóm cuối",
-    "3.585 · Ma trận PDF › nạp KQGD điểm Phường Gò Dầu → tên chuẩn KQGD_GoDau_<ngày>.pdf",
-    "3.584 · 🗂 Ma trận PDF › 📥 Nạp nhiều file → cột Tên chuẩn: KQGD_<TênĐiểm>_<ngày>.pdf (không còn mã TXN…)"],
+    "3.585 · Ma trận PDF › nạp KQGD điểm Phường Gò Dầu → tên chuẩn KQGD_GoDau_<ngày>.pdf"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",
