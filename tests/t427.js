@@ -78,11 +78,18 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    const xt = [...document.querySelectorAll('.mtp-xt tbody tr')].map(tr=>[...tr.cells].map(td=>td.textContent.trim()));
    document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<100 && !document.querySelector('.mtp-bang tbody tr');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 300));
    const bat = (document.querySelector('[data-lenh="mtp.loai"].bat')||{}).textContent, ma = CLT.ma(xa), tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma===ma);
-   const nut = tr ? [...tr.cells[9].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null;
-   if(tr) tr.cells[9].querySelector('.mtp-ngay').click(); for(let i=0;i<50 && !/Excel|iframe/.test((document.getElementById('mtp-xem')||{}).innerHTML||'');i++) await new Promise(z=>setTimeout(z, 100));
+   const nut = tr ? [...tr.cells[9].querySelectorAll('.mtp-doi button.co')].map(x=>x.textContent) : null;   /* 3.608: viên đôi T │ ĐK */
+   if(tr) tr.cells[9].querySelector('.mtp-doi button.co').click(); for(let i=0;i<50 && !/Excel|iframe/.test((document.getElementById('mtp-xem')||{}).innerHTML||'');i++) await new Promise(z=>setTimeout(z, 100));
    return {xt, bat, nut, ma, xem:(document.getElementById('mtp-xem')||{}).textContent, dc:!!document.querySelector('[data-lenh="mtp.dc"]')}; });
  ok('3.581 CLT02: xem trước tên chuẩn CLT02T_<xã>_<ngày> / CLT02DK_<xã>_<ngày>, Mới', r.xt.length===2 && r.xt[0][2]==='CLT02T_'+r.ma+'_2026-08-31.xlsx' && r.xt[1][2]==='CLT02DK_'+r.ma+'_2026-08-31.xlsx' && /^Mới/.test(r.xt[0][5]), JSON.stringify(r.xt));
  ok('3.581 CLT02: sau ghi ma trận chuyển loại CLT02, hàng xã, ô T8 có T + ĐK; file Excel → báo tải, không có nút đối chiếu', /^CLT02/.test(r.bat) && r.nut && r.nut.join()==='T,ĐK' && /File Excel/.test(r.xem) && !r.dc, JSON.stringify(r));
+ /* 3.608 viên đôi: thứ tự T │ ĐK cố định dù file ĐK ghi trước; thiếu 1 nửa → nửa mờ bấm để nạp */
+ r = await p.evaluate(async()=>{ const ma = MTP.LOAI.find(x=>x.k==='clt'); MTP.lk = 'clt'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200));
+   const o = [...document.querySelectorAll('.mtp-bang .mtp-doi')].map(sp=>[...sp.querySelectorAll('button')].map(b=>b.className+':'+b.textContent).join('|'));
+   const dsT = KPDF.ds(e=>/^cltT_/.test(e.loai))[0]; const tam = dsT; delete KPDF.S.muc[KPDF.khoa(tam.loai, tam.ky)]; MTP.mo1(); await new Promise(z=>setTimeout(z, 200));
+   const thieu = [...document.querySelectorAll('.mtp-bang .mtp-doi')].map(sp=>[...sp.querySelectorAll('button')].map(b=>b.className+':'+b.textContent+':'+(b.dataset.lenh||'')).join('|'));
+   KPDF.S.muc[KPDF.khoa(tam.loai, tam.ky)] = tam; MTP.mo1(); MTP.lk = 'kqgd'; return {o, thieu, hang:document.querySelectorAll('.mtp-bang .mtp-o .mtp-ngay').length}; });
+ ok('3.608 CLT02 ô = viên đôi T │ ĐK, T luôn trái; thiếu T → nửa T mờ bấm để nạp (mtp.chon), ĐK vẫn xem được', r.o.length && r.o.every(x=>x==='co:T|co:ĐK') && r.thieu.some(x=>x==='thieu:T:mtp.chon|co:ĐK:mtp.mo'), JSON.stringify(r));
  /* 3.607 A9b: CLT02 ở kho riêng, không vào kho Số liệu; vẫn vào bộ số liệu kỳ (thẻ tổ / phiếu phiên / CT180 đọc qua CLT.cua) */
  r = await p.evaluate(async()=>{ const kp = KPDF.ds(e=>/^clt(T|DK)_/.test(e.loai)), sl = KHO.dsBang().filter(e=>/^clt(T|DK)_/.test(e.loai)).length;
    const e = kp.find(x=>/^cltT_/.test(x.loai)); if(!e) return {kp:kp.length, sl};

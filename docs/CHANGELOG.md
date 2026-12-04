@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.608 — 04/12/2026 — CLT02: ô viên đôi T │ ĐK (TK 2)
+- **Nguồn:** anh 04/12 (ảnh ma trận CLT02 40 file) "ĐK và T sắp lộn xộn quá, có phương án nào gọn hiện đại hơn" → 3 phương án → anh chọn A "code và gộp".
+- **Nguyên nhân:** ô xếp file theo ngày; T và ĐK cùng ngày cuối tháng → thứ tự ngẫu nhiên, 2 nút chồng 2 hàng.
+- **js/99i `MTP.doi(ds, m)`:** ô CLT02 = `span.mtp-doi` 2 nửa cố định T │ ĐK — nửa có file (`.co`, xanh) bấm `mtp.mo`, rê chuột: loại · ngày · tên chuẩn · tên máy xuất; nửa chưa có (`.thieu`, mờ) bấm `mtp.chon` để nạp. Ô không có file nào giữ dấu + như cũ. KQGD, 10C không đổi.
+- **Phép thử:** t427 thêm 1 phép (thứ tự cố định dù ĐK ghi trước; thiếu T → nửa mờ để nạp), sửa 1 phép đọc nút CLT02.
+
 ## 3.607 — 04/12/2026 — CLT02: kho riêng của Ma trận PDF (A9b, TK 2)
 - **Nguồn:** anh 03/12 "phần KQGD và CLT em nên rút ra không gắn chỗ Nạp và KT" → kế hoạch A9b → anh 04/12 "code và gộp".
 - **js/99ia `KPDF`:** `la` nhận thêm CLT02 (`laCLT`), thư mục `Ma trận PDF/CLT02/<năm>`; ghi CLT02 → `KHO.boXoa(kỳ)` (dựng lại bộ). Bơm bảng CLT02 vào bộ số liệu kỳ khi dựng (`M.bom` qua `KHO.boThem`, luật chọn kỳ như `slKyDung`: đúng kỳ → ngày gần nhất trước trong tháng → cuối tháng trước) nên `CLT.cua` / `kcBang` (thẻ tổ, phiếu phiên js/96, ma trận món js/98, CT180 js/99f) không đổi. Chuyển 1 lần (`chuyen`) nay gồm cả CLT02 (kho thật chưa có file). Mở app đăng ký loại CLT02 từ sổ riêng.
