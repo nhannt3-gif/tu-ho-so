@@ -4,6 +4,10 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.603 — 04/12/2026 — Dọn CSS chết sau A10d (TK 2)
+- **Nguồn:** kiem.py 3.602 "VƯỢT MỐC: lớp CSS chết" (`.sl-mt-nhom` — nhóm nút Tổng quan / Thu gọn trên thanh đã chuyển vào ⋯). 3.602 lỡ gộp trước khi đọc kết quả kiem.
+- **css:** bỏ 4 luật `.sl-mt-nhom`; **js/22k:** bỏ hàm phụ `kieu` không dùng. kiem.py trong mốc; t430 đạt. Hồi quy đủ 3.598: 309/309.
+
 ## 3.602 — 04/12/2026 — Nạp & KT gọn bước 4: thanh công cụ + ⋯ (A10d, TK 2)
 - **Nguồn:** anh 03/12 "Nạp và KT gọn lại" · 04/12 "không nên bỏ" → kế hoạch bước 5 → "code và gộp".
 - **js/22k `slNapThanhHTML`:** thanh còn dải tháng · 📥 Nạp file · ☁ Hộp đến (`kqpdf.hopDen`, trước nằm trong ⋯) · 🔍 Kiểm tra lại · ⋯ · ❓; ⇔ Tổng quan / ▾ Thu gọn / 📋 File cần xuất chuyển vào ⋯; đang ở kiểu Tổng quan / Thu gọn thì thanh có 1 nút `sl-mt-dang` để về.

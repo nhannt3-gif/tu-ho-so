@@ -2840,10 +2840,6 @@ details.sl-kq > summary small,details.sl-ktgs-nap > summary small{font-weight:40
 .sl-bang .sl-dau.lech{color:var(--vang)}
 
 
-.sl-mt-nhom{display:inline-flex;border:1.3px solid var(--vien);border-radius:9px;overflow:hidden}
-.sl-mt-nhom .sl-mt-k{border:none;background:var(--the);padding:5px 10px;font:inherit;font-size:calc(12.5px*var(--co));font-weight:600;color:var(--chu);cursor:pointer;border-right:1px solid var(--vien)}
-.sl-mt-nhom .sl-mt-k:last-child{border-right:none}
-.sl-mt-nhom .sl-mt-k.bat{background:var(--xanh);color:#fff}
 .sl-mt-thu{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border:1.3px solid var(--vien);border-radius:10px;background:var(--the);cursor:pointer;margin:6px 0}
 .sl-mt-thu:hover{border-color:var(--xanh)}
 details.sl-kq > summary{padding:6px 10px}
