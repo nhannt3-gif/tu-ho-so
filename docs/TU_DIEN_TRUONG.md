@@ -30,3 +30,14 @@ Xã · Điểm GD · Ấp · Hội · Tổ · Mã KH · Họ tên · Số KU · 
 | `mc_cltT` | CLT02 tháng (tổ) | CLT02 tháng | Mã tổ (ghép tên tổ trưởng + Hội) | món · khách · tổ |
 | `mc_cltDK` | CLT02 định kỳ (tổ) | CLT02 định kỳ | Mã tổ | món · khách · tổ |
 | `mc_10c` | 10C mới (tổ) | DS kiểm tra 10C đã scan (giao ban, bản mới nhất) — 3.565 js/99 | Mã tổ 7 số | món · khách · tổ |
+| `mc_kqgdN` | KQGD số phiên trong tháng (tổ) | KQGD (PDF phiên — Ma trận PDF, js/99j 3.610) | Mã tổ (Hội + tên tổ trưởng trong điểm) | món · khách · tổ |
+| `mc_kqgdPhien` | KQGD từng phiên (tổ) — "dd/mm: dư nợ · thu nợ · lãi tồn · tiền gửi | …" | KQGD (PDF phiên — Ma trận PDF, js/99j 3.610) | Mã tổ (Hội + tên tổ trưởng trong điểm) | món · khách · tổ |
+| `mc_kqgdNgay` | KQGD ngày phiên cuối (tổ) | KQGD (PDF phiên — Ma trận PDF, js/99j 3.610) | Mã tổ (Hội + tên tổ trưởng trong điểm) | món · khách · tổ |
+| `mc_kqgdKH` | KQGD số KH phiên cuối (tổ) | KQGD (PDF phiên — Ma trận PDF, js/99j 3.610) | Mã tổ (Hội + tên tổ trưởng trong điểm) | món · khách · tổ |
+| `mc_kqgdDn` | KQGD dư nợ phiên cuối (tổ) | KQGD (PDF phiên — Ma trận PDF, js/99j 3.610) | Mã tổ (Hội + tên tổ trưởng trong điểm) | món · khách · tổ |
+| `mc_kqgdLt` | KQGD lãi tồn phiên cuối (tổ) | KQGD (PDF phiên — Ma trận PDF, js/99j 3.610) | Mã tổ (Hội + tên tổ trưởng trong điểm) | món · khách · tổ |
+| `mc_kqgdTg` | KQGD tiền gửi phiên cuối (tổ) | KQGD (PDF phiên — Ma trận PDF, js/99j 3.610) | Mã tổ (Hội + tên tổ trưởng trong điểm) | món · khách · tổ |
+| `mc_kqgdTn` | KQGD thu nợ cộng các phiên trong tháng (tổ) | KQGD (PDF phiên — Ma trận PDF, js/99j 3.610) | Mã tổ (Hội + tên tổ trưởng trong điểm) | món · khách · tổ |
+| `mc_kqgdTl` | KQGD thu lãi cộng các phiên trong tháng (tổ) | KQGD (PDF phiên — Ma trận PDF, js/99j 3.610) | Mã tổ (Hội + tên tổ trưởng trong điểm) | món · khách · tổ |
+
+> 3.610 (anh 04/12 "ghi lại để khi truy vấn có thể biết được KQGD của các phiên, theo dõi KQGD riêng 1 bảng, CLT cũng vậy"): tháng = tháng của kỳ đang xem; tổ không ghép được → trống. Bảng riêng: 🗂 Ma trận PDF › chip KQGD / CLT02 › 📋 Bảng số liệu (+ 📊 Excel).

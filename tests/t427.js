@@ -83,6 +83,12 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    return {xt, bat, nut, ma, xem:(document.getElementById('mtp-xem')||{}).textContent, dc:!!document.querySelector('[data-lenh="mtp.dc"]')}; });
  ok('3.581 CLT02: xem trước tên chuẩn CLT02T_<xã>_<ngày> / CLT02DK_<xã>_<ngày>, Mới', r.xt.length===2 && r.xt[0][2]==='CLT02T_'+r.ma+'_2026-08-31.xlsx' && r.xt[1][2]==='CLT02DK_'+r.ma+'_2026-08-31.xlsx' && /^Mới/.test(r.xt[0][5]), JSON.stringify(r.xt));
  ok('3.581 CLT02: sau ghi ma trận chuyển loại CLT02, hàng xã, ô T8 có T + ĐK; file Excel → báo tải, không có nút đối chiếu', /^CLT02/.test(r.bat) && r.nut && r.nut.join()==='T,ĐK' && /File Excel/.test(r.xem) && !r.dc, JSON.stringify(r));
+ /* 3.610 📋 Bảng số liệu CLT02 */
+ r = await p.evaluate(async()=>{ const rows = SOPDF.clt(MTP.dsTo31(), ''), n = KPDF.ds(e=>/^clt(T|DK)_/.test(e.loai)).reduce((s, e)=>s+KPDF.dong(e).length, 0);
+   MTP.lk = 'clt'; MTP.nam = '2026'; MTP.xem = 'bang'; MTP.mo1(); await new Promise(z=>setTimeout(z, 300));
+   const tr = document.querySelectorAll('#tr7 .mtp-sl tbody tr').length, th = [...document.querySelectorAll('#tr7 .mtp-sl thead th')].map(x=>x.textContent).join('|'), loai = [...new Set(rows.map(x=>x.loai))].join();
+   MTP.xem = 'mt'; MTP.lk = 'kqgd'; return {rows:rows.length, n, tr, th, loai, khop:rows.filter(x=>x.mato).length}; });
+ ok('3.610 Ma trận PDF › CLT02 › 📋 Bảng số liệu: mọi dòng tổ của các file (tháng + định kỳ), cột Tháng · Loại · Xã · Hội · Tổ trưởng · Mã tổ · Điểm GD · Xếp loại · Điểm', r.rows===r.n && r.tr===r.n && r.n>0 && /Tháng\|Loại\|Xã\|Hội\|Tổ trưởng\|Mã tổ\|Điểm GD\|Xếp loại\|Điểm/.test(r.th) && /Tháng/.test(r.loai) && /Định kỳ/.test(r.loai), JSON.stringify(r));
  /* 3.608 viên đôi: thứ tự T │ ĐK cố định dù file ĐK ghi trước; thiếu 1 nửa → nửa mờ bấm để nạp */
  r = await p.evaluate(async()=>{ const ma = MTP.LOAI.find(x=>x.k==='clt'); MTP.lk = 'clt'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200));
    const o = [...document.querySelectorAll('.mtp-bang .mtp-doi')].map(sp=>[...sp.querySelectorAll('button')].map(b=>b.className+':'+b.textContent).join('|'));

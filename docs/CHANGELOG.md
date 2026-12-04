@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.610 — 04/12/2026 — KQGD vào ma trận món chuẩn + bảng số liệu KQGD / CLT02 (bước a, TK 2)
+- **Nguồn:** anh 04/12 duyệt bước a (KQGD vào ma trận món chuẩn — KH 22/11 `TU_DIEN_TRUONG.md`) "code và gộp và ghi lại để khi truy vấn có thể biết được KQGD của các phiên, nếu có thể có thể theo dõi KQGD riêng 1 bảng, CLT cũng vậy".
+- **Gói mới js/99j `SOPDF`:** đọc bảng của mọi file KQGD / CLT02 trong kho riêng Ma trận PDF (`KPDF.dong`), ghép tổ (KQGD: `KQPDF.toCua` Hội + tên tổ trưởng trong điểm; CLT02: `CLT.ghep`), không ghép được → mã tổ trống. `kqgd(tos, tháng)`, `clt(tos, tháng)`, `phienTo`. **9 trường KQGD cấp tổ** vào `MCH.TRUONG` + 🧩 Báo cáo của tôi (món · khách · tổ): số phiên, từng phiên, ngày / số KH / dư nợ / lãi tồn / tiền gửi phiên cuối, cộng thu nợ / thu lãi trong tháng.
+- **js/99i:** chip KQGD / CLT02 có **🗂 Ma trận · 📋 Bảng số liệu**; bảng: lọc tháng, màn hình 300 dòng, 📊 Excel đủ dòng (`MTP.bangHTML / excel`).
+- **Tài liệu:** `TU_DIEN_TRUONG.md` 9 dòng trường KQGD.
+- **Phép thử:** t418 thêm 2 phép (ghép tổ · trường từng phiên · Báo cáo của tôi · bảng số liệu KQGD), t427 thêm 1 phép (bảng số liệu CLT02), t416 đếm thêm trường KQGD; t417, t425 đạt.
+
 ## 3.609 — 04/12/2026 — Ô Nạp & KT: chỉ tiêu cơ bản + so đầu tháng / đầu năm (TK 2)
 - **Nguồn:** anh 04/12 (ảnh Nạp & KT chỉ còn ✓) "bổ sung lại các chỉ tiêu cơ bản của các mẫu, ví dụ món vay 3 tháng là số món, quá hạn số tiền, khoanh số tiền, số món vay, số KH, số tổ, có so sánh đầu tháng, đầu năm — lúc trước đã có nhưng chưa đầy đủ" → bảng chỉ tiêu → "lúc trước đã có trước khi làm gọn, em code và gộp". Thay cách ô chỉ ✓ của 3.600.
 - **js/22k `slOMT`:** ô chốt tháng dòng 1 = chỉ tiêu chính (`slChinh`) + ▲▼ so bản liền trước (đầu tháng); dòng 2 `slODong2`: Mẫu 31 món · KH · tổ · QH · KN; Dư nợ chi tiết món · KH; Danh sách tổ tổ viên; KHĐ KH · dư nợ; NQH món · KH · QH mới; khoanh món · KH; Tổng dư nợ theo CT số chương trình. Rê chuột thêm `slSoDauNam` (so 31/12 năm trước; chưa có → T1 cùng năm, ghi rõ). Nhóm Ⓐ đối chiếu TW giữ ✓ / ⚠ + dư nợ TW. `slChinh`: Danh sách tổ có so sánh (đơn vị tổ); NQH / khoanh dòng 1 số tiền. **js/22-so-lieu `slTong`:** thêm số tổ (Mẫu 31) và số tổ viên (Danh sách tổ) — file đã nạp trước cần 🧹 Làm sạch & nạp lại hoặc nạp lại mới có. **css:** dòng 2 `.sl-o-phu`.
