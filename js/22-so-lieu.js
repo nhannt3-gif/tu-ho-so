@@ -894,7 +894,10 @@ function slTaiTuDrive(){
    đầy thì bỏ tháng lâu không xem nhất (không bỏ tháng mới nhất); lần đầu vào tab Số liệu nạp ngầm dần các tháng (mới nhất trước) lúc máy rảnh */
 var SL_DUNG = {}, SL_SAN_NAP = {chay:false, xong:0, tong:0};
 function slDung(ky){ SL_DUNG[ky] = Date.now(); }
-function slGiuToiDa(){ if(laDT()) return 2; var v = D.cauHinh.slGiu; return v==='all' ? 9999 : (+v || 12); }
+function slGiuToiDa(){ if(laDT()) return 2; var v = D.cauHinh.slGiu; return v==='all' ? 9999 : (+v || 12); }   /* số kỳ GIỮ trong phiên (mở tháng nào giữ tháng đó) */
+/* 3.598 A11 (anh 03/12 "dữ liệu load bị chậm và đơ màn hình, trong cùng 1 ngày mà cứ đọc lại dữ liệu khi đóng trình duyệt và mở lại" → "code và gộp"):
+   số kỳ DỰNG SẴN lúc mở app — mặc định 2 (kỳ đang dùng + tháng liền trước), tháng khác dựng khi mở tới; ⚡ Giữ sẵn 12 tháng / tất cả → dựng sẵn như cũ */
+function slDungSanSo(){ if(laDT()) return 1; var v = D.cauHinh.slGiu; return (!v || v==='nhanh') ? 2 : slGiuToiDa(); }   /* 'nhanh' = mặc định: dựng 2, giữ 12 */
 function slThangMoi(){ var m = Object.keys(SLM.bang).map(function(k){ return SLM.bang[k]; }).filter(function(e){ return e.loai==='hstd' && String(e.ky).length===7; }).map(function(e){ return e.ky; }).sort(); return m[m.length-1] || ''; }
 function slBot(O){   /* bỏ bớt kỳ lâu không xem nhất khi vượt giới hạn (đếm theo tháng; bảng theo ngày tính chung tháng) */
   var gioi = slGiuToiDa(), moi = slThangMoi(), th = function(k){ return String(k).slice(0, 7); };
@@ -912,7 +915,7 @@ function slBoXoa(ky){   /* số liệu kỳ vừa đổi (nạp / xóa / kéo t�
 }
 function slNapSan(lai){   /* nạp ngầm: ngày mới nhất + tháng mới nhất trước, rồi các tháng còn lại lúc rảnh; chip ⚡ báo tiến độ từng kỳ
      3.136 (anh chốt): dựng sẵn cả kỳ NGÀY mới nhất; nạp file xong gọi lại (lai) — đang chạy thì chạy thêm 1 lượt khi xong */
-  if(SL_SAN_NAP.chay){ if(lai) SL_SAN_NAP.lai = true; return; } var gioi = laDT() ? 1 : slGiuToiDa();
+  if(SL_SAN_NAP.chay){ if(lai) SL_SAN_NAP.lai = true; return; } var gioi = slDungSanSo();   /* 3.598 A11 */
   var th = Object.keys(SLM.bang).map(function(k){ return SLM.bang[k]; }).filter(function(e){ return e.loai==='hstd' && String(e.ky).length===7; }).map(function(e){ return e.ky; })
     .sort().reverse().slice(0, gioi), ng = toDsKy().filter(function(x){ return x.ky.length>7; }).map(function(x){ return x.ky; }).sort().pop();
   /* 3.412 (anh 31/10 "tối ưu dựng trước kỳ mới nhất và tháng liền trước rồi chạy ngầm các tháng khác"): thứ tự ưu tiên
