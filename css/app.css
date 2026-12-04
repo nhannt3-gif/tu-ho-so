@@ -2720,6 +2720,12 @@ details.sl-kq > summary,details.sl-ktgs-nap > summary{cursor:pointer;font-weight
 details.sl-kq > summary small,details.sl-ktgs-nap > summary small{font-weight:400;color:var(--chu-phu)}
 .sl-them-ds{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:8px 0}
 .sl-them-ds .sl-giu{display:flex;align-items:center;gap:6px;font-size:calc(13px*var(--co))}
+.sl-them-phan{width:100%;border-top:1px solid var(--vien);padding-top:6px}   /* 3.602 A10d: ⋯ chia phần */
+.sl-them-phan:first-child{border-top:none;padding-top:0}
+.sl-them-tit{font-size:calc(12px*var(--co));font-weight:700;color:var(--chu-phu);margin-bottom:4px}
+.sl-them-nut{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.sl-them-nut.ngang{flex-direction:row;flex-wrap:wrap}
+.sl-mt-dang{border-color:var(--xanh) !important;color:var(--xanh) !important}
 .sl-mt-cuon{max-width:100%}
 .nho{min-width:0}   /* 3.150: nút vừa chữ — nút biểu tượng (‹ › ⋯ ❓) không bị kéo rộng 76 px */
 @media (min-width:700px){ .sl-mt-cuon .sl-bang{width:100%} .sl-mt-cuon .sl-bang .bdc-o.sl-o{min-width:84px} }   /* ma trận trọn chiều ngang */

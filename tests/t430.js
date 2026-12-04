@@ -27,6 +27,14 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  /* A10c: kết quả kiểm tra gọn */
  const r5 = await p.evaluate(()=>{ const kq = document.getElementById('sl-kq'); return {mo:kq && kq.open, tom:kq ? kq.querySelector('summary').textContent : '', ham:typeof SL_KQ_MO, loc:slKTLoc({lech:1, canh:1})}; });
  ok('A10c kết quả kiểm tra: gập sẵn, tóm tắt ngắn (không đếm khớp / lưu ý), mặc định lọc chỉ ⚠ chênh lệch', r5.mo===false && !/lưu ý|\d+ khớp/.test(r5.tom) && r5.ham==='boolean' && r5.loc==='lech', JSON.stringify(r5));
+ /* A10d: thanh công cụ 1 hàng gọn + ⋯ 4 phần, không mất nút */
+ const r6 = await p.evaluate(async()=>{ D.cauHinh.slMt = 'gon'; veSoLieu(); await new Promise(z=>setTimeout(z, 200));
+   const thanh = [...document.querySelectorAll('#tr7 .sl-thanh-nap [data-lenh]')].map(x=>x.dataset.lenh);
+   slNapThem(SL_KY); const hop = [...document.querySelectorAll('#hop-in [data-lenh]')].map(x=>x.dataset.lenh), phan = [...document.querySelectorAll('#hop-in .sl-them-tit')].map(x=>x.textContent); dongHop();
+   slTongQuan(); await new Promise(z=>setTimeout(z, 150)); const tq = !!document.querySelector('#tr7 .sl-thanh-nap .sl-mt-dang'); slTongQuan();
+   return {thanh:thanh.join(), hop:hop.join(), phan:phan.join('|'), tq}; });
+ ok('A10d thanh công cụ: 📥 Nạp file · ☁ Hộp đến · ⋯ · ❓ — Tổng quan / Thu gọn / File cần xuất không trên thanh (đang Tổng quan thì có 1 nút về)', /nkt\.napBo/.test(r6.thanh) && /kqpdf\.hopDen/.test(r6.thanh) && /nkt\.napThem/.test(r6.thanh) && !/nkt\.(tongQuan|thuGon|fileXuat)/.test(r6.thanh) && r6.tq, JSON.stringify(r6));
+ ok('A10d ⋯ chia 4 phần Kiểu xem · Tải & xuất · Dọn · Nâng cao, đủ nút cũ (Tổng quan, Thu gọn, File cần xuất, hộp đến, Tìm rác, Chuẩn hóa tên, Làm sạch, Giữ sẵn, Làm mới)', r6.phan==='Kiểu xem|Tải & xuất|Dọn|Nâng cao' && ['nkt.tongQuan','nkt.thuGon','nkt.fileXuat','kqpdf.hopDen','nkt.timRac','slten.xem','nkt.napLai','nkt.giu','nkt.lamMoi'].every(k=>r6.hop.indexOf(k)>=0), JSON.stringify(r6));
  await p.waitForTimeout(400); await p.close();
  const p2 = await mo(); const r3 = await ve(p2);
  ok('mở lại app → về gọn (nhóm mở chỉ nhớ trong phiên)', /B\+/.test(r3.nh) && /A-/.test(r3.nh) && /D-/.test(r3.nh), JSON.stringify(r3));
