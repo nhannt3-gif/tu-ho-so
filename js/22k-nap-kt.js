@@ -96,8 +96,8 @@ function slNapThanhHTML(kyXem){   /* 3.156: ‹ T7 · T8/2026 ▾ · T9 › · �
   return '<div class="sl-con-nap sl-thanh-nap">'+
     slDaiLich(kyXem)+
     '<button class="nho chinh" data-lenh="nkt.napBo" title="Chọn nhiều file Excel một lần (Mẫu 31, Danh sách tổ, file TW, KHĐ… và BC0437 / BC0438 của KTGS; 1 hay nhiều tháng) — app tự nhận loại và kỳ, xem trước rồi mới ghi nhận">📥 Nạp file</button>'+
-    (slCoFileChinh(kyXem) ? '<button class="nho sl-kt-nut" data-lenh="nkt.kiem" data-a="'+kyXem+'" title="App tự kiểm sau mỗi lần nạp / xóa / thay file — bấm để kiểm lại cho chắc">🔍 Kiểm tra lại</button>' : '')+
     (typeof KQPDF!=='undefined' ? '<button class="nho" data-lenh="kqpdf.hopDen" title="Lấy file từ hộp đến trên Drive (chỉ chép, file gốc giữ nguyên)">☁ Hộp đến</button>' : '')+   /* 3.602 A10d: cạnh 📥 Nạp file */
+    (slCoFileChinh(kyXem) ? '<button class="nho sl-kt-nut" data-lenh="nkt.kiem" data-a="'+kyXem+'" title="App tự kiểm sau mỗi lần nạp / xóa / thay file — bấm để kiểm lại cho chắc">🔍 Kiểm tra lại</button>' : '')+
     (mt==='tq' ? '<button class="nho sl-mt-dang" data-lenh="nkt.tongQuan" title="Đang xem Tổng quan — bấm để về kiểu xem theo ngày">⇔ Tổng quan ✕</button>' : mt==='thu' ? '<button class="nho sl-mt-dang" data-lenh="nkt.thuGon" title="Đang thu gọn — bấm để mở lại ma trận">▴ Bung ra</button>' : '')+   /* 3.602: Tổng quan / Thu gọn / File cần xuất vào ⋯; đang bật thì hiện 1 nút để về */
     '<span class="sl-gian"></span>'+(cho ? '<span class="sl-db" title="Ô số liệu chưa lên Drive">☁ '+cho+' chờ</span>' : '')+
     '<button class="nho" data-lenh="nkt.napThem" data-a="'+kyXem+'" title="Kiểu xem (Tổng quan · Thu gọn) · File cần xuất · Tải / xuất · Dọn · Nâng cao">⋯</button>'+

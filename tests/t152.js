@@ -14,7 +14,7 @@ const fs=require('fs'), path=require('path');
    SL_KY = '2026-08'; D.cauHinh.slMt = ''; moNapSL(); await w(400);
    const tr7 = document.getElementById('tr7');
    const nut = [...tr7.querySelectorAll('.sl-thanh-nap button')].map(x=>x.textContent.trim()).join('|');
-   ok('hàng nút (3.163): dải lịch ‹ T… › ▾ · ⦿ Gần nhất · 📥 Nạp file · 🔍 Kiểm tra lại · 📋 File cần xuất · ⇔ Tổng quan · ▾ Thu gọn · ⋯ · ❓ (bỏ "2 tháng")', /^‹\|(T\d+[●◐○]\|){6}›\|▾\|⦿ Gần nhất\|📥 Nạp file\|(🔍 Kiểm tra lại\|)?📋 File cần xuất\|⇔ Tổng quan\|▾ Thu gọn\|⋯\|❓$/.test(nut), nut);
+   ok('hàng nút (3.602 A10d): dải lịch ‹ T… › ▾ · ⦿ Gần nhất · 📥 Nạp file · ☁ Hộp đến · 🔍 Kiểm tra lại · ⋯ · ❓ (Tổng quan / Thu gọn / File cần xuất vào ⋯)', /^‹\|(T\d+[●◐○]\|){6}›\|▾\|⦿ Gần nhất\|📥 Nạp file\|☁ Hộp đến\|(🔍 Kiểm tra lại\|)?⋯\|❓$/.test(nut), nut);
    ok('1 nút nạp: bỏ khối / nút "Nạp nhiều file" KTGS riêng, bỏ ‹ › góc ma trận', !tr7.querySelector('.kt-nap') && !/Nạp nhiều file/.test(tr7.textContent) && !tr7.querySelector('.sl-tq-nut'));
    const th = [...tr7.querySelectorAll('.sl-bang thead th')].map(x=>x.textContent.trim());
    ok('mặc định (3.163): cột chốt tháng trước + các ngày có dữ liệu + cột chốt tháng chọn (mới nhất bên phải)', /T7 · chốt/.test(th[1]) && /T8 · chốt/.test(th[th.length-1]), th.join(' | '));
@@ -43,13 +43,13 @@ const fs=require('fs'), path=require('path');
    ok('3.163: bấm T7 trên dải lịch → tháng chọn T7, cột chốt T6 (đầu) + chốt T7 (cuối)', SL_KY==='2026-07' && /T6 · chốt/.test(th2[1]) && /T7 · chốt/.test(th2[th2.length-1]), th2.join(' | '));
    slChonThang(0, '2026-08'); await w(200);
    /* tổng quan */
-   [...document.querySelectorAll('#tr7 .sl-mt-k')].find(x=>/Tổng quan/.test(x.textContent)).click(); await w(300);
+   slNapThem(SL_KY); [...document.querySelectorAll('#hop-in button')].find(x=>/Tổng quan/.test(x.textContent)).click(); await w(300);   /* 3.602: trong ⋯ */
    const bang = document.querySelector('#tr7 .sl-bang'), cotT = [...bang.querySelectorAll('thead th')].filter(x=>/\d{4}/.test(x.textContent));
    ok('⇔ Tổng quan (3.163): chỉ cột chốt tháng các tháng có số liệu, nhớ lựa chọn', cotT.length>=2 && cotT.every(x=>/chốt/.test(x.textContent)) && D.cauHinh.slMt==='tq', cotT.length+' tháng');
    /* thu gọn ↔ bung ra 1 nút */
-   [...document.querySelectorAll('#tr7 .sl-mt-k')].find(x=>/Thu gọn/.test(x.textContent)).click(); await w(300);
+   slNapThem(SL_KY); [...document.querySelectorAll('#hop-in button')].find(x=>/Thu gọn/.test(x.textContent)).click(); await w(300);
    const thu = document.querySelector('#tr7 .sl-mt-thu');
-   ok('▾ Thu gọn: 1 dòng tóm tắt tháng, không bảng; nút đổi thành ▴ Bung ra', thu && !document.querySelector('#tr7 .sl-bang') && /T8\/2026/.test(thu.textContent) && thu.getBoundingClientRect().height<=48 && [...document.querySelectorAll('#tr7 .sl-mt-k')].some(x=>/Bung ra/.test(x.textContent)));
+   ok('▾ Thu gọn: 1 dòng tóm tắt tháng, không bảng; nút đổi thành ▴ Bung ra', thu && !document.querySelector('#tr7 .sl-bang') && /T8\/2026/.test(thu.textContent) && thu.getBoundingClientRect().height<=48 && [...document.querySelectorAll('#tr7 .sl-mt-dang')].some(x=>/Bung ra/.test(x.textContent)));
    thu.click(); await w(300); ok('bấm dòng tóm tắt → mở lại kiểu xem trước đó (Tổng quan)', !!document.querySelector('#tr7 .sl-bang') && slMtKieu()==='tq');
    slNapHoi(); await w(100); ok('❓ giải thích tự kiểm, ✓ / ⚠, kiểu ma trận', /tự kiểm tra ngầm/.test(document.getElementById('hop-in').textContent) && /Tổng quan/.test(document.getElementById('hop-in').textContent)); dongHop();
    return o;

@@ -26,7 +26,7 @@ const fs=require('fs'), path=require('path');
    ok('3.163: ma trận gọn (chốt tháng trước + ngày + chốt tháng, không trải hết ngang); ⇔ Tổng quan mới trọn ngang', bang && bang.getBoundingClientRect().width < tr7.getBoundingClientRect().width*0.8, bang && Math.round(bang.getBoundingClientRect().width)+' / '+Math.round(tr7.getBoundingClientRect().width));
    ok('kết quả kiểm tra: gập sẵn (details); KTGS vào nhóm Ⓚ trong ma trận (3.156)', !!tr7.querySelector('details.sl-kq') && !tr7.querySelector('details.sl-kq').open && [...tr7.querySelectorAll('.sl-nh-dong')].some(r=>/KTGS/.test(r.textContent)));
    /* ⋯ */
-   thanh.querySelector('button[title^="Tải file gốc cả tháng"]').click(); await w(150);
+   thanh.querySelector('button[data-lenh="nkt.napThem"]').click();   /* 3.602: title ⋯ đổi */ await w(150);
    const them = (document.querySelector('#hop-in')||{}).textContent||'';
    ok('⋯: Tải gốc cả tháng · Xóa cả bộ tháng · Tóm tắt · Làm sạch & nạp lại · Giữ sẵn · Tìm rác · Làm mới toàn bộ', ['Tải file gốc cả tháng','Xóa cả bộ tháng','Tóm tắt chi tiết','Làm sạch','Giữ sẵn','Tìm file rác','Làm mới toàn bộ'].every(x=>them.indexOf(x)>=0), them.slice(0, 120)); dongHop();
    slNapHoi(); await w(100); ok('❓: giải thích ma trận + Kiểm tra kỳ', /Ma trận/.test(document.querySelector('#hop-in').textContent) && /Kiểm tra kỳ/.test(document.querySelector('#hop-in').textContent)); dongHop();

@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.605', ds:[
+var CO_GI_MOI = {ban:'3.606', ds:[
+  ["Nạp & KT: nút ☁ Hộp đến đứng ngay cạnh 📥 Nạp file (đúng kế hoạch A10d)", "slDoiTab('nkt')"],
   ["🗂 Ma trận PDF thành 1 tab của Tủ tài liệu (như Văn bản): mở trong vùng chính, tiêu đề \"Tủ tài liệu › Ma trận PDF\", nút ← → dùng được; hộp nổi chỉ còn khi xem 1 file PDF / xem trước khi nạp", "dhSL('mtp')"],
   ["Ô gọn Nạp & KT: rê chuột ghi luôn số chính trước đây hiện trên ô (vd \"31 tổ\", \"3 món · …\")", "slDoiTab('nkt')"],
   ["Dọn lớp CSS cũ của nhóm nút Tổng quan / Thu gọn (đã chuyển vào ⋯ ở 3.602)", "slDoiTab('nkt')"],
@@ -1071,8 +1072,7 @@ var CO_GI_MOI = {ban:'3.605', ds:[
   ["📍 Điểm GD theo Mẫu 31 an toàn hơn: xã + ngày có 2 điểm thật thì giữ điểm theo file; tổ đúng điểm giữ ngày GD của điểm (QT-C-12)", "slDoiTab('to');doiNgan(7)"],
   ["🛡 Sửa lỗi mất DS 10C: file phụ (DS 10C, KQGD, CLT02) không còn bị đưa vào “🗑 Xóa bản theo ngày cũ”; Nạp & KT không còn cột ngày trống theo ngày KQGD (05, 13, 15 …)", "slDoiTab('nkt')"],
   ["📍 Điểm giao dịch của tổ lấy theo Mẫu 31 (xã + ngày GDXA các món còn dư nợ); File Tổ trưởng chỉ đặt tên điểm + đối chiếu — tổ ghi lệch hiện ở Kiểm tra kỳ", "slDoiTab('to');doiNgan(7)"],
-  ["🗂 Ma trận PDF lấy hàng điểm / xã theo Mẫu 31 kỳ mới nhất, không lấy danh mục ⚙ Cài đặt", "dhSL('mtp')"],
-  ["🗂 Ma trận PDF có nút ☁ Lấy từ hộp đến — chọn file KQGD / CLT02 / 10C trên Drive, app tải về đọc, xem trước rồi lưu vào ma trận", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🗂 Ma trận PDF lấy hàng điểm / xã theo Mẫu 31 kỳ mới nhất, không lấy danh mục ⚙ Cài đặt", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
     "3.605 · Thanh bên › Tủ tài liệu › 🗂 Ma trận PDF: mở thành tab (không hộp nổi, không nút ✕); chip KQGD · CLT02 · 10C, năm, 📥 Nạp nhiều file, ☁ Lấy từ hộp đến",
     "3.605 · Bấm 1 ô ngày → hộp xem PDF; \"← Ma trận\" về tab; 📊 Đối chiếu → Sao kê, bấm ← về lại ma trận",
