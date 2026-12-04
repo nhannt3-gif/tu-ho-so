@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.607 — 04/12/2026 — CLT02: kho riêng của Ma trận PDF (A9b, TK 2)
+- **Nguồn:** anh 03/12 "phần KQGD và CLT em nên rút ra không gắn chỗ Nạp và KT" → kế hoạch A9b → anh 04/12 "code và gộp".
+- **js/99ia `KPDF`:** `la` nhận thêm CLT02 (`laCLT`), thư mục `Ma trận PDF/CLT02/<năm>`; ghi CLT02 → `KHO.boXoa(kỳ)` (dựng lại bộ). Bơm bảng CLT02 vào bộ số liệu kỳ khi dựng (`M.bom` qua `KHO.boThem`, luật chọn kỳ như `slKyDung`: đúng kỳ → ngày gần nhất trước trong tháng → cuối tháng trước) nên `CLT.cua` / `kcBang` (thẻ tổ, phiếu phiên js/96, ma trận món js/98, CT180 js/99f) không đổi. Chuyển 1 lần (`chuyen`) nay gồm cả CLT02 (kho thật chưa có file). Mở app đăng ký loại CLT02 từ sổ riêng.
+- **js/29-kho:** `KHO.BO_THEM / boThem(f) / boXoa(ky)`. **js/22-so-lieu `slBo0`:** gọi các hàm `KHO.BO_THEM` trước khi lưu bộ.
+- **Phép thử:** t427 thêm 1 phép (CLT02 không vào kho Số liệu, có trong bộ T8, thẻ tổ ghép được), sửa 1 phép đọc CLT qua `KQPDF.dsBang`; t405, t418, t423, t428 đạt.
+
 ## 3.606 — 04/12/2026 — Thứ tự nút Hộp đến + sửa 3 phép thử theo thanh công cụ mới (TK 2)
 - **Nguồn:** hồi quy đủ 3.605: 307/310 — t100, t146, t152 dừng giữa chừng (còn bấm / chờ nút Tổng quan · Thu gọn trên thanh, đã vào ⋯ từ 3.602). Lúc chạy sau 3.602 bộ lọc của TK 2 chỉ bắt dấu ✗ nên sót lỗi dừng (nay xem cả dòng kết quả cuối).
 - **js/22k:** ☁ Hộp đến ngay sau 📥 Nạp file (kế hoạch A10d: "Nạp file gộp ☁ Hộp đến"), trước 🔍 Kiểm tra lại.

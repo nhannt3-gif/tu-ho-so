@@ -12,10 +12,11 @@
    ES5, 1 không gian tên (QUY_CHUAN mục 13). Cắm rút: bỏ dòng <script> → KQGD quay về kho Số liệu như 3.595 (dữ liệu đã chuyển nằm ở sổ riêng, không mất). */
 var KPDF = (function(){
   var M = {S:{v:1, muc:{}, xoa:{}}, da:false, dang:null, dongDang:null, THU:'Ma trận PDF', SO:'so_ma_tran_pdf.json'};
-  M.la = function(loai){ return typeof KQPDF!=='undefined' && KQPDF.laLoai(loai); };   /* bước 1: chỉ KQGD */
+  M.la = function(loai){ return (typeof KQPDF!=='undefined' && KQPDF.laLoai(loai)) || M.laCLT(loai); };   /* 3.596 KQGD · 3.607 A9b CLT02 */
+  M.laCLT = function(loai){ return typeof CLT!=='undefined' && CLT.laLoai(loai) && loai!=='cltT_X'; };
   M.khoa = function(loai, ky){ return loai+'|'+ky; };
   M.thuMuc = function(){ return D.cauHinh.thumuc+'/'+M.THU; };
-  M.thuMucLoai = function(e){ return M.thuMuc()+'/KQGD/'+String(e.ngay || e.ky).slice(0, 4); };
+  M.thuMucLoai = function(e){ return M.thuMuc()+'/'+(M.laCLT(e.loai) ? 'CLT02' : 'KQGD')+'/'+String(e.ngay || e.ky).slice(0, 4); };
   M.ten = function(e){ return slTenGoc(e); };   /* tên chuẩn KQGD_<TênĐiểm>_<ngày>.pdf (SL_MA từ js/99b) */
   M.nap = function(){ if(M.da) return Promise.resolve(M.S); if(M.dang) return M.dang;
     return M.dang = docFile('kpdf_so').then(function(s){ if(s && s.muc) M.S = s; M.S.xoa = M.S.xoa || {}; M.da = true; M.dang = null; return M.S; }, function(){ M.da = true; M.dang = null; return M.S; }); };
@@ -33,7 +34,7 @@ var KPDF = (function(){
       var e = {loai:kq.loai, ky:kq.ky, ngay:kq.ngay || kq.ky, tenFile:kq.ten, kich:kq.kich, hash:kq.hash, soDong:kq.rows.length, tong:kq.tong, b:b,
         luc:new Date().toISOString(), may:maMayCua(), ban:APP_BAN, choDay:true, id:''};
       if(cu && cu.id) e.cuId = [cu.id, cu.cuId].filter(Boolean).join(',');
-      M.S.muc[k] = e; delete M.S.xoa[k];
+      M.S.muc[k] = e; delete M.S.xoa[k]; M.RAM = {}; if(M.laCLT(kq.loai)) KHO.boXoa(kq.ky);   /* CLT02 đổi → bộ kỳ dựng lại để thẻ tổ / phiếu phiên / CT180 thấy số mới */
       return luuFile('kpdf_g_'+kq.loai+'_'+kq.ky, kq.file).then(M.luu).then(function(){ setTimeout(function(){ M.dongBo().catch(function(){}); }, 50); return e; });
     });
   };
@@ -82,8 +83,17 @@ var KPDF = (function(){
         n++; }).catch(function(er){ console.warn('KPDF chuyển '+k+' chưa được', er); });   /* lỗi 1 ô: để nguyên ô ở kho Số liệu, lần sau chuyển tiếp */
     }); }, Promise.resolve()).then(function(){ if(!n) return 0; return M.luu().then(KHO.luuSo).then(function(){ bao('🗂 Ma trận PDF: đã chuyển '+n+' file KQGD sang kho riêng của ma trận (Tủ hồ sơ › Ma trận PDF) — không còn trong kho Số liệu / Nạp & KT.', 8); return n; }); });
   };
+  /* ---------- 3.607 A9b: CLT02 vào bộ số liệu kỳ (cùng luật chọn kỳ như kho Số liệu slKyDung: đúng kỳ; kỳ ngày → ngày gần nhất trước đó trong tháng → cuối tháng trước) ---------- */
+  M.RAM = {};
+  M.dong = function(e){ var k = M.khoa(e.loai, e.ky); if(!M.RAM[k]) M.RAM[k] = slMoBang({v:1, loai:e.loai, ky:e.ky, n:e.b.n, cot:e.b.cot}); return M.RAM[k]; };
+  M.kyDung = function(loai, ky){ ky = String(ky||''); if(M.bang(loai, ky)) return ky; if(ky.length<=7) return '';
+    var th = ky.slice(0, 7), ng = M.ds(function(e){ return e.loai===loai && String(e.ky).length>7 && String(e.ky).slice(0, 7)===th && e.ky<ky; }).map(function(e){ return e.ky; }).sort();
+    if(ng.length) return ng[ng.length-1]; var tr = kyLui(th, -1); return M.bang(loai, tr) ? tr : ''; };
+  M.bom = function(B){ if(!B || !B.co) return; var loai = {}; M.ds(function(e){ return M.laCLT(e.loai) && e.b; }).forEach(function(e){ loai[e.loai] = 1; });
+    Object.keys(loai).forEach(function(l){ if(B.co[l]) return; var kd = M.kyDung(l, B.ky); if(!kd) return; var e = M.bang(l, kd); if(!e || !e.b) return; B.co[l] = M.dong(e); B.nguon[l] = kd; }); };
+  if(typeof KHO!=='undefined' && KHO.boThem) KHO.boThem(M.bom);
   /* mở app: đọc sổ trong máy; nối Drive xong thì đồng bộ (+ chuyển 1 lần) */
-  M.batDau = function(){ M.nap().then(function(){ if(typeof KQPDF!=='undefined') M.ds().forEach(function(e){ KQPDF.dangKy(e.loai, e.tong && e.tong.diem); }); });
+  M.batDau = function(){ M.nap().then(function(){ M.ds().forEach(function(e){ if(typeof KQPDF!=='undefined' && KQPDF.laLoai(e.loai)) KQPDF.dangKy(e.loai, e.tong && e.tong.diem); else if(M.laCLT(e.loai) && CLT.dangKy) CLT.dangKy(e.loai, e.tong && e.tong.xa); }); });
     var lan = 0, thu = function(){ if(coTheNoiDrive() && DR.sanSang && typeof KHO!=='undefined') return M.dongBo().catch(function(er){ console.warn('KPDF đồng bộ', er); }); if(++lan<40) setTimeout(thu, 15000); };
     setTimeout(thu, 8000); };
   if(typeof document!=='undefined') setTimeout(M.batDau, 0);

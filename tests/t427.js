@@ -83,6 +83,13 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    return {xt, bat, nut, ma, xem:(document.getElementById('mtp-xem')||{}).textContent, dc:!!document.querySelector('[data-lenh="mtp.dc"]')}; });
  ok('3.581 CLT02: xem trước tên chuẩn CLT02T_<xã>_<ngày> / CLT02DK_<xã>_<ngày>, Mới', r.xt.length===2 && r.xt[0][2]==='CLT02T_'+r.ma+'_2026-08-31.xlsx' && r.xt[1][2]==='CLT02DK_'+r.ma+'_2026-08-31.xlsx' && /^Mới/.test(r.xt[0][5]), JSON.stringify(r.xt));
  ok('3.581 CLT02: sau ghi ma trận chuyển loại CLT02, hàng xã, ô T8 có T + ĐK; file Excel → báo tải, không có nút đối chiếu', /^CLT02/.test(r.bat) && r.nut && r.nut.join()==='T,ĐK' && /File Excel/.test(r.xem) && !r.dc, JSON.stringify(r));
+ /* 3.607 A9b: CLT02 ở kho riêng, không vào kho Số liệu; vẫn vào bộ số liệu kỳ (thẻ tổ / phiếu phiên / CT180 đọc qua CLT.cua) */
+ r = await p.evaluate(async()=>{ const kp = KPDF.ds(e=>/^clt(T|DK)_/.test(e.loai)), sl = KHO.dsBang().filter(e=>/^clt(T|DK)_/.test(e.loai)).length;
+   const e = kp.find(x=>/^cltT_/.test(x.loai)); if(!e) return {kp:kp.length, sl};
+   KHO.boXoa('2026-08'); const B = await slBo('2026-08'); const rows = kcBang(B, e.loai) || [];
+   const K = await KHO.nap('2026-08'), to = KHO.dsToKy(K).find(t=>t && !t.trucTiep && CLT.cua(t, K.B));
+   return {kp:kp.length, sl, dong:rows.length, nguon:B.nguon[e.loai], thu:MTP.trangThai ? 1 : 0, cua:!!to, thuMuc:KPDF.thuMucLoai(e).replace(/^.*\/Ma trận PDF\//, '')}; });
+ ok('3.607 CLT02 lưu ở kho riêng Ma trận PDF (không vào kho Số liệu), thư mục CLT02/<năm>; bộ số liệu T8 vẫn có bảng CLT02 → thẻ tổ ghép được xếp loại', r.kp===2 && r.sl===0 && r.dong>0 && r.nguon==='2026-08' && r.cua && r.thuMuc==='CLT02/2026', JSON.stringify(r));
  r = await p.evaluate(async()=>{ MTP.lk = 'kqgd'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); const tab = document.querySelector('#tr7 .mtp-trang'), tr = tab ? [...tab.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma==='TXN0543405') : null;
    const chip = [...document.querySelectorAll('#tr7 [data-lenh="mtp.loai"]')].map(b=>b.textContent.replace(/\s+/g, ' ').trim()), cong = tr ? tr.cells[2].querySelector('.mtp-them') : null;
    return {tab:!!tab, chip, x:!!(tab && tab.querySelector('[data-lenh="hop.dong"]')), cong:!!cong, hop:document.getElementById('hop').classList.contains('hien'), dang:dhDang(), nhom:dhNhomCua('mtp'), ngan:nganHienTai,
@@ -100,7 +107,7 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    MTP.nam = '2027'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); ket.nam27 = !![...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma===k.loai.slice(5)); MTP.nam = '2026'; dongHop(); return ket; });
  ok('3.587 điểm GD cũ (không còn trong Mẫu 31): năm 2026 nằm đúng nhóm xã, nhãn "đến T3", sau T3 không còn +; năm 2027 không hiện', /Gia L/i.test(r.nhom) && r.nhan==='đến T3' && r.cong4===false && r.cong2===true && r.nam27===false, JSON.stringify(r));
  /* 3.589 ưu tiên PDF: 1 ô = 1 file, CLT02 máy xuất cả PDF lẫn Excel cùng số liệu */
- r = await p.evaluate(async()=>{ const e = KHO.dsBang().find(x=>/^cltT_/.test(x.loai)); const ky = e.ky, L = e.loai, cu = e.tenFile;
+ r = await p.evaluate(async()=>{ const e = KQPDF.dsBang().find(x=>/^cltT_/.test(x.loai));   /* 3.607: CLT02 ở kho riêng Ma trận PDF */ const ky = e.ky, L = e.loai, cu = e.tenFile;
    const a = MTP.trangThai({loai:L, ky, ten:'CLT_T.pdf', hash:'khac1'}); e.tenFile = 'CLT_T.pdf'; const b = MTP.trangThai({loai:L, ky, ten:'CLT_T.xlsx', hash:'khac2'}); e.tenFile = cu;
    MTP.NAP = [{loai:L, ky, ngay:e.ngay, ten:'CLT_T.xlsx', hash:'k3', rows:[1], tong:{}}, {loai:L, ky, ngay:e.ngay, ten:'CLT_T.pdf', hash:'k4', rows:[1], tong:{}}]; MTP.xemTruoc();
    const c = [...document.querySelectorAll('.mtp-xt tbody tr')].map(tr=>tr.cells[5].textContent.trim()); MTP.NAP = []; dongHop(); return {a:a.chu, b:b.chu, c}; });
