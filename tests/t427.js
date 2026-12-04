@@ -86,9 +86,14 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  /* 3.610 📋 Bảng số liệu CLT02 */
  r = await p.evaluate(async()=>{ const rows = SOPDF.clt(MTP.dsTo31(), ''), n = KPDF.ds(e=>/^clt(T|DK)_/.test(e.loai)).reduce((s, e)=>s+KPDF.dong(e).length, 0);
    MTP.lk = 'clt'; MTP.nam = '2026'; MTP.xem = 'bang'; MTP.mo1(); await new Promise(z=>setTimeout(z, 300));
-   const tr = document.querySelectorAll('#tr7 .mtp-sl tbody tr').length, th = [...document.querySelectorAll('#tr7 .mtp-sl thead th')].map(x=>x.textContent).join('|'), loai = [...new Set(rows.map(x=>x.loai))].join();
-   MTP.xem = 'mt'; MTP.lk = 'kqgd'; return {rows:rows.length, n, tr, th, loai, khop:rows.filter(x=>x.mato).length}; });
- ok('3.610 Ma trận PDF › CLT02 › 📋 Bảng số liệu: mọi dòng tổ của các file (tháng + định kỳ), cột Tháng · Loại · Xã · Hội · Tổ trưởng · Mã tổ · Điểm GD · Xếp loại · Điểm', r.rows===r.n && r.tr===r.n && r.n>0 && /Tháng\|Loại\|Xã\|Hội\|Tổ trưởng\|Mã tổ\|Điểm GD\|Xếp loại\|Điểm/.test(r.th) && /Tháng/.test(r.loai) && /Định kỳ/.test(r.loai), JSON.stringify(r));
+   MTP.bangTh = 'all'; MTP.mo1(); await new Promise(z=>setTimeout(z, 300)); const tr = document.querySelectorAll('#tr7 .mtp-sl tbody tr:not(.mtp-file)').length, th = [...document.querySelectorAll('#tr7 .mtp-sl thead th')].map(x=>x.textContent).join('|'), loai = [...new Set(rows.map(x=>x.loai))].join(), fd = [...document.querySelectorAll('#tr7 .mtp-sl tr.mtp-file')].map(x=>x.textContent).join('|'); MTP.bangTh = undefined;
+   MTP.xem = 'mt'; MTP.lk = 'kqgd'; return {rows:rows.length, n, tr, th, loai, khop:rows.filter(x=>x.mato).length, fd}; });
+ ok('3.610 Ma trận PDF › CLT02 › 📋 Bảng số liệu: mọi dòng tổ của các file (tháng + định kỳ), cột Tháng · Loại · Xã · Hội · Tổ trưởng · Mã tổ · Điểm GD · Xếp loại · Điểm', r.rows===r.n && r.tr===r.n && r.n>0 && /STT\|Hội\|Tổ trưởng\|Mã tổ \(Mẫu 31\)\|Điểm GD\|Tốt\|Khá/.test(r.th) && /CLT02 THÁNG \d\d\/\d{4} — /.test(r.fd) && /CLT02 ĐỊNH KỲ \d\d\/\d\d\/\d{4} – \d\d\/\d\d\/\d{4} — /.test(r.fd), JSON.stringify(r).slice(0, 900));   /* 3.611: nhóm theo file + tiêu đề cột theo mẫu */
+ /* 3.611 đọc lại 1 lần file nạp trước (chưa có tiêu đề cột / đủ cột) — từ bản gốc trong máy */
+ r = await p.evaluate(async()=>{ const e = KPDF.ds(x=>/^cltT_/.test(x.loai))[0], cu = JSON.stringify(e.tong.cot || null); delete e.tong.cot; const b0 = e.b;
+   const n = await KPDF.docLai(), e2 = KPDF.bang(e.loai, e.ky), dong = KPDF.dong(e2)[0] || {};
+   return {n, cot:!!(e2.tong && e2.tong.cot), cu, giu:e2.b!==b0, c7:dong.c7!==undefined, lan2:await KPDF.docLai()}; });
+ ok('3.611 file nạp trước chưa có tiêu đề cột → app tự đọc lại 1 lần từ bản gốc (đủ cột c3…c16 + tiêu đề), lần sau không đọc nữa', r.n>=1 && r.cot && r.c7 && r.lan2===0, JSON.stringify(r));
  /* 3.608 viên đôi: thứ tự T │ ĐK cố định dù file ĐK ghi trước; thiếu 1 nửa → nửa mờ bấm để nạp */
  r = await p.evaluate(async()=>{ const ma = MTP.LOAI.find(x=>x.k==='clt'); MTP.lk = 'clt'; MTP.mo1(); await new Promise(z=>setTimeout(z, 200));
    const o = [...document.querySelectorAll('.mtp-bang .mtp-doi')].map(sp=>[...sp.querySelectorAll('button')].map(b=>b.className+':'+b.textContent).join('|'));

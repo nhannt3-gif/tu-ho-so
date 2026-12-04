@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.611)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ma trận PDF › CLT02 › 📋 Bảng số liệu (chờ vài giây lần đầu) | T11; dòng "CLT02 THÁNG 11/2026 — …" và "CLT02 ĐỊNH KỲ 01/01/2026 – 30/11/2026 — …"; cột tiêu chí có điểm tối đa | |
+| 2 | KQGD › 📋 Bảng số liệu | Nhóm theo phiên; đủ cột mẫu 13/GDX | |
+| 3 | Tháng › Cả năm, 📊 Excel | Excel đủ các tháng, dòng tiêu đề từng file | |
+
+**Ghi chú kỹ thuật 3.611:** chữ tiêu đề cột KQGD đọc theo vị trí trên PDF (cột số); file nào không đọc được tiêu đề → tên chuẩn em soạn (`SOPDF.TEN_KQ`) — anh thấy tên nào sai thì báo để sửa.
+
 ### Danh sách thử trên máy thật (3.610)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
