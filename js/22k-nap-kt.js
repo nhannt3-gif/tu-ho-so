@@ -973,10 +973,10 @@ function slTimRac(){
     }); }, Promise.resolve());
   }).then(function(){
     if(!(coTheNoiDrive() && DR.sanSang)) return 'khongDrive';
-    var giu = /^(meta\.json|khach_hang\.json(\.gz)?)$/, soNap = new RegExp('^('+SL_DMN_TEN.replace('.', '\\.')+'|DOI_CHIEU_APP_\\d{4}-\\d{2}-\\d{2}\\.csv|MA_TRAN_\\d{4}-\\d{2}\\.xlsx)$');   /* 3.614: Excel ma trận chốt tháng không phải rác */   /* 3.405: + file đối chiếu Tèo */   /* 3.400: sổ nạp không phải rác */
+    var giu = /^(meta\.json|khach_hang\.json(\.gz)?)$/, soNap = new RegExp('^('+SL_DMN_TEN.replace('.', '\\.')+'|DOI_CHIEU_(MON_)?APP_\\d{4}-\\d{2}-\\d{2}\\.csv)$');   /* 3.615: + File 2 DOI_CHIEU_MON_APP; file gói khác lập → KHO.laGiuTen */   /* 3.405: + file đối chiếu Tèo */   /* 3.400: sổ nạp không phải rác */
     return Promise.all([baoDamDuong(slThuMuc()), baoDamDuong(D.cauHinh.thumuc+'/Số liệu')]).then(function(id){
       return Promise.all([slDSDrive(id[0], '_Hệ thống/so_lieu/'), slDSDrive(id[1], 'Số liệu/')]);
-    }).then(function(r){ r[0].concat(r[1]).forEach(function(f){ if(dung[f.id] || (f.duong==='_Hệ thống/so_lieu/' && giu.test(f.ten)) || soNap.test(f.ten)) return;
+    }).then(function(r){ r[0].concat(r[1]).forEach(function(f){ if(dung[f.id] || (f.duong==='_Hệ thống/so_lieu/' && giu.test(f.ten)) || soNap.test(f.ten) || (typeof KHO!=='undefined' && KHO.laGiuTen && KHO.laGiuTen(f.ten))) return;
       ra.push({loai:'drive', id:f.id, ten:f.ten, noi:'Drive · '+f.duong+' — app không còn dùng (bản cũ, ô đã xóa)', kich:f.kich}); }); });
   }).then(function(x){
     tatChay(); SL_RAC = ra;

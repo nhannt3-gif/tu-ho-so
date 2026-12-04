@@ -106,7 +106,7 @@ if len(sys.argv)<2:
     nd={p:open(os.path.join(G,p),encoding='utf-8').read() for p in tepjs}
     css=sum(os.path.getsize(os.path.join(G,p)) for l,p in ghep.tep() if l=='css')
     # 3.341 (RA_SOAT_KHO_2410): đếm MỌI chỗ đọc thẳng kho số liệu (biến + hàm tầng dưới) ở mọi file trừ LÕI (22-so-lieu đọc/nạp file, 22g dựng kỳ, 22k Nạp & KT = cửa ghi kho (3.346), 28 thành viên/TK, 29 cửa KHO) — trước chỉ 4 biến và bỏ qua cả nhóm 22*
-    kho=sum(len(re.findall(r'\b(?:TO_K|SL_DB|SL_KHMON|SL_PHU|SL_TIM)\b|\bSLM\.bang\b|\b(?:slBo|slDocBang|toNap|tkBang)\(', boChuoi(t))) for p,t in nd.items() if not re.search(r'js/(22-so-lieu|22g-to|22k-nap-kt|28-tv-tk|29-kho)\.js$', p))
+    kho=sum(len(re.findall(r'\b(?:TO_K|TO_KS|SL_DB|SL_KHMON|SL_PHU|SL_TIM)\b|\bSLM\.bang\b|\b(?:slBo|slDocBang|toNap|tkBang)\(', boChuoi(t))) for p,t in nd.items() if not re.search(r'js/(22-so-lieu|22g-to|22k-nap-kt|28-tv-tk|29-kho)\.js$', p))
     # 3.384 (anh 26/10 "tất cả đều đọc từ kho chung" — QUY_CHUAN mục 15): đọc thẳng BẢNG GỐC (B.co.hstd / tv01 / nqh…, B.theoKH, B.mon) ngoài lõi nạp + kho → phải qua kcGoc / kcBang / kcKH / kcTK (js/73)
     bang=sum(len(re.findall(r'\.co\.(?:hstd|tv01|dsto|tt|nqh|nk|khd|lt|dnct)\b|\.theoKH\b|\bB\.mon\b', re.sub(r'/\*.*?\*/', '', boChuoi(t), flags=re.S))) for p,t in nd.items() if not re.search(r'js/(22-so-lieu|22g-to|22k-nap-kt|29-kho|73-kho-chuan)\.js$', p))
     # 3.464: hàm không tới được / trùng (tests/rac.js — acorn; không có acorn thì bỏ qua) · lớp CSS chết (tên lớp / id trong css/app.css không còn ở js / html / phép thử; trừ lớp thư viện tự sinh, lớp ghép tên động 'tiền-tố-'+…)

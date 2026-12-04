@@ -1,10 +1,10 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 04/12/2026 17:03 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 04/12/2026 21:37 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
-| App | **3.614** |
+| App | **3.615** |
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
@@ -66,7 +66,7 @@
 - 03/12 · TK 2 → TK 1, anh: 3.596 — KQGD ra khỏi kho Số liệu (anh 03/12 "coi như đây là 1 chức năng lưu VB PDF" · "lưu trong ma trận PDF, mỗi loại l…
 - 04/12 · TK 2 → TK 1, anh: 3.607 — CLT02 ra khỏi kho Số liệu (A9b, anh 04/12 "code và gộp"): CLT02 tháng / định kỳ lưu ở kho riêng Ma trận PDF như …
 - 04/12 · TK 2 → TK 1, anh: Anh 04/12: "KQGD và CLT sau này phải ghi chung vào ma trận số liệu, cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như …
-- 04/12 · TK 2 → TK 1, anh: 3.614 b2 — Excel ma trận số liệu chốt tháng (anh 04/12 "code và gộp"): Số liệu/<YYYY-MM>/MA_TRAN_<YYYY-MM>.xlsx — 4 shee…
+- 04/12 · TK 2 → TK 1, anh: 3.614 b2 — Excel ma trận số liệu chốt tháng (anh 04/12 "code và gộp"): Số liệu/<YYYY-MM>/MA_TRAN_<YYYY-MM-DD>.xlsx (3.61…
 
 **→ TK 2, anh** (5)
 - 28/11 · TK 1 (Kho — phiên TK chính nhậ…: Đã cập nhật docs/VIEC_CHUNG.md theo dòng "CHIA VIỆC CHỐT" + việc tối ưu TOI_UU_2811.md. TK 1: K1 đọc Excel luồng nền · K…
