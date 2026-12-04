@@ -347,6 +347,7 @@ function slTong(loai, rows, lap){
     t.mon = rows.filter(function(o){ return o.ku; }).length;
     t.tatToan = rows.filter(function(o){ return o.ku && o.ttMon==='CLOSE'; }).length;
     t.chiTK = rows.filter(function(o){ return !o.ku; }).length;
+    t.to = (function(){ var x = {}; rows.forEach(function(o){ var m = String(o.to||''); if(m && !/^0+$/.test(m)) x[m] = 1; }); return Object.keys(x).length; })();   /* 3.609: số tổ (ô Nạp & KT) */
     if(rows.length && rows[0].gnT!==undefined){   /* Mẫu 31: phát sinh trong tháng lấy thẳng từ hệ thống */
       ['gnT','dkT','tnTH','tnQH','tnK','xoaT','ltTH','ltQH'].forEach(function(f){ t[f] = cong(f); });
       t.monGN = rows.filter(function(o){ return o.gnT>0; }).length;
@@ -356,6 +357,7 @@ function slTong(loai, rows, lap){
   if(loai==='nqh'){ t.kh = dem('kh'); t.qh = cong('qh'); t.cqh = cong('cqh'); t.moi = rows.filter(function(o){ return o.cqh>0; }).length; }
   if(loai==='nk'){ t.kh = dem('kh'); t.kn = cong('kn'); }
   if(loai==='tdn'){ ['skh','dn','th','qh','kn'].forEach(function(f){ t[f] = cong(f); }); }
+  if(loai==='dsto'){ t.stv = cong('stv'); }   /* 3.609: số tổ viên theo Danh sách tổ */
   return t;
 }
 function slTomTat(loai, t){

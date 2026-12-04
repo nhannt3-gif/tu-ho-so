@@ -28,9 +28,9 @@ const path=require('path'); const drive=require('./fakedrive.js')();
    SL_KY = '2026-08'; doiNgan(7); slDoiTab('nap'); veSoLieu(); await w(500);
    const o8 = l => slOMT(slLoai(l), '2026-08');
    ok('dư nợ tăng → ▲ xanh', /sl-mt xanh">▲/.test(o8('hstd')) && /120/.test(o8('hstd')), o8('hstd').replace(/<[^>]+>/g, ' ').slice(-40));
-   ok('quá hạn tăng: 3.600 A10b ô gọn (✓ / ⚠) — số món + tăng ở rê chuột', / gon"/.test(o8('nqh')) && /title="[^"]*3 món[^"]*tăng /.test(o8('nqh')) && !/sl-o-so/.test(o8('nqh')), o8('nqh').slice(0, 300));
-   ok('KHĐ giảm 1 món: ô gọn, rê chuột ghi "giảm 1 món"', / gon"/.test(o8('khd')) && /title="[^"]*giảm 1 món/.test(o8('khd')), o8('khd').slice(0, 300));
-   ok('tổ: ô gọn, rê chuột ghi số tổ, không mũi tên', /title="[^"]*31 tổ/.test(o8('dsto')) && !/sl-mt/.test(o8('dsto')), o8('dsto').slice(0, 300));
+   ok('quá hạn tăng → ▲ đỏ, ô ghi số tiền QH; dòng 2 số món (3.609)', /sl-mt do">▲/.test(o8('nqh')) && /3 món/.test(o8('nqh')) && /sl-o-so/.test(o8('nqh')), o8('nqh').slice(0, 400));
+   ok('KHĐ giảm → ▼ xanh (ngược chiều), đơn vị món', /sl-mt xanh">▼ 1 món/.test(o8('khd')), o8('khd').slice(0, 400));
+   ok('tổ: ô ghi số tổ (3.609 có so sánh khi có kỳ trước)', /31 tổ/.test(o8('dsto')) && /sl-o-so/.test(o8('dsto')), o8('dsto').slice(0, 400));
    ok('ô tháng đầu (không có tháng trước): không mũi tên', !/sl-mt/.test(slOMT(slLoai('hstd'), '2026-07')));
    ok('ma trận trên màn hình có ô mũi tên (nhóm Ⓑ mở sẵn)', document.querySelectorAll('.sl-bang .sl-mt').length>=1, document.querySelectorAll('.sl-bang .sl-mt').length+' ô');
    /* 4. bấm ô */

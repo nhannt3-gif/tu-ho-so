@@ -226,8 +226,11 @@ function slOMT(L, k){
   } else {
     var x = SLM.bang[slKhoa(L.k, k)], nd = [], them = '';   /* 3.136: bản theo ngày → cột 📅 Theo ngày */
     if(x){ var c = slChinh(L, x.tong), mt = slMuiTen(L, k, c);   /* 3.145 (anh chốt): ô = số chính + mũi tên so kỳ trước; bấm ô = nạp / hỏi thay */
-      return '<td class="bdc-o sl-o du'+(x.choDay?' cho':'')+(L.k!=='hstd' ? ' gon' : '')+'" data-lenh="nkt.oBam" data-a="'+L.k+'" data-b="'+k+'" title="'+coChuHTML((L.k!=='hstd' && c.chu ? c.chu+' · ' : '')+slTomTat(L.k, x.tong)+(mt.chu ? ' · '+mt.chu : '')+' · '+slTenGoc(x)+' · kỳ theo '+(x.nguonKy||'')+(x.choDay?' · chờ lên Drive':'')+' — bấm để thay file / xem')+'">'+
-        slDauO(L.k, k)+(k.length===7 && x.ngay && x.ngay!==tdnCuoiKy(k) ? '<i class="sl-dau lech" title="Ngày số liệu trong file '+ngayVNsl(x.ngay)+' — không phải cuối tháng">⚠</i>' : '')+(L.k==='hstd' ? '<span class="sl-o-so">'+coChuHTML(c.chu)+'</span>'+(mt.html ? '<small>'+mt.html+'</small>' : '') : (slDauO(L.k, k) ? '' : '<i class="sl-dau co" title="Đã có file — rê chuột / bấm để xem số">✓</i>'))+'</td>'; }   /* 3.600 A10b (anh 04/12 "gọn"): chỉ Mẫu 31 ghi số + tăng giảm; dòng khác ✓ / ⚠, số ở rê chuột + bấm ô */
+      return '<td class="bdc-o sl-o du'+(x.choDay?' cho':'')+(L.nhom==='A' ? ' gon' : '')+'" data-lenh="nkt.oBam" data-a="'+L.k+'" data-b="'+k+'" title="'+coChuHTML((slTomTat(L.k, x.tong).indexOf(c.chu)<0 ? c.chu+' · ' : '')+slTomTat(L.k, x.tong)+(mt.chu ? ' · '+mt.chu : '')+slSoDauNam(L, k, c)+' · '+slTenGoc(x)+' · kỳ theo '+(x.nguonKy||'')+(x.choDay?' · chờ lên Drive':'')+' — bấm để thay file / xem')+'">'+
+        slDauO(L.k, k)+(k.length===7 && x.ngay && x.ngay!==tdnCuoiKy(k) ? '<i class="sl-dau lech" title="Ngày số liệu trong file '+ngayVNsl(x.ngay)+' — không phải cuối tháng">⚠</i>' : '')+(L.nhom==='A' ? (slDauO(L.k, k) ? '' : '<i class="sl-dau co" title="Đã có file">✓</i>')+(x.tong && x.tong.dn!==undefined ? '<small class="sl-o-phu">'+coChuHTML(tdnTr(x.tong.dn))+'</small>' : '')
+         : '<span class="sl-o-so">'+coChuHTML(c.chu)+'</span>'+(mt.html ? '<small>'+mt.html+'</small>' : '')+(slODong2(L, x.tong) ? '<small class="sl-o-phu">'+coChuHTML(slODong2(L, x.tong))+'</small>' : ''))+'</td>'; }
+      /* 3.609 (anh 04/12 "bổ sung lại các chỉ tiêu cơ bản của các mẫu … có so sánh đầu tháng, đầu năm — lúc trước đã có nhưng chưa đầy đủ" → "code và gộp"; thay 3.600 chỉ ✓):
+         dòng 1 chỉ tiêu chính + ▲▼ so đầu tháng; dòng 2 chỉ tiêu phụ; rê chuột thêm so đầu năm. Nhóm Ⓐ (đối chiếu TW) giữ ✓ / ⚠ + dư nợ TW. */
     if(nd.length) return '<td class="bdc-o sl-o du" data-lenh="nkt.moNgay" data-a="'+L.k+'" data-b="'+k+'" title="Chưa có bản cuối tháng · '+nd.length+' bản theo ngày">◐<small>'+nd.length+' ngày</small></td>';
   }
   if(L.bo) return '<td class="bdc-o sl-o"></td>';
@@ -305,20 +308,38 @@ function slFileXuat(ky){
 }
 /* 3.145: số chính của ô ma trận — nguoc: tăng là xấu (quá hạn, khoanh, KHĐ); khongMui: số tổ không cần mũi tên */
 function slChinh(L, t){ t = t||{}; var k = L.k;
-  if(k==='lt' || k==='tt' || k==='dsto') return {chu:slNgan(L, t), khongMui:true};
+  if(k==='dsto') return {chu:(t.n||0)+' tổ', so:t.n||0, dv:'tổ'};   /* 3.609: số tổ có so sánh */
+  if(k==='lt' || k==='tt') return {chu:slNgan(L, t), khongMui:true};
   if(k==='khd') return {chu:(t.n||0)+' món', so:t.n||0, nguoc:true, mon:true};
-  if(k==='nqh') return {chu:(t.n||0)+' món · '+tdnTr(t.qh||0), so:t.qh||0, nguoc:true};
-  if(k==='nk') return {chu:(t.n||0)+' món · '+tdnTr(t.kn||0), so:t.kn||0, nguoc:true};
+  if(k==='nqh') return {chu:tdnTr(t.qh||0), so:t.qh||0, nguoc:true};   /* 3.609: dòng 1 số tiền, số món ở dòng 2 */
+  if(k==='nk') return {chu:tdnTr(t.kn||0), so:t.kn||0, nguoc:true};
   if(t.dn!==undefined) return {chu:tdnTr(t.dn), so:t.dn};
   return {chu:slNgan(L, t), khongMui:true};
 }
+/* 3.609: dòng 2 của ô (chỉ tiêu phụ) */
+function slODong2(L, t){ t = t||{}; var k = L.k, p = [], tr = function(v){ return tdnTr(v||0); };
+  if(k==='hstd'){ if(t.mon!==undefined) p.push(t.mon+' món'); if(t.kh) p.push(t.kh+' KH'); if(t.to) p.push(t.to+' tổ'); if(t.qh) p.push('QH '+tr(t.qh)); if(t.kn) p.push('KN '+tr(t.kn)); }
+  else if(k==='dnct'){ if(t.mon!==undefined) p.push(t.mon+' món'); if(t.kh) p.push(t.kh+' KH'); }
+  else if(k==='dsto'){ if(t.stv) p.push(t.stv+' tổ viên'); }
+  else if(k==='khd'){ if(t.kh) p.push(t.kh+' KH'); if(t.dn) p.push(tr(t.dn)); }
+  else if(k==='nqh'){ p.push((t.n||0)+' món'); if(t.kh) p.push(t.kh+' KH'); if(t.moi) p.push(t.moi+' món QH mới'); }
+  else if(k==='nk'){ p.push((t.n||0)+' món'); if(t.kh) p.push(t.kh+' KH'); }
+  else if(k==='tdn'){ p.push((t.n||0)+' chương trình'); }
+  return p.join(' · '); }
+/* 3.609: so đầu năm (31/12 năm trước; chưa có → chốt T1 cùng năm, ghi rõ) — chỉ ô chốt tháng, ở rê chuột */
+function slSoDauNam(L, k, c){ if(String(k).length!==7 || c.so===undefined || c.khongMui) return '';
+  var y = +k.slice(0, 4), moc = (y-1)+'-12', e = SLM.bang[slKhoa(L.k, moc)], nhan = '31/12/'+(y-1);
+  if(!e){ moc = y+'-01'; e = moc!==k ? SLM.bang[slKhoa(L.k, moc)] : null; nhan = 'T1/'+y+' (chưa có số 31/12/'+(y-1)+')'; }
+  if(!e || !e.tong) return ''; var p = slChinh(L, e.tong); if(p.so===undefined) return '';
+  var d = c.so-p.so, ma = c.dv ? Math.abs(d)+' '+c.dv : c.mon ? Math.abs(d)+' món' : tdnTr(Math.abs(d));
+  return ' · so đầu năm ('+nhan+'): '+(Math.abs(d)<0.5 ? 'bằng' : (d>0 ? 'tăng ' : 'giảm ')+ma); }
 function slMuiTen(L, k, c){   /* 3.163: so với bản liền trước cùng loại (ngày hoặc chốt tháng) — ghi rõ "so với dd/mm/yyyy" */
   if(c.khongMui || c.so===undefined) return {};
   var tr = null, mk = slThuTu(k); Object.keys(SLM.bang).forEach(function(x){ var e = SLM.bang[x]; if(e.loai!==L.k || !e.tong || slThuTu(e.ky)>=mk) return; if(!tr || slThuTu(e.ky)>slThuTu(tr.ky)) tr = e; });
   if(!tr || (String(k).length===7 && slThang(tr.ky)<kyLui(k, -1))) return {};   /* tháng: chỉ so trong tháng này hoặc tháng liền trước */
   var p = slChinh(L, tr.tong); if(p.so===undefined) return {};
   var ngTr = ngayVNsl(tr.ngay || (String(tr.ky).length>7 ? tr.ky : tdnCuoiKy(tr.ky)));
-  var d = c.so-p.so, ma = c.mon ? Math.abs(d)+' món' : tdnTr(Math.abs(d)), tot = (d>0)!==!!c.nguoc;
+  var d = c.so-p.so, ma = c.dv ? Math.abs(d)+' '+c.dv : c.mon ? Math.abs(d)+' món' : tdnTr(Math.abs(d)), tot = (d>0)!==!!c.nguoc;
   if(Math.abs(d)<0.5) return {html:'<span class="sl-mt bang">= '+ngTr.slice(0, 5)+'</span>', chu:'bằng số so với '+ngTr};
   return {html:'<span class="sl-mt '+(tot ? 'xanh' : 'do')+'">'+(d>0 ? '▲' : '▼')+' '+ma+'</span>', chu:(d>0 ? 'tăng ' : 'giảm ')+ma+' so với '+ngTr};
 }

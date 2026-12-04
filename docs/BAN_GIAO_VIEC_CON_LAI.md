@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.609)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Nạp & KT T11 | Mẫu 31: dư nợ ▲ + dòng món · KH · QH · KN (số tổ có sau khi Làm sạch & nạp lại) | |
+| 2 | Mở nhóm Ⓓ | KHĐ số món; QH, khoanh số tiền + số món | |
+| 3 | Rê chuột ô Mẫu 31 T11 | Có "so đầu năm …" | |
+
+**Ghi chú kỹ thuật 3.609:** số tổ (Mẫu 31), số tổ viên (Danh sách tổ) tính lúc nạp — bảng nạp trước 3.609 chưa có, ô để trống phần đó tới khi nạp lại / Làm sạch & nạp lại.
+
 ### Danh sách thử trên máy thật (3.608)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

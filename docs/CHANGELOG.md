@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.609 — 04/12/2026 — Ô Nạp & KT: chỉ tiêu cơ bản + so đầu tháng / đầu năm (TK 2)
+- **Nguồn:** anh 04/12 (ảnh Nạp & KT chỉ còn ✓) "bổ sung lại các chỉ tiêu cơ bản của các mẫu, ví dụ món vay 3 tháng là số món, quá hạn số tiền, khoanh số tiền, số món vay, số KH, số tổ, có so sánh đầu tháng, đầu năm — lúc trước đã có nhưng chưa đầy đủ" → bảng chỉ tiêu → "lúc trước đã có trước khi làm gọn, em code và gộp". Thay cách ô chỉ ✓ của 3.600.
+- **js/22k `slOMT`:** ô chốt tháng dòng 1 = chỉ tiêu chính (`slChinh`) + ▲▼ so bản liền trước (đầu tháng); dòng 2 `slODong2`: Mẫu 31 món · KH · tổ · QH · KN; Dư nợ chi tiết món · KH; Danh sách tổ tổ viên; KHĐ KH · dư nợ; NQH món · KH · QH mới; khoanh món · KH; Tổng dư nợ theo CT số chương trình. Rê chuột thêm `slSoDauNam` (so 31/12 năm trước; chưa có → T1 cùng năm, ghi rõ). Nhóm Ⓐ đối chiếu TW giữ ✓ / ⚠ + dư nợ TW. `slChinh`: Danh sách tổ có so sánh (đơn vị tổ); NQH / khoanh dòng 1 số tiền. **js/22-so-lieu `slTong`:** thêm số tổ (Mẫu 31) và số tổ viên (Danh sách tổ) — file đã nạp trước cần 🧹 Làm sạch & nạp lại hoặc nạp lại mới có. **css:** dòng 2 `.sl-o-phu`.
+- **Phép thử:** t141 trở lại kiểm số trên ô; t430 thêm phép chỉ tiêu cơ bản; t152, t146, t110, t102 đạt.
+
 ## 3.608 — 04/12/2026 — CLT02: ô viên đôi T │ ĐK (TK 2)
 - **Nguồn:** anh 04/12 (ảnh ma trận CLT02 40 file) "ĐK và T sắp lộn xộn quá, có phương án nào gọn hiện đại hơn" → 3 phương án → anh chọn A "code và gộp".
 - **Nguyên nhân:** ô xếp file theo ngày; T và ĐK cùng ngày cuối tháng → thứ tự ngẫu nhiên, 2 nút chồng 2 hàng.

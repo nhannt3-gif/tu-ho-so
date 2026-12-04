@@ -23,7 +23,10 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  /* A10b: ô gọn */
  const r4 = await p.evaluate(()=>{ const hs = [...document.querySelectorAll('#tr7 td.sl-o.du')].filter(td=>/hstd/.test(td.dataset.a||'') || td.dataset.a==='hstd'), gon = [...document.querySelectorAll('#tr7 td.sl-o.gon')];
    return {hs:hs.length, hsSo:hs.filter(td=>td.querySelector('.sl-o-so')).length, gon:gon.length, gonSo:gon.filter(td=>td.querySelector('.sl-o-so')).length, gonDau:gon.filter(td=>/[✓⚠]/.test(td.textContent)).length, tit:gon.filter(td=>/\d/.test(td.title)).length}; });
- ok('A10b ô gọn: Mẫu 31 ghi số; dòng khác chỉ ✓ / ⚠ (số ở rê chuột)', r4.hs>0 && r4.hsSo===r4.hs && r4.gon>0 && r4.gonSo===0 && r4.gonDau===r4.gon && r4.tit===r4.gon, JSON.stringify(r4));
+ ok('3.609 ô Nạp & KT: dòng có số (Mẫu 31 + chỉ tiêu phụ); nhóm Ⓐ đối chiếu TW gọn ✓ / ⚠', r4.hs>0 && r4.hsSo===r4.hs && r4.gonSo===0 && r4.gonDau===r4.gon, JSON.stringify(r4));
+ const r4b = await p.evaluate(()=>{ const td = k=>document.querySelector('#tr7 td.sl-o[data-a="'+k+'"][data-b="2026-08"]'); const f = k=>{ const t = td(k); return t ? {so:(t.querySelector('.sl-o-so')||{}).textContent||'', phu:(t.querySelector('.sl-o-phu')||{}).textContent||'', tit:t.title} : null; };
+   return {hstd:f('hstd'), nqh:f('nqh'), khd:f('khd'), nk:f('nk'), dsto:f('dsto')}; });
+ ok('3.609 chỉ tiêu cơ bản: Mẫu 31 dư nợ + món · KH · tổ; QH số tiền + món; KHĐ số món + KH; khoanh số tiền + món; Danh sách tổ số tổ; rê chuột có so đầu năm khi có mốc', /tỷ|tr/.test(r4b.hstd.so) && /món/.test(r4b.hstd.phu) && /KH/.test(r4b.hstd.phu) && /tổ/.test(r4b.hstd.phu) && /món/.test(r4b.nqh.phu) && /món$/.test(r4b.khd.so) && /món/.test(r4b.nk.phu) && (!r4b.dsto.tit || /^Nạp/.test(r4b.dsto.tit) || /tổ$/.test(r4b.dsto.so)), JSON.stringify(r4b));   /* bộ giả T8 không có Danh sách tổ (chỉ Thông tin tổ trưởng) */
  /* A10c: kết quả kiểm tra gọn */
  const r5 = await p.evaluate(()=>{ const kq = document.getElementById('sl-kq'); return {mo:kq && kq.open, tom:kq ? kq.querySelector('summary').textContent : '', ham:typeof SL_KQ_MO, loc:slKTLoc({lech:1, canh:1})}; });
  ok('A10c kết quả kiểm tra: gập sẵn, tóm tắt ngắn (không đếm khớp / lưu ý), mặc định lọc chỉ ⚠ chênh lệch', r5.mo===false && !/lưu ý|\d+ khớp/.test(r5.tom) && r5.ham==='boolean' && r5.loc==='lech', JSON.stringify(r5));
