@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.612)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Nạp & KT, chờ ~10 giây | Cột T11 (nếu Đạt) có 🔒; rê chuột ghi lúc chốt + tổng kiểm khớp ô Mẫu 31 | |
+| 2 | ⋯ › Nâng cao › 🔒 Chốt lại ma trận T11 | Báo số món · tổ · dòng KQGD; Drive có _Hệ thống/ma_tran/MT_2026-11.json.gz | |
+| 3 | Ma trận PDF › CLT02: bấm 1 nửa T / ĐK | Nửa đó xanh đậm; quay lại vẫn giữ | |
+
+**Ghi chú kỹ thuật 3.612:** tự chốt chỉ tháng đã dựng sẵn (mặc định tháng đang dùng + tháng trước); tháng cũ chốt khi mở tới hoặc bấm 🔒 Chốt lại. Báo cáo chưa đọc bản chốt (b3); Excel dễ đọc ở b2.
+
 ### Danh sách thử trên máy thật (3.611)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

@@ -61,6 +61,8 @@ var KHO = (function(){
     BO_THEM: [],
     boThem: function(f){ KHO.BO_THEM.push(f); },
     boXoa: function(ky){ if(typeof slBoXoa==='function') slBoXoa(ky); },
+    /* 3.612 (b1): ma trận số liệu chốt tháng (js/99k MTT) → {thang, luc, tong, nguon, mon, to, diem} | null */
+    maTran: function(thang){ return typeof MTT!=='undefined' ? MTT.doc(thang) : Promise.resolve(null); },
     dsToDanhBa: function(){ return (typeof SL_DB!=='undefined' && SL_DB && SL_DB.to) || {}; },
     chiMuc: function(){ return typeof SL_TIM!=='undefined' ? SL_TIM : []; },
     phu: function(){ return typeof SL_PHU!=='undefined' ? SL_PHU : []; },

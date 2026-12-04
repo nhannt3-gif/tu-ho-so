@@ -65,8 +65,8 @@ function veSoLieu(){
       cots.map(function(c){
         if(!c.chot) return '<th class="'+lop(c)+'" title="Số liệu ngày '+ngayVNsl(c.ky)+'">'+ngayVNsl(c.ky)+(slDsXoaNgay('', c.ky).length ? ' <button class="sl-xoa-cot" data-lenh="nkt.xoaCot" data-a="'+c.ky+'" title="Xóa bản thừa của ngày '+ngayVNsl(c.ky)+' (đã có bản mới hơn — vào 🗑 Thùng rác, khôi phục được)">🗑</button>' : '')+'</th>';   /* 3.555 anh 16/11 "cho dễ nhìn" */
         var g = slDanhGia(c.ky);
-        return '<th class="'+lop(c)+(c.ky===kyXem ? ' sl-chon' : '')+(g.dat ? ' dat' : '')+'" data-lenh="nkt.chonThang" data-a="'+c.ky+'" title="Chốt tháng '+kyVN(c.ky)+' — bấm để chọn tháng"><b>'+ngayVNsl(tdnCuoiKy(c.ky))+
-          '</b><small>T'+(+c.ky.slice(5))+(c.ky.slice(0, 4)!==String(nay().getFullYear()) ? '/'+c.ky.slice(2, 4) : '')+' · chốt'+(SLM.kt[c.ky] ? (slKTCu(c.ky) ? ' ⟳' : (g.dat ? ' ✓' : '')) : '')+'</small></th>'; }).join('')+'</tr></thead><tbody>';
+        return '<th class="'+lop(c)+(c.ky===kyXem ? ' sl-chon' : '')+(g.dat ? ' dat' : '')+'" data-lenh="nkt.chonThang" data-a="'+c.ky+'" title="Chốt tháng '+kyVN(c.ky)+' — bấm để chọn tháng'+(typeof MTT!=='undefined' ? coChuHTML(MTT.titCot(c.ky)) : '')+'"><b>'+ngayVNsl(tdnCuoiKy(c.ky))+
+          '</b><small>T'+(+c.ky.slice(5))+(c.ky.slice(0, 4)!==String(nay().getFullYear()) ? '/'+c.ky.slice(2, 4) : '')+' · chốt'+(SLM.kt[c.ky] ? (slKTCu(c.ky) ? ' ⟳' : (g.dat ? ' ✓' : '')) : '')+(typeof MTT!=='undefined' ? MTT.dauCot(c.ky) : '')+'</small></th>'; }).join('')   /* 3.612: 🔒 / ⟳ ma trận chốt tháng */+'</tr></thead><tbody>';
     SL_NHOM.forEach(function(N){   /* 3.91: mỗi nhóm 1 dòng đầu bấm sổ / gọn; thu gọn thì ô là chip tóm tắt; loại đã bỏ chỉ hiện khi còn dữ liệu */
       var dsL = SL_LOAI.filter(function(L){ return L.nhom===N.k && !L.an && (!L.bo || slCoDL(L.k)); }), mo = slNhomMo(N.k);   /* 3.202: ma trận chỉ còn 1 dòng về tổ (Danh sách tổ) */ if(!dsL.length) return;
       h += '<tr class="sl-nh-dong'+(mo ? ' mo' : '')+'" data-lenh="nkt.moNhom" data-a="'+N.k+'" title="Bấm để '+(mo ? 'thu gọn' : 'sổ ra')+'"><td class="bdc-ten"><span class="sl-nh '+N.k+'">'+(N.k==='X' ? '×' : N.k)+'</span>'+coChuHTML(N.ten.split(' · ')[0].replace(/^[ⒶⒷⒸⒹⓀ] /, ''))+'</td>'+
@@ -163,6 +163,7 @@ function slNapThem(ky){   /* ⋯ việc phụ của tab Nạp & KT — 3.602 A10
       soBang ? slTenNut() : ''])+
     phan('Nâng cao', ['<button class="nho" data-lenh="nkt.napLai" data-dong="1">🧹 Làm sạch &amp; nạp lại (dựng lại từ file đã lưu)</button>',
       laDT() ? '' : '<label class="sl-giu">⚡ Giữ sẵn <select data-lenh="nkt.giu" data-su="change"><option value="nhanh"'+(!D.cauHinh.slGiu || D.cauHinh.slGiu==='nhanh' ? ' selected' : '')+'>2 tháng (mở app nhanh)</option><option value="12"'+(D.cauHinh.slGiu==='12' ? ' selected' : '')+'>12 tháng</option><option value="all"'+(D.cauHinh.slGiu==='all' ? ' selected' : '')+'>tất cả</option></select> <small id="sl-giu-ds">'+coChuHTML(slGiuChu())+'</small></label>',
+      typeof MTT!=='undefined' && KHO.bang('hstd', ky) ? MTT.nut(ky) : '',   /* 3.612 */
       soBang ? '<button class="nho xau" data-lenh="nkt.lamMoi" data-dong="1">♻ Làm mới toàn bộ số liệu</button>' : ''])+
     '</div><div class="hang-nut"><button class="nho" data-lenh="hop.dong">Đóng (Esc)</button></div>');
 }
