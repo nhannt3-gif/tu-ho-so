@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.603', ds:[
+var CO_GI_MOI = {ban:'3.604', ds:[
+  ["Ô gọn Nạp & KT: rê chuột ghi luôn số chính trước đây hiện trên ô (vd \"31 tổ\", \"3 món · …\")", "slDoiTab('nkt')"],
   ["Dọn lớp CSS cũ của nhóm nút Tổng quan / Thu gọn (đã chuyển vào ⋯ ở 3.602)", "slDoiTab('nkt')"],
   ["📥 Nạp & KT gọn (bước 4/4): thanh công cụ 1 hàng — tháng · 📥 Nạp file · ☁ Hộp đến · 🔍 Kiểm tra lại · ⋯ · ❓; ⇔ Tổng quan, ▾ Thu gọn, 📋 File cần xuất vào ⋯ (đang Tổng quan / Thu gọn thì có 1 nút để về); ⋯ chia 4 phần Kiểu xem · Tải & xuất · Dọn · Nâng cao — không bỏ nút nào", "slDoiTab('nkt')"],
   ["📥 Nạp & KT gọn (bước 3/4): Kết quả kiểm tra gập sẵn, tóm tắt 1 dòng ngắn (✅ Đạt · khớp hết / ⚠ n chênh lệch), mở ra chỉ hiện mục ⚠ chênh lệch (chip ⓘ Lưu ý / Tất cả vẫn còn), bảng đối chiếu chéo gập — app vẫn tự kiểm như cũ", "slDoiTab('nkt')"],
@@ -1071,8 +1072,7 @@ var CO_GI_MOI = {ban:'3.603', ds:[
   ["📍 Điểm giao dịch của tổ lấy theo Mẫu 31 (xã + ngày GDXA các món còn dư nợ); File Tổ trưởng chỉ đặt tên điểm + đối chiếu — tổ ghi lệch hiện ở Kiểm tra kỳ", "slDoiTab('to');doiNgan(7)"],
   ["🗂 Ma trận PDF lấy hàng điểm / xã theo Mẫu 31 kỳ mới nhất, không lấy danh mục ⚙ Cài đặt", "dhSL('mtp')"],
   ["🗂 Ma trận PDF có nút ☁ Lấy từ hộp đến — chọn file KQGD / CLT02 / 10C trên Drive, app tải về đọc, xem trước rồi lưu vào ma trận", "dhSL('mtp')"],
-  ["Đọc ngày trong tên file chỉ nhận ngày có thật trên lịch — tên có “31-04-2026” không còn bị báo “xuất sau ngày số liệu”", ""],
-  ["File đối chiếu với giao ban (📤): mã điểm chỉ có 4 số được ghi đủ TXN054 + 4 số như khuôn chung", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["Đọc ngày trong tên file chỉ nhận ngày có thật trên lịch — tên có “31-04-2026” không còn bị báo “xuất sau ngày số liệu”", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
     "3.602 · Nạp & KT: thanh công cụ còn Nạp file · ☁ Hộp đến · Kiểm tra lại · ⋯ · ❓",
     "3.602 · ⋯: 4 phần; bấm ⇔ Tổng quan → ma trận tổng quan + nút \"⇔ Tổng quan ✕\" trên thanh để về",

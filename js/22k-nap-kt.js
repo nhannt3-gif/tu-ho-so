@@ -225,7 +225,7 @@ function slOMT(L, k){
   } else {
     var x = SLM.bang[slKhoa(L.k, k)], nd = [], them = '';   /* 3.136: bản theo ngày → cột 📅 Theo ngày */
     if(x){ var c = slChinh(L, x.tong), mt = slMuiTen(L, k, c);   /* 3.145 (anh chốt): ô = số chính + mũi tên so kỳ trước; bấm ô = nạp / hỏi thay */
-      return '<td class="bdc-o sl-o du'+(x.choDay?' cho':'')+(L.k!=='hstd' ? ' gon' : '')+'" data-lenh="nkt.oBam" data-a="'+L.k+'" data-b="'+k+'" title="'+coChuHTML(slTomTat(L.k, x.tong)+(mt.chu ? ' · '+mt.chu : '')+' · '+slTenGoc(x)+' · kỳ theo '+(x.nguonKy||'')+(x.choDay?' · chờ lên Drive':'')+' — bấm để thay file / xem')+'">'+
+      return '<td class="bdc-o sl-o du'+(x.choDay?' cho':'')+(L.k!=='hstd' ? ' gon' : '')+'" data-lenh="nkt.oBam" data-a="'+L.k+'" data-b="'+k+'" title="'+coChuHTML((L.k!=='hstd' && c.chu ? c.chu+' · ' : '')+slTomTat(L.k, x.tong)+(mt.chu ? ' · '+mt.chu : '')+' · '+slTenGoc(x)+' · kỳ theo '+(x.nguonKy||'')+(x.choDay?' · chờ lên Drive':'')+' — bấm để thay file / xem')+'">'+
         slDauO(L.k, k)+(k.length===7 && x.ngay && x.ngay!==tdnCuoiKy(k) ? '<i class="sl-dau lech" title="Ngày số liệu trong file '+ngayVNsl(x.ngay)+' — không phải cuối tháng">⚠</i>' : '')+(L.k==='hstd' ? '<span class="sl-o-so">'+coChuHTML(c.chu)+'</span>'+(mt.html ? '<small>'+mt.html+'</small>' : '') : (slDauO(L.k, k) ? '' : '<i class="sl-dau co" title="Đã có file — rê chuột / bấm để xem số">✓</i>'))+'</td>'; }   /* 3.600 A10b (anh 04/12 "gọn"): chỉ Mẫu 31 ghi số + tăng giảm; dòng khác ✓ / ⚠, số ở rê chuột + bấm ô */
     if(nd.length) return '<td class="bdc-o sl-o du" data-lenh="nkt.moNgay" data-a="'+L.k+'" data-b="'+k+'" title="Chưa có bản cuối tháng · '+nd.length+' bản theo ngày">◐<small>'+nd.length+' ngày</small></td>';
   }

@@ -28,9 +28,9 @@ const path=require('path'); const drive=require('./fakedrive.js')();
    SL_KY = '2026-08'; doiNgan(7); slDoiTab('nap'); veSoLieu(); await w(500);
    const o8 = l => slOMT(slLoai(l), '2026-08');
    ok('dư nợ tăng → ▲ xanh', /sl-mt xanh">▲/.test(o8('hstd')) && /120/.test(o8('hstd')), o8('hstd').replace(/<[^>]+>/g, ' ').slice(-40));
-   ok('quá hạn tăng → ▲ đỏ, ô ghi số món + số tiền', /sl-mt do">▲/.test(o8('nqh')) && /3 món/.test(o8('nqh')));
-   ok('KHĐ giảm → ▼ xanh (ngược chiều), đơn vị món', /sl-mt xanh">▼ 1 món/.test(o8('khd')));
-   ok('tổ: số tổ, không mũi tên', /31 tổ/.test(o8('dsto')) && !/sl-mt/.test(o8('dsto')));
+   ok('quá hạn tăng: 3.600 A10b ô gọn (✓ / ⚠) — số món + tăng ở rê chuột', / gon"/.test(o8('nqh')) && /title="[^"]*3 món[^"]*tăng /.test(o8('nqh')) && !/sl-o-so/.test(o8('nqh')), o8('nqh').slice(0, 300));
+   ok('KHĐ giảm 1 món: ô gọn, rê chuột ghi "giảm 1 món"', / gon"/.test(o8('khd')) && /title="[^"]*giảm 1 món/.test(o8('khd')), o8('khd').slice(0, 300));
+   ok('tổ: ô gọn, rê chuột ghi số tổ, không mũi tên', /title="[^"]*31 tổ/.test(o8('dsto')) && !/sl-mt/.test(o8('dsto')), o8('dsto').slice(0, 300));
    ok('ô tháng đầu (không có tháng trước): không mũi tên', !/sl-mt/.test(slOMT(slLoai('hstd'), '2026-07')));
    ok('ma trận trên màn hình có ô mũi tên (nhóm Ⓑ mở sẵn)', document.querySelectorAll('.sl-bang .sl-mt').length>=1, document.querySelectorAll('.sl-bang .sl-mt').length+' ô');
    /* 4. bấm ô */
@@ -45,7 +45,8 @@ const path=require('path'); const drive=require('./fakedrive.js')();
    const fx = document.querySelector('.hop-in .sl-fx'), fxc = fx ? fx.textContent : '';
    ok('📋 File cần xuất: có KHĐ MẪU 14, không dùng 08/KTNB, Mẫu 31, DSTO, 4 LEN_31', /MẪU 14/.test(fxc) && /08\/KTNB/.test(fxc) && /Mẫu 31/.test(fxc) && /DSTO/.test(fxc) && (fxc.match(/LEN_31/g)||[]).length>=4);
    ok('📋 ✓ file tháng đang xem đã có (Mẫu 31, DSTO), file chưa có không ✓', fx && fx.querySelectorAll('b.xanh').length===4, fx && fx.querySelectorAll('b.xanh').length+' ✓ (hstd, nqh, khd, dsto)');
-   ok('tab Nạp có nút 📋 File cần xuất', Array.from(document.querySelectorAll('#tr7 button')).some(x=>/File cần xuất/.test(x.textContent)));
+   slNapThem(SL_KY || '2026-08'); const coFX = Array.from(document.querySelectorAll('#hop-in button')).some(x=>/File cần xuất/.test(x.textContent)); dongHop();
+   ok('tab Nạp có nút 📋 File cần xuất (3.602: trong ⋯)', coFX);
    dongHop();
    ['hstd','nqh','khd','dsto'].forEach(l=>['2026-07','2026-08'].forEach(k=>{ delete SLM.bang[slKhoa(l, k)]; }));
    /* 6. 3.153: thay file → bản cũ vào 🗑 Thùng rác (ngăn Số liệu), khôi phục từ đó — trong máy (bản cũ chưa lên Drive) */
