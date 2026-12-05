@@ -7,7 +7,7 @@ const fs=require('fs'), path=require('path');
 const BO = JSON.parse(fs.readFileSync(path.join(__dirname,'chung','truong_hop_mau.json'),'utf8'));
 const CHON = (process.argv[2]||'').split(',').filter(Boolean);
 /* lệch ĐÃ BÁO, chờ chốt (không sửa đáp án) — in ⏳, không làm trượt; chốt xong thì xóa dòng + sửa app hoặc đáp án theo luật mới */
-const CHO = {'C21-1 · bien_dong':'màn Biến động tổ đã gỡ ở 3.410 — anh 31/10 "màn biến động tổ sẽ bàn lại làm sau"', 'C09-1 · khong_ghep_to_truong':'anh 30/10 đổi lại: "lấy như cũ nhưng Mẫu 31 vẫn là chính" — app vẫn ghép File Tổ trưởng gần nhất, khác ngày chỉ bù chỗ trống + báo; TK 1 sửa đáp án C09-1 theo luật mới'};   /* 3.409: C01-1 xong (cộng sổ) */
+const CHO = {'C21-1 · bien_dong':'màn Biến động tổ đã gỡ ở 3.410 — anh 31/10 "màn biến động tổ sẽ bàn lại làm sau"'};   /* 3.617 K4: C09-1 đo ở file đối chiếu (chặn khi khác ngày) — hết chờ */   /* 3.409: C01-1 xong (cộng sổ) */
 (async()=>{ const b=await chromium.launch(); const kq=[]; let loiTrang=[];
  for(const ca of BO.truong_hop){ if(CHON.length && CHON.indexOf(ca.id)<0) continue;
   const p=await b.newPage({viewport:{width:1280,height:800}}); p.on('pageerror',e=>loiTrang.push(ca.id+': '+e.message));
@@ -45,7 +45,10 @@ const CHO = {'C21-1 · bien_dong':'màn Biến động tổ đã gỡ ở 3.410 
         else if(e.loai==='ngay_qh'){ const o = K.hs.find(z=>z.ku===kuSo(e.so_ku)); app = o ? ngayVNsl(skCQH(o).d) : '(không có món)'; dung = app===e.bang; }
         else if(e.loai==='lech_ap'){ app = (K.qtc.lechAp||[]).map(z=>kuGoc(z[0])).join(','); dung = (K.qtc.lechAp||[]).some(z=>kuGoc(z[0])===e.so_ku); }
         else if(e.loai==='ap_nhieu_diem'){ app = (K.qtc.apNhieu||[]).map(z=>z[1]).join(','); dung = (K.qtc.apNhieu||[]).some(z=>String(z[1])===String(e.ma_ap)); }
-        else if(e.loai==='khong_ghep_to_truong'){ const coDS = KHO.dsToKy(K).some(t=>t.ds); app = 'nguồn DS tổ '+(K.B && K.B.nguon.dsto || '—')+' · tổ có ghép DS: '+coDS; dung = !coDS; }
+        else if(e.loai==='khong_ghep_to_truong'){   /* 3.617 K4 (QT-C-09, anh chốt 30/10): đo ở 📤 FILE ĐỐI CHIẾU — File Tổ trưởng khác ngày Mẫu 31 → chặn, không lập file (xem hằng ngày vẫn ghép gần nhất + ⚠) */
+          const tin = [], tai = [], cuB = window.bao, cuT = window.taiXuongBlob; window.bao = t=>tin.push(String(t)); window.taiXuongBlob = (bl, ten)=>tai.push(ten);
+          try{ slDCXuat(slThang(vn(BO.ngay_so_lieu))); for(let i=0;i<50 && !tin.length;i++) await new Promise(z=>setTimeout(z, 100)); } finally { window.bao = cuB; window.taiXuongBlob = cuT; }
+          app = 'file đối chiếu: '+(tin.join(' | ') || '(không báo)')+(tai.length ? ' · đã tải '+tai.join(',') : ''); dung = !!K.dsLech && /Chưa lập file đối chiếu/.test(tin.join(' ')) && !tai.length; }
         else if(e.loai==='ham' && e.ham==='so_thang_lai'){ const v = e.vao, o = {dn:v['Tổng dư nợ'], ls:v['Lãi suất'], ltTH:v['Lãi tồn TH'], ltQH:v['Lãi tồn QH']}; app = Math.round(laiTon(o)/ktLaiThang(o)*100)/100; dung = Math.abs(app-e.bang)<0.005; }
         else if(e.loai==='ham' && e.ham==='xep_loai'){ app = ktXepLoai(e.vao); dung = app===e.bang; }
         else if((e.loai==='ky_truoc_to' || e.loai==='ky_truoc_diem') && Kp){ const R = toKyTruoc(K, Kp), x = e.loai==='ky_truoc_to' ? R.to[e.ma_to] : R.diem[e.ma_diem], f = {du_no:'dn', tien_gui:'t105'}[e.cot];
