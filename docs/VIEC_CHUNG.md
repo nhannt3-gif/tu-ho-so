@@ -11,6 +11,7 @@
 
 ## 1. Vai và file mỗi bên giữ (Giao ban hoãn)
 
+> **Vai TK 1 từ 05/12 (anh: "TK 1 đóng vai trò tư vấn, kiểm tra, đánh giá")**: TK 2 làm, TK 1 góp ý kế hoạch + soát bản xong + đánh giá; TK 1 không sửa `js/` / `css/`.
 > **Đổi vai 03/12 (anh: "nếu là bên app để TK 2 làm, TK 1 chỉ đọc và lo đọc dữ liệu và dựng các báo cáo bên giao ban")**: **TK 2 giữ toàn bộ `js/` + `css/`** (kể cả kho, nạp, lưu, đồng bộ, tốc độ — các file ghi tên TK 1 ở bảng dưới chuyển sang TK 2). **TK 1 chỉ đọc** repo / kho / gói số liệu và làm **script + báo cáo giao ban** (K9–K12). Việc K mang tính app (K2, K3 xuất gói, K4, K5, K6, K8) chuyển TK 2 — bảng mục 2 ghi theo. Bảng dưới giữ để tra lịch sử.
 
 
@@ -51,11 +52,12 @@
 | **A6** (V10) | CSP, sau K8 | TK 2 | K8 | chờ |
 | **A7** | 🗂 Ma trận PDF (anh 01/12 "khôi phục ma trận … nạp sẵn PDF chương trình TW, KQGD làm chuẩn"): KQGD theo điểm × tháng, CLT02 theo xã × tháng, xem PDF / đối chiếu, nạp nhiều file tên máy xuất → tên chuẩn có tên điểm, ⚠ lệch ngày tên / trong file | TK 2 | — | ✓ 3.579–3.583 · loại PDF khác khi anh gửi mẫu |
 | **A8** | **Điểm GD theo Mẫu 31 trong app** (cùng luật K12): dựng tổ (js/22g) lấy điểm = xã + Ngày GDXA Mẫu 31; File Tổ trưởng / ⚙ Địa bàn / KQGD chỉ đặt tên + đối chiếu (lệch → danh sách kiểm tra); 🗂 Ma trận PDF + 🗺 Địa bàn lấy điểm từ Mẫu 31. Kiểm file thật 31/10, 30/11 trước: khớp 254/254, 253/253 | TK 2 | — | **✓ 3.593** (anh 03/12 "code và gộp") |
-| **A9** | **Ma trận PDF kho riêng** (anh 03/12 "rút ra không gắn chỗ Nạp và KT, coi như 1 chức năng lưu VB PDF" · "lưu trong ma trận PDF, mỗi loại 1 chip"): **A9a KQGD** · A9b CLT02 · A9c 10C mỗi tổ 1 mẫu (chờ quy tắc tên anh gửi + chốt bỏ / giữ DS 10C giao ban) | TK 2 | anh (10C) | **A9a ✓ 3.596 · A9b ✓ 3.607** · tab 3.605 · A9c chờ quy tắc tên 10C |
+| **A9** | **Ma trận PDF kho riêng** (anh 03/12 "rút ra không gắn chỗ Nạp và KT, coi như 1 chức năng lưu VB PDF" · "lưu trong ma trận PDF, mỗi loại 1 chip"): **A9a KQGD** · A9b CLT02 · A9c 10C mỗi tổ 1 mẫu (**quy tắc tên + anh chốt 05/12 ở `DANH_GIA_0512.md` mục 7**: nạp bản sao qua app vào Ma trận PDF, 2 bên chạy song song, ổn mới bỏ bên giao ban · TK 2 lập KH → anh duyệt · TK 1 tư vấn / kiểm tra) | TK 2 | anh (10C) | **A9a ✓ 3.596 · A9b ✓ 3.607** · tab 3.605 · A9c chờ quy tắc tên 10C |
 | **A10** | **Nạp & KT gọn lại** (anh 03/12 "hiện đang hơi rối · lên KH trước, lọc bỏ các chức năng không cần thiết") | TK 2 | — | **✓ 3.599–3.602** (A10a gập nhóm · A10b ô gọn · A10c kiểm tra gọn · A10d thanh + ⋯) |
 | **A11** | **Mở app hết đơ** (chỉ dựng sẵn kỳ đang dùng + tháng trước; B: lưu bộ đã dựng) | TK 2 | — | **✓ 3.598** (anh 04/12 "code và gộp"; bước B lưu bộ đã dựng: chưa) |
 | — | ~~C1 giao việc tự chấm~~: anh 28/11 *"Để bên giao ban"*, **hoãn ở app** | — | Giao ban mở lại | hoãn |
-| **V1** | Anh thử máy thật 30 phút: Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone | anh | — | mở |
+| **A12–A16** | Đề xuất sau đánh giá 05/12 (bản đồ kho vào QUY_CHUAN 15 · giảm bộ nhớ ma trận chốt · nhịp 1–2 bản / ngày · tạm dừng tính năng mới · dọn hộp thư tuần) — `DANH_GIA_0512.md` mục 6 | TK 2 | anh duyệt | chờ anh |
+| **V1** | Anh thử máy thật: danh sách gộp 15 mục ở `DANH_GIA_0512.md` mục 5 (gồm Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone) | anh | — | mở |
 
 ## 3. Nhịp làm việc
 - Mỗi phiên chỉ đọc: `TRANG_THAI_CHUNG.md` + bảng này + mục đầu nhật ký vai.
