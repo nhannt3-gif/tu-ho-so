@@ -411,6 +411,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | t423 (3.574) | Tự quét hộp đến (js/99h, Drive giả): nút bật, thiếu quyền không bật, quét chỉ PDF/Excel, dòng báo dưới thanh 1 hàng, Nạp chỉ GET → xem trước, đã thấy / md5 đổi, thư mục thêm, rút js/99h. |
 | t424 (3.577) | Khung xem báo cáo dài (bộ giả lớn gia31): 20 trang đầu + báo khoảng N trang, cắt dòng > 400 KB, 🖨 In nạp lại bản đủ rồi in, ước số trang ± 5%, Xem đủ, khung in ẩn không cắt, báo cáo ngắn không báo, bản < 400 KB > 20 trang In dựng đủ. |
 | t425 (K5, 28/11 — không lên số bản) | **Kiểm logic "khớp tổng"** (bộ giả gianho31 + 12 món QH, lãi tồn thêm trong trình duyệt): mọi báo cáo Sao kê chạy không lỗi ở toàn PGD và 1 xã; THHD, Bảng món chuẩn, theo chương trình, KQGD theo Hội = tổng Mẫu 31 (dư nợ / QH / khoanh / lãi tồn); QH và khoanh khớp 4 báo cáo; KHĐ khớp 5 báo cáo + THHD; CT180 tỷ lệ QH. |
+| t433 (K5 phần 2, 05/12 — không lên số bản) | **Kiểm logic 5 báo cáo trước ra rỗng** (gianho31 + dòng Mẫu 31 T8 thêm trong trình duyệt): cgn đủ 3 KU chưa giải ngân + ghi chú quá 1 tháng; m105 khách giải ngân chưa có sổ 105, số tiền khớp; tk0 đủ 3 trường hợp ① ② ③; noxh món NOXH + cộng dư nợ = Mẫu 31; pkto kỳ tới 9/2026, số tiền gốc kỳ = dư nợ / số kỳ còn lại. |
 | t427 (3.579–3.612) | 🗂 Ma trận PDF (js/99i, PDF KQGD giả): mục ở Tủ tài liệu, xem trước tên máy xuất → tên chuẩn (có tên điểm) · điểm · ngày, PDF lạ báo lỗi, Ghi → ô tháng 2 ngày, nạp lại → Trùng, xem PDF blob + tên máy xuất, Đối chiếu → kqgd31, CLT02 (tên chuẩn T / ĐK, hàng xã, ô T + ĐK, Excel báo tải), ⚠ lệch ngày tên file / trong file, chip mẫu + ✕ đóng + ô + (3.586), điểm GD cũ trong nhóm xã / năm sau tự bỏ (3.587), Nạp & KT chặn file phụ + chip 10C (3.588), ưu tiên PDF (3.589), ngày trong tên file có thật (3.591), hộp đến → ma trận (3.592), KQGD kho riêng + chuyển 1 lần (3.596), ma trận là tab (3.605), CLT02 kho riêng (3.607), ô CLT02 viên đôi T │ ĐK (3.608), rút js/99i. |
 | `tools/kiem_pr.sh` (3.546 B4) | Chạy trên GitHub mỗi PR (`.github/workflows/kiem-pr.yml`): `bash tools/kiem_pr.sh <phần> <số phần> <mốc main>` — chọn phép như hồi quy theo đổi nhưng so mốc của main, trượt chạy lại 1 lần. |
 | t382 (3.510) | Tổ giao dịch khung cố định: thứ tự ô vai, gõ tên vào ô, kiêm, × bỏ, bàn phím. |
@@ -621,3 +622,20 @@ Mẫu một phép thử mới: chép `t264.js` (dùng `ok(...)` in ✓ / ✗ + s
 
 **Bản đồ mã:** `python3 tests/bando.py` sinh `docs/BAN_DO_MA.md` (file, mục, nhóm hàm theo tiền tố, điểm vào — vị trí `file:dòng`) — chạy lại sau mỗi bản.
 **Ghép 1 file (3.142):** `python3 tests/ghep.py ra.html` — ghép `index.html` + `css/` + `js/` thành 1 file như trước khi tách (đối chiếu / dùng offline). 3.590: mã điểm 4 số → TXN054+4 số. |
+
+## Rà phép thử 05/12/2026 (K6 phần 2 — chờ anh duyệt)
+- **313 phép** (`tests/t*.js`). Cách rà: so tập hàm app mỗi phép gọi (Jaccard ≥ 0,6) + tìm phép nhắc chức năng đã gỡ.
+- **Chức năng đã gỡ:** t149, t155, t164, t171, t172, t331, t328 có nhắc "đã gỡ" — đều đã sửa theo (bỏ phần thử cũ / thử là đã gỡ hẳn). Không có phép nào còn thử chức năng không còn.
+- **7 cặp giống nhau** — đều là 2 bản nối tiếp của cùng chức năng, mỗi phép giữ ý riêng:
+
+| Cặp | Giống | Khác nhau | Đề xuất |
+|---|---|---|---|
+| t364 · t365 | 0,77 | 10A tỷ lệ dự họp (3.456) · 10B / 10C cùng luật (3.457) | Giữ (có thể gộp 1 file nếu anh muốn bớt) |
+| t115 · t120 | 0,73 | Mẫu 06 theo gốc (3.111) · Mẫu 06 không rớt dòng (3.115) | Giữ |
+| t334 · t335 | 0,70 | tab Tổ đo tốc độ (3.413) · nút tab Tổ qua GD (3.414) | Giữ |
+| t395 · t398 | 0,62 | gọn chip các tab (3.521) · thanh Nạp & KT 1 hàng (3.524) | Giữ |
+| t303 · t304 | 0,61 | điện thoại Đ1 khung (3.361) · Đ2 thẻ dọc (3.362) | Giữ |
+| t192 · t395 | 0,61 | chuẩn hóa R1 (3.230) · gọn chip (3.521) | Giữ |
+| t421 · t422 | 0,60 | ô Chỉ tiêu VB 180 · ô Kết quả giao dịch | Giữ |
+
+- Hồi quy theo đổi (3.384) đã bỏ chạy lại phép của chức năng đã chốt, nên giữ đủ phép không làm chậm mỗi bản.
