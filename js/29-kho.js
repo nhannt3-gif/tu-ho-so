@@ -62,7 +62,7 @@ var KHO = (function(){
     boThem: function(f){ KHO.BO_THEM.push(f); },
     boXoa: function(ky){ if(typeof slBoXoa==='function') slBoXoa(ky); },
     /* 3.612 (b1): ma trận số liệu chốt tháng (js/99k MTT) → {thang, luc, tong, nguon, mon, to, diem} | null */
-    maTran: function(thang){ return typeof MTT!=='undefined' ? MTT.doc(thang) : Promise.resolve(null); },
+    maTran: function(thang, opt){ return typeof MTT!=='undefined' ? MTT.doc(thang, opt) : Promise.resolve(null); },   /* 3.617 A13: opt {bang, cot} — chỉ mở bảng / cột cần (không có = đủ như cũ) · CHỈ để xuất / lưu vết / so "đã chốt ↔ hiện tại" — màn hình đọc bộ kỳ KHO.nap (QUY_CHUAN 15, luật L1) */
     /* 3.615 (anh 04/12 "phải tuân thủ quy tắc, cắm rút, mọi thứ phải qua kho, lưu trữ theo đúng quy định") — cửa cho gói mới, không đọc thẳng biến kho / kho khác / hàm của tab:
        daDung(tháng) → true khi bộ kỳ đã dựng sẵn trong phiên (không dựng thêm) · kyDat(kỳ) → true khi Kiểm tra kỳ Đạt (luật kiểm ở lõi nạp js/22k slDanhGia; rút → false)
        pdf.ds(lọc?) → [mục sổ kho Ma trận PDF {loai, ky, ngay, tong, b…}] · pdf.dong(mục) → [dòng bảng đã đọc] (kho riêng js/99ia KPDF; rút → [])

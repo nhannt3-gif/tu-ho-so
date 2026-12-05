@@ -1,4 +1,4 @@
-// t431 (3.612 b1 · 3.614 b2 Excel dễ đọc · 3.615 cửa KHO + tên file — anh 04/12 "cuối mỗi tháng chốt 1 ma trận số liệu đầy đủ như Mẫu 31 … truy vấn dễ dàng tất cả số liệu" → cách làm b1 → "code và gộp"):
+// t431 (3.612 b1 · 3.614 b2 Excel dễ đọc · 3.615 cửa KHO + tên file · 3.617 A13 mở cột cần — anh 04/12 "cuối mỗi tháng chốt 1 ma trận số liệu đầy đủ như Mẫu 31 … truy vấn dễ dàng tất cả số liệu" → cách làm b1 → "code và gộp"):
 //   🔒 ma trận số liệu chốt tháng (js/99k MTT): chốt T8 → 3 bảng món · tổ · điểm + dấu nguồn + tổng kiểm; KHO.maTran đọc lại; dấu nguồn đổi → ⟳ cần chốt lại, chốt lại giữ bản trước;
 //   tự chốt chỉ tháng có Mẫu 31 chốt tháng + Kiểm tra Đạt; Nạp & KT tiêu đề cột 🔒 / ⟳, ⋯ có nút chốt lại. Dữ liệu GIẢ gianho31.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
@@ -49,6 +49,13 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    return {ten:MTT.tenXL('2026-08'), dk, daDung:KHO.daDung('2026-08')===!!TO_KS['2026-08'], kyDat:KHO.kyDat('2026-08')===!!slDanhGia('2026-08').dat, pdf:Array.isArray(KHO.pdf.ds()) && Array.isArray(KHO.pdf.dong(null)),
      nguon:!/KPDF|TO_KS|slDanhGia/.test(MTT.canChot.toString()+MTT.nguon.toString()+MTT.coTheChot.toString()+SOPDF.file.toString()+SOPDF.kqgd.toString()+SOPDF.clt.toString())}; });
  ok('3.615 Excel tên theo quy tắc kho Số liệu MA_TRAN_<ngày cuối tháng>.xlsx; gói ma trận / số liệu PDF đọc qua cửa KHO (daDung · kyDat · pdf), không đọc thẳng TO_KS / KPDF / hàm tab; KHO.datKy (đặt kỳ) giữ nguyên', r.ten==='MA_TRAN_2026-08-31.xlsx' && r.dk && r.daDung && r.kyDat && r.pdf && r.nguon, JSON.stringify(r));
+ /* 3.617 A13: mở ma trận chỉ bảng / cột cần — sheet Món giống hệt bản đọc đủ; chỉ giữ 1 bản _truoc trên máy */
+ r = await p.evaluate(async()=>{ const du = await KHO.maTran('2026-08'), gon = await KHO.maTran('2026-08', {cot:{mon:MTT.cotMon()}}), chiTo = await KHO.maTran('2026-08', {bang:['to']});
+   const a1 = MTT.aoa(du), a2 = MTT.aoa(gon), sv = x=>JSON.stringify(x);
+   await MTT.chot('2026-07'); const t7 = !!(await docFile('mtt_2026-07_truoc')); await MTT.chot('2026-08'); const t8 = !!(await docFile('mtt_2026-08_truoc')), t7b = !!(await docFile('mtt_2026-07_truoc'));
+   return {giong:sv(a1['Món'])===sv(a2['Món']) && sv(a1['Tổ'])===sv(a2['Tổ']) && sv(a1['Điểm KQGD'])===sv(a2['Điểm KQGD']), cotDu:Object.keys(du.mon[0]).length, cotGon:Object.keys(gon.mon[0]).length,
+     chiTo:chiTo.mon.length===0 && chiTo.to.length===du.to.length && chiTo.diem.length===0, t7, t8, t7b}; });
+ ok('3.617 A13: KHO.maTran {cot} chỉ giải nén cột cần — Excel 4 sheet giống hệt đọc đủ; {bang:[\'to\']} chỉ mở bảng tổ; trên máy chỉ giữ 1 bản _truoc (tháng vừa chốt lại)', r.giong && r.cotGon<r.cotDu && r.chiTo && r.t7 && r.t8 && !r.t7b, JSON.stringify(r));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t431 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0);
