@@ -514,7 +514,7 @@ var SLM = {bang:{}, xoa:{}, ndt:{}, kt:{}, dbLuc:'', suaLuc:''};
 var SL_SAN = false, SL_DB = null, SL_TIM = [], SL_BO = {}, SL_KY = '', SL_LECH = 0;
 function slKhoa(loai, ky){ return loai+'|'+ky; }
 function slIDB(loai, ky){ return 'sl_b_'+loai+'_'+ky; }
-function slChuanMeta(j){ j = j||{}; return {bang:j.bang||{}, xoa:j.xoa||{}, ndt:j.ndt||{}, kt:j.kt||{}, ktg:j.ktg||{}, dbLuc:j.dbLuc||'', suaLuc:j.suaLuc||''}; }   /* 3.91: chot = chốt / mở khóa theo tháng */   /* 3.88: kt = kết quả kiểm tra theo tháng */
+function slChuanMeta(j){ j = j||{}; var m = {bang:j.bang||{}, xoa:j.xoa||{}, ndt:j.ndt||{}, kt:j.kt||{}, ktg:j.ktg||{}, dbLuc:j.dbLuc||'', suaLuc:j.suaLuc||''}; if(j.choDayMeta) m.choDayMeta = true; return m; }   /* 3.624: choDayMeta = sổ chưa đẩy được (giữ qua lần mở app) */   /* 3.91: chot = chốt / mở khóa theo tháng */   /* 3.88: kt = kết quả kiểm tra theo tháng */
 var SL_NAP_DANG = null;   /* 3.422: slNap đang chạy thì nơi gọi sau dùng chung (trước: mở app đọc sổ nạp + danh bạ 2 lần) */
 function slNap(){
   if(SL_NAP_DANG) return SL_NAP_DANG;
@@ -861,10 +861,12 @@ function slGopMeta(r){
 function slDayMeta(){
   return baoDamDuong(slThuMuc()).then(function(idTM){
     return timFileTrong('meta.json', idTM).then(function(cu){
-      var truoc = cu ? goiDrive('https://www.googleapis.com/drive/v3/files/'+cu.id+'?alt=media').then(function(r){ slGopMeta(r && r.slm); }).catch(function(){}) : Promise.resolve();
+      /* 3.624 (Đ1 — DONG_BO_CHUAN_0512): tải sổ Drive lỗi → KHÔNG ghi đè (mất bảng / dấu xóa máy khác); đánh dấu choDayMeta, lượt sau làm lại */
+      var loi = false, truoc = cu ? goiDrive('https://www.googleapis.com/drive/v3/files/'+cu.id+'?alt=media').then(function(r){ if(!r || !r.slm) loi = true; else slGopMeta(r.slm); }).catch(function(){ loi = true; }) : Promise.resolve();
       return truoc.then(function(){
-        var ban = JSON.parse(JSON.stringify(SLM)); Object.keys(ban.bang).forEach(function(k){ delete ban.bang[k].canTai; });
-        return ghiJSONLenDrive('meta.json', idTM, {xuatLuc:new Date().toISOString(), may:maMayCua(), slm:ban}, cu);
+        if(loi){ SLM.choDayMeta = true; return; }
+        var ban = JSON.parse(JSON.stringify(SLM)); delete ban.choDayMeta; Object.keys(ban.bang).forEach(function(k){ delete ban.bang[k].canTai; });
+        return ghiJSONLenDrive('meta.json', idTM, {xuatLuc:new Date().toISOString(), may:maMayCua(), slm:ban}, cu).then(function(x){ delete SLM.choDayMeta; return x; });
       });
     });
   });
@@ -886,7 +888,7 @@ function slTaiTuDrive(){
       });
     });
   }).then(function(n){
-    if(Object.keys(SLM.bang).some(function(k){ return SLM.bang[k].choDay; }) || SLM.choDayDB) slHenDay();
+    if(Object.keys(SLM.bang).some(function(k){ return SLM.bang[k].choDay; }) || SLM.choDayDB || SLM.choDayMeta) slHenDay();
     if(n && nganHienTai===7) veSoLieu();
     return n;
   }).catch(function(e){ console.warn('Không tải được chỉ mục số liệu', e); return 0; });
