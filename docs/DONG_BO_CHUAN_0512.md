@@ -68,7 +68,10 @@ Không lỗi: chặn ghi trống (khối, chimuc) · dấu xóa không làm mụ
 | 2 | Hàm chung `DBC.ghiSo` (bước 1–4) dùng cho meta, KPDF, MTT, may_that; dọn file trùng (Đ5); MTT đọc Drive (Đ4) | vừa (1 gói mới) | Đụng phần chung lưu / đồng bộ nên **hồi quy đủ**. |
 | 3 | Khối js/36: kiểm sau ghi + tự bù (Đ3); hàng chờ chỉ đọc (Đ6); giãn khi lỗi (Đ7); nhật ký đồng bộ | vừa | Sau đợt 2. |
 
-**Cần anh:**
+**Anh chốt 05/12: "Ưu tiên trước sau"** → làm theo thứ tự đợt 1 → 2 → 3; xong đợt trước, TK 1 kiểm đạt mới sang đợt sau. Đợt 1 giao TK 2 ngay.
+Điểm (a)/(b) của MTT chỉ cần ở đợt 2. TK 1 đề xuất **(b)** vì không phụ thuộc máy nào đang mở. Anh chốt trước khi TK 2 vào đợt 2.
+
+**Còn cần anh:**
 - duyệt phương án;
 - chọn (a) hoặc (b) cho MTT;
 - cho biết 2 máy hay lệch là những máy nào (máy tính + iPhone?) và lỗi thường thấy là gì (mất mục, không thấy file mới, hay bị trùng) để em ưu tiên đúng chỗ.
