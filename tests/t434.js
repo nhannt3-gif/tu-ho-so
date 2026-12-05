@@ -3,6 +3,7 @@
 //   10C_<Điểm>_<Ấp>_<Hội>_<Mã tổ>-<Tổ trưởng>[_2].pdf (docs/DANH_GIA_0512.md mục 7). Ý: nhận tổ theo mã tổ, tên lưu có điểm đầy đủ theo Mẫu 31, chọn mẫu cũ / mới,
 //   ChuaRoTo / sai tên không nạp, mã tổ ngoài Mẫu 31 vẫn lưu + cảnh báo, nạp lại → trùng, kho KPDF thư mục 10C/Mau 10C moi|cu, bảng tổ + đối chiếu DS giao ban,
 //   hàng DS 10C giao ban giữ nguyên, Tra cứu KH mở bản app, rút js/99ib → như 3.617.
+//   3.619 (anh 05/12 "đồng bộ tự động cũng được"): tự lấy từ thư mục giao ban Mau 10C moi | cu (Drive giả, chỉ đọc), bảng tổ lọc theo DS giao ban.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
 (async()=>{ const b=await chromium.launch(); const o=[], loi=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' — '+c:''));
@@ -41,7 +42,7 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
      [1, 'GL', R.A, 'A', 'Chưa', '', 'Có', 'x.pdf'], [2, 'GL', R.C, 'C', 'Chưa', '', 'Có', 'y.pdf'], [3, 'GL', R.D, 'D', 'Chưa', '', 'Chưa', '']]), 'Danh sach kiem tra');
    MTP.doc([new File([new Uint8Array(XLSX.write(wb, {type:'array', bookType:'xlsx'}))], 'Danh_sach_kiem_tra_10C_da_scan.xlsx')]); await cho('Danh_sach_kiem_tra');
    document.querySelector('[data-lenh="mtp.ghi"]').click(); for(let i=0;i<60 && (!M10C.co() || MTP.NAP.length);i++) await new Promise(z=>setTimeout(z, 100));
-   await M10C.nap(); MTP.lk = '10c'; MTP.mo1(); await new Promise(z=>setTimeout(z, 400));
+   await M10C.nap(); D.cauHinh.p10c = {xem:'tat'}; MTP.lk = '10c'; MTP.mo1(); await new Promise(z=>setTimeout(z, 400));   /* 3.619: Toàn PGD (mặc định lọc DS giao ban) */
    const tr = ma=>[...document.querySelectorAll('.p10c-bang tbody tr')].find(t=>t.dataset.ma===ma), txt = ma=>{ const t = tr(ma); return t ? [...t.cells].map(c=>c.textContent.trim()).join('|') : ''; };
    const dsRow = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma==='ds10c'), chip = (document.querySelector('[data-lenh="mtp.loai"].bat')||{}).textContent;
    return {trung, A:txt(R.A), B:txt(R.B), C:txt(R.C), D:txt(R.D), ngoai:/Tổ không còn trong Mẫu 31/.test(document.querySelector('.p10c-bang').textContent) && !!tr('9999999'),
@@ -54,6 +55,32 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    const tai = []; const cu = window.taiXuongBlob; window.taiXuongBlob = (bl, t)=>tai.push(t); MTP.taiFile('10c', R.B+'_cu'); await new Promise(z=>setTimeout(z, 300)); window.taiXuongBlob = cu;
    return {td, hop:hop.slice(0, 300), tai:tai.join()}; }, ID);
  ok('Tra cứu KH cột "10C mới": có bản app → "Có (app)" / bấm mở bản app (2 bản → chọn bản); ⬇ Tải đúng tên chuẩn', /Có \(app\)/.test(r.td) && /2 bản \(lưu ở app\)/.test(r.hop) && /^10C_.*-TranThiB\.pdf$/.test(r.tai), JSON.stringify(r));
+ /* 3.619 tự đồng bộ từ thư mục 10C giao ban (Drive giả — chỉ đọc, mẫu theo thư mục) */
+ r = await p.evaluate(async(R)=>{ const goi = [], md5 = {f1:'a', f2:'c'}; let thayTM = true;
+   window.coTheNoiDrive = ()=>true; DR.sanSang = true; window.slTaiBlob = id=>Promise.resolve(new Blob(['%PDF-1.4 '+id+md5[id]], {type:'application/pdf'}));
+   window.goiDrive = (u, o)=>{ goi.push([(o && o.method) || 'GET', decodeURIComponent(u)]); const q = decodeURIComponent((u.match(/[?&]q=([^&]*)/)||[])[1]||'');
+     if(/name='01 Mau 10C da scan'/.test(q)) return Promise.resolve({files:thayTM ? [{id:'TM', name:'01 Mau 10C da scan'}] : []});
+     if(/'TM' in parents/.test(q)) return Promise.resolve({files:[{id:'FM', name:'Mau 10C moi'}, {id:'FC', name:'Mau 10C cu'}, {id:'FX', name:'00_CHO_XU_LY'}]});
+     if(/'FM' in parents/.test(q)) return Promise.resolve({files:[{id:'f1', name:'10C_TM1_Ap5_HPN_'+R.C+'-TranThiC.pdf', md5Checksum:md5.f1}, {id:'f3', name:'10C_GL_Ap1_HND_'+R.A+'-NguyenVanA.pdf', md5Checksum:'zz'},
+       {id:'f4', name:'10C_X_X_HND_ChuaRoTo.pdf', md5Checksum:'q'}, {id:'f5', name:'_Huong_dan_dat_ten.txt', md5Checksum:'t'}]});
+     if(/'FC' in parents/.test(q)) return Promise.resolve({files:[{id:'f2', name:'10C_TM1_Ap5_HPN_'+R.C+'-TranThiC.pdf', md5Checksum:md5.f2}]});
+     return Promise.resolve({files:[]}); };
+   const tin = [], cuT = window.ttTin; window.ttTin = t=>tin.push(t);
+   D.cauHinh.p10c = {}; const n1 = await P10C.dongBo(false), tm = D.cauHinh.p10c.tm, eC = KPDF.bang('10c', R.C+'_moi'), eCc = KPDF.bang('10c', R.C+'_cu'), eA = KPDF.bang('10c', R.A+'_moi');
+   const n2 = await P10C.dongBo(false); md5.f1 = 'b'; const n3 = await P10C.dongBo(false), eC2 = KPDF.bang('10c', R.C+'_moi');
+   const ghi = goi.filter(g=>g[0]!=='GET' && /drive\/v3\/files\/(?!.*upload)/.test(g[1]) && !/upload/.test(g[1]) && /(f1|f2|f3|f4|FM|FC|TM)/.test(g[1]));
+   D.cauHinh.p10c = {}; thayTM = false; P10C.tinhTrang = ''; const n4 = await P10C.dongBo(false), tt = P10C.tinhTrang;
+   D.cauHinh.p10c = {tm:'TM'}; P10C.tinhTrang = ''; let goiRanh = 0; const cuDB = P10C.dongBo; P10C.dongBo = ()=>{ goiRanh++; return Promise.resolve(0); };
+   const k = window.SL_KHONG_TU_KIEM; window.SL_KHONG_TU_KIEM = 0; P10C.luc = Date.now(); P10C.ranh(); const banDau = goiRanh; P10C.luc = Date.now()-61000; P10C.ranh(); window.SL_KHONG_TU_KIEM = k; P10C.dongBo = cuDB; window.ttTin = cuT;
+   return {n1, n2, n3, n4, tm, tt, mauC:eC && eC.tong.mau, nguon:eC && eC.tong.nguon, cu:eCc && eCc.tong.mau, aNguon:eA && eA.tong.nguon || '', thay:eC2 && eC2.tong.md5, tin:tin.join('|'), ghi:ghi.length, banDau, goiRanh}; }, ID);
+ ok('3.619 tự đồng bộ: tìm thư mục "01 Mau 10C da scan" (1 kết quả → nhớ), chép bản sao file mới — mẫu THEO THƯ MỤC (moi / cu), bỏ ChuaRoTo / file không phải 10C, bản nạp tay giữ nguyên; báo ở thanh trạng thái', r.n1===2 && r.tm==='TM' && r.mauC==='moi' && r.cu==='cu' && r.nguon==='f1' && r.aNguon==='' && /Đã lấy 2 biên bản 10C/.test(r.tin), JSON.stringify(r));
+ ok('3.619 lần sau chỉ lấy file mới (0); giao ban ghi đè file (md5 đổi) → app thay bản sao (1); không gửi lệnh sửa / dời / xóa nào tới file giao ban', r.n2===0 && r.n3===1 && r.thay==='b' && r.ghi===0, JSON.stringify(r));
+ ok('3.619 không thấy thư mục → báo, không lấy; máy rảnh ≥ 60 giây mới tự chạy, đang thao tác thì không', r.n4===0 && r.tt==='khong' && r.banDau===0 && r.goiRanh===1, JSON.stringify(r));
+ r = await p.evaluate(async(R)=>{ D.cauHinh.p10c = {tm:'TM', xem:'ds'}; MTP.lk = '10c'; MTP.mo1(); await new Promise(z=>setTimeout(z, 300));
+   const ma = ()=>[...document.querySelectorAll('.p10c-bang tbody tr[data-ma]')].map(t=>t.dataset.ma); const ds = ma(), dsTo = Object.keys(M10C.ds);
+   D.cauHinh.p10c.xem = 'tat'; MTP.mo1(); await new Promise(z=>setTimeout(z, 300)); const tat = ma();
+   return {ds:ds.join(), dsTo:dsTo.join(), ok:ds.filter(m=>dsTo.indexOf(m)<0 && m!=='9999999').length, nTat:tat.length, nDs:ds.length, chip:!!document.querySelector('[data-lenh="p10c.xem"]'), lay:!!document.querySelector('[data-lenh="p10c.dongBo"]')}; }, ID);
+ ok('3.619 bảng tổ mặc định chỉ tổ trong DS 10C giao ban (+ nhóm tổ không còn trong Mẫu 31), chip Toàn PGD hiện mọi tổ; có nút 🔄 Lấy ngay', r.ok===0 && r.nDs>=3 && r.nTat>r.nDs && r.chip && r.lay, JSON.stringify(r));
  await p.close();
  /* rút js/99ib */
  const p2 = await mo(true);
