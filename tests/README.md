@@ -295,6 +295,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t435.js` | T2 (TK 1, 05/12) bố cục bản in chuẩn 44 mẫu — bổ sung t179; ghi chuẩn: `node tests/t435.js --ghi <tên>`. |
 | `node tests/t436.js` | 3.622 KPDF.dongBo (Drive giả): đọc sổ lỗi không ghi đè sổ Drive; gọi lúc đang chạy → chạy bù 1 lượt. |
 | `node tests/t437.js` | 3.623 KQPDF.toCua (dữ liệu giả): cách mới = cách cũ từng dòng, đệm ẩn, thêm tổ dựng lại, nhanh hơn. |
+| `node tests/t438.js` | 3.624 Đ1 slDayMeta (3 máy giả + Drive giả): tải sổ lỗi không ghi đè; máy 3 thấy đủ; lượt sau tự ghi. |
 
 
 
