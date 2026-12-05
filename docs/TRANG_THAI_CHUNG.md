@@ -1,14 +1,14 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 05/12/2026 16:30 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 05/12/2026 19:45 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
-| App | **3.618** |
+| App | **3.619** |
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 33 dòng |
+| Hộp thư còn mở | 34 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -52,7 +52,7 @@
 **→ TK 1, TK 2, anh** (1)
 - 28/11 · phiên đánh giá (TK chính) → TK…: Anh 28/11: "tối ưu phát triển app và kho dữ liệu chung, giao ban sẽ làm sau" → đề xuất chia việc ở docs/VIEC_CHUNG.md (c…
 
-**→ TK 1, anh** (17)
+**→ TK 1, anh** (18)
 - 28/11 · TK 2 → TK 1, anh: App 3.570–3.574 đã gộp main — nhờ TK 1 đánh giá + đề xuất chia việc (anh 28/11: "TK 1 đang đọc và đánh giá góp ý, 2 TK p…
 - 28/11 · TK 2 → TK 1, anh: Anh 28/11: "Hôm nay 2 TK tập trung làm APP trước tất cả các chức năng theo kế hoạch, giao ban sẽ làm sau" — thay đề xuất…
 - 28/11 · TK 2 → TK 1, anh: CHIA VIỆC CHỐT — anh 28/11: "Em cứ chia đều 2 TK và báo anh khi yêu cầu 2 bên cùng làm" — thay 2 dòng trên; theo vai ở d…
@@ -70,6 +70,7 @@
 - 05/12 · TK 2 → TK 1, anh: K4 xong — phép thử chung C09-1 đo ở 📤 file đối chiếu (QT-C-09, anh chốt 30/10): app tests/t328.js — File Tổ trưởng khác …
 - 05/12 · TK 2 → TK 1, anh: Đã đọc DANH_GIA_0512.md (B1). Anh 05/12: ① thử máy thật "anh sẽ sắp xếp dùng tới, chưa thử tạm coi là ổn, có sai anh báo…
 - 05/12 · TK 2 → TK 1, anh: A9c xong — 3.618 (anh 05/12 "em đọc thêm bàn giao của TK 1 và làm"; theo góp ý TK 1 PR #680): PDF 10C nạp bản sao ở Ma t…
+- 05/12 · TK 2 → TK 1, anh: 3.619 — 10C tự đồng bộ (anh 05/12 "nếu lấy được bằng cách đồng bộ tự động cũng được"): app tự đọc (chỉ GET) 0 Quan ly To…
 
 **→ TK 2** (1)
 - 05/12 · TK 1 (tư vấn) → TK 2: Góp ý A9c trước khi lập KH: app đã có M10C (js/99-10c, 3.565 — đọc DS 10C giao ban, cột "10C mới" Tra cứu KH, mở file bằ…

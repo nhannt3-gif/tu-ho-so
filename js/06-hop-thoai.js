@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.618', ds:[
+var CO_GI_MOI = {ban:'3.619', ds:[
+  ["📄 10C tự đồng bộ: khi nối Drive và máy rảnh, app tự lấy bản sao biên bản 10C từ thư mục giao ban (Mau 10C moi / cu — mẫu theo thư mục, chỉ đọc, không dời / sửa file gốc), xong báo ở thanh trạng thái; bảng tổ mặc định chỉ tổ trong DS 10C giao ban (nút Toàn PGD)", "dhSL('mtp')"],
   ["📄 Ma trận PDF › 10C: nạp bản sao biên bản 10C từng tổ (nhận tổ theo mã tổ trong tên file, tên lưu có tên điểm GD đầy đủ, chọn mẫu cũ / mới); bảng tổ + đối chiếu với DS 10C giao ban; Tra cứu KH mở bản lưu ở app", "dhSL('mtp')"],
   ["🧱 Kho tối ưu: ghi rõ kho 3 ngăn (Số liệu gốc · Ma trận PDF · Ma trận chốt tháng) và luật dùng; mở ma trận chốt chỉ phần cần (nhẹ máy hơn), trên máy chỉ giữ 1 bản chốt trước", "slDoiTab('nkt')"],
   ["🧱 Dọn kiến trúc: tab Tổ, thanh trạng thái, Sổ tổ viên, Đo tốc độ đọc bộ số liệu đã dựng qua cửa KHO (không đổi giao diện, không đổi số)", "slDoiTab('nkt')"],
@@ -1071,9 +1072,10 @@ var CO_GI_MOI = {ban:'3.618', ds:[
   ["🧮 Ma trận món chuẩn có KQGD theo tổ: số phiên, từng phiên trong tháng (ngày · dư nợ · thu nợ · lãi tồn · tiền gửi), phiên cuối, cộng thu nợ / thu lãi — dùng ở Bảng món chuẩn + 🧩 Báo cáo của tôi", "dhSL('sk')"],
   ["🗂 Ma trận PDF › KQGD / CLT02 › 📋 Bảng số liệu: theo dõi riêng mọi dòng (KQGD từng phiên · điểm · Hội / tổ; CLT02 tháng / định kỳ · xã · tổ · xếp loại), lọc tháng, 📊 Excel", "dhSL('mtp')"],
   ["📥 Nạp & KT: ô ghi lại số + bổ sung chỉ tiêu cơ bản — dòng 1 chỉ tiêu chính ▲▼ so đầu tháng (Mẫu 31 dư nợ · Danh sách tổ số tổ · KHĐ số món · QH / khoanh số tiền …), dòng 2 chỉ tiêu phụ (món · KH · tổ · QH · KN …); rê chuột thêm so đầu năm", "slDoiTab('nkt')"],
-  ["🗂 Ma trận PDF › CLT02: mỗi ô 1 viên đôi T │ ĐK — T luôn bên trái, ĐK bên phải, mỗi xã 1 hàng; nửa có file xanh (bấm xem), nửa chưa có mờ (bấm để nạp)", "dhSL('mtp')"],
-  ["🗄 CLT02 (tháng / định kỳ) lưu riêng trong 🗂 Ma trận PDF (Tủ hồ sơ › Ma trận PDF/CLT02/<năm>) như KQGD — ra khỏi kho Số liệu; thẻ tổ, phiếu phiên, CT180 vẫn thấy xếp loại CLT02", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🗂 Ma trận PDF › CLT02: mỗi ô 1 viên đôi T │ ĐK — T luôn bên trái, ĐK bên phải, mỗi xã 1 hàng; nửa có file xanh (bấm xem), nửa chưa có mờ (bấm để nạp)", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.619 · Nối Drive, để máy rảnh 1–2 phút → thanh trạng thái \"Đã lấy n biên bản 10C từ thư mục giao ban\"; Ma trận PDF › 10C có ô Mới / Cũ",
+    "3.619 · Bảng tổ: chip Tổ trong DS giao ban / Toàn PGD; 🔄 Lấy ngay",
     "3.618 · Ma trận PDF › 10C › 📥 Nạp nhiều file: chọn vài PDF 10C (tên đúng quy tắc) — xem trước ghi tên chuẩn có tên điểm đầy đủ, chọn Mẫu mới / cũ; file ChuaRoTo báo không nạp",
     "3.618 · Bảng tổ dưới hàng DS 10C: ô Mới / Cũ bấm xem PDF; dòng đối chiếu khớp / app thiếu / giao ban thiếu",
     "3.618 · Tra cứu KH › bảng tổ › cột 10C mới: tổ có bản app → mở bản app",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.618', ds:[
     "3.611 · Ma trận PDF › CLT02 › 📋 Bảng số liệu: mặc định tháng mới nhất (T11); mỗi file 1 dòng tiêu đề Tháng / Định kỳ từ – đến; cột tiêu chí ghi điểm tối đa như mẫu",
     "3.611 · Chọn Tháng › Cả năm: thấy đủ các tháng (màn hình 400 dòng, 📊 Excel đủ)",
     "3.611 · Lần đầu mở tab: app tự đọc lại các file đã nạp (không cần nạp lại) — đợi vài giây bảng tự cập nhật",
-    "3.610 · Tủ tài liệu › 🗂 Ma trận PDF › KQGD › 📋 Bảng số liệu: các phiên, dòng Hội đậm + dòng tổ có Mã tổ; chọn Tháng; 📊 Excel",
-    "3.610 · Chip CLT02 › 📋 Bảng số liệu: tháng · loại · xã · tổ · xếp loại · điểm",
-    "3.610 · Sao kê › Khách hàng › Bảng món chuẩn (hoặc 🧩 Báo cáo của tôi gộp theo tổ): có cột KQGD từng phiên, dư nợ phiên cuối…"],
+    "3.610 · Tủ tài liệu › 🗂 Ma trận PDF › KQGD › 📋 Bảng số liệu: các phiên, dòng Hội đậm + dòng tổ có Mã tổ; chọn Tháng; 📊 Excel"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

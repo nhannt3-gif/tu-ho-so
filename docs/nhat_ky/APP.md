@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 05/12/2026 21:00 — TK 2 · PHIÊN
+- Đã làm: gộp 3.618 (#684) + #683 TK 1. Đọc nhật ký Quản lý Tổ (quy trình scan 10C giao ban). **3.619** 10C tự đồng bộ từ thư mục giao ban (chỉ đọc, mẫu theo thư mục, md5) + bảng tổ lọc DS giao ban; t434 13/13.
+- Đang dở: hồi quy đủ 3.618 (chạy nền) → hồi quy theo đổi 3.619.
+- Bước tiếp: chờ anh dùng thử 10C; TK 1 kiểm đối chiếu.
+- Chờ ai: anh (K6 giữ hết?; tk0 ② hay ③).
+- Lưu ý / bẫy: thư mục giao ban tìm theo TÊN — đổi tên thì app báo "không thấy". Nhóm "Tổ không còn trong Mẫu 31" phải so Mẫu 31 thật, không so danh sách đã lọc.
+
 ### 05/12/2026 19:30 — TK 2 · PHIÊN
 - Đã làm: hồi quy đủ 3.617 313/313 (#682). **3.618 A9c** 10C từng tổ ở Ma trận PDF (js/99ib P10C; gắn KPDF.THEM, 99i, 99-10c) — anh: chưa rõ tổ không nạp, tên điểm đầy đủ; t434 mới 9/9. PR chờ anh "gộp".
 - Đang dở: —

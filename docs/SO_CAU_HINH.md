@@ -3,7 +3,7 @@
 > Mỗi khóa: **chủ** = file khai đầu tiên theo thứ tự nạp · số chỗ dùng · các file dùng · mô tả (ghi ở `tests/cau_hinh.json`). Luật: `docs/QUY_CHUAN_KIEN_TRUC.md` mục 13 (08/11/2026).
 > Khóa động (`D.cauHinh[k]`) không quét được. Khóa có trong sổ mà code không còn dùng → cột "dùng" = 0 (xem có bỏ được không — dữ liệu cũ vẫn phải đọc được).
 
-**183 khóa** trong code · 185 khóa trong sổ.
+**184 khóa** trong code · 186 khóa trong sổ.
 
 | Khóa | Chủ | Dùng | File | Mô tả |
 |---|---|---|---|---|
@@ -123,6 +123,7 @@
 | `nhanGhiChu` | 10-danh-sach.js | 1 | 10-danh-sach.js |  |
 | `nhomCau` | 04b3-hom-nay-lich-viec.js | 2 | 04b3-hom-nay-lich-viec.js · 06a-dong-bo-cai-dat.js |  |
 | `nkChe` | 04b2-hom-nay-ghi-chu.js | 2 | 04b2-hom-nay-ghi-chu.js |  |
+| `p10c` | 99ib-10c-pdf.js | 3 | 99ib-10c-pdf.js | 3.619 gói 10C (js/99ib): tm = mã thư mục "01 Mau 10C da scan" giao ban (tự tìm, nhớ) · xem = ds (tổ trong DS giao ban) | tat (toàn PGD) |
 | `pbGonQD` | 48-phan-bo-gd.js | 3 | 48-phan-bo-gd.js | 3.467 (anh 04/11 "có nút chuyển xem gọn, 1 QĐ 1 dòng, nhấp vào hiện bảng bên phải") |
 | `pbKieuQD` | 48-phan-bo-gd.js | 3 | 48-phan-bo-gd.js | xaThu: thứ tự xã như QĐ (khóa số của object tự xếp lên trước) |
 | `pbMuc` | 48-phan-bo-gd.js | 4 | 48-phan-bo-gd.js | 3.308: nhớ mục đang mở |
