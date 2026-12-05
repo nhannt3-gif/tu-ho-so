@@ -224,6 +224,13 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.617)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11 | Như 3.615 (4 sheet, MA_TRAN_2026-11-30.xlsx) | |
+
+**Ghi chú kỹ thuật 3.617:** gói / màn hình mới cần số đã chốt: `KHO.maTran(th, {bang:[…], cot:{mon:[…]}})`; màn hình đọc số liệu kỳ: `KHO.nap` (luật L1, kiem chặn).
+
 ### Danh sách thử trên máy thật (3.616)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
