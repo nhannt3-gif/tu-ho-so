@@ -122,7 +122,8 @@
 - Tên không có ngày nên **không có "kỳ"** như KQGD / CLT02 → ô ma trận 10C nên theo **tổ** (có / chưa có, cũ / mới), không theo tháng.
 - Bộ 10C hiện đã nằm trên Drive ở thư mục Quản lý Tổ TK&VV (anh và Claude bên Project giao ban đang dùng, có script kiểm tra). **Không dời** các file đó (luật L2 mục 4) khi chưa có ý anh.
 
-**Cần anh chốt trước khi TK 2 lập kế hoạch A9c:**
-1. App **đọc thẳng thư mục 10C đang có** trên Drive (chỉ đọc, không dời), hay anh nạp bản sao vào `Ma trận PDF/10C/`?
-2. Ô ma trận 10C: theo tổ, mỗi tổ hiện **cũ ✓ / mới ✓ / chưa** — đủ chưa?
-3. DS 10C bên giao ban (`ds10c`) giữ hay bỏ khi app có ma trận 10C?
+**Anh chốt 05/12:** *"Nên nạp bản sao qua app, 2 bên vẫn giữ ban đầu, khi nào ổn sẽ bỏ bên giao ban và lấy trên app … báo cho TK 2 làm, TK 1 đóng vai trò tư vấn, kiểm tra, đánh giá"*
+1. **Nạp bản sao 10C qua app** vào kho Ma trận PDF (`Ma trận PDF/10C/…`, sổ `so_ma_tran_pdf.json`) — **không dời, không sửa** thư mục 10C gốc bên giao ban.
+2. **Chạy song song:** bên giao ban giữ nguyên thư mục + danh sách kiểm tra 10C như hiện nay; app giữ bản của app. **Khi app chạy ổn (anh xác nhận) mới bỏ bên giao ban**, lấy số trên app.
+3. **TK 2 làm A9c** (lập kế hoạch ngắn → anh duyệt → code). **TK 1 tư vấn, kiểm tra, đánh giá**: góp ý kế hoạch, soát bản làm xong so với quy tắc tên trên và so với danh sách kiểm tra bên giao ban (chỉ số đếm, không tên thật vào repo).
+4. Còn để TK 2 đề xuất trong kế hoạch: ô ma trận theo tổ (cũ ✓ / mới ✓ / chưa); bảng quy đổi GL / TM1 / TM2 ↔ điểm app; tên chưa rõ tổ (`ChuaRoTo`) xử lý thế nào khi nạp.

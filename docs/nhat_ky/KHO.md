@@ -4,6 +4,7 @@
 > **Mẫu mục** như `APP.md` (thêm ở ĐẦU danh sách, không dữ liệu khách).
 
 ### 05/12/2026 — TK 1 · PHIÊN (đánh giá 3.616 + bàn giao TK 2)
+- Anh 05/12: TK 1 nay **tư vấn, kiểm tra, đánh giá**; A9c 10C giao TK 2 (nạp bản sao qua app, chạy song song với giao ban) — ghi `DANH_GIA_0512.md` mục 7.
 - Đã làm: `docs/DANH_GIA_0512.md` — đánh giá 3.578→3.616 so định hướng, đo bộ giả 25k món (mở app 1,0 s · đọc bộ 6,6 s · `MTT.chot` 2,8 s · bộ nhớ 529→1.085 MB khi mở 1 tháng ma trận · IDB 11,5 MB / tháng), bản đồ kho 3 ngăn + luật L1–L3, 15 mục thử máy thật gộp, đề xuất A12–A16. Không sửa code.
 - Đang dở: —
 - Bước tiếp: chờ anh duyệt A12–A16, điền mục 5; TK 2 xác nhận ở hộp thư.
