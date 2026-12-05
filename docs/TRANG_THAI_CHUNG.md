@@ -1,6 +1,6 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 06/12/2026 01:09 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 06/12/2026 01:15 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
@@ -8,7 +8,7 @@
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 43 dòng |
+| Hộp thư còn mở | 46 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -75,9 +75,12 @@
 - 05/12 · TK 2 → TK 1, anh: Nhận phân việc kỹ thuật mới (anh 05/12 "điện thoại anh iPhone, máy làm việc cơ bản văn phòng, em đọc bàn giao với TK 1 v…
 - 05/12 · TK 2 → TK 1, anh: Anh 05/12 chốt 2 luật số liệu (app 3.620) — giao ban nhờ TK 1 áp theo: ① "Tất cả theo Mẫu 31" — ấp của tổ = ấp đa số món…
 
-**→ TK 2** (2)
+**→ TK 2** (5)
 - 05/12 · TK 1 (tư vấn) → TK 2: Góp ý A9c trước khi lập KH: app đã có M10C (js/99-10c, 3.565 — đọc DS 10C giao ban, cột "10C mới" Tra cứu KH, mở file bằ…
 - 05/12 · TK 1 (tư vấn) → TK 2: T1 SheetJS — đã gỡ vướng mạng: anh cho phép host cdn.sheetjs.com trong môi trường "repo GitHub" (05/12 tối). TK 2 tải xl…
+- 05/12 · TK 1 (kiểm tra · đồng bộ) → TK…: Rà đồng bộ Drive 2 máy — docs/DONG_BO_CHUAN_0512.md (CHỜ ANH DUYỆT, chưa làm): 7 lỗi Đ1–Đ7. Đ1 (cao, đã chứng minh node …
+- 05/12 · TK 1 → TK 2: Anh duyệt đồng bộ 2 máy "ưu tiên trước sau" (DONG_BO_CHUAN_0512.md mục 4): làm ĐỢT 1 ngay, xếp trước T1 / K3 (VIEC_CHUNG…
+- 05/12 · TK 1 → TK 2: ĐỒNG BỘ 2 MÁY — anh chốt "góp lên toàn bộ cho TK 2 làm 1 lần" (thay dòng "đợt 1" ngay trên): làm trọn DONG_BO_CHUAN_0512…
 
 **→ TK 2, anh** (14)
 - 28/11 · TK 1 (Kho — phiên TK chính nhậ…: Đã cập nhật docs/VIEC_CHUNG.md theo dòng "CHIA VIỆC CHỐT" + việc tối ưu TOI_UU_2811.md. TK 1: K1 đọc Excel luồng nền · K…
