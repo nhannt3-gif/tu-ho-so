@@ -10,7 +10,7 @@
 - **3 rủi ro chính:**
   1. **Chưa thử máy thật.** 38 bản / 6 ngày; 193 mục thử máy thật (77 bản từ 3.540) chưa mục nào ghi Đạt.
   2. **KQGD / CLT02 đổi chỗ lưu 3 lần trong 2 tuần.** Thực tế "1 kho" nay là **3 ngăn** nhưng chưa ghi thành quy chuẩn.
-  3. **Ma trận chốt tháng tốn bộ nhớ khi mở** (≈ 270 MB / tháng ở cỡ 25k món, mục 2), trong khi app đã ở mức ≈ 0,6 GB sau khi nạp.
+  3. **Ma trận chốt tháng tốn bộ nhớ khi mở** (≈ 270 MB / tháng ở cỡ 25k món, mục 2), trong khi app đã ở mức ≈ 0,6 GB sau khi nạp. **→ ĐÍNH CHÍNH 05/12 tối (mục 8): số này là bộ nhớ tạm chưa dọn; ép dọn rác thì app giữ ≈ 85–105 MB, mở 1 tháng ma trận chỉ +22 MB — không phải rủi ro.**
 
 ## 2. Số đo bản 3.616 (bộ giả 25.057 món)
 | Bước | 28/11 (3.574–3.578) | 05/12 (3.616) | Nhận xét |
@@ -22,7 +22,7 @@
 | **Chốt ma trận 1 tháng** (`MTT.chot`) | — | **2,8 s** | Chạy ngầm khi rảnh, chia nhỏ — chấp nhận được |
 | Lưu 1 tháng chốt trên máy (IDB `mtt_<tháng>`) | — | **11,5 MB** (+ 1 bản `_truoc`) | 12 tháng ≈ 140 MB, tính cả bản trước ≈ 280 MB |
 | Lưu 1 tháng trên Drive (`MT_<tháng>.json.gz`) | — | 0,9 MB | Nhẹ |
-| **Bộ nhớ:** sau nạp → sau `KHO.nap` → sau chốt → sau mở 1 tháng ma trận (`MTT.doc`) | — | 529 → 626 → 819 → **1.085 MB** | `MTT.doc` trả bản giải nén ≈ 85 MB dạng chữ / tháng. Mở nhiều tháng cùng lúc thì máy yếu có thể hết bộ nhớ (**suy luận**, chưa thử máy thật) |
+| **Bộ nhớ:** sau nạp → sau `KHO.nap` → sau chốt → sau mở 1 tháng ma trận (`MTT.doc`) | — | 529 → 626 → 819 → **1.085 MB** | `MTT.doc` trả bản giải nén ≈ 85 MB dạng chữ / tháng. Mở nhiều tháng cùng lúc thì máy yếu có thể hết bộ nhớ (**suy luận**, chưa thử máy thật) | **(đã đính chính — mục 8)**
 | Mở tab Sao kê (đã có bộ) | 1,5 s | 0,05–0,09 s | Tốt (A11 giữ sẵn) |
 | Sao kê theo chương trình toàn PGD | 26,7 s | 3,6 s (TK 2 đo 3.577) | Tốt |
 
@@ -50,7 +50,7 @@
 | R2 | **KQGD / CLT02 đổi chỗ lưu 3 lần** | vào Nạp & KT (3.549–3.573) → rút ra (3.588) → kho riêng Ma trận PDF + dời file Drive (3.596, 3.607) → bơm số ngược vào bộ kỳ (`KHO.boThem`, 3.607), ma trận món chuẩn (3.610), ma trận chốt (3.612). Chỗ đặt cuối hợp lý, nhưng mỗi lần đổi là 1 lần chuyển dữ liệu thật | Vừa |
 | R3 | **"1 kho" thành 3 ngăn, chưa ghi quy chuẩn** | Kho Số liệu (sổ `DANH_MUC_NAP`) · kho Ma trận PDF (`so_ma_tran_pdf.json`) · ma trận chốt tháng (`ma_tran_so.json`) — 3 sổ, 3 luật đồng bộ; QUY_CHUAN 15 vẫn ghi 1 kho | Vừa |
 | R4 | **Ma trận chốt là bản sao số liệu** | Mỗi tháng chép toàn bộ món Mẫu 31 + bản trước. TK 2 đã ghi bẫy "không thay được bộ kỳ"; b3 đã bỏ (anh 05/12). Chưa có luật chặn màn hình đọc nhầm ma trận thay bộ kỳ | Vừa |
-| R5 | **Bộ nhớ** | Mục 2: mở 1 tháng ma trận +270 MB; app ≈ 0,6 GB sau nạp. Excel `MA_TRAN` (3.614) đọc ma trận — nếu sau này xuất nhiều tháng / so nhiều tháng thì dễ quá tải | Vừa (suy luận) |
+| R5 | ~~**Bộ nhớ**~~ (đính chính mục 8 — không phải rủi ro) | Mục 2: mở 1 tháng ma trận +270 MB; app ≈ 0,6 GB sau nạp. Excel `MA_TRAN` (3.614) đọc ma trận — nếu sau này xuất nhiều tháng / so nhiều tháng thì dễ quá tải | Vừa (suy luận) |
 | R6 | Code tăng | +108 KB / 6 ngày; biến chung +9 (669 → 678); gói mới đúng chuẩn nhưng phần cũ không giảm (N3) | Thấp |
 | R7 | Sổ chung phình lại | `PHOI_HOP_CHUNG.md` 42 KB (29/11) → 62 KB; dòng `VIEC_CHUNG.md` dài (một ô > 500 chữ) | Thấp |
 | R8 | Việc treo lâu | K8 / A6 CSP chờ V1 (K2 đóng, K4 xong 05/12 — TK 2; quy tắc tên 10C đã có — mục 7) | Thấp |
@@ -141,3 +141,18 @@ Gợi ý cho kế hoạch A9c (TK 2 quyết, anh duyệt):
 - Phép thử: tên giả theo quy tắc trên (đủ `_2`, `ChuaRoTo`, mẫu cũ / mới), không dùng tên thật.
 
 **Anh chốt thêm 05/12:** *"Nên lưu 10C qua ma trận của app cho dễ quản lý"* → PDF 10C **lưu ở Ma trận PDF của app** (chip `10C`, ô theo tổ), là chỗ quản lý chính về sau. Phần giao ban (`ds10c`, thư mục 10C gốc) vẫn giữ song song đến khi anh xác nhận ổn. TK 2 lập kế hoạch theo hướng này → anh duyệt.
+
+## 8. Đính chính số đo bộ nhớ + đo lại 3.617 (05/12 tối, TK 1 kiểm tra)
+> Anh 05/12: *"dữ liệu vậy là quá lớn"*. Đo lại có **ép dọn rác** (`gc()` 3 lần trước mỗi lần đọc) — cách đo đúng. Số mục 2 cũ đo `usedJSHeapSize` không dọn rác, nên gộp cả bộ nhớ tạm sắp bị dọn → **phóng đại 5–10 lần**. Lỗi cách đo của TK 1; TK 2 đã chỉ ra ở CHANGELOG 3.617 ("số 270 MB là bộ nhớ tạm chưa dọn").
+
+| Bước (3.617, gia31 25.001 món) | Bộ nhớ app thực giữ |
+|---|---|
+| Sau nạp bộ 7 file | ≈ 105 MB |
+| Sau dựng bộ kỳ (`KHO.nap`) + chốt ma trận tháng | ≈ 85 MB |
+| Đang mở 1 tháng ma trận đủ cột (`KHO.maTran`) | ≈ 107 MB (+22 MB; đỉnh tạm ≈ 149 MB, 0,8 s) |
+| Đóng ma trận | về ≈ 85 MB |
+
+- **Kết luận:** bộ nhớ app **không lớn** ở cỡ 1 PGD (25k món); R5 bỏ. Lưu trên máy mỗi tháng chốt ≈ 11 MB (+ 1 bản `_truoc` ≈ 11 MB, A13 đã giới hạn) — 12 tháng ≈ 130–140 MB ổ đĩa trình duyệt, chấp nhận được.
+- Chỗ tốn nhất còn lại là **đỉnh tạm khi xuất Excel ma trận** (~285 MB — TK 2 đo; bộ ghi Excel SheetJS) — chỉ lúc bấm xuất, máy 4 GB RAM vẫn chịu được (suy luận).
+- Thời gian 3.617: mở app 1,2 s · đọc bộ 7 file 7,4 s · ghi kho 2,9 s · chốt 1 tháng 1,8 s (3.616: 2,8 s).
+- Từ nay số bộ nhớ trong đánh giá phải đo có ép dọn rác.
