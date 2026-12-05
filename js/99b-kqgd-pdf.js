@@ -186,7 +186,17 @@ var KQPDF = (function(){
       return {ten:('Doi chieu KQGD '+ten).slice(0, 31), tieuDe:'ĐỐI CHIẾU KQGD ↔ MẪU 31 — ĐIỂM GD '+String(ten).toUpperCase(), ngay:N.ngay, html:h, aoa:aoa}; });
   };
   M.hoiCua = function(dv){ return {'11':'HND', '12':'HPN', '13':'HCCB', '14':'DTN', '99':'TT'}[String(dv||'').trim()] || String(dv||''); };
-  M.toCua = function(o, hoi, ATo){ var n = slChuan(o.ten), ds = Object.keys(ATo).map(function(k){ return ATo[k]; }).filter(function(b){ return M.hoiCua(b.t.dv)===hoi; });
+  /* 3.623 (TK 1 rà mã): chuẩn hóa tên tổ trưởng 1 lần / bảng tổ của điểm (đệm ẩn trên ATo, dựng lại khi số tổ đổi) → nhanh ~11×; cách ghép giữ nguyên (M.toCuaCu = bản gốc, chỉ để phép thử so) */
+  M.chuanTo = function(ATo){ var ks = Object.keys(ATo), c = ATo.__chuan;
+    if(c && c.n===ks.length) return c.h;
+    var h = {}; ks.forEach(function(k){ var b = ATo[k], g = M.hoiCua(b.t.dv); (h[g] = h[g] || []).push([slChuan(b.t.ten), b]); });
+    try{ Object.defineProperty(ATo, '__chuan', {value:{n:ks.length, h:h}, enumerable:false, configurable:true, writable:true}); } catch(e){}
+    return h; };
+  M.toCua = function(o, hoi, ATo){ var n = slChuan(o.ten), ds = M.chuanTo(ATo)[hoi] || [], x = null, d = 0, i;
+    for(i = 0; i<ds.length; i++) if(ds[i][0]===n){ d++; x = ds[i][1]; } if(d===1) return x;
+    if(n.length<8) return null; x = null; d = 0;
+    for(i = 0; i<ds.length; i++){ var a = ds[i][0]; if(a.indexOf(n)===0 || n.indexOf(a)===0){ d++; x = ds[i][1]; } } return d===1 ? x : null; };
+  M.toCuaCu = function(o, hoi, ATo){ var n = slChuan(o.ten), ds = Object.keys(ATo).map(function(k){ return ATo[k]; }).filter(function(b){ return M.hoiCua(b.t.dv)===hoi; });
     var x = ds.filter(function(b){ return slChuan(b.t.ten)===n; }); if(x.length===1) return x[0];
     x = ds.filter(function(b){ var a = slChuan(b.t.ten); return n.length>=8 && (a.indexOf(n)===0 || n.indexOf(a)===0); }); return x.length===1 ? x[0] : null; };
   if(typeof SK_BC!=='undefined') SK_BC.push({k:'kqgd31', ten:'Đối chiếu KQGD (PDF phiên) ↔ Mẫu 31 — từng Hội, từng tổ của điểm', nhom:'tt', kho:'ngang', lap:function(){ return M.lap(); }});
