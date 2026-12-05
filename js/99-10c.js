@@ -39,11 +39,13 @@ var M10C = (function(){
   M.td = function(ma){
     if(!M.ds){ M.nap().then(function(d){ if(d && typeof slTraTim==='function' && document.querySelector('.tc-to-ds')) slTraTim(); }); return '<td class="c">…</td>'; }
     var x = M.cua(ma), n = x && x.co ? Math.max(1, x.f.length) : 0, tit = !x ? 'Tổ không có trong DS kiểm tra 10C' : (x.f.length ? x.f.join(' · ') : (x.co ? 'Đã scan (chưa ghi tên file)' : 'Chưa scan 10C mới'))+(x && x.sx ? ' · Sắp xếp QĐ 70: '+x.sx : '');
-    return '<td class="c" title="'+coChuHTML(tit)+'">'+(n ? '<span class="xanh" data-lenh="m10c.mo" data-a1="'+coChuHTML(ma)+'">Đã scan'+(n>1 ? ' <small>('+n+' bản)</small>' : '')+'</span>' : '<b class="do">Thiếu</b>')+'</td>'; };
+    var app = typeof P10C!=='undefined' && P10C.coTo(ma);   /* 3.618: DS giao ban chưa ghi mà app đã có bản → hiện bản app */
+    return '<td class="c" title="'+coChuHTML(tit+(app ? ' · có bản lưu ở app (Ma trận PDF)' : ''))+'">'+(n ? '<span class="xanh" data-lenh="m10c.mo" data-a1="'+coChuHTML(ma)+'">Đã scan'+(n>1 ? ' <small>('+n+' bản)</small>' : '')+'</span>' : app ? '<span class="xanh" data-lenh="m10c.mo" data-a1="'+coChuHTML(ma)+'">Có (app)</span>' : '<b class="do">Thiếu</b>')+'</td>'; };
   M.dem = function(ds){ return ds.filter(function(t){ var x = M.cua(t.ma); return x && x.co; }).length; };
   M.tdTong = function(ds){ return '<td class="c" title="Số tổ đã scan 10C mới / tổng (theo lọc)">'+(M.ds ? M.dem(ds) : '…')+'/'+ds.length+'</td>'; };
   M.url = function(f){ return 'https://drive.google.com/drive/search?q='+encodeURIComponent('"'+f+'"'); };
-  M.mo = function(ma){ var x = M.cua(ma); if(!x) return;
+  M.mo = function(ma){ if(typeof P10C!=='undefined' && P10C.moTo(ma)) return;   /* 3.618 A9c: có bản lưu ở app (Ma trận PDF) thì mở bản app, chưa có thì tìm trên Drive như cũ */
+    var x = M.cua(ma); if(!x) return;
     if(!x.f.length) return bao('Tổ '+ma+' đã scan 10C mới nhưng DS giao ban chưa ghi tên file.', 4);
     if(x.f.length===1) return window.open(M.url(x.f[0]), '_blank', 'noopener');
     moHop('<div class="hop-tit">10C mới — tổ '+coChuHTML(ma)+' · '+x.f.length+' bản</div><div class="hop-phu">Chọn bản cần mở (mở trên Drive, tab mới).</div>'+

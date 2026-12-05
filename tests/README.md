@@ -291,6 +291,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t430.js` | 3.599+ A10 Nạp & KT gọn: nhóm Ⓐ Ⓓ Ⓚ gập mặc định, mở nhóm chỉ nhớ trong phiên, không mất dòng; ô gọn (3.600), kết quả kiểm tra gọn (3.601), thanh công cụ + ⋯ 4 phần (3.602), ô chỉ tiêu cơ bản 2 dòng (3.609). |
 | `node tests/t432.js` | 3.616 cửa KHO.dsDaDung / boTinhLai / lamMoiBo; tab Tổ Thử lại, thanh trạng thái, Sổ tổ viên không đọc thẳng TO_KS. |
 | `node tests/t431.js` | 3.612–3.617 ma trận số liệu chốt tháng: 3 bảng + tổng kiểm, KHO.maTran, ⟳ + chốt lại giữ bản trước, tự chốt khi Đạt / máy rảnh; Excel 4 sheet + nút tải + không phải rác; tên MA_TRAN_<ngày>, cửa KHO; A13 mở cột cần (Excel giống hệt), 1 bản _truoc. |
+| `node tests/t434.js` | 3.618 A9c 10C từng tổ (tên giả): tên lưu điểm đầy đủ, ChuaRoTo / sai tên không nạp, mã tổ ngoài Mẫu 31 cảnh báo, chọn mẫu cũ, kho KPDF 10C/Mau 10C moi|cu, trùng, bảng tổ + đối chiếu DS giao ban, Tra cứu KH mở bản app, rút js/99ib. |
 
 
 

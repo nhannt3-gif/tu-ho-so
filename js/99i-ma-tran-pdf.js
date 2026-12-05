@@ -29,7 +29,7 @@ var MTP = (function(){
       nhan:function(e){ return /^cltT_/.test(e.loai) ? 'T' : 'ĐK'; }},
     /* 3.588 (anh 01/12 "KQGD, CLT, mẫu 10C là phụ… loại hẳn không liên quan đến Nạp và KT" · "sau này các chỗ theo dõi PDF sẽ thêm vào chỗ này, chỉ lưu để xem và xuất file khi cần"):
        DS 10C đã scan (js/99-10c) nạp ở đây — 1 hàng Toàn PGD, ô = ngày số liệu */
-    {k:'10c', ten:'10C', dai:'DS kiểm tra 10C đã scan (giao ban)', cot:'Danh sách', la:function(e){ return e.loai==='ds10c'; },
+    {k:'10c', ten:'10C', dai:'DS kiểm tra 10C đã scan (giao ban)'+(typeof P10C!=='undefined' ? ' + biên bản 10C từng tổ' : ''), cot:'Danh sách', la:function(e){ return e.loai==='ds10c' || e.loai==='10c'; },   /* 3.618: + PDF 10C từng tổ (js/99ib) */
       khung:function(){ return SL_LOAI.some(function(L){ return L.k==='ds10c'; }) ? [{nhom:'*', nhomTen:'Toàn PGD', ma:'ds10c', ten:'DS 10C đã scan'}] : []; },
       khoa:function(){ return {ma:'ds10c', ten:'DS 10C đã scan', nhomTen:'Toàn PGD'}; }, nhan:function(e){ return M.ngay(e).slice(8, 10); }}];
   M.PHU = function(loai){ return !!M.loaiCua({loai:loai}); };   /* loại phụ: chỉ nạp / xem ở ma trận */
@@ -78,7 +78,7 @@ var MTP = (function(){
     var tong = '<tr class="mtp-tong"><td class="mtp-diem" colspan="2">Số file</td>'; for(var t = 1; t <= 12; t++) tong += '<td class="'+lop(t).trim()+'">'+(dem[t] || '')+'</td>'; tong += '</tr>';
     var chonNam = M.namCo(); if(chonNam.indexOf(nam)<0) chonNam.push(nam);
     return '<div class="mtp-trang-tit">🗂 Ma trận PDF <small>— '+coChuHTML(L.dai)+'</small></div>'+   /* 3.605: tab của Tủ tài liệu — bỏ nút ✕ */
-      GD.hang(M.LOAI.map(function(x){ var c = M.ds(x).filter(function(e){ return M.ngay(e).slice(0, 4)===String(nam); }).length;   /* 3.586 (anh 01/12 "mỗi mẫu như KQGD hay CLT làm 1 nút chip") */
+      GD.hang(M.LOAI.map(function(x){ var c = M.ds(x).filter(function(e){ return M.ngay(e).slice(0, 4)===String(nam); }).length+(x.k==='10c' && typeof P10C!=='undefined' ? P10C.dem() : 0);   /* 3.586 (anh 01/12 "mỗi mẫu như KQGD hay CLT làm 1 nút chip") */
           return GD.chip(x.ten+' <small>'+c+'</small>', x.k===L.k, 'mtp.loai', {a1:x.k}, x.dai); }).concat([
         '<label class="mtp-phu">Năm <select data-lenh="mtp.nam" data-su="change">'+chonNam.map(function(y){ return '<option'+(y===nam ? ' selected' : '')+'>'+y+'</option>'; }).join('')+'</select></label>',
         GD.nut({chu:'📥 Nạp nhiều file', lenh:'mtp.chon', chinh:1}), GD.nut({chu:'☁ Lấy từ hộp đến', lenh:'mtp.hopDen', tit:'Chọn file trên Drive (thư mục hộp đến) — app chỉ tải về đọc, không dời / xóa file gốc'}),   /* 3.592 */ '<span class="mtp-phu">'+n+' file '+L.ten+' năm '+nam+'</span>']))+
@@ -86,6 +86,7 @@ var MTP = (function(){
       (M.xem==='bang' && L.k!=='10c' && typeof SOPDF!=='undefined' ? M.bangHTML(L, nam) :
       (H.length ? '<div class="cuon mtp-khung"><table class="mtp-bang"><thead><tr><th class="mtp-diem">'+L.cot+'</th><th class="mtp-gd">'+(L.k==='kqgd' ? 'Ngày GD' : '')+'</th>'+th+'</tr></thead><tbody>'+body+tong+'</tbody></table></div>'
         : '<div class="rong">Chưa có địa bàn / file '+L.ten+' nào. Bấm <b>📥 Nạp nhiều file</b>.</div>'))+
+      (L.k==='10c' && typeof P10C!=='undefined' ? P10C.bang() : '')+   /* 3.618 A9c: bảng tổ 10C dưới hàng DS giao ban */
       '<div class="mtp-chu">'+(L.k==='kqgd' ? '<span class="nh nh-luc">23</span> có file (số = ngày giao dịch, bấm để xem PDF / đối chiếu) · <span class="nh nh-cam">16</span> khác ngày GD thường lệ · <span class="mtp-them">+</span> chưa có file, bấm để nạp · ↺ điểm đổi tên (gộp file tên cũ). Lưu ở Tủ hồ sơ/Ma trận PDF/KQGD/&lt;năm&gt;/KQGD_&lt;tên điểm&gt;_&lt;ngày&gt;.pdf (3.596). Tên máy xuất giữ ở mô tả file.'
         : L.k==='10c' ? '<span class="nh nh-luc">30</span> có file (số = ngày số liệu, bấm để tải Excel) · <span class="mtp-them">+</span> chưa có file, bấm để nạp. Tên chuẩn Số liệu/&lt;tháng&gt;/DS10C_&lt;ngày&gt;.xlsx.'
         : '<span class="mtp-doi"><span class="co" style="padding:0 8px;border-radius:999px">T</span><span class="co" style="padding:0 8px;border-radius:999px">ĐK</span></span> T = CLT02 tháng, ĐK = định kỳ (theo tháng cuối kỳ) · <span class="mtp-them">+</span> chưa có file, bấm để nạp. Lưu ở Tủ hồ sơ/Ma trận PDF/CLT02/&lt;năm&gt;/CLT02T_&lt;xã&gt;_&lt;ngày&gt; · CLT02DK_&lt;xã&gt;_&lt;ngày&gt; (3.607). Nút vừa bấm đổi màu xanh.')+' Tên máy xuất giữ ở mô tả file + sổ nạp.</div>'+
@@ -156,8 +157,9 @@ var MTP = (function(){
   M.ganFile = function(){ var f = document.getElementById('mtp-file'); if(f) f.onchange = function(){ var ds = [].slice.call(this.files || []); this.value = ''; if(ds.length) M.doc(ds); }; };
   /* ---------- 3. 1 file: xem PDF · đối chiếu · tải ---------- */
   M.bang = function(loai, ky){ return KQPDF.dsBang(loai).find(function(e){ return e.ky===ky; }); };   /* 3.596: KQGD ở kho riêng (KPDF) + ô chưa chuyển */
-  M.moFile = function(loai, ky){ var e = M.bang(loai, ky); if(!e) return; M.chon = loai+'|'+ky; [].forEach.call(document.querySelectorAll('.mtp-bang .dang'), function(x){ x.classList.remove('dang'); }); [].forEach.call(document.querySelectorAll('.mtp-bang [data-lenh="mtp.mo"]'), function(x){ if(x.getAttribute('data-a1')===loai && x.getAttribute('data-a2')===ky) x.classList.add('dang'); });   /* 3.612: nút vừa bấm đổi màu (anh 04/12 "khi chọn phải có đổi màu để biết") */ var t = e.tong || {}, ten = slTenGoc(e), L = M.loaiCua(e) || M.LOAI[0], pdf = /\.pdf$/i.test(e.tenFile || ten);
+  M.moFile = function(loai, ky){ var e = M.bang(loai, ky); if(!e) return; M.chon = loai+'|'+ky; [].forEach.call(document.querySelectorAll('.mtp-bang .dang'), function(x){ x.classList.remove('dang'); }); [].forEach.call(document.querySelectorAll('.mtp-bang [data-lenh="mtp.mo"]'), function(x){ if(x.getAttribute('data-a1')===loai && x.getAttribute('data-a2')===ky) x.classList.add('dang'); });   /* 3.612: nút vừa bấm đổi màu (anh 04/12 "khi chọn phải có đổi màu để biết") */ var t = e.tong || {}, ten = e.loai==='10c' ? (t.tenChuan || e.tenFile) : slTenGoc(e), L = M.loaiCua(e) || M.LOAI[0], pdf = /\.pdf$/i.test(e.tenFile || ten);
     var tt = L.k==='kqgd' ? 'Điểm <b>'+coChuHTML(t.diem || loai.slice(5))+'</b>'+(t.xa ? ' · xã '+coChuHTML(t.xa) : '')+' · ngày giao dịch <b>'+ngayVNsl(M.ngay(e))+'</b>'+(t.to!=null ? ' · '+t.to+' tổ · '+(t.hoi||0)+' Hội · dư nợ '+tdnTr(t.dn||0) : '')
+      : e.loai==='10c' && typeof P10C!=='undefined' ? P10C.tt(e)
       : coChuHTML(slLoai(loai).ten || loai)+' · ngày số liệu <b>'+ngayVNsl(M.ngay(e))+'</b>'+(e.soDong ? ' · '+e.soDong+' dòng' : '');
     moHop('<div class="hop-tit mtp-tit">📄 '+coChuHTML(ten)+M.x+'</div><div class="hop-phu">'+tt+(e.tenFile && e.tenFile!==ten ? '<br>Tên máy xuất: '+coChuHTML(e.tenFile) : '')+'</div>'+
       GD.hang((L.dc ? [GD.nut({chu:'📊 Đối chiếu Mẫu 31', lenh:'mtp.dc', chinh:1, du:{a1:loai, a2:ky}})] : []).concat([GD.nut({chu:'⬇ Tải', lenh:'mtp.tai', du:{a1:loai, a2:ky}}),
@@ -170,15 +172,15 @@ var MTP = (function(){
       if(M.url) try{ URL.revokeObjectURL(M.url); }catch(er){}
       M.url = URL.createObjectURL(b.type==='application/pdf' ? b : new Blob([b], {type:'application/pdf'}));
       x.innerHTML = '<iframe class="mtp-pdf" title="'+coChuHTML(ten)+'" src="'+M.url+'"></iframe>'; }); };
-  M.taiFile = function(loai, ky){ var e = M.bang(loai, ky); if(!e) return; KQPDF.layGoc(e).then(function(b){ if(!b) return baoLoi('Chưa lấy được file gốc “'+slTenGoc(e)+'” — anh nối Drive rồi thử lại.'); taiXuongBlob(b, slTenGoc(e)); }); };
+  M.taiFile = function(loai, ky){ var e = M.bang(loai, ky); if(!e) return; KQPDF.layGoc(e).then(function(b){ if(!b) return baoLoi('Chưa lấy được file gốc “'+slTenGoc(e)+'” — anh nối Drive rồi thử lại.'); taiXuongBlob(b, e.loai==='10c' ? ((e.tong || {}).tenChuan || e.tenFile) : slTenGoc(e)); }); };
   M.doiChieu = function(loai, ky){ var e = M.bang(loai, ky); if(!e) return; var d = M.ngay(e), C = skCH();
     C.ky = KHO.bang('hstd', d) ? d : d.slice(0, 7); C.xa = ''; C.diem = ''; C.hoi = ''; C.to = ''; C.bc = {kqgd31:1}; C.man = 'xem'; luu();
     dongHop(); dhSL('sk'); bao('Đối chiếu KQGD ngày '+ngayVNsl(d)+' với Mẫu 31 '+(C.ky.length>7 ? 'cùng ngày' : 'tháng '+kyVN(C.ky))+' (mỗi điểm 1 trang).', 5); };
   /* ---------- 4. nạp nhiều file: đọc → xem trước tên chuẩn → ghi ---------- */
   M.doc = function(files){ batChay(true, 'Đang đọc '+files.length+' file PDF…'); M.NAP = [];
-    files.reduce(function(p, f){ return p.then(function(){ return slDocFile(f).then(function(kq){ M.NAP.push(kq); }, function(er){ M.NAP.push({ten:f.name, loi:String(er && er.message || er)}); }); }); }, Promise.resolve())
+    files.reduce(function(p, f){ return p.then(function(){ return (typeof P10C!=='undefined' && P10C.laTen(f.name) ? P10C.doc(f) : slDocFile(f)).then(   /* 3.618: PDF 10C (bản scan) — nhận theo tên */function(kq){ M.NAP.push(kq); }, function(er){ M.NAP.push({ten:f.name, loi:String(er && er.message || er)}); }); }); }, Promise.resolve())
       .then(function(){ tatChay(); M.xemTruoc(); }, function(er){ tatChay(); baoLoi('Không đọc được file: '+(er && er.message || er)); }); };
-  M.trangThai = function(kq){ if(kq.loi) return {k:'loi', chu:kq.loi}; if(!M.loaiCua({loai:kq.loai})) return {k:'loi', chu:'Không phải KQGD / CLT02 / DS 10C (ma trận chỉ nhận các loại này) — nạp ở 📥 Nạp & KT.'};
+  M.trangThai = function(kq){ if(kq.loi) return {k:'loi', chu:kq.loi}; if(kq.laP10C && typeof P10C!=='undefined') return P10C.trangThai(kq); if(!M.loaiCua({loai:kq.loai})) return {k:'loi', chu:'Không phải KQGD / CLT02 / DS 10C (ma trận chỉ nhận các loại này) — nạp ở 📥 Nạp & KT.'};
     var g = KQPDF.dsBang(kq.loai).find(function(e){ return e.ky===kq.ky || M.ngay(e)===String(kq.ngay||kq.ky).slice(0, 10); });
     if(g && g.hash && g.hash===kq.hash) return {k:'trung', chu:'Trùng nội dung file đã lưu — bỏ qua'};
     /* 3.589 (anh 01/12 "code ưu tiên PDF"): 1 ô = 1 file; máy xuất CLT02 cả PDF lẫn Excel cùng số liệu (file thật T10: cùng 48 tổ, cùng xếp loại) → giữ PDF để xem */
@@ -199,8 +201,8 @@ var MTP = (function(){
       if(o && coPDF[o] && !M.laPDF(kq.ten) && s.k!=='loi' && s.k!=='trung') s = {k:'trung', chu:'Lần nạp này có bản PDF cùng ô (cùng số liệu) — bỏ qua bản Excel'};
       if(o && gap[o] && s.k!=='loi' && s.k!=='trung') s = {k:'loi', chu:'Trùng ô với file khác trong lần nạp này'}; if(o && s.k!=='loi' && s.k!=='trung') gap[o] = 1; if(s.k==='moi' || s.k==='thay') co++;
       var e = {loai:kq.loai, ky:kq.ky, ngay:kq.ngay, tenFile:kq.ten}, t = kq.tong || {}, ln = s.k==='loi' ? '' : M.lechNgay(kq); if(s.k!=='loi'){ var Lk = M.loaiCua(e); if(Lk && Lk.k==='clt') t = {diem:(t.xa || '')+' · '+Lk.nhan(e)}; }
-      return '<tr><td>'+(s.k==='moi' || s.k==='thay' ? '<input type="checkbox" class="mtp-tich" data-i="'+i+'" checked>' : '')+'</td><td>'+coChuHTML(kq.ten||'')+'</td><td>'+(s.k==='loi' ? '—' : '<b>'+coChuHTML(slTenGoc(e))+'</b>')+'</td>'+
-        '<td>'+coChuHTML(t.diem || '')+(t.xa ? ' <small>('+coChuHTML(t.xa)+')</small>' : '')+'</td><td>'+(kq.ngay || kq.ky ? ngayVNsl(String(kq.ngay || kq.ky).slice(0, 10)) : '')+'</td>'+
+      return '<tr><td>'+(s.k==='moi' || s.k==='thay' ? '<input type="checkbox" class="mtp-tich" data-i="'+i+'" checked>' : '')+'</td><td>'+coChuHTML(kq.ten||'')+'</td><td>'+(s.k==='loi' ? '—' : '<b>'+coChuHTML(kq.tenChuan || slTenGoc(e))+'</b>')+'</td>'+
+        '<td>'+coChuHTML(t.diem || '')+(t.xa ? ' <small>('+coChuHTML(t.xa)+')</small>' : '')+'</td><td>'+(kq.laP10C && !kq.loi && typeof P10C!=='undefined' ? P10C.chonMau(i, kq) : (kq.ngay || kq.ky ? ngayVNsl(String(kq.ngay || kq.ky).slice(0, 10)) : ''))+'</td>'+
         '<td'+(s.k==='loi' ? ' style="color:#b42318"' : (s.k==='thay' ? ' style="color:#b54708"' : ''))+'>'+coChuHTML(s.chu)+(ln ? '<br><b class="mtp-lech" style="color:#b54708">⚠ '+coChuHTML(ln)+'</b>' : '')+((kq.canhBao||[]).length ? '<br><small>⚠ '+coChuHTML(kq.canhBao.join(' · '))+'</small>' : '')+'</td></tr>'; }).join('');
     moHop('<div class="hop-tit mtp-tit">📥 Nạp file vào ma trận — xem trước'+M.x+'</div><div class="hop-phu">App đọc <b>loại, địa bàn và ngày trong file</b> (KQGD: điểm + ngày giao dịch · CLT02: xã + kỳ), đặt tên chuẩn và lưu vào Số liệu/&lt;tháng&gt;/ (tên máy xuất giữ ở mô tả file + sổ nạp).</div>'+
       '<div class="cuon"><table class="mtp-xt"><thead><tr><th></th><th>Tên máy xuất</th><th>Tên chuẩn lưu</th><th>Điểm GD / xã</th><th>Ngày</th><th>Kết quả</th></tr></thead><tbody>'+r+'</tbody></table></div>'+
