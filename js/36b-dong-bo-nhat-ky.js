@@ -65,6 +65,10 @@ var DBN = (function(){
   M.dang = function(v){ return !!(v && typeof v==='object' && v.__cho); };
   M.day = function(ten, idTM){ var t = M.TT[ten], d0 = M.choDay(ten), d = {}; Object.keys(d0).forEach(function(k){ if(!M.dang(d0[k])) d[k] = d0[k]; });
     var ks = Object.keys(d); if(!ks.length) return Promise.resolve(0);
+    /* chặn xóa hàng loạt (máy bị mất dữ liệu trong máy mà sổ trạng thái còn) — như "chặn ghi trống" của khối */
+    var xoa = ks.filter(function(k){ return d[k]===null; }).length, tong = Object.keys(t.goc).length;
+    if(xoa>20 && xoa*2>tong){ if(!M.daBaoXoa && typeof baoLoi==='function'){ M.daBaoXoa = 1; baoLoi('Không đồng bộ: máy này định xóa '+xoa+'/'+tong+' mục ('+ten+') — có thể dữ liệu trong máy bị mất. Vào 💾 Sao lưu để kiểm tra.'); }
+      return Promise.reject(new Error('Chặn xóa hàng loạt '+ten+': '+xoa+'/'+tong)); }
     var may = String(typeof maMayCua==='function' ? maMayCua() : 'may').replace(/[^\w-]/g, '').slice(0, 24) || 'may';
     var ten1 = 'td_'+ten+'_'+new Date().toISOString().replace(/[:.]/g, '-')+'_'+may+'_'+Math.random().toString(36).slice(2, 8)+'.json';
     var noi = JSON.stringify({v:1, so:ten, may:may, luc:new Date().toISOString(), muc:d}), bien = '----tuhosodbn'+Date.now();
@@ -76,7 +80,11 @@ var DBN = (function(){
           ks.forEach(function(k){ t.tem[k] = tem; var b = M.bam(d[k]); if(b) t.goc[k] = b; else delete t.goc[k]; });
           t.da[f.id] = f2.createdTime || ''; return M.luu(ten); }).then(function(){ return ks.length; }); }); };
   /* 1 lượt: kéo xong mới đẩy (máy mở sau đồng bộ đến hiện tại rồi mới ghi phần mình) */
+  M.CHAY = {};
   M.dong = function(ten, idTM){ if(!M.bat() || !M.SO[ten]) return Promise.resolve(null);
+    var truoc = M.CHAY[ten] || Promise.resolve(), p = truoc.catch(function(){}).then(function(){ return M.dong1(ten, idTM); });   /* 1 lượt / sổ một lúc (tránh đẩy trùng) */
+    M.CHAY[ten] = p.then(function(){ return null; }, function(){ return null; }); return p; };
+  M.dong1 = function(ten, idTM){
     return M.nap(ten).then(function(){ return M.khoiDau(ten); }).then(function(){ return M.keo(ten, idTM); })
       .then(function(n){ return M.day(ten, idTM).then(function(m){ return {keo:n, day:m}; }); }); };
   /* dọn file thay đổi đã gộp vào sổ gốc, cũ hơn GIU ngày (1 lần / ngày / máy) → Thùng rác Drive */

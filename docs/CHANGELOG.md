@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.627 — 06/12/2026 — DBN cho khối danh sách + cài đặt (TK 2)
+- **js/36 khối (`kd`):** mục `<ngăn>|<id>` (vanBan, ghiChu, scan, kyAnh, duLieu, boHS, bieuMau, rac = thùng rác), `xh|<id>` = xóa hẳn (bỏ ảnh scan / chữ ký như gopTuRemote). Sửa tại chỗ (HS.ds cùng mảng D.scan). Bọc `gopTuRemote`: mục có tem bỏ khỏi gộp kiểu cũ — áp cho cả file khối lẫn chimuc.json máy cũ. `kdDbn` chạy sau mỗi lần đẩy / kéo khối. **Đ3 (KB2) hết:** 2 máy ghi chen, máy B đóng app → máy mới vẫn đủ.
+- **js/36 cài đặt (`ch`):** mỗi khóa (trừ CH_RIENG) = 1 mục; khóa có tem bỏ khỏi gộp kiểu cũ trừ khi anh bấm "Lấy từ Drive"; `chDbn` chạy cuối `chKhoiDongBo`.
+- **js/36b DBN:** 1 lượt / sổ một lúc; **chặn xóa hàng loạt** (> 20 mục và > nửa sổ → không đẩy, báo lỗi, như "chặn ghi trống").
+- **Giới hạn (ghi rõ):** công tắc `tuhoso_dbn = tat` phải tắt trên **mọi máy** mới về hẳn đường cũ (máy còn bật bỏ qua bản file khối của mục đã theo nhật ký).
+- **Phép thử:** t441 (mới, 7 — khối), t442 (mới, 6 — cài đặt); tắt DBN thì ghi chen trượt. t103–t258, t404, t438–t440 đạt.
+
 ## 3.626 — 06/12/2026 — DBN cho sổ Ma trận PDF (TK 2)
 - **js/99ia KPDF:** bộ nối DBN sổ `kp` (`m|ô` = 1 file PDF đã đọc bỏ choDay/cuId; `x|ô` = dấu xóa; PDF chưa đẩy = giữ chỗ). `dongBo`: đọc sổ gốc → mục có tem theo tem, còn lại gộp kiểu cũ → chuyển / đẩy PDF → `DBN.dong('kp')` (kéo xong mới đẩy; lỗi → không ghi sổ gốc) → ghi sổ gốc + `dbn.tem`.
 - **js/36b DBN:** khuôn chung `chupTu` / `locGoc` (sổ số liệu js/22 dùng lại).

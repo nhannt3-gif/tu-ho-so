@@ -46,7 +46,7 @@ function kdMoc(){ var c = D.cauHinh; if(!chLaDT(c.kdBam)) c.kdBam = {}; if(!chLa
 function kdKeoVe(){
   if(!kdBat() || !coTheNoiDrive() || !DR.sanSang) return Promise.resolve(0);
   var c = kdMoc(), doi = 0, idTM = '';
-  return kdThuMuc().then(function(id){ idTM = id; return kdDanhSach(id); }).then(function(R){
+  return (kdDbnBat() ? DBN.nap('kd') : Promise.resolve()).then(kdThuMuc).then(function(id){ idTM = id; return kdDanhSach(id); }).then(function(R){
     return Object.keys(R).filter(function(n){ return R[n].modifiedTime!==c.kdKeo[n]; }).reduce(function(p, n){
       return p.then(function(){ return kdTai(R[n]); }).then(function(j){
         if(kdGop(j)) doi++;
@@ -62,7 +62,7 @@ function kdDay(){
   if(KD_DANG) return KD_DANG;
   var c = kdMoc(), F = kdGoi(), doi = Object.keys(F).filter(function(n){ return kdBam(F[n])!==c.kdBam[n]; }), so = 0, idTM = '';
   if(!doi.length) return Promise.resolve(0);
-  KD_DANG = kdThuMuc().then(function(id){ idTM = id; return kdDanhSach(id); }).then(function(R){
+  KD_DANG = (kdDbnBat() ? DBN.nap('kd') : Promise.resolve()).then(kdThuMuc).then(function(id){ idTM = id; return kdDanhSach(id); }).then(function(R){
     var dem = demChiMuc(goiChiMuc()), conTren = Object.keys(R).length;
     return doi.reduce(function(p, n){
       return p.then(function(){
@@ -74,9 +74,43 @@ function kdDay(){
         });
       });
     }, Promise.resolve());
-  }).then(function(){ KD_DANG = null; if(so) luu(); return so; }, function(e){ KD_DANG = null; console.warn('Chưa đẩy được khối:', e); return 0; });
+  }).then(function(){ KD_DANG = null; if(so) luu(); return kdDbn().then(function(){ return so; }); }, function(e){ KD_DANG = null; console.warn('Chưa đẩy được khối:', e); return 0; });
   return KD_DANG;
 }
+/* ---------- 3.627: đồng bộ nhật ký thay đổi (js/36b DBN) — sổ 'kd': <ngăn>|<id> = 1 mục danh sách (rac = thùng rác), xh|<id> = dấu xóa hẳn ---------- */
+function kdDbnBat(){ return typeof DBN!=='undefined' && DBN.bat() && kdBat(); }
+function kdDbnNgan(){ return Object.keys(KD_KHOI_DS).concat(['rac']); }
+function kdDbnChup(){ var c = {};
+  kdDbnNgan().forEach(function(ng){ (D[ng] || []).forEach(function(m){ if(m && m.id && !(typeof laFileHeThong==='function' && laFileHeThong(m))) c[ng+'|'+m.id] = m; }); });
+  (D.daXoaHan || []).forEach(function(t){ if(t && t.id) c['xh|'+t.id] = t; }); return c; }
+function kdDbnAp(k, v){ var i = k.indexOf('|'), ng = k.slice(0, i), id = k.slice(i+1), arr, j;
+  if(ng==='xh'){ arr = D.daXoaHan = D.daXoaHan || []; j = arr.findIndex(function(x){ return x && x.id===id; });
+    if(v===null){ if(j>=0) arr.splice(j, 1); return; } if(j>=0) arr[j] = v; else arr.push(v);
+    (D.scan || []).forEach(function(x){ if(x && x.id===id && typeof xoaScanIm==='function') xoaScanIm(id); });   /* như gopTuRemote: xóa hẳn → bỏ ảnh trong máy */
+    ['scan', 'kyAnh'].forEach(function(n){ var a = D[n] || [], q = a.findIndex(function(x){ return x && x.id===id; }); if(q>=0){ a.splice(q, 1); if(n==='kyAnh') xoaFile('hs_'+id); } });
+    return; }
+  if(kdDbnNgan().indexOf(ng)<0) return;
+  arr = D[ng] = D[ng] || []; j = arr.findIndex(function(x){ return x && x.id===id; });   /* sửa tại chỗ — HS.ds trỏ cùng mảng D.scan */
+  if(v===null){ if(j>=0) arr.splice(j, 1); return; }
+  if(j>=0) arr[j] = v; else arr.push(v); }
+function kdDbnDangKy(){ if(typeof DBN==='undefined' || DBN.SO.kd) return; DBN.dangKy('kd', {chup:kdDbnChup, ap:kdDbnAp}); }
+/* lọc bản từ nơi khác (khối, chimuc.json máy cũ) trước khi gộp kiểu cũ (giờ máy): mục đã theo nhật ký (có tem) → bỏ, để không đè bản Drive xác nhận sau */
+function kdDbnLoc(r){ if(!r || !kdDbnBat() || !DBN.TT.kd || !DBN.TT.kd.goc) return r; var co = function(k){ return DBN.laTem('kd', k); };
+  var ra = {}; Object.keys(r).forEach(function(k){ ra[k] = r[k]; });
+  kdDbnNgan().forEach(function(ng){ if(Array.isArray(ra[ng])) ra[ng] = ra[ng].filter(function(m){ return !(m && m.id && co(ng+'|'+m.id)); }); });
+  if(Array.isArray(ra.daXoa)) ra.daXoa = ra.daXoa.filter(function(x){ return !(x && (co('rac|'+x.id) || Object.keys(KD_KHOI_DS).some(function(ng){ return co(ng+'|'+x.id); }))); });
+  if(Array.isArray(ra.daXoaHan)) ra.daXoaHan = ra.daXoaHan.filter(function(x){ return !(x && co('xh|'+x.id)); });
+  return ra; }
+var KD_GOP_CU = gopTuRemote;
+gopTuRemote = function(r){ return KD_GOP_CU(kdDbnLoc(r)); };   /* 3.627 cắm rút: tắt DBN → kdDbnLoc trả nguyên r */
+setTimeout(function(){ if(typeof DBN!=='undefined'){ kdDbnDangKy(); DBN.nap('kd'); } }, 0);   /* js/36b nạp sau file này */
+/* kéo nhật ký xong mới đẩy phần mình; có mục mới từ máy khác → lưu + vẽ lại */
+function kdDbn(){ if(!kdDbnBat() || !coTheNoiDrive() || !DR.sanSang) return Promise.resolve(null); kdDbnDangKy();
+  var idTM = ''; return DBN.nap('kd').then(kdThuMuc).then(function(id){ idTM = id; return DBN.TT.kd.goc ? null : DBN.khoiDau('kd', kdDbnChup()); })
+    .then(function(){ return DBN.dong('kd', idTM); }).then(function(x){
+      if(x && x.keo){ CM_DANG_KEO = true; try { donFileHeThong(); if(typeof HS!=='undefined') HS.ds = D.scan; } catch(e){} finally { CM_DANG_KEO = false; } luu(); try { capNhatDau(); ve(); } catch(e){} }
+      if(x) DBN.don('kd', idTM); return x; })
+    .catch(function(e){ console.warn('Nhật ký khối chưa đồng bộ được', e); return null; }); }
 function kdHen(){ if(!kdBat() || !coTheNoiDrive() || !DR.sanSang || CM_DANG_KEO) return; clearTimeout(KD_HEN); KD_HEN = setTimeout(function(){ kdDay(); }, 5000); }
 
 /* nối vào đường cũ: mỗi lần lưu → hẹn đẩy khối; chimuc.json (máy cũ) tối đa 1 lần / giờ, thôi hẳn khi anh bật "Máy cũ đã cập nhật hết" */
@@ -90,7 +124,7 @@ henDongBoChiMuc = function(){
 var KD_TAI_CM_CU = taiChiMucTuDrive;
 taiChiMucTuDrive = function(imLang){
   if(!kdBat()) return KD_TAI_CM_CU(imLang);
-  return kdDay().then(kdKeoVe).then(function(){ return KD_TAI_CM_CU(imLang); }, function(){ return KD_TAI_CM_CU(imLang); });
+  return kdDay().then(kdKeoVe).then(kdDbn).then(function(){ return KD_TAI_CM_CU(imLang); }, function(){ return KD_TAI_CM_CU(imLang); });
 };
 /* giao diện: thêm vào nhóm 🗄 Nơi lưu (💾 Sao lưu) */
 var KD_SL = kbSaoLuuHTML;
@@ -144,7 +178,7 @@ function chKhoiDongBo(cheDo){
       var cu = c.chCuBam, lay = {};
       Object.keys(j).forEach(function(k){ if(k==='loai' || k==='ban' || k==='ghiLuc' || chRieng(k) || j[k]===undefined || j[k]===null) return;
         if(cheDo==='lay' || !chLaDT(cu) || cu[k]!==chBamChu(JSON.stringify(j[k]))) lay[k] = j[k]; });
-      if(Object.keys(lay).length){ chup(); doi += chApDrive(lay, cheDo==='lay'); }
+      lay = chDbnLoc(lay, cheDo); if(Object.keys(lay).length){ chup(); doi += chApDrive(lay, cheDo==='lay'); }
       var b = {}; Object.keys(j).forEach(function(k){ if(!chRieng(k) && k!=='loai' && k!=='ban' && k!=='ghiLuc' && j[k]!==undefined && j[k]!==null) b[k] = chBamChu(JSON.stringify(j[k])); });
       c.chCuBam = b; c.chCuKeo = fCu.modifiedTime; c.chFileId = fCu.id; c.chCuNoi = chNoiDungCu(j);
     });
@@ -156,7 +190,7 @@ function chKhoiDongBo(cheDo){
       var keo = !!f && (cheDo!=='tu' || f.modifiedTime!==m.keo || m.id!==f.id);
       return (keo ? chTaiJ(f) : Promise.resolve(null)).then(function(x){
         if(x && x.loai==='cau-hinh-khoi'){ j = x; var lay = chLoc(j, Object.keys(j).filter(function(k){ return !chRieng(k) && k!=='loai' && k!=='ban' && k!=='ghiLuc' && k!=='khoi'; }));
-          if(Object.keys(lay).length){ chup(); doi += chApDrive(lay, cheDo==='lay'); } c.chKhoi[kh] = {keo:f.modifiedTime, id:f.id}; }
+          lay = chDbnLoc(lay, cheDo); if(Object.keys(lay).length){ chup(); doi += chApDrive(lay, cheDo==='lay'); } c.chKhoi[kh] = {keo:f.modifiedTime, id:f.id}; }
         var ds = chKhoaCua(kh);
         if(!ds.length && !f) return;
         if(!(!f || cheDo==='day' || chMayDoiKhoa(j, ds))){ chDanhDauKhoa(ds); return; }
@@ -172,13 +206,26 @@ function chKhoiDongBo(cheDo){
     return ghiJSONLenDrive(TEN_CH, idHT, o, fCu ? {id:fCu.id} : null).then(function(r){ day = true; c.chCuNoi = nd;
       var b = {}; chKhoa().forEach(function(k){ b[k] = chBamKhoa(k); }); c.chCuBam = b;
       if(r && r.modifiedTime) c.chCuKeo = r.modifiedTime; if(r && r.id) c.chFileId = r.id; c.chKeoLuc = c.chCuKeo; });
-  }).then(function(){
+  }).then(function(){ return chDbn(idCD).then(function(n){ doi += n; }); }).then(function(){
     if(day) c.chGhiLuc = new Date().toISOString(); CH_CHU = chChuHienTai(); luu(); CH_DANG = null;
     if(doi){ try{ capNhatDau(); ve(); if(c.slTab==='kt' && typeof ktVeThe==='function' && KT_K) ktVeThe(); }catch(e){} }
     return {doi:doi, day:day};
   }, function(e){ CH_DANG = null; return {loi:(e && e.message) || String(e)}; });
   return CH_DANG;
 }
+/* ---------- 3.627: đồng bộ nhật ký thay đổi (js/36b DBN) — sổ 'ch': mỗi khóa cài đặt (không gồm khóa riêng từng máy CH_RIENG) = 1 mục ---------- */
+function chDbnBat(){ return typeof DBN!=='undefined' && DBN.bat() && kdBat(); }
+function chDbnDangKy(){ if(typeof DBN==='undefined' || DBN.SO.ch) return;
+  DBN.dangKy('ch', {chup:function(){ var o = {}; chKhoa().forEach(function(k){ o[k] = D.cauHinh[k]; }); return o; },
+    ap:function(k, v){ if(chRieng(k)) return; if(v===null) delete D.cauHinh[k]; else D.cauHinh[k] = v; }}); }
+/* khóa đã theo nhật ký (có tem) → bỏ khỏi gộp kiểu cũ; anh bấm "Lấy từ Drive" (lay) thì vẫn lấy hết như cũ (máy này đổi → nhật ký đẩy đi) */
+function chDbnLoc(lay, cheDo){ if(cheDo==='lay' || !chDbnBat() || !DBN.TT.ch || !DBN.TT.ch.goc) return lay; var r = {};
+  Object.keys(lay).forEach(function(k){ if(!DBN.laTem('ch', k)) r[k] = lay[k]; }); return r; }
+function chDbn(idCD){ if(!chDbnBat() || !idCD) return Promise.resolve(0); chDbnDangKy();
+  return DBN.nap('ch').then(function(){ return DBN.TT.ch.goc ? null : DBN.khoiDau('ch', DBN.SO.ch.chup()); })
+    .then(function(){ return DBN.dong('ch', idCD); }).then(function(x){ if(x) DBN.don('ch', idCD); return x && x.keo || 0; })
+    .catch(function(e){ console.warn('Nhật ký cài đặt chưa đồng bộ được', e); return 0; }); }
+setTimeout(function(){ if(typeof DBN!=='undefined'){ chDbnDangKy(); DBN.nap('ch'); } }, 0);
 var CH_DB_CU = dongBoCauHinh;
 dongBoCauHinh = function(cheDo){ return kdBat() ? chKhoiDongBo(cheDo) : CH_DB_CU(cheDo); };
 

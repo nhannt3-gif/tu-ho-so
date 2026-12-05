@@ -298,6 +298,8 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t438.js` | 3.624 Đ1 slDayMeta (3 máy giả + Drive giả): tải sổ lỗi không ghi đè; máy 3 thấy đủ; lượt sau tự ghi. |
 | `node tests/t439.js` | 3.625 DBN sổ số liệu (5 máy giả + Drive giả): ghi chen, lệch giờ, máy mới, xóa, lỗi liệt kê, cắm rút. |
 | `node tests/t440.js` | 3.626 DBN sổ Ma trận PDF (5 máy giả + Drive giả): ghi chen, lệch giờ, xóa, máy mới, cắm rút. |
+| `node tests/t441.js` | 3.627 DBN khối danh sách: KB2 ghi chen (máy B đóng app), lệch giờ, thùng rác lan, chặn xóa hàng loạt, cắm rút. |
+| `node tests/t442.js` | 3.627 DBN cài đặt: ghi chen cùng file khối, lệch giờ, Lấy từ Drive, cắm rút. |
 
 
 
