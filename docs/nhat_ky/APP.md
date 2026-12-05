@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 01:40 — TK 2 · PHIÊN (3.624)
+- Đã làm: gộp 3.623 (#695); **3.624** Đ1 đồng bộ 2 máy (slDayMeta không ghi đè khi tải lỗi; t438).
+- Đang dở: hồi quy đủ 3.624 (đụng lưu / đồng bộ).
+- Bước tiếp: trình anh kế hoạch mô hình nhật ký thay đổi (DONG_BO_CHUAN_0512 mục 5–6) → anh "code" mới làm.
+- Chờ ai: anh (duyệt kế hoạch đồng bộ; máy thật 3.620).
+- Lưu ý / bẫy: hoiquy "doi" không thấy file js chưa commit → chạy tay phép liên quan hoặc commit trước.
+
 ### 06/12/2026 01:20 — TK 2 · PHIÊN (3.623)
 - Đã làm: mốc hồi quy đủ 3.622 **316/316**; **3.623** `KQPDF.toCua` chuẩn hóa tên tổ 1 lần / điểm (rà mã TK 1 ý (1)) — t437 so 4.000 dòng giả mới = cũ, nhanh ~10×. Hộp thư: đánh ✓ các dòng rà mã 05/12.
 - Đang dở: —
