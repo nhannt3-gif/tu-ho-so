@@ -57,6 +57,7 @@
 | **A11** | **Mở app hết đơ** (chỉ dựng sẵn kỳ đang dùng + tháng trước; B: lưu bộ đã dựng) | TK 2 | — | **✓ 3.598** (anh 04/12 "code và gộp"; bước B lưu bộ đã dựng: chưa) |
 | — | ~~C1 giao việc tự chấm~~: anh 28/11 *"Để bên giao ban"*, **hoãn ở app** | — | Giao ban mở lại | hoãn |
 | **A12–A16** | Đề xuất sau đánh giá 05/12 (bản đồ kho vào QUY_CHUAN 15 · giảm bộ nhớ ma trận chốt · nhịp 1–2 bản / ngày · tạm dừng tính năng mới · dọn hộp thư tuần) — `DANH_GIA_0512.md` mục 6 | TK 2 | anh duyệt | **A12 + A13 ✓ 3.617** (anh 05/12 "code vấn đề kho em tối ưu"); A15 không cần (anh: thử máy thật khi dùng tới); A14, A16 theo nhịp |
+| **T1–T8** | Kỹ thuật mới (`KY_THUAT_MOI_0512.md` mục 4–5) | TK 2 (T1, T3, T5) · TK 1 (T2) | anh | T2 ✓ (t435) · **T1 chờ anh duyệt + mở host cdn.sheetjs.com** · T3 sau T1 · T5 dần · T4 / T6 / T8 bỏ · T7 khi cần |
 | **V1** | Anh thử máy thật: danh sách gộp 15 mục ở `DANH_GIA_0512.md` mục 5 (gồm Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone) | anh | — | **đổi 05/12** — anh: "việc thử máy thật anh sẽ sắp xếp dùng tới, còn anh chưa thử tạm coi là ổn, nếu có sai anh sẽ báo khi dùng tới chức năng đó" → không chặn bản mới chờ thử; mục chưa thử = tạm ổn, lỗi anh báo khi dùng → TK 2 sửa trước việc mới |
 
 ## 3. Nhịp làm việc
