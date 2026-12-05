@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.618 — 05/12/2026 — A9c biên bản 10C từng tổ ở Ma trận PDF (TK 2)
+- **Nguồn:** anh 05/12 "Nên nạp bản sao qua app, 2 bên vẫn giữ ban đầu, khi nào ổn sẽ bỏ bên giao ban" · "Nên lưu 10C qua ma trận của app cho dễ quản lý" · "chưa rõ tổ không nạp qua app" · "có thể dùng tên điểm GD đầy đủ trong tên 10C cho dễ đọc" · quy tắc tên anh chốt 06/11, 08/11 (`docs/DANH_GIA_0512.md` mục 7, TK 1 ghi lại + tư vấn PR #680) → "em đọc thêm bàn giao của TK 1 và làm".
+- **Gói mới js/99ib `P10C`** (1 không gian tên, cắm rút): nhận PDF 10C theo tên `10C_<Điểm>_<Ấp>_<Hội>_<Mã tổ 7 số>-<Tổ trưởng>[_2].pdf` (bản scan — không đọc nội dung); `ChuaRoTo` / sai quy tắc → không nạp, báo lý do; mã tổ ngoài Mẫu 31 mới nhất → vẫn lưu + cảnh báo. Tên lưu: điểm GD **đầy đủ theo Mẫu 31** (GL → GiaLoc…), ấp / hội / tổ trưởng giữ như tên file. Mẫu cũ / mới chọn ở xem trước (mặc định mới). Kho KPDF loại `10c`, kỳ `<mã tổ>_<moi|cu>[_<bản>]`; Drive `Ma trận PDF/10C/Mau 10C moi | Mau 10C cu/`. Chip 10C: hàng DS 10C giao ban **giữ nguyên** + bảng tổ (xã › điểm): 10C mới · 10C cũ · DS giao ban + dòng đối chiếu (khớp / app thiếu / giao ban thiếu).
+- **Chỗ gắn (typeof):** js/99ia `KPDF.THEM` (gói đăng ký loại: thư mục + tên) · js/99i (đọc PDF 10C theo tên, trạng thái, tên chuẩn + chọn mẫu ở xem trước, bảng tổ dưới chip 10C, xem / tải tên chuẩn) · js/99-10c (cột "10C mới" Tra cứu KH: có bản app → "Có (app)" / mở bản app; chưa có → tìm Drive như cũ). Không đụng kho Số liệu / Nạp & KT; thư mục 10C gốc bên giao ban không dời / sửa (luật L2).
+- **Phép thử:** t434 (mới, 9 — tên giả); t427, t418, t416, t417, t428, t431, t138, t113, t430 đạt.
+
 ## 3.617 — 05/12/2026 — A12 bản đồ kho 3 ngăn + A13 giảm bộ nhớ ma trận chốt (TK 2)
 - **Nguồn:** TK 1 đánh giá 05/12 (`docs/DANH_GIA_0512.md` mục 4, 6 — A12, A13) → anh 05/12 "gộp và code vấn đề kho em tối ưu".
 - **A12 — QUY_CHUAN mục 15:** bản đồ kho 3 ngăn (① Số liệu gốc · ② Ma trận PDF · ③ Ma trận chốt tháng) + luật L1 (màn hình đọc ① qua `KHO.nap`; ③ chỉ xuất / lưu vết / so) · L2 (không dời dữ liệu giữa ngăn nếu không có lý do nghiệp vụ mới; dời phải kiểm số đếm file thật) · L3 (loại file mới: ảnh hưởng số liệu kỳ → ①, lưu xem / đối chiếu → ②). `tests/kiem.py` thước đo mới **đọc ma trận chốt ngoài gói** (mốc 0).
