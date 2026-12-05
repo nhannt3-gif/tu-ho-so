@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.624', ds:[
+var CO_GI_MOI = {ban:'3.625', ds:[
+  ["🔄 Đồng bộ 2 máy theo thứ tự: sổ số liệu mỗi lần lưu ghi thêm 1 file thay đổi nhỏ (không ghi đè), máy nào Drive xác nhận sau thì thắng, máy mở sau kéo đủ rồi mới đẩy — điện thoại sai giờ cũng không lệch", "dhSL('sl')"],
   ["🛡 Đồng bộ 2 máy an toàn hơn: mạng chập chờn lúc đẩy sổ số liệu không còn làm mất bảng máy kia vừa nạp — lượt sau tự đẩy lại", "dhSL('sl')"],
   ["⚡ Ghép tổ KQGD (PDF phiên) nhanh hơn ~10 lần: bảng số liệu KQGD và báo cáo Đối chiếu KQGD ↔ Mẫu 31 mở nhanh hơn, nhất là trên điện thoại — kết quả ghép giữ y như cũ", "dhSL('mtp')"],
   ["🛡 Ma trận PDF đồng bộ an toàn hơn: mạng chập chờn không làm mất mục của máy khác trên Drive; file vừa lưu lúc đang đồng bộ được đẩy ngay lượt sau; bảng số liệu KQGD / CLT02 chỉ đọc file của năm đang xem (nhẹ hơn)", "dhSL('mtp')"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.624', ds:[
   ["🧱 Ma trận số liệu đúng quy tắc kho: đọc mọi số qua KHO, file Excel đổi tên theo quy tắc kho Số liệu MA_TRAN_<ngày cuối tháng>.xlsx (vd MA_TRAN_2026-11-30.xlsx); 🧹 Tìm file rác không báo nhầm file đối chiếu DOI_CHIEU_MON_APP", "slDoiTab('nkt')"],
   ["📊 Excel ma trận số liệu tháng: Số liệu/<tháng>/MA_TRAN_<tháng>.xlsx — 4 sheet Thông tin · Món · Tổ · Điểm KQGD; app tự lưu lên Drive khi máy rảnh, ⋯ › Tải & xuất có nút 📊 Tải Excel ma trận", "slDoiTab('nkt')"],
   ["🔒 Ma trận số liệu tự chốt hết — không còn nút / dấu 🔒: máy rảnh (≥ 60 giây không thao tác) tự chốt cả tháng cũ đủ điều kiện, chốt xong báo ở thanh trạng thái", "slDoiTab('nkt')"],
-  ["📋 Nạp & KT báo tháng đủ / thiếu: tiêu đề cột chốt tháng ghi \"đủ ✓\" hoặc \"thiếu n\" (rê chuột thấy tên file thiếu); mở tab báo 1 lần \"còn thiếu … — anh bổ sung\"", "slDoiTab('nkt')"],
-  ["🔒 Ma trận số liệu chốt tháng (b1): mỗi tháng 1 bản 3 bảng món · tổ · điểm (Mẫu 31 + trường bổ sung + tổ viên + CLT02 + KQGD), dấu nguồn + tổng kiểm; tự chốt khi tháng có Mẫu 31 chốt tháng + Kiểm tra Đạt, nạp / thay file → tự chốt lại; Nạp & KT: tiêu đề cột 🔒 / ⟳, ⋯ › 🔒 Chốt lại ma trận", "slDoiTab('nkt')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📋 Nạp & KT báo tháng đủ / thiếu: tiêu đề cột chốt tháng ghi \"đủ ✓\" hoặc \"thiếu n\" (rê chuột thấy tên file thiếu); mở tab báo 1 lần \"còn thiếu … — anh bổ sung\"", "slDoiTab('nkt')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.625 · Máy tính và iPhone cùng nạp / xóa bảng số liệu (kể cả lúc mạng yếu) → mở lại 2 máy thấy giống nhau, bản lưu sau cùng thắng",
     "3.624 · Máy A nạp 1 bảng, máy B nạp bảng khác (có lúc mạng yếu) → mở máy thứ 3 / mở lại thấy đủ 2 bảng",
     "3.623 · Ma trận PDF › KQGD › 📋 Bảng số liệu và báo cáo Đối chiếu KQGD ↔ Mẫu 31: mở nhanh hơn, mã tổ từng dòng như cũ",
     "3.622 · Ma trận PDF › KQGD › 📋 Bảng số liệu: đổi tháng / năm nhanh như cũ hoặc nhanh hơn, số không đổi",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.624', ds:[
     "3.614 · ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11: mở file thấy 4 sheet, sheet Món cộng cột Dư nợ khớp ô Mẫu 31",
     "3.614 · Để máy rảnh vài phút → Drive Số liệu/2026-11/ có MA_TRAN_2026-11.xlsx; 🧹 Tìm file rác không liệt kê file này",
     "3.613 · Nạp & KT: tiêu đề cột tháng ghi đủ ✓ / thiếu n; rê chuột thấy tên file thiếu",
-    "3.613 · Để máy rảnh 1–2 phút → thanh trạng thái báo đã chốt ma trận tháng cũ",
-    "3.612 · Nạp & KT: cột chốt tháng mới nhất (đã Đạt) sau vài giây có 🔒; rê chuột thấy lúc chốt + dư nợ · món · KH · tổ; ⋯ › Nâng cao › 🔒 Chốt lại ma trận"],
+    "3.613 · Để máy rảnh 1–2 phút → thanh trạng thái báo đã chốt ma trận tháng cũ"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

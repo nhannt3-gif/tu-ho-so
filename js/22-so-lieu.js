@@ -859,26 +859,63 @@ function slGopMeta(r){
   return doi;
 }
 function slDayMeta(){
-  return baoDamDuong(slThuMuc()).then(function(idTM){
+  slDbnDangKy(); var dbn = typeof DBN!=='undefined' && DBN.bat();   /* 3.625: đồng bộ nhật ký thay đổi (js/36b) — tắt ('tuhoso_dbn'='tat') thì như 3.624 */
+  return (dbn ? DBN.nap('sl') : Promise.resolve()).then(function(){ return baoDamDuong(slThuMuc()); }).then(function(idTM){
     return timFileTrong('meta.json', idTM).then(function(cu){
       /* 3.624 (Đ1 — DONG_BO_CHUAN_0512): tải sổ Drive lỗi → KHÔNG ghi đè (mất bảng / dấu xóa máy khác); đánh dấu choDayMeta, lượt sau làm lại */
-      var loi = false, truoc = cu ? goiDrive('https://www.googleapis.com/drive/v3/files/'+cu.id+'?alt=media').then(function(r){ if(!r || !r.slm) loi = true; else slGopMeta(r.slm); }).catch(function(){ loi = true; }) : Promise.resolve();
+      var loi = false, gocDr = null, truoc = cu ? goiDrive('https://www.googleapis.com/drive/v3/files/'+cu.id+'?alt=media').then(function(r){ if(!r || !r.slm) loi = true; else { gocDr = r.slm; slGopMeta(dbn ? slDbnGoc(r.slm) : r.slm); } }).catch(function(){ loi = true; }) : Promise.resolve();
       return truoc.then(function(){
-        if(loi){ SLM.choDayMeta = true; return; }
+        if(loi){ SLM.choDayMeta = true; return false; }
+        if(!dbn) return true;
+        /* 3.625: kéo nhật ký xong mới đẩy phần mình (1 file thay đổi mới); lỗi → không ghi sổ gốc, lượt sau làm lại */
+        return DBN.khoiDau('sl', slDbnChup(gocDr, 1)).then(function(){ return DBN.dong('sl', idTM); }).then(function(){ return true; }, function(e){ console.warn('Nhật ký số liệu chưa đồng bộ được', e); SLM.choDayMeta = true; return false; });
+      }).then(function(ok){ if(!ok) return;
         var ban = JSON.parse(JSON.stringify(SLM)); delete ban.choDayMeta; Object.keys(ban.bang).forEach(function(k){ delete ban.bang[k].canTai; });
-        return ghiJSONLenDrive('meta.json', idTM, {xuatLuc:new Date().toISOString(), may:maMayCua(), slm:ban}, cu).then(function(x){ delete SLM.choDayMeta; return x; });
+        if(dbn) ban.dbn = {tem:DBN.temGhi('sl')};
+        return ghiJSONLenDrive('meta.json', idTM, {xuatLuc:new Date().toISOString(), may:maMayCua(), slm:ban}, cu).then(function(x){ delete SLM.choDayMeta; if(dbn) DBN.don('sl', idTM); return x; });
       });
     });
   });
 }
+/* ---------- 3.625: đồng bộ nhật ký thay đổi (js/36b DBN) — bộ nối sổ số liệu ---------- */
+/* mục: b|<ô> = 1 bảng đã nạp (bỏ trường chỉ máy này dùng) · x|<ô> = dấu xóa · k|<tháng> / g|<khóa> = kết quả kiểm tra; ndt, dbLuc gộp kiểu cũ */
+function slDbnBang(e){ if(!e) return undefined; if(e.choDay) return {__cho:1};   /* chưa đẩy xong file → giữ chỗ (chặn máy khác đè, chưa đẩy) */ var b = {}; Object.keys(e).forEach(function(k){ if(['canTai', 'choDay', 'cuGoc', 'cuDl'].indexOf(k)<0) b[k] = e[k]; }); return b; }
+function slDbnChup(S, goc){ var c = {}; if(!S) return c;
+  Object.keys(S.bang||{}).forEach(function(k){ var e = S.bang[k]; if(goc && e){ e = JSON.parse(JSON.stringify(e)); delete e.choDay; } var b = slDbnBang(e); if(b) c['b|'+k] = b; });
+  Object.keys(S.xoa||{}).forEach(function(k){ c['x|'+k] = S.xoa[k]; });
+  Object.keys(S.kt||{}).forEach(function(k){ c['k|'+k] = S.kt[k]; });
+  Object.keys(S.ktg||{}).forEach(function(k){ c['g|'+k] = S.ktg[k]; });
+  return c; }
+function slDbnDangKy(){ if(typeof DBN==='undefined' || DBN.SO.sl) return; DBN.dangKy('sl', {
+  chup:function(){ return typeof SLM==='undefined' ? {} : slDbnChup(SLM); },
+  ap:function(k, v){ var i = k.indexOf('|'), l = k.slice(0, i), o = k.slice(i+1);
+    if(l==='b'){ var a = SLM.bang[o];
+      if(v===null){ if(a){ delete SLM.bang[o]; if(typeof slIDB==='function') xoaFile(slIDB(a.loai, a.ky)); } return; }
+      var b = JSON.parse(JSON.stringify(v)); b.choDay = false; b.canTai = true; SLM.bang[o] = b;
+      if(typeof slBoXoa==='function') slBoXoa(b.ky); if(a && typeof slIDB==='function') xoaFile(slIDB(a.loai, a.ky)); return; }
+    var bo = l==='x' ? 'xoa' : l==='k' ? 'kt' : l==='g' ? 'ktg' : ''; if(!bo) return;
+    SLM[bo] = SLM[bo] || {}; if(v===null) delete SLM[bo][o]; else SLM[bo][o] = v; }
+}); }
+/* gọi từ js/22 khi đọc sổ gốc meta.json: mục có tem → theo tem (bỏ khỏi r để gộp kiểu cũ không đè); trả r còn lại */
+function slDbnGoc(r){ DBN.nGoc = 0; if(!DBN.bat() || !r || !DBN.TT.sl || !DBN.TT.sl.goc) return r;
+  var tem = (r.dbn && r.dbn.tem) || {}, bo = {b:'bang', x:'xoa', k:'kt', g:'ktg'};
+  DBN.nGoc = DBN.goc('sl', function(k){ var i = k.indexOf('|'), m = r[bo[k.slice(0, i)]] || {}, v = m[k.slice(i+1)]; if(v===undefined) return null; if(k.charAt(0)!=='b') return v; v = JSON.parse(JSON.stringify(v)); delete v.choDay; return slDbnBang(v) || null; }, tem);
+  var ra = JSON.parse(JSON.stringify(r)); delete ra.dbn;
+  Object.keys(bo).forEach(function(l){ var m = ra[bo[l]] || {}; Object.keys(m).forEach(function(o){ if(DBN.laTem('sl', l+'|'+o)) delete m[o]; }); });
+  return ra; }
 /* máy khác: kéo chỉ mục số liệu + danh bạ về (dữ liệu từng bảng tải khi cần) */
 function slTaiTuDrive(){
   if(!coTheNoiDrive()) return Promise.resolve(0);
-  return baoDamDuong(slThuMuc()).then(function(idTM){
+  slDbnDangKy(); var dbn = typeof DBN!=='undefined' && DBN.bat();   /* 3.625: sổ gốc → mục có tem theo tem; rồi áp nhật ký thay đổi theo giờ Drive */
+  return (dbn ? DBN.nap('sl') : Promise.resolve()).then(function(){ return baoDamDuong(slThuMuc()); }).then(function(idTM){
     return timFileTrong('meta.json', idTM).then(function(f){
       if(!f) return 0;
       return goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(r){
-        var dbCu = SLM.dbLuc, n = slGopMeta(r && r.slm), dbMoi = r && r.slm && r.slm.dbLuc;
+        var dbCu = SLM.dbLuc, n = slGopMeta(dbn ? slDbnGoc(r && r.slm) : (r && r.slm)), dbMoi = r && r.slm && r.slm.dbLuc;
+        if(dbn) return DBN.khoiDau('sl', slDbnChup(r && r.slm, 1)).then(function(){ return DBN.keo('sl', idTM); }).catch(function(e){ console.warn('Nhật ký số liệu chưa kéo được', e); SLM.choDayMeta = true; return 0; })
+          .then(function(k){ return {r:r, n:n+k+(DBN.nGoc||0), dbCu:dbCu, dbMoi:dbMoi}; });
+        return {r:r, n:n, dbCu:dbCu, dbMoi:dbMoi};
+      }).then(function(x){ var n = x.n, dbCu = x.dbCu, dbMoi = x.dbMoi;
         slBoLoaiDon();   /* 3.145: máy khác còn bảng loại đã bỏ */
         luuFile('sl_meta', JSON.stringify(SLM));
         if(dbMoi && dbMoi > (dbCu||'')) return timFileTrong('khach_hang.json.gz', idTM).then(function(g){ return g || timFileTrong('khach_hang.json', idTM); })

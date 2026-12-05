@@ -1,0 +1,91 @@
+/* ============================================================
+   36b. ĐỒNG BỘ NHẬT KÝ THAY ĐỔI (DBN) — 3.625 (anh 05/12 "máy nào ghi trước và được xác nhận thì máy mở sau đó phải đồng bộ
+   tuần tự theo thứ tự thời gian" · "góp lên toàn bộ cho TK 2 làm 1 lần" — docs/DONG_BO_CHUAN_0512.md mục 5–6).
+   - Ghi = THÊM: mỗi lần đẩy, máy tạo 1 file thay đổi nhỏ mới `td_<sổ>_<giờ>_<máy>_<ngẫu nhiên>.json` (chỉ mục vừa đổi), không sửa file máy khác.
+   - Xác nhận = Drive nhận: tem của mỗi mục = giờ tạo do Drive cấp (createdTime) + id file → thứ tự theo giờ Drive, KHÔNG theo giờ máy.
+     Cùng 1 mục sửa ở 2 máy → bản Drive xác nhận SAU thắng.
+   - Máy đẩy phải KÉO xong trước (M.dong = kéo → đẩy); kéo lỗi thì không đẩy (lượt sau làm lại); vẫn lưu trong máy bình thường.
+   - Sổ gốc (vd meta.json) giữ định dạng cũ + `dbn.tem` (tem từng mục) → máy chưa cập nhật vẫn đọc được; máy mới đọc sổ gốc rồi áp nhật ký.
+   - Cắm rút: localStorage 'tuhoso_dbn' = 'tat' → về đường cũ (ghi đè sổ gốc như trước), không mất dữ liệu.
+   Một sổ đăng ký: DBN.dangKy(ten, {thuMuc:fn→Promise<id>, chup:fn→{khóa: giá trị}, ap:fn(khóa, giá trị|null)}).
+   ============================================================ */
+var DBN = (function(){
+  var M = {SO:{}, TT:{}, GIU:30, LE:15};   /* GIU: ngày giữ file thay đổi đã gộp vào sổ gốc · LE: phút lùi mốc khi liệt kê (Drive hiện file chậm) */
+  M.bat = function(){ try{ return localStorage.getItem('tuhoso_dbn')!=='tat'; } catch(e){ return true; } };
+  M.doi = function(){ try{ if(M.bat()) localStorage.setItem('tuhoso_dbn', 'tat'); else localStorage.removeItem('tuhoso_dbn'); } catch(e){} return M.bat(); };
+  M.dangKy = function(ten, cfg){ M.SO[ten] = cfg; };
+  /* chuỗi ổn định (khóa sắp xếp) → so 2 máy không lệch vì thứ tự khóa */
+  M.on = function(v){ if(v===null || v===undefined) return 'null'; if(typeof v!=='object') return JSON.stringify(v);
+    if(Array.isArray(v)) return '['+v.map(M.on).join(',')+']';
+    return '{'+Object.keys(v).sort().filter(function(k){ return v[k]!==undefined; }).map(function(k){ return JSON.stringify(k)+':'+M.on(v[k]); }).join(',')+'}'; };
+  M.bam = function(v){ return v===null || v===undefined ? '' : chBamChu(M.on(v)); };
+  M.tem = function(f){ return String(f.createdTime||'')+'|'+f.id; };
+  /* trạng thái 1 sổ trong máy: tem từng mục, dấu băm bản đã đồng bộ (goc), file đã áp (da), mốc giờ Drive đã kéo tới */
+  M.nap = function(ten){ if(M.TT[ten]) return Promise.resolve(M.TT[ten]);
+    return docFile('dbn_'+ten).then(function(s){ var t = null; try{ t = typeof s==='string' ? JSON.parse(s) : s; } catch(e){}
+      t = t && t.v===1 ? t : {v:1, tem:{}, goc:null, da:{}, moc:''}; M.TT[ten] = t; return t; }); };
+  M.luu = function(ten){ var t = M.TT[ten]; return t ? luuFile('dbn_'+ten, JSON.stringify(t)) : Promise.resolve(); };
+  /* lần đầu bật trên máy: mọi mục hiện có coi như đã đồng bộ (đã đi qua sổ gốc) + chụp sao lưu sổ trong máy */
+  /* cGoc = mục của sổ gốc trên Drive (cùng khuôn chup): chỉ mục TRÙNG sổ gốc mới coi là đã đồng bộ; mục chỉ máy này có → đẩy qua nhật ký */
+  M.khoiDau = function(ten, cGoc){ var t = M.TT[ten], C = M.SO[ten]; if(!t || t.goc) return Promise.resolve();
+    var c = C.chup(), g = {}; cGoc = cGoc || {}; Object.keys(c).forEach(function(k){ var b = M.bam(c[k]); if(!M.dang(c[k]) && b===M.bam(cGoc[k])) g[k] = b; }); t.goc = g;
+    return luuFile('dbn_'+ten+'_truoc', JSON.stringify({luc:new Date().toISOString(), c:c})).then(function(){ return M.luu(ten); }); };
+  M.choDay = function(ten){ var t = M.TT[ten], C = M.SO[ten], c = C.chup(), d = {}; if(!t || !t.goc) return d;
+    Object.keys(c).forEach(function(k){ if(M.bam(c[k])!==(t.goc[k]||'')) d[k] = c[k]; });
+    Object.keys(t.goc).forEach(function(k){ if(!(k in c) && t.goc[k]) d[k] = null; });
+    return d; };
+  /* áp 1 mục từ nơi khác nếu tem mới hơn và máy này không có sửa chưa đẩy ở mục đó */
+  M.ap1 = function(ten, k, v, tem, cho){ var t = M.TT[ten], C = M.SO[ten];
+    if(cho && (k in cho)) return 0; if(tem <= (t.tem[k]||'')) return 0;
+    t.tem[k] = tem; var b = M.bam(v); if(b===(t.goc[k]||'')) return 0;
+    C.ap(k, v===undefined ? null : v); if(b) t.goc[k] = b; else delete t.goc[k]; return 1; };
+  /* sổ gốc (đọc được bởi máy cũ): các mục có tem → theo tem; trả lại phần còn lại để gộp kiểu cũ */
+  M.goc = function(ten, giaTri, tem){ var t = M.TT[ten]; if(!t || !t.goc) return 0; var cho = M.choDay(ten), n = 0;
+    Object.keys(tem||{}).forEach(function(k){ n += M.ap1(ten, k, giaTri(k), tem[k], cho); }); return n; };
+  M.laTem = function(ten, k){ var t = M.TT[ten]; return !!(t && t.tem[k]); };
+  M.temGhi = function(ten){ var t = M.TT[ten]; return t ? JSON.parse(JSON.stringify(t.tem)) : {}; };
+  M.ds = function(ten, idTM, sau, truoc){ var ra = [];
+    var q = "'"+idTM+"' in parents and trashed=false and name contains 'td_"+ten+"_'"+(sau ? " and createdTime > '"+sau+"'" : '')+(truoc ? " and createdTime < '"+truoc+"'" : '');
+    var trang = function(tk){ return goiDrive('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&orderBy=createdTime&fields=nextPageToken,files(id,name,createdTime)&pageSize=1000'+(tk ? '&pageToken='+encodeURIComponent(tk) : ''))
+      .then(function(r){ ra = ra.concat((r && r.files)||[]); return r && r.nextPageToken ? trang(r.nextPageToken) : ra; }); };
+    return trang('').then(function(f){ return f.filter(function(x){ return String(x.name).indexOf('td_'+ten+'_')===0; })
+      .sort(function(a, b){ var x = M.tem(a), y = M.tem(b); return x<y ? -1 : x>y ? 1 : 0; }); }); };
+  M.lui = function(iso, phut){ var d = new Date(iso); return isNaN(d) ? '' : new Date(d.getTime()-phut*60000).toISOString(); };
+  /* KÉO: áp lần lượt mọi file thay đổi mới (theo giờ Drive) */
+  M.keo = function(ten, idTM){ var t = M.TT[ten], n = 0;
+    return M.ds(ten, idTM, t.moc ? M.lui(t.moc, M.LE) : '').then(function(fs){ var cho = M.choDay(ten);
+      return fs.reduce(function(p, f){ return p.then(function(){ if(t.da[f.id]) return;
+        return goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(j){
+          if(!j || !j.muc) throw new Error('File thay đổi hỏng: '+f.name);
+          var tem = M.tem(f); Object.keys(j.muc).forEach(function(k){ n += M.ap1(ten, k, j.muc[k], tem, cho); });
+          t.da[f.id] = f.createdTime; if(String(f.createdTime) > t.moc) t.moc = String(f.createdTime); }); }); }, Promise.resolve());
+    }).then(function(){ var lui = M.lui(t.moc, 24*60); Object.keys(t.da).forEach(function(id){ if(t.da[id] < lui) delete t.da[id]; }); return M.luu(ten); })
+      .then(function(){ return n; }); };
+  /* ĐẨY: ghi 1 file thay đổi mới; Drive trả createdTime → tem các mục */
+  M.dang = function(v){ return !!(v && typeof v==='object' && v.__cho); };
+  M.day = function(ten, idTM){ var t = M.TT[ten], d0 = M.choDay(ten), d = {}; Object.keys(d0).forEach(function(k){ if(!M.dang(d0[k])) d[k] = d0[k]; });
+    var ks = Object.keys(d); if(!ks.length) return Promise.resolve(0);
+    var may = String(typeof maMayCua==='function' ? maMayCua() : 'may').replace(/[^\w-]/g, '').slice(0, 24) || 'may';
+    var ten1 = 'td_'+ten+'_'+new Date().toISOString().replace(/[:.]/g, '-')+'_'+may+'_'+Math.random().toString(36).slice(2, 8)+'.json';
+    var noi = JSON.stringify({v:1, so:ten, may:may, luc:new Date().toISOString(), muc:d}), bien = '----tuhosodbn'+Date.now();
+    var body = new Blob(['--'+bien+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:ten1, parents:[idTM]})+'\r\n--'+bien+'\r\nContent-Type: application/json\r\n\r\n', noi, '\r\n--'+bien+'--'], {type:'multipart/related; boundary='+bien});
+    return goiDrive('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,createdTime', {method:'POST', headers:{'Content-Type':'multipart/related; boundary='+bien}, body:body})
+      .then(function(f){ if(!f || !f.id) throw new Error('Drive chưa xác nhận file thay đổi');
+        var go = f.createdTime ? Promise.resolve(f) : goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?fields=id,createdTime');
+        return go.then(function(f2){ var tem = M.tem({id:f.id, createdTime:f2.createdTime || new Date().toISOString()});
+          ks.forEach(function(k){ t.tem[k] = tem; var b = M.bam(d[k]); if(b) t.goc[k] = b; else delete t.goc[k]; });
+          t.da[f.id] = f2.createdTime || ''; return M.luu(ten); }).then(function(){ return ks.length; }); }); };
+  /* 1 lượt: kéo xong mới đẩy (máy mở sau đồng bộ đến hiện tại rồi mới ghi phần mình) */
+  M.dong = function(ten, idTM){ if(!M.bat() || !M.SO[ten]) return Promise.resolve(null);
+    return M.nap(ten).then(function(){ return M.khoiDau(ten); }).then(function(){ return M.keo(ten, idTM); })
+      .then(function(n){ return M.day(ten, idTM).then(function(m){ return {keo:n, day:m}; }); }); };
+  /* dọn file thay đổi đã gộp vào sổ gốc, cũ hơn GIU ngày (1 lần / ngày / máy) → Thùng rác Drive */
+  M.don = function(ten, idTM){ var t = M.TT[ten]; if(!t) return Promise.resolve(0); var hom = new Date().toISOString().slice(0, 10);
+    if(t.don===hom) return Promise.resolve(0); t.don = hom;
+    var truoc = new Date(Date.now()-M.GIU*864e5).toISOString();
+    return M.ds(ten, idTM, '', truoc).then(function(fs){ return fs.reduce(function(p, f){ return p.then(function(){ return typeof xoaFileDrive==='function' ? xoaFileDrive(f.id).catch(function(){}) : null; }); }, Promise.resolve()).then(function(){ return M.luu(ten); }).then(function(){ return fs.length; }); })
+      .catch(function(){ return 0; }); };
+  M.laTen = function(s){ return /^td_[a-z0-9]+_.+\.json$/i.test(String(s||'')); };
+  return M;
+})();
+/* Sổ dùng DBN tự đăng ký ở gói sở hữu sổ (vd sổ số liệu: js/22 slDbnDangKy) — gói này không đọc biến kho. */

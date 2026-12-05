@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.625 — 06/12/2026 — Đồng bộ nhật ký thay đổi (DBN) — sổ số liệu (TK 2)
+- **Nguồn:** anh 05/12 "máy nào ghi trước và được xác nhận thì máy mở sau đó phải đồng bộ tuần tự theo thứ tự thời gian" + "góp lên toàn bộ cho TK 2 làm 1 lần" (`docs/DONG_BO_CHUAN_0512.md` mục 5–6) → anh 06/12 "code và gộp" (mặc định: vẫn lưu trong máy khi chưa đồng bộ xong; MTT cách (b)).
+- **Gói mới `js/36b-dong-bo-nhat-ky.js` (DBN, 1 không gian tên):** ghi = thêm file `td_<sổ>_<giờ>_<máy>_<ngẫu nhiên>.json` (chỉ mục vừa đổi) · tem mục = giờ tạo Drive cấp + id file → bản Drive xác nhận sau thắng (không theo giờ máy) · `DBN.dong` = kéo xong mới đẩy · sổ gốc giữ định dạng cũ + `dbn.tem` · lần đầu bật: chỉ mục trùng sổ gốc coi là đã đồng bộ, chụp sao lưu sổ trong máy (`dbn_sl_truoc`) · dọn file thay đổi > 30 ngày (1 lần / ngày) · cắm rút `localStorage tuhoso_dbn = tat`.
+- **js/22:** bộ nối sổ số liệu `slDbnDangKy / slDbnChup / slDbnGoc` (gói DBN không đọc biến kho); `slDayMeta` / `slTaiTuDrive` gọi DBN (mục có tem theo tem, còn lại gộp kiểu cũ). **js/22k** dọn rác Số liệu giữ `td_*`. **tests/fakedrive.js:** + createdTime, `name contains`, `createdTime >/<`, `orderBy=createdTime`.
+- **Phép thử:** t439 (mới, 9 — 5 máy giả: ghi chen, máy chậm 10 phút ghi sau thắng, máy mới, xóa lan, liệt kê lỗi, cắm rút; tắt DBN thì ghi chen + lệch giờ trượt). t438, dongbo_2may KB1, t103–t223 đồng bộ đạt.
+
 ## 3.624 — 06/12/2026 — Đồng bộ 2 máy đợt 1: sổ số liệu không ghi đè khi tải lỗi (Đ1) (TK 2)
 - **Nguồn:** TK 1 rà đồng bộ 2 máy 05/12 (`docs/DONG_BO_CHUAN_0512.md` Đ1, chứng minh `tests/dongbo_2may.js` KB1) → anh duyệt "đợt 1 ngay" + 06/12 "làm tiếp".
 - **js/22 `slDayMeta`:** tải `meta.json` trên Drive lỗi (trước: `.catch(function(){})` nuốt lỗi rồi vẫn ghi đè sổ Drive bằng sổ máy này → mất bảng / dấu xóa máy khác) → **không ghi lượt đó**, đánh dấu `SLM.choDayMeta` (giữ qua lần mở app, không lên Drive); `slTaiTuDrive` thấy dấu → hẹn đẩy lại; ghi được thì bỏ dấu.
