@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.620 — 05/12/2026 — T1 chuẩn bị · T5 nhường máy · 10C cần quyền chỉ đọc Drive (TK 2)
+- **Nguồn:** anh 05/12 "điện thoại anh iPhone, máy làm việc cơ bản văn phòng, em đọc bàn giao với TK 1 và phân công làm" · "anh cần em sắp xếp làm 1 phiên toàn diện" (`KY_THUAT_MOI_0512.md` mục 4–5).
+- **10C (js/99ib):** file 10C do giao ban tạo — quyền Drive thường của app (`drive.file`) không thấy; cần quyền **chỉ đọc** (`drive.readonly`, bật ở ⋯ Nạp & KT › 🔄 Bật tự quét hộp đến — js/99h 3.574). Chưa bật → không tìm, dòng bảng tổ báo cách bật (trước: báo nhầm "không thấy thư mục"); 🔄 Lấy ngay báo lỗi rõ.
+- **T1 chuẩn bị (js/22 `slSuaRef`):** đọc cả 2 dạng trang dense — mảng dòng (SheetJS ≤ 0.18, đang dùng) và `ws['!data']` (≥ 0.19) → khi nâng 0.20.3 không mất dòng âm thầm ở file khai vùng sai. Kết quả với bản đang dùng không đổi. Chưa nâng thư viện: máy TK 2 bị chặn `cdn.sheetjs.com` (403); đã lập môi trường `tu-ho-so` cho phép host này — phiên sau chạy trên môi trường đó để tải.
+- **T5 (js/02 `nhuongMay`):** nhường máy bằng `scheduler.yield` (Chrome / Edge 129+), không có (Safari / iPhone) → `setTimeout 0`; áp ở chốt ma trận (js/99k `M.nghi`). Làm dần khi sửa tới khối khác.
+- **Gộp vào bản lớn (anh 05/12 "em sắp xếp làm 1 bản lớn"):** T2 của TK 1 — `tests/t435.js` bố cục bản in 44 mẫu (đổi tên từ t434 vì trùng phép thử 10C) + `tests/chuan/bocuc.json`; `KY_THUAT_MOI_0512.md`; phân việc T1–T8. Sửa: khóa `p10c` (3.619) chưa ghi sổ cài đặt js/17b → kiem.py báo ở dòng "Cú pháp" (t192 trượt ở hồi quy theo đổi 3.619) — đã ghi.
+- **Phép thử:** t113 +1 (dense dạng mới), t434 +1 (chưa có quyền chỉ đọc); t431 đạt; t435 (T2 TK 1) 45/45; t192 9/9; hồi quy đủ trước gộp.
+
 ## 3.619 — 05/12/2026 — 10C tự đồng bộ từ thư mục giao ban (TK 2)
 - **Nguồn:** anh 05/12 "mẫu 10C bên giao ban là do anh scan vào 1 thư mục tạm rồi giao ban đọc và đặt tên phân loại cũ mới, em đọc phần đó để nắm rõ hơn" (đã đọc nhật ký Quản lý Tổ TK&VV mục 5, 8, 9, 11: scan → `00_CHO_XU_LY` → giao ban nhận tổ + mẫu theo chữ in sẵn → đặt tên, chép vào `Mau 10C moi | cu`) · "nếu lấy được bằng cách đồng bộ tự động cũng được" → "code và gộp".
 - **js/99ib P10C:** tự đồng bộ khi nối Drive + máy rảnh ≥ 60 giây (≤ 5 file / lượt; 🔄 Lấy ngay lấy hết): tìm thư mục `01 Mau 10C da scan` theo tên (1 → nhớ `D.cauHinh.p10c.tm`; 0 / nhiều → báo, anh chọn), đọc 2 thư mục con `Mau 10C moi` / `Mau 10C cu` (**chỉ GET**), chép bản sao file app chưa có — **mẫu theo thư mục**; nhớ mã file Drive + md5 trong `tong.nguon / md5` (giao ban ghi đè → thay bản app; bản nạp tay không đè); bỏ `ChuaRoTo`, file không đúng quy tắc (vd `_Huong_dan_dat_ten.txt`). Bảng tổ mặc định chỉ tổ trong DS 10C giao ban (`D.cauHinh.p10c.xem`), nhóm "Tổ không còn trong Mẫu 31" chỉ gồm tổ không có trong Mẫu 31.

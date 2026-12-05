@@ -123,7 +123,8 @@ var SL_XLSX_CH = {type:'array', dense:true, cellText:false, cellHTML:false, cell
 function slSuaRef(ws){   /* 3.108: file hệ thống khai vùng dữ liệu sai (DSTO: <dimension A1:AA14> mà dữ liệu tới dòng 382) → mở rộng theo ô thật, không bỏ sót dòng */
   if(!ws || !ws['!ref']) return ws;
   var r = XLSX.utils.decode_range(ws['!ref']), R = r.e.r, C = r.e.c;
-  if(Array.isArray(ws)){ if(ws.length-1>R) R = ws.length-1; for(var i=0;i<ws.length;i++) if(ws[i] && ws[i].length-1>C) C = ws[i].length-1; }
+  var d = Array.isArray(ws) ? ws : (Array.isArray(ws['!data']) ? ws['!data'] : null);   /* T1 (KY_THUAT_MOI_0512): SheetJS ≤ 0.18 trang dense = mảng dòng · ≥ 0.19 = đối tượng có ws['!data'] — đọc cả 2, không mất dòng khi nâng thư viện */
+  if(d){ if(d.length-1>R) R = d.length-1; for(var i=0;i<d.length;i++) if(d[i] && d[i].length-1>C) C = d[i].length-1; }
   else Object.keys(ws).forEach(function(k){ if(k.charAt(0)==='!') return; var a = XLSX.utils.decode_cell(k); if(a.r>R) R = a.r; if(a.c>C) C = a.c; });
   if(R>r.e.r || C>r.e.c){ r.e.r = R; r.e.c = C; ws['!ref'] = XLSX.utils.encode_range(r); }
   return ws;

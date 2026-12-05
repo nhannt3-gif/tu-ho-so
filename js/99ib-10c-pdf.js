@@ -106,7 +106,11 @@ var P10C = (function(){
   M.lay1 = function(f){ return slTaiBlob(f.id).then(function(b){ if(!b) throw new Error('không tải được');
       return M.doc(new File([b], f.name, {type:'application/pdf'}), f.mau); }).then(function(kq){ if(kq.loi) throw new Error(kq.loi);
       kq.tong.nguon = f.id; kq.tong.md5 = f.md5Checksum || ''; return KPDF.ghi(kq); }); };
+  /* 3.620: file 10C do giao ban tạo — app chỉ thấy khi có quyền CHỈ ĐỌC Drive (drive.readonly, bật ở ⋯ Nạp & KT › 🔄 Bật tự quét hộp đến — js/99h TUQ, 3.574);
+     quyền thường (drive.file) chỉ thấy file app tạo → chưa bật thì báo, không tìm (tránh báo nhầm "không thấy thư mục") */
+  M.coQuyen = function(){ return typeof TUQ!=='undefined' && TUQ.bat ? TUQ.bat() : true; };
   M.dongBo = function(ngay){ if(M.dang) return M.dang; if(typeof coTheNoiDrive!=='function' || !coTheNoiDrive() || typeof DR==='undefined' || !DR.sanSang) return Promise.resolve(-1);
+    if(!M.coQuyen()){ M.tinhTrang = 'quyen'; return Promise.resolve(-2); }
     var n = 0, con = 0;
     return M.dang = KPDF.nap().then(M.timTM).then(function(tm){ if(!tm) return []; return M.dsNguon(tm); }).then(function(ds){ var can = ds.filter(M.can); con = Math.max(0, can.length-M.LO);
         return can.slice(0, ngay ? can.length : M.LO).reduce(function(p, f){ return p.then(function(){ return M.lay1(f).then(function(){ n++; }, function(er){ console.warn('P10C lấy', f.name, er); }); }); }, Promise.resolve()); })
@@ -115,12 +119,13 @@ var P10C = (function(){
   M.ranh = function(){ if(window.SL_KHONG_TU_KIEM || M.dang || Date.now()-M.luc < M.RANH) return; M.dongBo(false); };
   if(typeof setInterval!=='undefined') setInterval(M.ranh, 30000);
   M.dongTM = function(){ var c = M.ch();
+    if(M.tinhTrang==='quyen' || !M.coQuyen()) return 'Để app tự lấy 10C từ thư mục giao ban cần quyền CHỈ ĐỌC Drive — bật 1 lần ở ⋯ Nạp &amp; KT › 🔄 Bật tự quét hộp đến (file giao ban không do app tạo nên quyền thường không thấy).';
     if(M.tinhTrang==='khong') return 'Chưa tìm thấy thư mục "'+M.TEN_TM+'" trên Drive — chưa tự lấy 10C từ giao ban (nạp tay vẫn được).';
     if(M.tinhTrang==='nhieu') return 'Có '+M.ungVien.length+' thư mục "'+M.TEN_TM+'" — anh chọn 1: '+M.ungVien.map(function(x, i){ return GD.nut({chu:'Thư mục '+(i+1), lenh:'p10c.chonTM', du:{a1:x.id}, tit:'Mã thư mục '+x.id}); }).join(' ');
     return c.tm ? '🔄 Tự lấy từ thư mục giao ban "'+M.TEN_TM+'" (Mau 10C moi / cu) khi máy rảnh'+(M.lan ? ' · lần cuối '+M.lan.slice(11, 16) : '')+' '+GD.nut({chu:'🔄 Lấy ngay', lenh:'p10c.dongBo', tit:'Đọc 2 thư mục giao ban, chép bản sao file mới (không dời / sửa file gốc)'})
       : 'Nối Drive để app tự lấy 10C từ thư mục giao ban.'; };
   if(typeof gdDangKy==='function') gdDangKy('p10c', {mau:function(el){ M.doiMau(el); }, chonTM:function(el){ M.chonTM(gdA(el, 1)); },
-    dongBo:function(){ bao('Đang lấy 10C từ thư mục giao ban…', 3); M.dongBo(true).then(function(n){ if(n===0) bao('Không có biên bản 10C mới ở thư mục giao ban.', 4); if(n<0) baoLoi('Chưa nối Drive.'); MTP.veLai(); }); },
+    dongBo:function(){ bao('Đang lấy 10C từ thư mục giao ban…', 3); M.dongBo(true).then(function(n){ if(n===0) bao('Không có biên bản 10C mới ở thư mục giao ban.', 4); if(n===-1) baoLoi('Chưa nối Drive.'); if(n===-2) baoLoi('Cần bật quyền chỉ đọc Drive: ⋯ Nạp & KT › 🔄 Bật tự quét hộp đến.'); MTP.veLai(); }); },
     xem:function(el){ M.ch().xem = gdA(el, 1); luu(); MTP.veLai(); }});
   return M;
 

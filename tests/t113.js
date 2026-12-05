@@ -15,6 +15,8 @@ const fs=require('fs'), path=require('path');
    /* 1. vùng dữ liệu khai sai */
    const ws = XLSX.utils.aoa_to_sheet([['a','b'],[1,2],[3,4],[5,6],[7,8]]); ws['!ref'] = 'A1:B2';
    ok('vùng dữ liệu khai thiếu (dimension) → mở rộng theo ô thật', slSuaRef(ws)['!ref']==='A1:B5' && XLSX.utils.sheet_to_json(ws, {header:1}).length===5, ws['!ref']);
+   { const d = {'!ref':'A1:B2', '!data':[[{t:'s', v:'a'}], [{t:'s', v:'b'}], [{t:'s', v:'c'}], [{t:'s', v:'d'}, {t:'s', v:'e'}, {t:'s', v:'f'}]]}; slSuaRef(d);   /* T1: dạng dense SheetJS ≥ 0.19 */
+     ok('T1: trang dense dạng mới (ws["!data"], SheetJS ≥ 0.19) khai vùng thiếu → vẫn mở rộng đủ dòng / cột', d['!ref']==='A1:C4', d['!ref']); }
    /* 2. dựng bảng tổ T7 (thiếu 3 tổ) + DSTO T7 */
    const fT8 = files.find(f=>/to truong T8/i.test(f.n)), wb = XLSX.read(tep(fT8), {type:'array'}), sh = wb.Sheets[wb.SheetNames[0]];
    const rows = XLSX.utils.sheet_to_json(sh, {header:1, defval:''}), iH = rows.findIndex(r=>r.indexOf('Mã tổ trưởng')>=0), H = rows[iH], c = n => H.indexOf(n);

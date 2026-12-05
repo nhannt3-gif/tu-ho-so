@@ -14,7 +14,7 @@
 /* ---------- 1. HẰNG SỐ ---------- */
 var PHIEN_BAN = '1.0';
 var KHOA = 'tuhoso_v1';
-var APP_BAN = '3.619', APP_LUC = '05/12/2026 19:45';   /* số bản + giờ cập nhật, hiện ở Cài đặt và Hướng dẫn */
+var APP_BAN = '3.620', APP_LUC = '05/12/2026 20:16';   /* số bản + giờ cập nhật, hiện ở Cài đặt và Hướng dẫn */
 
 var GD_CHO = [];   /* 3.474 (Đ4): lệnh data-lenh của file nạp TRƯỚC js/39-gd.js — gdDangKy xếp hàng, GD tự nhận khi nạp */
 function gdDangKy(khoi, ds){ if(typeof GD!=='undefined') GD.dangKy(khoi, ds); else GD_CHO.push([khoi, ds]); }
@@ -318,6 +318,8 @@ function slug(s, gioiHan){
   return t;
 }
 function hai(n){ return (n<10?'0':'')+n; }
+/* T5 (KY_THUAT_MOI_0512, anh 05/12): nhường máy giữa các phần của việc dài — scheduler.yield (Chrome / Edge 129+) giữ thứ tự ưu tiên, không có (Safari / iPhone) thì setTimeout 0 */
+function nhuongMay(){ try{ if(typeof scheduler!=='undefined' && scheduler && typeof scheduler.yield==='function') return scheduler.yield(); }catch(e){} return new Promise(function(r){ setTimeout(r, 0); }); }
 function ngayISO(d){ return d.getFullYear()+'-'+hai(d.getMonth()+1)+'-'+hai(d.getDate()); }
 function ngayVN(s){
   if(!s) return '';
