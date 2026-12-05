@@ -122,7 +122,7 @@ var MTP = (function(){
     return '<span class="mtp-doi">'+nua(/^cltT_/, 'T', 'CLT02 tháng')+nua(/^cltDK_/, 'ĐK', 'CLT02 định kỳ')+'</span>'; };
   /* 3.610 (anh 04/12 "theo dõi KQGD riêng 1 bảng, CLT cũng vậy"): 📋 Bảng số liệu — mọi dòng đọc từ file (KQGD: phiên · điểm · Hội / tổ; CLT02: tháng · loại · xã · tổ),
      lọc tháng, tổ ghép mã theo Mẫu 31 mới nhất (SOPDF js/99j), màn hình 300 dòng, 📊 Excel đủ dòng */
-  M.bangDu = function(L, nam){ var tos = M.dsTo31(), het = L.k==='kqgd' ? SOPDF.kqgd(tos, '') : SOPDF.clt(tos, '');
+  M.bangDu = function(L, nam){ var tos = M.dsTo31(), het = L.k==='kqgd' ? SOPDF.kqgd(tos, String(nam)) : SOPDF.clt(tos, String(nam));   /* 3.622 (TK 1 rà mã): chỉ đọc file của năm đang xem */
     het = het.filter(function(r){ return String(r.ngay || r.thang).slice(0, 4)===String(nam); });
     var thang = {}; het.forEach(function(r){ thang[String(r.ngay || r.thang).slice(0, 7)] = 1; }); thang = Object.keys(thang).sort();
     var th = M.bangTh==='all' ? '' : (M.bangTh && thang.indexOf(M.bangTh)>=0 ? M.bangTh : (thang[thang.length-1] || ''));   /* 3.611: mặc định tháng mới nhất */

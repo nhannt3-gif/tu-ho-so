@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 01:00 — TK 2 · PHIÊN (bàn giao cuối phiên)
+- Đã làm: gộp 3.620 (bản lớn), 3.621 (giãn việc rảnh — TK 1 rà), **3.622** (KPDF đồng bộ an toàn + SOPDF lọc năm — TK 1 rà; t436). Trả lời TK 1 hộp thư 06/12.
+- Đang dở: —
+- Bước tiếp (phiên sau, **chạy trên môi trường `tu-ho-so`** đã mở cdn.sheetjs.com): **T1** tải SheetJS 0.20.3 → `js/thu_vien/` + SRI (`TV_DAU`), đo gia31 trước / sau, hồi quy đủ · `KQPDF.toCua` nhanh (phép thử so trước / sau) · T3 Drive Changes · K3.
+- Chờ ai: anh (kiểm máy thật 3.620: TK 105 4 mục, 10C số tổ mới 34 / cũ 13; ý KQGD P1–P3 khi cần).
+- Lưu ý / bẫy: luật mới anh 05/12 — **tất cả theo Mẫu 31** (ấp tổ = đa số món Mẫu 31), **TK 105: Mẫu 18 gán vào Mẫu 31 theo KU, thiếu → Sao kê TK 105**; báo cáo cũ giữ cách lấy. Kiểm gộp: dòng "Cú pháp OK" + "trong mốc". Đặt số phép thử: fetch main trước.
+
 ### 05/12/2026 23:30 — TK 2 · PHIÊN (TK 105)
 - Đã làm: TK 105 theo anh ("Mẫu 31 gốc, số TK từ Mẫu 18 gán vào, thiếu lấy Sao kê 105; báo cáo cũ không đổi cách lấy") — `slGanTK105` (js/22 dựng bộ kỳ), tk0 trả về cách cũ; kiểm file thật 30/11 (chỉ đếm): Mẫu 31 0 số 10 số, gán Mẫu 18 17.636 dòng, bù Sao kê 5.950, còn 1. Hồi quy đủ 315/315.
 - Đang dở: chờ anh "gộp" #687 (bản lớn 3.620).

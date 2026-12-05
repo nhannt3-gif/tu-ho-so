@@ -33,7 +33,7 @@ var MTT = (function(){
         var x = {ku:o.ku, kh:o.kh, _o:o}; trM.forEach(function(t){ var v = t.lay(c, x); if(v!=='' && v!=null) r[t.k] = v; }); mon.push(r); }
       return i<nguon.length ? M.nghi().then(phan) : null; };   /* từng phần 1.500 món */
     return Promise.resolve(phan()).then(function(){
-    var tos = KHO.dsToKy(K) || [], phien = typeof SOPDF!=='undefined' ? SOPDF.phienTo(tos, thang) : {};
+    var tos = KHO.dsToKy(K) || [], kqT = typeof SOPDF!=='undefined' ? SOPDF.kqgd(tos, thang) : [], phien = typeof SOPDF!=='undefined' ? (SOPDF.phienTu ? SOPDF.phienTu(kqT) : SOPDF.phienTo(tos, thang)) : {};   /* 3.622: dựng KQGD tháng 1 lần */
     var to = tos.filter(function(t){ return t && !t.trucTiep; }).map(function(t){ var ds = (K.kh || {})[t.ma] || [], kh = {}, s = {dn:0, qh:0, kn:0, lt:0, mon:0};
       ds.forEach(function(o){ if(o.kh) kh[o.kh] = 1; if(o.ku) s.mon++; s.dn += o.dn||0; s.qh += o.qh||0; s.kn += o.kn||0; s.lt += (typeof laiTon==='function' ? laiTon(o) : 0); });
       var tv = typeof tvChuan==='function' ? tvChuan(t, K) : null, cl = typeof CLT!=='undefined' ? CLT.cua(t, B) : null, p = phien[t.ma] || [];
@@ -42,7 +42,7 @@ var MTT = (function(){
         tvTong:tv ? tv.tong : '', tvCoNo:tv ? tv.coNo : '', tvTK105:tv ? tv.ds.filter(function(x){ return x.loai==='105'; }).length : '', tvLaiTon:tv ? tv.laiTon : '', tvChoRa:tv ? tv.choRa : '',
         cltT:cl && cl.T ? cl.T.xl || '' : '', cltTDiem:cl && cl.T ? cl.T.diem : '', cltDK:cl && cl.DK ? cl.DK.xl || '' : '', cltDKDiem:cl && cl.DK ? cl.DK.diem : '',
         kqgdSoPhien:p.length, kqgdPhien:p.map(function(r){ return [r.ngay, r.sokh, r.dn, r.tn, r.tl, r.lt, r.tg].join(','); }).join(';') }; });
-    var diem = typeof SOPDF!=='undefined' ? SOPDF.kqgd(tos, thang).filter(function(r){ return r.cap==='hoi'; }).map(function(r){ var o = {}; for(var f in r) if(f!=='file' && f!=='tieuFile') o[f] = r[f]; return o; }) : [];
+    var diem = typeof SOPDF!=='undefined' ? kqT.filter(function(r){ return r.cap==='hoi'; }).map(function(r){ var o = {}; for(var f in r) if(f!=='file' && f!=='tieuFile') o[f] = r[f]; return o; }) : [];
     var kh = {}; mon.forEach(function(r){ if(r.kh) kh[r.kh] = 1; });
     return {mon:mon, to:to, diem:diem, tong:{dn:mon.reduce(function(a, r){ return a+(r.dn||0); }, 0), mon:mon.length, kh:Object.keys(kh).length, to:to.length, diem:diem.length}};
     }); };
