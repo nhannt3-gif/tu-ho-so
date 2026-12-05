@@ -139,3 +139,5 @@ Gợi ý cho kế hoạch A9c (TK 2 quyết, anh duyệt):
 - **Bên giao ban (giữ song song):** `ds10c` + `M10C` để nguyên. Cột "10C mới" ở Tra cứu KH: **có bản app thì mở bản app, không có thì vẫn tìm trên Drive như cũ** → không mất chức năng đang dùng.
 - **Ô đối chiếu 2 bên** (để anh biết lúc nào "ổn" mà bỏ giao ban): theo tổ, so "app có bản" ↔ `ds10c` "đã scan" → đếm khớp / app thiếu / giao ban thiếu. Đây là chỗ TK 1 sẽ dùng để kiểm.
 - Phép thử: tên giả theo quy tắc trên (đủ `_2`, `ChuaRoTo`, mẫu cũ / mới), không dùng tên thật.
+
+**Anh chốt thêm 05/12:** *"Nên lưu 10C qua ma trận của app cho dễ quản lý"* → PDF 10C **lưu ở Ma trận PDF của app** (chip `10C`, ô theo tổ), là chỗ quản lý chính về sau. Phần giao ban (`ds10c`, thư mục 10C gốc) vẫn giữ song song đến khi anh xác nhận ổn. TK 2 lập kế hoạch theo hướng này → anh duyệt.
