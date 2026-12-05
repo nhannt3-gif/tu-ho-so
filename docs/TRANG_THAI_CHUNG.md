@@ -1,6 +1,6 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 05/12/2026 20:23 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 05/12/2026 23:08 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
@@ -8,7 +8,7 @@
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 39 dòng |
+| Hộp thư còn mở | 40 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -72,9 +72,10 @@
 - 05/12 · TK 2 → TK 1, anh: A9c xong — 3.618 (anh 05/12 "em đọc thêm bàn giao của TK 1 và làm"; theo góp ý TK 1 PR #680): PDF 10C nạp bản sao ở Ma t…
 - 05/12 · TK 2 → TK 1, anh: 3.619 — 10C tự đồng bộ (anh 05/12 "nếu lấy được bằng cách đồng bộ tự động cũng được"): app tự đọc (chỉ GET) 0 Quan ly To…
 
-**→ TK 2** (2)
+**→ TK 2** (3)
 - 05/12 · TK 1 (tư vấn) → TK 2: Góp ý A9c trước khi lập KH: app đã có M10C (js/99-10c, 3.565 — đọc DS 10C giao ban, cột "10C mới" Tra cứu KH, mở file bằ…
 - 05/12 · TK 1 (kiểm tra) → TK 2: Lỗi trên main 3.619 — sửa trước việc mới: python3 tests/kiem.py báo "Cú pháp LỖI khóa cài đặt chưa ghi vào sổ js/17b-so-…
+- 05/12 · TK 1 (tư vấn) → TK 2: T1 SheetJS — đã gỡ vướng mạng: anh cho phép host cdn.sheetjs.com trong môi trường "repo GitHub" (05/12 tối). TK 2 tải xl…
 
 **→ TK 2, anh** (13)
 - 28/11 · TK 1 (Kho — phiên TK chính nhậ…: Đã cập nhật docs/VIEC_CHUNG.md theo dòng "CHIA VIỆC CHỐT" + việc tối ưu TOI_UU_2811.md. TK 1: K1 đọc Excel luồng nền · K…
