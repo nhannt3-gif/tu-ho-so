@@ -42,7 +42,7 @@
 | **T1** | Làm — cách nạp: **chép file vào repo** (em khuyên, chạy offline, có SRI) | **TK 2** (giữ `js/`) | chờ TK 2 lập KH ngắn |
 | T3 | Làm sau T1 | TK 2 | chờ |
 | T5 | Làm dần khi sửa tới khối | TK 2 | thường trực |
-| T6 | Chờ anh cho cấu hình máy (RAM, card đồ họa) | — | chờ anh |
+| T6 | **Bỏ** — anh 05/12: "máy làm việc cơ bản văn phòng" (AI trong Chrome cần card đồ họa > 4 GB hoặc RAM ≥ 16 GB + 4 nhân, ~22 GB trống) | — | bỏ |
 | T7 | Khi anh cần tra cứu | — | chờ anh |
 | T8 | Không làm | — | — |
 
@@ -59,3 +59,13 @@
 - scheduler.yield: [Chrome blog](https://developer.chrome.com/blog/use-scheduler-yield) · [caniuse](https://caniuse.com/mdn-api_scheduler_yield) · [MDN](https://developer.mozilla.org/docs/Web/API/scheduler/yield)
 - AI trong Chrome: [Built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis) · [Summarizer API](https://developer.chrome.com/docs/ai/summarizer-api) · [blink-dev Intent to Ship: Prompt API](https://groups.google.com/a/chromium.org/g/blink-dev/c/iR6R7-nQeHI)
 - OPFS: [MDN Origin private file system](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system) · [RxDB OPFS](https://rxdb.info/rx-storage-opfs.html)
+
+## 5. TK 2 nhận việc (05/12, anh: "điện thoại anh iPhone, máy làm việc cơ bản văn phòng, em đọc bàn giao với TK 1 và phân công làm")
+| # | Ai | Việc | Trạng thái |
+|---|---|---|---|
+| T2 | TK 1 | `tests/t435.js` (đổi tên từ t434 — trùng phép thử 10C của TK 2 đã gộp 3.618) + `tests/chuan/bocuc.json` | ✓ — TK 2 gộp, chạy lại 45/45 |
+| **T1** | **TK 2** | Nâng SheetJS 0.18.5 → 0.20.3 chép vào repo — kế hoạch ngắn ở hộp thư 05/12 (TK 2) · **vướng:** máy TK 2 cũng bị chặn `cdn.sheetjs.com` (403) → khi anh duyệt "code" TK 2 xin anh mở host này cho môi trường (1 lần) | chờ anh duyệt |
+| T3 | TK 2 | Drive Changes cho tự quét hộp đến / đồng bộ — sau T1 | chờ |
+| T5 | TK 2 | `scheduler.yield` (dự phòng `setTimeout`) — làm dần khi sửa tới khối | thường trực |
+| T4, T6, T8 | — | bỏ (iPhone · máy văn phòng cơ bản · IndexedDB đủ) | — |
+| T7 | — | Ô "Hỏi số liệu" — khi anh cần | chờ anh |

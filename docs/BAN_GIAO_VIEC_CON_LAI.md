@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.620)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ma trận PDF › 10C khi CHƯA bật tự quét hộp đến | Dòng báo cần quyền chỉ đọc Drive + chỗ bật | |
+| 2 | Bật ⋯ Nạp & KT › 🔄 Bật tự quét hộp đến (Google hỏi quyền đọc) → Ma trận PDF › 10C › 🔄 Lấy ngay | Lấy được biên bản 10C từ thư mục giao ban | |
+
+**Ghi chú kỹ thuật 3.620:** T1 còn bước tải `xlsx.full.min.js` 0.20.3 — phiên sau trên môi trường `tu-ho-so` (mở host cdn.sheetjs.com).
+
 ### Danh sách thử trên máy thật (3.619)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

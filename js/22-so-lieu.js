@@ -123,7 +123,8 @@ var SL_XLSX_CH = {type:'array', dense:true, cellText:false, cellHTML:false, cell
 function slSuaRef(ws){   /* 3.108: file hệ thống khai vùng dữ liệu sai (DSTO: <dimension A1:AA14> mà dữ liệu tới dòng 382) → mở rộng theo ô thật, không bỏ sót dòng */
   if(!ws || !ws['!ref']) return ws;
   var r = XLSX.utils.decode_range(ws['!ref']), R = r.e.r, C = r.e.c;
-  if(Array.isArray(ws)){ if(ws.length-1>R) R = ws.length-1; for(var i=0;i<ws.length;i++) if(ws[i] && ws[i].length-1>C) C = ws[i].length-1; }
+  var d = Array.isArray(ws) ? ws : (Array.isArray(ws['!data']) ? ws['!data'] : null);   /* T1 (KY_THUAT_MOI_0512): SheetJS ≤ 0.18 trang dense = mảng dòng · ≥ 0.19 = đối tượng có ws['!data'] — đọc cả 2, không mất dòng khi nâng thư viện */
+  if(d){ if(d.length-1>R) R = d.length-1; for(var i=0;i<d.length;i++) if(d[i] && d[i].length-1>C) C = d[i].length-1; }
   else Object.keys(ws).forEach(function(k){ if(k.charAt(0)==='!') return; var a = XLSX.utils.decode_cell(k); if(a.r>R) R = a.r; if(a.c>C) C = a.c; });
   if(R>r.e.r || C>r.e.c){ r.e.r = R; r.e.c = C; ws['!ref'] = XLSX.utils.encode_range(r); }
   return ws;
@@ -1011,12 +1012,28 @@ function slBo0(ky){
     B.hsTen = 'Mẫu 31';   /* 3.120: bỏ Mẫu 10 — không còn dùng tạm Mẫu 10 cuối tháng */
     if(B.co.hstd){ B.khdTinh = slKHDTinh(B.co.hstd, B.nguon.hstd || ky);   /* 3.145 (anh chốt): KHĐ tự tính từ Mẫu 31 */
       slNoGan(B); }   /* 3.563 (anh 22/11): QH · khoanh · KHĐ luôn tính từ Mẫu 31 — file riêng chỉ đối chiếu; tháng không có Mẫu 31 vẫn dùng file */
-  }).then(function(){
+  }).then(function(){ return slGanTK105(B, ky); }).then(function(){
     slXaTenChuan(B);   /* 3.470 */
     if(typeof KHO!=='undefined' && KHO.BO_THEM) KHO.BO_THEM.forEach(function(f){ try{ f(B); }catch(er){ console.warn('BO_THEM', er); } });   /* 3.607 A9b: kho khác (Ma trận PDF — CLT02) bơm bảng vào bộ kỳ */
     SL_BO[ky] = B; slDung(ky); slBot(SL_BO); return B;
   });
 }
+/* 3.620 (anh 05/12 "nguyên tắc gốc lấy từ Mẫu 31, lấy số TK từ Mẫu 18 gán vào Mẫu 31" · "các báo cáo cũ đã chạy ổn nên không thay đổi cách lấy, chỉ bổ sung …
+   nếu còn thiếu bên Mẫu 31 thì lấy từ Sao kê 105"; QUY_CHUAN 15 anh 26/10 "data chuẩn lấy nguyên bản từ Mẫu 31, bổ sung số TK 105, 104, không đổi bất cứ gì"; QT-C-22):
+   Mẫu 31 không có số TK 105 10 số (chỉ số hệ thống 13–14 số — kiểm file thật 30/11: 0 dòng có số 10 số; Mẫu 18 17.636 dòng có). Khi dựng bộ kỳ: dòng Mẫu 31 (cả dòng lặp)
+   CHƯA có số 10 số → BỔ SUNG vào cột sổ (giữ nguyên số hệ thống, nối thêm sau dấu phẩy): ① Mẫu 18 của bộ theo SỐ KHẾ ƯỚC; ② còn thiếu → Sao kê TK 105 gần nhất (tkChonBan)
+   theo mã KH: khách 1 sổ → sổ đó; nhiều sổ → sổ cùng số dư với dòng; không chắc → để trống (không đoán). Ghi nguồn o._stkTu. Báo cáo cũ đọc slStk(o.stk) như trước. */
+function slGanTK105(B, ky, sk){
+  var hs = (B.co.hstd || []).concat(B.lap || []); if(!hs.length) return Promise.resolve(0);
+  var thieu = function(o){ return !slStk(o.stk).length; }, gan = function(o, so, tu){ o.stk = (o.stk ? String(o.stk)+', ' : '')+so.join(', '); try{ Object.defineProperty(o, '_stkTu', {value:tu, configurable:true, writable:true}); }catch(e){} n++; }, n = 0;
+  var ku = {}; (B.co.dnct || []).concat(B.lapDn || []).forEach(function(o){ var s = slStk(o.stk); if(o.ku && s.length) ku[o.ku] = (ku[o.ku] || []).concat(s.filter(function(x){ return (ku[o.ku] || []).indexOf(x)<0; })); });
+  hs.forEach(function(o){ if(o.ku && thieu(o) && ku[o.ku]) gan(o, ku[o.ku], 'Mẫu 18 '+(B.nguon.dnct || '')); });
+  if(!hs.some(function(o){ return o.kh && thieu(o) && (slCoTK(o.stk) || (o.t105||0)>0); })) return Promise.resolve(n);
+  var lay = sk ? Promise.resolve(sk) : (typeof tkChonBan==='function' ? (function(){ var e = tkChonBan('tk105', String(ky||'').length>7 ? ky : tdnCuoiKy(ky)); return e ? slDocBang('tk105', e.ky).then(function(b){ return b ? {ky:e.ky, rows:slMoBang(b)} : null; }, function(){ return null; }) : Promise.resolve(null); })() : Promise.resolve(null));
+  return lay.then(function(x){ if(!x || !x.rows) return n; var kh = {}; x.rows.forEach(function(o){ var s = slStk(o.stk)[0] || (/^\d{10}$/.test(String(o.stk||'').replace(/\D/g, '')) ? String(o.stk).replace(/\D/g, '') : ''); if(o.kh && s) (kh[o.kh] = kh[o.kh] || []).push({so:s, v:+o.t105||0}); });
+    hs.forEach(function(o){ if(!o.kh || !thieu(o) || !(slCoTK(o.stk) || (o.t105||0)>0)) return; var ds = kh[o.kh]; if(!ds || !ds.length) return;
+      var c = ds.length===1 ? ds : ds.filter(function(z){ return Math.round(z.v)===Math.round(+o.t105||0); }); if(c.length===1) gan(o, [c[0].so], 'Sao kê TK 105 '+x.ky); });
+    return n; }); }
 /* 3.522 (TK 1 so 2 mốc 14/11, lỗi app loại B): dòng KU hủy bị loại (3.138) nhưng sổ TK 105 ghi trên dòng đó vẫn là tiền gửi thật của khách →
    giữ phần SỔ thành dòng lặp (như dòng lặp khế ước 3.87: không mã KU, không dư nợ) — mọi chỗ cộng 105 đã đọc B.lap, mỗi sổ 1 lần (QT-C-01). Gắn sau slDanhRaTo: không đổi luật ra khỏi tổ. */
 function slHuyLap(huy){ return (huy||[]).filter(function(o){ return o.kh && (slStk(o.stk).length || (o.t105||0)>0); })

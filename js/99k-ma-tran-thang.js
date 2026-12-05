@@ -21,7 +21,7 @@ var MTT = (function(){
   M.coTheChot = function(thang){ return !!KHO.bang('hstd', thang) && KHO.kyDat(thang); };   /* 3.615: qua cửa KHO */
   /* ---------- dựng 3 bảng ---------- */
   M.khoa = function(rows){ var k = {}; rows.forEach(function(r){ for(var f in r) if(Object.prototype.hasOwnProperty.call(r, f) && f.charAt(0)!=='_') k[f] = 1; }); return Object.keys(k); };
-  M.nghi = function(){ return new Promise(function(r){ setTimeout(r, 0); }); };   /* nhường máy vẽ / nhận bấm giữa các phần (bộ thật ~28.800 món) */
+  M.nghi = function(){ return typeof nhuongMay==='function' ? nhuongMay() : new Promise(function(r){ setTimeout(r, 0); }); };   /* 3.620 T5 */   /* nhường máy vẽ / nhận bấm giữa các phần (bộ thật ~28.800 món) */
   M.nen = function(rows){ var ks = M.khoa(rows), cot = {}, i = 0;   /* nén từng nhóm 15 cột, nghỉ giữa nhóm */
     var mot = function(){ if(i>=ks.length) return Promise.resolve({n:rows.length, cot:cot}); var c = slNen(rows, ks.slice(i, i+15)); for(var k in c) cot[k] = c[k]; i += 15; return M.nghi().then(mot); };
     return mot(); };

@@ -12,6 +12,20 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 05/12/2026 23:30 — TK 2 · PHIÊN (TK 105)
+- Đã làm: TK 105 theo anh ("Mẫu 31 gốc, số TK từ Mẫu 18 gán vào, thiếu lấy Sao kê 105; báo cáo cũ không đổi cách lấy") — `slGanTK105` (js/22 dựng bộ kỳ), tk0 trả về cách cũ; kiểm file thật 30/11 (chỉ đếm): Mẫu 31 0 số 10 số, gán Mẫu 18 17.636 dòng, bù Sao kê 5.950, còn 1. Hồi quy đủ 315/315.
+- Đang dở: chờ anh "gộp" #687 (bản lớn 3.620).
+- Bước tiếp: T1 trên môi trường `tu-ho-so`; ý ấp của tổ (QT-C-10) chờ anh.
+- Chờ ai: anh (gộp; đồng ý báo cáo tiền gửi theo sổ đổi 0 → có số; ấp của tổ).
+- Lưu ý / bẫy: Mẫu 31 thật chỉ có số TK hệ thống 13–14 số — dữ liệu giả phải đúng dạng này (t433); mã KH giả 10 số (Mẫu 18 đọc chuẩn hóa mã KH).
+
+### 05/12/2026 22:30 — TK 2 · PHIÊN (bản lớn 3.620)
+- Đã làm: anh "phiên toàn diện" → "làm 1 bản lớn": gom vào 3.620 (PR #687) — gộp T2 TK 1 (t434 → **t435**, trùng tên), phân việc T1–T8 (T4 / T6 / T8 bỏ), T1 chuẩn bị (`slSuaRef` đọc `ws['!data']`), T5 `nhuongMay`, 10C cần quyền chỉ đọc Drive, ghi `p10c` vào sổ cài đặt js/17b. Lập môi trường `tu-ho-so` mở `cdn.sheetjs.com` (phiên này không chuyển được).
+- Đang dở: hồi quy đủ 3.620; chờ anh "gộp" #687.
+- Bước tiếp: **T1 tải SheetJS 0.20.3** — phiên mới chạy trên môi trường `tu-ho-so`; sau đó T3 (Drive Changes, cần quyền chỉ đọc như 10C).
+- Chờ ai: anh (gộp #687; bật tự quét hộp đến để 10C tự lấy; K6; tk0 ② / ③).
+- Lưu ý / bẫy: **chốt gộp phải kiểm CẢ dòng "Cú pháp OK" của kiem.py, không chỉ dòng cuối "trong mốc"** (3.619 lọt khóa cài đặt chưa ghi sổ js/17b). Khóa D.cauHinh mới: ghi cả `tests/cau_hinh.json` lẫn `js/17b-so-cai-dat.js`. Đặt tên phép thử mới: xem số lớn nhất trên main + nhánh bên kia.
+
 ### 05/12/2026 21:00 — TK 2 · PHIÊN
 - Đã làm: gộp 3.618 (#684) + #683 TK 1. Đọc nhật ký Quản lý Tổ (quy trình scan 10C giao ban). **3.619** 10C tự đồng bộ từ thư mục giao ban (chỉ đọc, mẫu theo thư mục, md5) + bảng tổ lọc DS giao ban; t434 13/13.
 - Đang dở: hồi quy đủ 3.618 (chạy nền) → hồi quy theo đổi 3.619.

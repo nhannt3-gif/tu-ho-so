@@ -15,22 +15,32 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
      if(kq.loai==='hstd' && kq.ky==='2026-08'){ const goc = kq.rows.filter(x=>x.ku && x.to && x.dn>0 && !x.qh && !x.kn), R0 = goc[0], R1 = goc.find(x=>x.to!==R0.to);
        const sach = {gn:0, dn:0, th:0, qh:0, kn:0, ltTH:0, ltQH:0, gnT:0, stk:'', t105:0, tnTH:0, tnQH:0, tnK:0, dkT:0, xoaT:0, cqh:0};
        const moi = (z)=>{ const x = Object.assign({}, R0, sach, z); Object.keys(x).forEach(k=>{ if(/^_/.test(k)) delete x[k]; }); kq.rows.push(x); return x; };
-       G.cgn = [['9100000000000001', '2026-06-10'], ['9100000000000002', '2026-06-20'], ['9100000000000003', '2026-08-25']].map((v, i)=>moi({ku:v[0], kh:'9100000'+(i+1), ten:'KHACH CHUA GN '+(i+1), ttMon:'OPEN', nv:v[1], mucVay:10000000*(i+1)}).ku);
-       G.m105 = [1, 2].map(i=>moi({ku:'920000000000000'+i, kh:'9200000'+i, ten:'KHACH GN MOI '+i, ttMon:'OPEN', nv:'2026-08-1'+i, gn:20000000, gnT:20000000, dn:20000000, th:20000000}).kh);
-       const kA = moi({ku:'9300000000000001', kh:'93000001', ten:'KHACH TO KHAC', ttMon:'OPEN', nv:'2026-05-05', gn:15000000, dn:15000000, th:15000000});
-       moi({ku:'9300000000000009', kh:'93000001', ten:'KHACH TO KHAC', ttMon:'CLOSE', nv:'2024-05-05', gn:8000000, to:R1.to, stk:'1050000091', t105:300000});   /* sổ 105 = 10 số (slStk; số TK hệ thống 13–14 số chỉ là "đã mở TK") · món đã tất (có giải ngân — không phải KU hủy) ở tổ khác mang sổ 105 */
-       const kB = moi({ku:'9300000000000002', kh:'93000002', ten:'KHACH CHUA GAN', ttMon:'OPEN', nv:'2026-05-06', gn:12000000, dn:12000000, th:12000000, t105:500000});
+       G.cgn = [['9100000000000001', '2026-06-10'], ['9100000000000002', '2026-06-20'], ['9100000000000003', '2026-08-25']].map((v, i)=>moi({ku:v[0], kh:'910000000'+(i+1), ten:'KHACH CHUA GN '+(i+1), ttMon:'OPEN', nv:v[1], mucVay:10000000*(i+1)}).ku);
+       G.m105 = [1, 2].map(i=>moi({ku:'920000000000000'+i, kh:'920000000'+i, ten:'KHACH GN MOI '+i, ttMon:'OPEN', nv:'2026-08-1'+i, gn:20000000, gnT:20000000, dn:20000000, th:20000000}).kh);
+       const kA = moi({ku:'9300000000000001', kh:'9300000001', ten:'KHACH TO KHAC', ttMon:'OPEN', nv:'2026-05-05', gn:15000000, dn:15000000, th:15000000});
+       moi({ku:'9300000000000009', kh:'9300000001', ten:'KHACH TO KHAC', ttMon:'CLOSE', nv:'2024-05-05', gn:8000000, to:R1.to, stk:'10500000000091', t105:300000});   /* 3.620: như file thật — Mẫu 31 chỉ có số TK hệ thống 13–14 số; sổ 10 số ở Mẫu 18 (dựng dưới) · món đã tất (có giải ngân — không phải KU hủy) ở tổ khác mang sổ 105 */
+       const kB = moi({ku:'9300000000000002', kh:'9300000002', ten:'KHACH CHUA GAN', ttMon:'OPEN', nv:'2026-05-06', gn:12000000, dn:12000000, th:12000000, t105:500000});
        G.tk0 = {khac:kA.kh, toKhac:R1.to, toA:R0.to, gan:kB.kh, mo:G.m105.slice()};
        const nx = goc.filter(x=>x!==R0 && x.to!==R1.to).slice(1, 3); nx.forEach(x=>{ x.ct = '12'; x.c_ngay_b_dau_tra_goc = '15/03/2026'; x.dhg = '2031-03-15'; x.dhgh = ''; x.c_goc_den_han_lk = 0; x.c_goc_da_tra = 0; x.gn = x.dn; });   /* NOXH trả gốc 6 tháng / kỳ từ 15/03/2026 → kỳ tới tháng 9 */ G.noxh = nx.map(x=>({ku:x.ku, to:x.to, dn:x.dn}));
      }
      try{ await slGhi(kq); }catch(e){} }
+   /* 3.620: Mẫu 18 (Dư nợ chi tiết) GIẢ T8 từ Mẫu 31 T8 — sổ 105 (10 số) + mã tổ trên dòng món; khách thử: kA sổ chỉ ở dòng tổ khác (③), kB / khách giải ngân mới không có sổ (②, ①) */
+   { KHO.lamMoiBo(); const B8 = await slBo('2026-08'), hs = B8.co.hstd.filter(x=>x.ku && x.kh), soTK = kh=>'70'+String(kh).slice(-8);
+     const H = ['Mã xã','Tên xã','Mã thôn','Tên thôn','Ngày GDXA','Mã điểm giao dịch','Tên điểm giao dịch','Mã tổ','Mã KH','Tên KH','Số khế ước','Tình trạng món vay','Tổng dư nợ','Sổ tiết kiệm 105','Số dư tiền gửi 105','Ngày số liệu'];
+     const khong = [G.tk0.gan].concat(G.tk0.mo).concat(G.cgn.map(ku=>hs.find(x=>x.ku===ku)).filter(Boolean).map(x=>x.kh));
+     const aoa = [H].concat(hs.map(x=>{ let so = soTK(x.kh); if(khong.indexOf(x.kh)>=0) so = ''; if(x.kh===G.tk0.khac) so = x.ku==='9300000000000009' ? '7093000001' : '';
+       return [x.xa, x.tenXa, x.thon, x.tenThon, '09', 'TXNGIA0001', 'Điểm Giả', x.to, x.kh, x.ten, x.ku, x.ttMon || 'OPEN', x.dn || 0, so, so ? 100000 : 0, '31/08/2026']; }));
+     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Sheet 1');
+     const kq = await slDocFile(new File([XLSX.write(wb, {type:'array', bookType:'xlsx'})], '004820_DU_NO_CHI_tiet_DEN_31-08-2026.xlsx')); G.dnct = kq.loai+' '+kq.ky+' '+(kq.loi||''); if(!kq.loi) await slGhi(kq); KHO.lamMoiBo(); }
    const ky = '2026-08', w = t=>new Promise(z=>setTimeout(z, t)); D.cauHinh.slTab = 'sk'; doiNgan(7); const C = skCH(); C.ky = ky; C.xa = ''; C.diem = ''; C.hoi = ''; C.to = ''; veSaoKe();
    for(let i=0;i<80 && !(SK_K && SK_K.ky===ky);i++) await w(250);
    C.tu = kyLui(ky, 1)+'-01'; C.den = tdnCuoiKy(kyLui(ky, 1));
    const out = {}; for(const k of ['cgn', 'm105', 'tk0', 'noxh', 'pkto']){ C.bc = {}; C.bc[k] = 1; C.man = 'xem'; SK_XEM = [];
      try{ await skXem(); await w(150); const x = [].concat(SK_XEM||[]); out[k] = {aoa:(x[0] && x[0].aoa)||[], chu:x.map(t=>(t.html||'').replace(/<[^>]+>/g, ' ')).join(' ').slice(0, 4000)}; }catch(e){ out[k] = {loi:String(e && e.message || e)}; } }
    const B = await KHO.bo(ky), mon = {}; kcGoc(B).forEach(x=>{ if(x.ku && !mon[x.ku]) mon[x.ku] = {dn:x.dn||0, ct:String(x.ct||''), to:x.to||'', nv:x.nv||'', kh:x.kh, gnT:x.gnT||0, stk:x.stk||'', t105:x.t105||0}; });
-   return {G, out, mon}; }, files);
+   const B9 = await KHO.bo('2026-08'), d = kcGoc(B9).find(o=>o.ku && /\d{13,14}/.test(String(o.stk||'')) && slStk(o.stk).length), dA = kcGoc(B9).find(o=>o.ku==='9300000000000009');
+   const gan = {so:!!d, tu:!!(d && /Mẫu 18/.test(d._stkTu||'')), giu:!!(d && /\d{13,14}/.test(d.stk)), kA:!!(dA && slStk(dA.stk)[0]==='7093000001')};
+   return {G, out, mon, gan}; }, files);
  const v = c=>(c && typeof c==='object') ? (c.v!==undefined ? c.v : c.t) : c, so = c=>{ const x = v(c); return typeof x==='number' ? x : +String(x||'').replace(/[^\d.-]/g, '')||0; };
  const cot = (a, ten)=>{ const h = a.find(d=>d.some(c=>String(v(c)).trim()===ten)); return h ? h.findIndex(c=>String(v(c)).trim()===ten) : -1; };
  const dongSTT = a=>a.filter(d=>/^\d+$/.test(String(v(d[0])).trim()));
@@ -47,8 +57,13 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  /* tk0 */
  const chuT = r.out.tk0.chu || '', aT = r.out.tk0.aoa || [], txt = aT.map(d=>d.map(v).join(' ')).join('\n');
  const dongKH = kh=>aT.filter(d=>d.some(c=>String(v(c)).trim()===kh)).map(d=>d.map(v).join(' | ')).join(' // ');
- ok('tk0: khách dư nợ tổ này, sổ 105 ở dòng tổ khác → trường hợp ③ (ghi tổ khác); khách có số dư 105 chưa gán → ②; khách giải ngân chưa có sổ → ①', /tổ khác|TỔ KHÁC/i.test(dongKH(r.G.tk0.khac)+txt) && dongKH(r.G.tk0.khac).indexOf(r.G.tk0.toKhac)>=0 && /số dư 105/.test(dongKH(r.G.tk0.gan)) && r.G.tk0.mo.every(k=>/Không thấy TK 105/.test(dongKH(k))),
+ ok('tk0 (3.620 theo Mẫu 18): sổ 105 chỉ ở dòng Mẫu 18 tổ khác → ③ (ghi tổ khác); có số dư 105, không sổ → ②; chưa có sổ ở đâu → ①; khách có sổ đúng tổ không báo', /tổ khác|TỔ KHÁC/i.test(dongKH(r.G.tk0.khac)+txt) && dongKH(r.G.tk0.khac).indexOf(r.G.tk0.toKhac)>=0 && /số dư 105/.test(dongKH(r.G.tk0.gan)) && r.G.tk0.mo.every(k=>/Không thấy TK 105/.test(dongKH(k))),
    JSON.stringify({khac:dongKH(r.G.tk0.khac).slice(0, 300), gan:dongKH(r.G.tk0.gan).slice(0, 300), mo:dongKH(r.G.tk0.mo[0]).slice(0, 300)}));
+ ok('3.620 lõi kho: số TK 105 (10 số) từ Mẫu 18 gán vào dòng Mẫu 31 theo số khế ước (giữ số hệ thống 13–14 số); báo cáo tk0 giữ cách lấy cũ', r.gan.so && r.gan.tu && r.gan.giu && r.gan.kA, JSON.stringify(r.gan));
+ const sk = await p.evaluate(async()=>{ const B = {co:{hstd:[{ku:'1', kh:'K1', stk:'10500000000011', t105:500}, {ku:'2', kh:'K2', stk:'10500000000022', t105:700}, {ku:'3', kh:'K3', stk:'10500000000033', t105:900}, {ku:'4', kh:'K4', stk:'7000000004', t105:100}]}, lap:[], nguon:{}};
+   const S = {ky:'2026-08-31', rows:[{kh:'K1', stk:'7100000001', t105:500}, {kh:'K2', stk:'7200000002', t105:300}, {kh:'K2', stk:'7200000022', t105:700}, {kh:'K3', stk:'7300000003', t105:1}, {kh:'K3', stk:'7300000033', t105:2}, {kh:'K4', stk:'7400000004', t105:100}]};
+   const n = await slGanTK105(B, '2026-08', S), h = B.co.hstd; return {n, k1:slStk(h[0].stk).join(), k2:slStk(h[1].stk).join(), k3:slStk(h[2].stk).join(), k4:slStk(h[3].stk).join(), tu:h[0]._stkTu||'', giu:/10500000000011/.test(h[0].stk)}; });
+ ok('3.620 Mẫu 31 còn thiếu số TK → bù từ Sao kê TK 105: khách 1 sổ → sổ đó; nhiều sổ → sổ cùng số dư; không chắc → để trống (không đoán); dòng đã có số 10 số giữ nguyên', sk.k1==='7100000001' && sk.k2==='7200000022' && sk.k3==='' && sk.k4==='7000000004' && sk.n===2 && /Sao kê TK 105/.test(sk.tu) && sk.giu, JSON.stringify(sk));
  /* noxh / pkto */
  const kuN = lay('noxh', 'Số KU'), laPK = ku=>{ const m = r.mon[ku]; return m && m.dn>0 && (m.ct==='12' || !m.to || m.nv>='2026-03-01'); };
  const aN = r.out.noxh.aoa || [], jD = cot(aN, 'Dư nợ'), dnN = jD<0 ? null : dongSTT(aN).reduce((s, d)=>s+so(d[jD]), 0), dnM = kuN.reduce((s, ku)=>s+((r.mon[ku] || {}).dn||0), 0);
