@@ -68,6 +68,11 @@ var KHO = (function(){
        pdf.ds(lọc?) → [mục sổ kho Ma trận PDF {loai, ky, ngay, tong, b…}] · pdf.dong(mục) → [dòng bảng đã đọc] (kho riêng js/99ia KPDF; rút → [])
        giuTen(re) — gói lập file trong Số liệu/ đăng ký mẫu tên để 🧹 Tìm file rác bỏ qua · laGiuTen(tên) → true / false */
     daDung: function(ky){ return typeof TO_KS!=='undefined' && !!TO_KS && !!TO_KS[ky]; },
+    /* 3.616 (anh 05/12 "code và gộp" — dọn chỗ cũ đọc thẳng TO_KS): dsDaDung() → [kỳ đã dựng sẵn], mới → cũ · boTinhLai(trường) → xóa trường tính tạm (vd '_tv') trên mọi bộ đã dựng, trả số bộ đã xóa ·
+       lamMoiBo() → bỏ mọi bộ / cây tổ đã dựng (bộ kỳ, bộ tháng, bản đồ tổ, bộ lọc phạm vi) để dựng lại từ kho — không đụng bảng đã nạp, không đổi kỳ đang dùng */
+    dsDaDung: function(){ return typeof TO_KS!=='undefined' && TO_KS ? Object.keys(TO_KS).sort().reverse() : []; },
+    boTinhLai: function(f){ var n = 0; if(typeof TO_KS==='undefined' || !TO_KS) return 0; Object.keys(TO_KS).forEach(function(k){ var x = TO_KS[k]; if(x && x.B && f in x.B){ delete x.B[f]; n++; } }); return n; },
+    lamMoiBo: function(){ TO_KS = {}; SL_BO = {}; TH_KS = {}; TO_MAP = {}; TO_BD = null; TO_BDT = null; TO_PVC = null; },
     kyDat: function(ky){ try{ return typeof slDanhGia==='function' && !!slDanhGia(ky).dat; }catch(e){ return false; } },
     pdf: {ds: function(fn){ return typeof KPDF!=='undefined' && KPDF.S ? KPDF.ds(fn) : []; }, dong: function(e){ return typeof KPDF!=='undefined' && e && e.b ? KPDF.dong(e) || [] : []; }},
     GIU_TEN: [],

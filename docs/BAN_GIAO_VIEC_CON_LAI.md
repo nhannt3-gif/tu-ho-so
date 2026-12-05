@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.616)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tab Tổ › Thử lại | Dựng lại, số như trước | |
+| 2 | Để app rảnh | Thanh trạng thái ghi ⚡ Số liệu sẵn dùng … | |
+
+**Ghi chú kỹ thuật 3.616:** ngoài lõi kho (js/22, 22g, 22k, 28, 29) không còn chỗ đọc thẳng TO_KS; gói / tab mới dùng `KHO.daDung / dsDaDung / boTinhLai / lamMoiBo`.
+
 ### Danh sách thử trên máy thật (3.615)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

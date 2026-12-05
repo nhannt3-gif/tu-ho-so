@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 05/12/2026 09:30 — TK 2 · PHIÊN
+- Đã làm: **3.616** 7 chỗ cũ đọc thẳng TO_KS qua cửa KHO (`dsDaDung`, `boTinhLai`, `lamMoiBo`, `daDung`); kiem "đọc thẳng biến kho" về 0; t432 mới.
+- Đang dở: hồi quy đủ 3.616 (đụng KHO).
+- Bước tiếp: A9c 10C (chờ quy tắc tên); K5 / K6 phần 2, K2, K4 (đọc lại, lập KH).
+- Chờ ai: anh (thử máy thật 3.592–3.616; quy tắc tên 10C).
+- Lưu ý / bẫy: SL_BO, TH_KS, TO_MAP… chưa có trong luật kiem (chỉ TO_K / TO_KS / SL_DB…) — gói mới dùng `KHO.lamMoiBo`.
+
 ### 05/12/2026 08:30 — TK 2 · PHIÊN
 - Đã làm: hồi quy đủ 3.615 311/311 (PR #674). Rà kế hoạch b3 trước khi code → **anh 05/12 "ok tiếp" = bỏ b3** (ghi VIEC_CHUNG K3).
 - Đang dở: —
