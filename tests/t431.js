@@ -56,6 +56,11 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    return {giong:sv(a1['Món'])===sv(a2['Món']) && sv(a1['Tổ'])===sv(a2['Tổ']) && sv(a1['Điểm KQGD'])===sv(a2['Điểm KQGD']), cotDu:Object.keys(du.mon[0]).length, cotGon:Object.keys(gon.mon[0]).length,
      chiTo:chiTo.mon.length===0 && chiTo.to.length===du.to.length && chiTo.diem.length===0, t7, t8, t7b}; });
  ok('3.617 A13: KHO.maTran {cot} chỉ giải nén cột cần — Excel 4 sheet giống hệt đọc đủ; {bang:[\'to\']} chỉ mở bảng tổ; trên máy chỉ giữ 1 bản _truoc (tháng vừa chốt lại)', r.giong && r.cotGon<r.cotDu && r.chiTo && r.t7 && r.t8 && !r.t7b, JSON.stringify(r));
+ /* 3.621 (TK 1 rà mã): chốt lỗi lặp lại → giãn 30 phút, 3 lần thì dừng + báo 1 dòng */
+ r = await p.evaluate(async()=>{ const tin = [], cuT = window.ttTin; window.ttTin = (t)=>tin.push(t); MTT.loi = {}; ['2026-07','2026-07','2026-07'].forEach(k=>MTT.ghiLoi(k, 'giả')); window.ttTin = cuT;
+   const dung = MTT.choLoi('2026-07'); MTT.loi = {}; MTT.ghiLoi('2026-07', 'giả'); const gian = MTT.choLoi('2026-07'); MTT.loi['2026-07'].luc -= 31*60000; const het = !MTT.choLoi('2026-07'); MTT.loi = {};
+   return {dung, gian, het, tin:tin.join('|')}; });
+ ok('3.621 chốt / lưu Excel lỗi → thử lại sau 30 phút; lỗi 3 lần → dừng tới lần mở app sau, báo 1 dòng ở thanh trạng thái', r.dung && r.gian && r.het && /lỗi 3 lần/.test(r.tin), JSON.stringify(r));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t431 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0);

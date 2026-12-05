@@ -4,6 +4,19 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.622 — 06/12/2026 — Sửa theo rà mã TK 1: kho Ma trận PDF + bảng số liệu PDF (TK 2)
+- **Nguồn:** TK 1 rà mã 05/12 (hộp thư: KPDF 3.596–3.618, SOPDF 3.610–3.611) → anh 06/12 "nhận các góp ý từ TK 1 để xem lại nếu đúng thì sửa lỗi". TK 2 kiểm mã: đúng.
+- **js/99ia KPDF.dongBo:** đọc sổ `so_ma_tran_pdf.json` trên Drive lỗi (mạng chập chờn) → **không ghi đè sổ Drive** lượt đó (trước: ghi đè bằng sổ máy này — có thể mất mục máy khác vừa thêm / dấu xóa); gọi lúc đang đồng bộ → xong lượt **chạy bù 1 lượt** (file vừa ghi có id ngay, máy khác mở được PDF).
+- **js/99j SOPDF:** `kqgd / clt(tos, 'YYYY')` lọc theo năm; `phienTu(rows)`. **js/99i** bảng số liệu chỉ đọc file năm đang xem (trước: mọi file mọi năm mỗi lần vẽ, giải nén giữ RAM). **js/99k** chốt tháng dựng KQGD tháng 1 lần (trước 2 lần).
+- **Chưa làm (ghi lại):** ghép tổ KQGD nhanh ~11× (`KQPDF.toCua` chuẩn hóa tên tổ 1 lần / điểm) — cần phép thử so kết quả trước / sau, bản sau.
+- **Phép thử:** t436 (mới, 2 — Drive giả); t418, t427, t431 đạt.
+
+## 3.621 — 05/12/2026 — Giãn việc chạy ngầm khi rảnh (TK 1 rà mã) (TK 2)
+- **Nguồn:** TK 1 rà mã 3.613–3.619 (hộp thư 05/12): P10C `M.ranh` mỗi 30 s gọi Drive 3–4 lần dù đã đồng bộ xong (~400–500 lần / giờ khi máy đứng yên, cả tab ẩn); MTT chốt tháng / lưu Excel lỗi lặp lại thì thử lại mỗi 30 s mãi (dựng lại cả tháng / Excel ~285 MB). Lỗi trên việc của TK 2 — sửa trước việc mới (anh 05/12).
+- **js/99ib P10C:** tab ẩn → bỏ; lượt trước không còn file mới hoặc lỗi → chờ 30 phút (`M.sau`); 🔄 Lấy ngay không bị chặn.
+- **js/99k MTT:** tab ẩn → bỏ; `M.loi[tháng | xl|tháng] = {lan, luc}` — lỗi → thử lại sau 30 phút, 3 lần → dừng tới lần mở app sau + 1 dòng thanh trạng thái (`M.ghiLoi / choLoi`).
+- **Phép thử:** t434 +1 (rảnh 3 lượt sau đồng bộ xong → 0 lệnh Drive 10C; tab ẩn → 0), t431 +1 (giãn / dừng khi lỗi).
+
 ## 3.620 — 05/12/2026 — T1 chuẩn bị · T5 nhường máy · 10C cần quyền chỉ đọc Drive (TK 2)
 - **Nguồn:** anh 05/12 "điện thoại anh iPhone, máy làm việc cơ bản văn phòng, em đọc bàn giao với TK 1 và phân công làm" · "anh cần em sắp xếp làm 1 phiên toàn diện" (`KY_THUAT_MOI_0512.md` mục 4–5).
 - **10C (js/99ib):** file 10C do giao ban tạo — quyền Drive thường của app (`drive.file`) không thấy; cần quyền **chỉ đọc** (`drive.readonly`, bật ở ⋯ Nạp & KT › 🔄 Bật tự quét hộp đến — js/99h 3.574). Chưa bật → không tìm, dòng bảng tổ báo cách bật (trước: báo nhầm "không thấy thư mục"); 🔄 Lấy ngay báo lỗi rõ.

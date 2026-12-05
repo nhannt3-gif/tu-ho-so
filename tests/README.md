@@ -293,6 +293,8 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t431.js` | 3.612–3.617 ma trận số liệu chốt tháng: 3 bảng + tổng kiểm, KHO.maTran, ⟳ + chốt lại giữ bản trước, tự chốt khi Đạt / máy rảnh; Excel 4 sheet + nút tải + không phải rác; tên MA_TRAN_<ngày>, cửa KHO; A13 mở cột cần (Excel giống hệt), 1 bản _truoc. |
 | `node tests/t434.js` | 3.618–3.619 A9c 10C từng tổ (tên giả): nạp tay + tự đồng bộ thư mục giao ban (Drive giả, chỉ đọc, mẫu theo thư mục, md5 đổi → thay), bảng tổ lọc DS giao ban + đối chiếu, Tra cứu KH mở bản app, rút js/99ib. |
 | `node tests/t435.js` | T2 (TK 1, 05/12) bố cục bản in chuẩn 44 mẫu — bổ sung t179; ghi chuẩn: `node tests/t435.js --ghi <tên>`. |
+| `node tests/t436.js` | 3.622 KPDF.dongBo (Drive giả): đọc sổ lỗi không ghi đè sổ Drive; gọi lúc đang chạy → chạy bù 1 lượt. |
+
 
 
 

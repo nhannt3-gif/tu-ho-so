@@ -104,7 +104,7 @@ Mô hình hiện tại không đáp ứng đủ yêu cầu này, vì 3 lẽ:
 ## 6. Anh chốt 05/12: "Em góp lên toàn bộ cho TK 2 làm 1 lần"
 
 - **Duyệt mô hình mục 5** (sổ gốc + nhật ký thay đổi, xếp thứ tự theo giờ Drive xác nhận) cho cả 4 sổ: số liệu · Ma trận PDF · khối danh sách · cài đặt.
-- Phạm vi gồm: đợt 1 (Đ1, Đ2), mô hình mục 5, Đ4 (MTT đọc Drive), Đ5 (dọn file trùng), Đ6 (hàng chờ chỉ giữ lệnh đọc), Đ7 (giãn khi lỗi), nhật ký đồng bộ.
+- Phạm vi gồm: đợt 1 (Đ1; Đ2 TK 2 đã sửa ở 3.622), mô hình mục 5, Đ4 (MTT đọc Drive), Đ5 (dọn file trùng), Đ6 (hàng chờ chỉ giữ lệnh đọc), Đ7 (giãn khi lỗi), nhật ký đồng bộ.
 - TK 2 làm **trong 1 đợt**, tách thành nhiều bản nhỏ nhưng gộp chung một lần.
 - **Mặc định TK 1 chọn, anh chưa trả lời; anh đổi được:**
   - trong lúc chưa đồng bộ xong, máy **vẫn làm việc và lưu trong máy**, chỉ chặn đẩy lên Drive;

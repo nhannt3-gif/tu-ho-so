@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.620', ds:[
+var CO_GI_MOI = {ban:'3.622', ds:[
+  ["🛡 Ma trận PDF đồng bộ an toàn hơn: mạng chập chờn không làm mất mục của máy khác trên Drive; file vừa lưu lúc đang đồng bộ được đẩy ngay lượt sau; bảng số liệu KQGD / CLT02 chỉ đọc file của năm đang xem (nhẹ hơn)", "dhSL('mtp')"],
+  ["⚙ Việc tự làm khi máy rảnh nhẹ hơn: 10C tự đồng bộ chỉ quét lại sau 30 phút khi không còn file mới; tự chốt ma trận / lưu Excel lỗi thì giãn 30 phút, lỗi 3 lần thì dừng và báo; tab ẩn thì không chạy", "dhSL('mtp')"],
   ["📄 10C tự đồng bộ: báo đúng khi chưa bật quyền chỉ đọc Drive (⋯ Nạp & KT › 🔄 Bật tự quét hộp đến) — file giao ban không do app tạo nên cần quyền này", "dhSL('mtp')"],
   ["⚙ Chuẩn bị nâng thư viện đọc Excel (T1) + máy đỡ khựng khi chốt ma trận (T5)", "slDoiTab('nkt')"],
   ["📄 10C tự đồng bộ: khi nối Drive và máy rảnh, app tự lấy bản sao biên bản 10C từ thư mục giao ban (Mau 10C moi / cu — mẫu theo thư mục, chỉ đọc, không dời / sửa file gốc), xong báo ở thanh trạng thái; bảng tổ mặc định chỉ tổ trong DS 10C giao ban (nút Toàn PGD)", "dhSL('mtp')"],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.620', ds:[
   ["📋 Nạp & KT báo tháng đủ / thiếu: tiêu đề cột chốt tháng ghi \"đủ ✓\" hoặc \"thiếu n\" (rê chuột thấy tên file thiếu); mở tab báo 1 lần \"còn thiếu … — anh bổ sung\"", "slDoiTab('nkt')"],
   ["🔒 Ma trận số liệu chốt tháng (b1): mỗi tháng 1 bản 3 bảng món · tổ · điểm (Mẫu 31 + trường bổ sung + tổ viên + CLT02 + KQGD), dấu nguồn + tổng kiểm; tự chốt khi tháng có Mẫu 31 chốt tháng + Kiểm tra Đạt, nạp / thay file → tự chốt lại; Nạp & KT: tiêu đề cột 🔒 / ⟳, ⋯ › 🔒 Chốt lại ma trận", "slDoiTab('nkt')"],
   ["🗂 Ma trận PDF: viên T │ ĐK mềm, gọn hơn; nút vừa bấm (T / ĐK / ngày KQGD) đổi màu xanh để biết đang xem file nào", "dhSL('mtp')"],
-  ["📋 Bảng số liệu KQGD / CLT02 chi tiết như mẫu: đủ cột (CLT02 16 cột — xếp loại, tổng điểm, từng tiêu chí; KQGD đủ cột mẫu 13/GDX gồm tỷ lệ QH, nợ đến hạn…), tiêu đề cột lấy đúng chữ trên mẫu (có điểm tối đa), nhóm theo file (\"CLT02 THÁNG 09/2026 — Xã …\" / \"CLT02 ĐỊNH KỲ 01/01/2026 – 30/09/2026 — …\" / \"KQGD phiên … — Điểm …\"), mặc định tháng mới nhất", "dhSL('mtp')"],
-  ["🧮 Ma trận món chuẩn có KQGD theo tổ: số phiên, từng phiên trong tháng (ngày · dư nợ · thu nợ · lãi tồn · tiền gửi), phiên cuối, cộng thu nợ / thu lãi — dùng ở Bảng món chuẩn + 🧩 Báo cáo của tôi", "dhSL('sk')"],
-  ["🗂 Ma trận PDF › KQGD / CLT02 › 📋 Bảng số liệu: theo dõi riêng mọi dòng (KQGD từng phiên · điểm · Hội / tổ; CLT02 tháng / định kỳ · xã · tổ · xếp loại), lọc tháng, 📊 Excel", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📋 Bảng số liệu KQGD / CLT02 chi tiết như mẫu: đủ cột (CLT02 16 cột — xếp loại, tổng điểm, từng tiêu chí; KQGD đủ cột mẫu 13/GDX gồm tỷ lệ QH, nợ đến hạn…), tiêu đề cột lấy đúng chữ trên mẫu (có điểm tối đa), nhóm theo file (\"CLT02 THÁNG 09/2026 — Xã …\" / \"CLT02 ĐỊNH KỲ 01/01/2026 – 30/09/2026 — …\" / \"KQGD phiên … — Điểm …\"), mặc định tháng mới nhất", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.622 · Ma trận PDF › KQGD › 📋 Bảng số liệu: đổi tháng / năm nhanh như cũ hoặc nhanh hơn, số không đổi",
+    "3.621 · Để app rảnh lâu — thanh trạng thái không báo lặp lại; mạng chập chờn không làm máy chậm",
     "3.620 · Ma trận PDF › 10C: nếu chưa bật tự quét hộp đến → dòng báo cách bật; bật xong → 🔄 Lấy ngay lấy được file giao ban",
     "3.619 · Nối Drive, để máy rảnh 1–2 phút → thanh trạng thái \"Đã lấy n biên bản 10C từ thư mục giao ban\"; Ma trận PDF › 10C có ô Mới / Cũ",
     "3.619 · Bảng tổ: chip Tổ trong DS giao ban / Toàn PGD; 🔄 Lấy ngay",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.620', ds:[
     "3.613 · Để máy rảnh 1–2 phút → thanh trạng thái báo đã chốt ma trận tháng cũ",
     "3.612 · Nạp & KT: cột chốt tháng mới nhất (đã Đạt) sau vài giây có 🔒; rê chuột thấy lúc chốt + dư nợ · món · KH · tổ; ⋯ › Nâng cao › 🔒 Chốt lại ma trận",
     "3.612 · Ma trận PDF › CLT02: viên T │ ĐK mới; bấm 1 nửa → nửa đó xanh đậm, quay lại tab vẫn giữ",
-    "3.611 · Ma trận PDF › CLT02 › 📋 Bảng số liệu: mặc định tháng mới nhất (T11); mỗi file 1 dòng tiêu đề Tháng / Định kỳ từ – đến; cột tiêu chí ghi điểm tối đa như mẫu",
-    "3.611 · Chọn Tháng › Cả năm: thấy đủ các tháng (màn hình 400 dòng, 📊 Excel đủ)",
-    "3.611 · Lần đầu mở tab: app tự đọc lại các file đã nạp (không cần nạp lại) — đợi vài giây bảng tự cập nhật"],
+    "3.611 · Ma trận PDF › CLT02 › 📋 Bảng số liệu: mặc định tháng mới nhất (T11); mỗi file 1 dòng tiêu đề Tháng / Định kỳ từ – đến; cột tiêu chí ghi điểm tối đa như mẫu"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",
