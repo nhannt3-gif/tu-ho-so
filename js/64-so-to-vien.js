@@ -25,7 +25,7 @@ function stvChotNap(nam){   /* → Promise({kh: …} | null) — dựng sổ ch�
 function stvChotCua(kh, ky){ var m = STV_CHOT[stvNamTruoc(ky)]; return m && kh ? m[kh] || null : null; }
 /* gọi khi có khách TƯ còn giữ mà Mẫu 31 không còn: chưa có sổ năm trước → nạp ngầm, xong bỏ kết quả đối chiếu đã tính + vẽ lại tab Số liệu */
 function stvHen(K){ var nam = stvNamTruoc(K && K.ky); if(!nam || STV_CHOT[nam]!==undefined || STV_DANG[nam] || !stvCoSo(nam)) return;
-  stvChotNap(nam).then(function(m){ if(!m) return; Object.keys(TO_KS).forEach(function(k){ var x = TO_KS[k]; if(x && x.B) delete x.B._tv; });
+  stvChotNap(nam).then(function(m){ if(!m) return; KHO.boTinhLai('_tv');   /* 3.616: qua cửa KHO */
     if(typeof nganHienTai!=='undefined' && nganHienTai===7 && typeof veSoLieu==='function') veSoLieu(); }); }
 function stvChotChu(c, ky){ return c ? 'Tất nợ '+stvNamTruoc(ky)+(c.tat ? ' ('+ngayVNsl(c.tat)+')' : '')+(c.ct ? ' · '+c.ct : '') : ''; }
 var STV_TT = {no:'Còn nợ', lai:'Còn lãi tồn', '105':'Tất nợ · còn TK 105', ra:'Cần cho ra khỏi tổ'};

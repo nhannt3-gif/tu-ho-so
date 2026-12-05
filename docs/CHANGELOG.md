@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.616 — 05/12/2026 — 7 chỗ cũ đọc thẳng TO_KS chuyển qua cửa KHO (TK 2)
+- **Nguồn:** anh 04/12 "mọi thứ phải qua kho" → 3.615 đặt mốc 7 chỗ cũ → kế hoạch 3.616 → anh 05/12 "code và gộp".
+- **js/29-kho — cửa mới:** `KHO.dsDaDung()` (kỳ đã dựng, mới → cũ) · `KHO.boTinhLai(trường)` (xóa trường tính tạm trên mọi bộ đã dựng) · `KHO.lamMoiBo()` (bỏ bộ kỳ / bộ tháng / bản đồ tổ / bộ lọc phạm vi — không đụng bảng đã nạp). Đã grep: 3 tên chưa dùng.
+- **Chỗ dùng:** js/22gb `toThuLai` → `KHO.lamMoiBo` · js/23 `ttNghi` → `KHO.dsDaDung` · js/64 `stvHen` → `KHO.boTinhLai('_tv')` · js/68 bọc `KHO.nap` → `KHO.daDung`.
+- **tests/kiem.py:** "đọc thẳng biến kho" 7 → 0, mốc 0.
+- **Phép thử:** t432 (mới, 4); t103, t268, t270, t301, t311 đạt.
+
 ## 3.615 — 04/12/2026 — Ma trận số liệu tuân thủ quy tắc kho (TK 2)
 - **Nguồn:** anh 04/12 "phải tuân thủ quy tắc, cắm rút, mọi thứ phải qua kho, lưu trữ theo đúng quy định" → rà b1–b2 theo QUY_CHUAN 1a · 12 · 13 · 15 + PHOI_HOP mục 4: 5 chỗ chưa đúng → "code và gộp".
 - **js/29-kho — cửa mới:** `KHO.daDung(tháng)` (bộ kỳ đã dựng sẵn) · `KHO.kyDat(kỳ)` (Kiểm tra kỳ Đạt — luật ở lõi nạp `slDanhGia`) · `KHO.pdf.ds / dong` (kho Ma trận PDF) · `KHO.giuTen / laGiuTen` (gói lập file trong Số liệu/ đăng ký tên không phải rác). Chú ý: tên `KHO.datKy` đã có (đặt kỳ đang dùng) — cửa mới đặt `kyDat`.

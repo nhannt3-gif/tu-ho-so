@@ -27,7 +27,7 @@ function dtdGan(){
    ['Scan · thu ảnh gốc 2000 px', 'thuGoc'], ['Scan · đổi HEIC → JPG', 'heicRaJPG'], ['Scan · cắt nắn lọc 1 ảnh (trọn)', 'xuLyAnhScan'], ['Scan · tìm khung thẻ', 'timKhungThe'], ['Scan · tìm khung giấy', 'timKhungGiay'],
    ['Scan · nắn phối cảnh', 'nanPhoiCanh'], ['Scan · lọc màu', 'apLoc'], ['CCCD · đọc thẻ (trọn)', 'docCCCD'], ['CCCD · đọc QR', 'sxQR'], ['CCCD · đọc chữ mã máy', 'sxOCR'], ['CCCD · tải bộ đọc chữ', 'napOCR']].forEach(function(x){ dtdBoc(x[0], window, x[1]); });
   if(typeof KHO!=='undefined'){ var nap = KHO.nap; if(typeof nap==='function' && !nap.dtd){
-    KHO.nap = function(ky){ var co = typeof TO_KS!=='undefined' && TO_KS[ky], t0 = performance.now(), r = nap.apply(this, arguments);
+    KHO.nap = function(ky){ var co = KHO.daDung(ky), t0 = performance.now(), r = nap.apply(this, arguments);
       if(!co && r && r.then) r.then(function(){ dtdGhi('Dựng kỳ', performance.now()-t0, ky); }, function(){});
       return r; }; KHO.nap.dtd = 1; } }
   var gd = window.goiDrive; if(typeof gd==='function' && !gd.dtd){

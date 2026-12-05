@@ -9,7 +9,7 @@ function veToTK(){
   KHO.nap(C.ky).then(function(K){ KHO.datKy(K); if(nganHienTai===7 && D.cauHinh.slTab==='to') toVe(K, dsKy); })
     .catch(function(er){ var o = document.getElementById('tr7'); if(o && D.cauHinh.slTab==='to') o.innerHTML = slTabConHTML()+'<div class="sl-bao do">Chưa mở được số liệu: '+coChuHTML(er && er.message || er)+'</div><div class="hang-nut"><button class="nho chinh" data-lenh="to.thuLai">⟳ Thử lại</button></div>'; });
 }
-function toThuLai(){ KHO.datKy(null); TO_KS = {}; SL_BO = {}; TH_KS = {}; TO_MAP = {}; TO_BD = null; TO_BDT = null; TO_PVC = null; veSoLieu(); }
+function toThuLai(){ KHO.datKy(null); KHO.lamMoiBo(); veSoLieu(); }   /* 3.616: xóa bộ đã dựng qua cửa KHO */
 function toNoiDrive(){ noiDrive(false).then(function(co){ if(co) toThuLai(); }).catch(function(er){ baoLoi('Chưa nối được Drive: '+(er && er.message || er)); });
 }
 function toVe(K, dsKy){

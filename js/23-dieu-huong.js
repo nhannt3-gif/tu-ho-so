@@ -145,7 +145,7 @@ function ttDen(){
 }
 function ttNghi(){   /* chữ lúc rảnh: trạng thái Drive + kỳ đang giữ sẵn (3.159: chip Drive đã có ngay dưới → dòng này không lặp lại Drive) */
   var d = document.getElementById('chip-drive') ? '' : typeof DR==='undefined' ? '' : DR.online===false ? 'Mất mạng · lưu tạm trong máy' : DR.sanSang ? 'Drive đã nối'+(DR.dongBoLuc ? ' · '+DR.dongBoLuc : '') : (typeof coTheNoiDrive==='function' && coTheNoiDrive()) ? 'Drive chưa nối — bấm đèn để nối' : 'Chưa cài Drive';
-  var k = (typeof TO_KS!=='undefined') ? Object.keys(TO_KS).sort().reverse() : [];
+  var k = (typeof KHO!=='undefined' && KHO.dsDaDung) ? KHO.dsDaDung() : [];   /* 3.616: qua cửa KHO */
   var sd = k.length && typeof slKyNgan==='function' ? '⚡ Số liệu sẵn dùng '+k.slice(0, 4).map(slKyNgan).join(', ') : '';
   return [d, sd].filter(Boolean).join(' · ') || 'Sẵn sàng';
 }

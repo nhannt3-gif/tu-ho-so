@@ -1,0 +1,26 @@
+// t432 (3.616 — anh 05/12 "code và gộp": dọn 7 chỗ cũ đọc thẳng biến kho TO_KS → qua cửa KHO): KHO.dsDaDung · KHO.boTinhLai · KHO.lamMoiBo;
+//   toThuLai / thanh trạng thái / Sổ tổ viên / Đo tốc độ chạy như cũ. Dữ liệu GIẢ gianho31.
+const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
+const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
+(async()=>{ const b=await chromium.launch(); const o=[], loi=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' — '+c:''));
+ const dir = path.join(__dirname,'gianho31'); const files = fs.readdirSync(dir).map(n=>({n, b:fs.readFileSync(path.join(dir,n)).toString('base64')}));
+ const p = await (await b.newContext({viewport:{width:1366, height:800}})).newPage(); p.on('pageerror', e=>loi.push(e.message));
+ await p.route(/accounts\.google|apis\.google/, r=>r.abort()); await require('./tv.js')(p); await p.goto('file://'+G+'/index.html'); await p.waitForTimeout(1500);
+ await p.evaluate(async(files)=>{ await xongTV; try{dongHop()}catch(e){} window.SL_KHONG_TU_KIEM = 1;
+   for(const f of files){ const bin=atob(f.b), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); const kq = await slDocFile(new File([u], f.n)); if(!kq.loi && kq.ky){ try{ await slGhi(kq); }catch(e){} } } }, files);
+ let r = await p.evaluate(async()=>{ await KHO.nap('2026-07'); await KHO.nap('2026-08'); const ds = KHO.dsDaDung(), chu = ttNghi();
+   TO_KS['2026-08'].B._tv = {x:1}; TO_KS['2026-07'].B._tv = {x:1}; const n = KHO.boTinhLai('_tv'), con = Object.keys(TO_KS).filter(k=>TO_KS[k].B && TO_KS[k].B._tv).length;
+   return {ds:ds.join(), chu, n, con, dd:KHO.daDung('2026-08') && !KHO.daDung('2025-01')}; });
+ ok('KHO.dsDaDung: kỳ đã dựng, mới → cũ; thanh trạng thái ghi ⚡ Số liệu sẵn dùng như cũ', /^2026-08,2026-07/.test(r.ds) && /Số liệu sẵn dùng/.test(r.chu) && r.dd, JSON.stringify(r));
+ ok('KHO.boTinhLai(\'_tv\'): xóa trường tính tạm trên mọi bộ đã dựng', r.n>=2 && r.con===0, JSON.stringify(r));
+ r = await p.evaluate(async()=>{ SL_BO['x'] = 1; TH_KS['x'] = 1; TO_MAP['x'] = 1; TO_BD = 1; TO_BDT = 1; TO_PVC = 1;
+   KHO.lamMoiBo(); const sach = !Object.keys(TO_KS).length && !Object.keys(SL_BO).length && !Object.keys(TH_KS).length && !Object.keys(TO_MAP).length && TO_BD===null && TO_BDT===null && TO_PVC===null;
+   const bang = KHO.dsBang('hstd').length; await KHO.nap('2026-08'); D.cauHinh.slTab = 'to'; doiNgan(7); toThuLai(); await new Promise(z=>setTimeout(z, 400));
+   return {sach, bang, sau:KHO.dsBang('hstd').length, ve:!!document.querySelector('#tr7')}; });
+ ok('KHO.lamMoiBo: bỏ hết bộ / cây tổ đã dựng (7 biến), bảng đã nạp giữ nguyên; toThuLai (tab Tổ) chạy qua cửa', r.sach && r.bang>0 && r.sau===r.bang && r.ve, JSON.stringify(r));
+ r = await p.evaluate(()=>({src:[toThuLai, ttNghi, stvHen].map(f=>f.toString()).join('\n')}));
+ ok('không còn đọc thẳng TO_KS ở tab Tổ / thanh trạng thái / Sổ tổ viên', !/TO_KS/.test(r.src));
+ o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
+ const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t432 đạt hết');
+ await b.close(); process.exit(sai ? 1 : 0);
+})();
