@@ -73,6 +73,7 @@
 | 6 | **T5** chia nhỏ việc dài (`scheduler.yield`) | TK 2 | — | làm dần khi sửa tới khối |
 | 7 | **Đánh giá định kỳ** mỗi 3–4 bản: đo tốc độ / bộ nhớ (**có ép dọn rác**), soát luật kho L1–L3, ghi `DANH_GIA_<ngày>.md` | **TK 1** | — | — |
 | 8 | Giao ban: K9 tổ viên tất nợ · K10 ngày hết khoanh · K11 KQGD / CLT02 từ kho · K12 điểm theo Mẫu 31 | **TK 1** | — | khi anh mở lại phần giao ban |
+| — | **Ý phát triển KQGD (TK 1 đề xuất 05/12 — anh: "ghi nhận, khi cần sẽ làm", CHƯA làm):** P1 danh sách tổ lãi tồn tăng qua các phiên trong tháng · P2 cảnh báo tổ tiền gửi TK giảm 2 phiên liên tiếp (đối chiếu xếp loại CLT02) · P3 dấu đỏ thẻ tổ khi dư nợ KQGD phiên cuối lệch Mẫu 31 cùng kỳ. Dùng số KQGD từng phiên đã có (SOPDF js/99j), không nạp thêm | TK 2 | TK 1 | **chờ anh gọi** |
 | — | T6 AI trong máy · T7 ô hỏi số liệu | — | — | **anh:** cấu hình máy (RAM, card đồ họa) · khi cần tra cứu |
 | — | Câu TK 2 đang hỏi: K6 giữ hết? · `tk0` ② hay ③ | — | — | **anh** |
 
