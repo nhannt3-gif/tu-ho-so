@@ -60,6 +60,27 @@
 | **T1–T8** | Kỹ thuật mới (`KY_THUAT_MOI_0512.md` mục 4–5) | TK 2 (T1, T3, T5) · TK 1 (T2) | anh | T2 ✓ (t435) · **T1 chờ anh duyệt + mở host cdn.sheetjs.com** · T3 sau T1 · T5 dần · T4 / T6 / T8 bỏ · T7 khi cần |
 | **V1** | Anh thử máy thật: danh sách gộp 15 mục ở `DANH_GIA_0512.md` mục 5 (gồm Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone) | anh | — | **đổi 05/12** — anh: "việc thử máy thật anh sẽ sắp xếp dùng tới, còn anh chưa thử tạm coi là ổn, nếu có sai anh sẽ báo khi dùng tới chức năng đó" → không chặn bản mới chờ thử; mục chưa thử = tạm ổn, lỗi anh báo khi dùng → TK 2 sửa trước việc mới |
 
+## 2b. KẾ HOẠCH PHÂN CÔNG TỪ 06/12 (anh 05/12 "bàn giao và lên KH phân công làm") — app 3.619
+> Vai: **TK 2 = làm App** (giữ toàn bộ `js/` + `css/`) · **TK 1 = tư vấn, kiểm tra, đánh giá + đọc số / báo cáo giao ban** (không sửa `js/` / `css/`; được viết phép thử `tests/` + tài liệu) · Anh = duyệt, dùng thật, báo lỗi.
+
+| Thứ tự | Việc | Ai làm | Ai kiểm | Điều kiện / cần anh |
+|---|---|---|---|---|
+| 1 | **Lỗi anh báo khi dùng** (V1 — anh 05/12 "chưa thử tạm coi là ổn, có sai anh báo") | TK 2 | TK 1 | luôn đứng trước việc mới |
+| 2 | **Kiểm 10C 3.618–3.619**: đếm theo mã tổ thư mục `Mau 10C cu / moi` bên giao ban ↔ danh sách kiểm tra 10C ↔ app (chỉ số đếm vào repo) | **TK 1** | — | anh mở app xem ô 10C, báo số "đã có / thiếu" để TK 1 so |
+| 3 | **T1** nâng SheetJS 0.20.3, chép vào repo (`KY_THUAT_MOI_0512.md` mục 4: **sửa `slSuaRef` cho `dense` mới**) | **TK 2** (KH ngắn → anh duyệt) | TK 1: số dòng từng bảng trước / sau, hồi quy đủ | máy TK 1 bị chặn `cdn.sheetjs.com` — nếu máy TK 2 cũng chặn, anh cho phép host này 1 lần |
+| 4 | **K3** gói số liệu kỳ (có KQGD + CLT02) | TK 2 | TK 1 (đọc thử từ phía giao ban) | đang mở |
+| 5 | **T3** Drive Changes cho tự quét / đồng bộ | TK 2 | TK 1 | sau T1 |
+| 6 | **T5** chia nhỏ việc dài (`scheduler.yield`) | TK 2 | — | làm dần khi sửa tới khối |
+| 7 | **Đánh giá định kỳ** mỗi 3–4 bản: đo tốc độ / bộ nhớ (**có ép dọn rác**), soát luật kho L1–L3, ghi `DANH_GIA_<ngày>.md` | **TK 1** | — | — |
+| 8 | Giao ban: K9 tổ viên tất nợ · K10 ngày hết khoanh · K11 KQGD / CLT02 từ kho · K12 điểm theo Mẫu 31 | **TK 1** | — | khi anh mở lại phần giao ban |
+| — | T6 AI trong máy · T7 ô hỏi số liệu | — | — | **anh:** cấu hình máy (RAM, card đồ họa) · khi cần tra cứu |
+| — | Câu TK 2 đang hỏi: K6 giữ hết? · `tk0` ② hay ③ | — | — | **anh** |
+
+**Luật phối hợp (bổ sung, từ bẫy thật 05/12):**
+- **Số phép thử:** ngay trước khi tạo `tests/tNNN.js` phải `git fetch` main và lấy số kế tiếp; đã 2 lần trùng (t424, t434). Phép thử TK 1 ghi rõ đầu file "TK 1".
+- **Đổi mẫu in đã khóa** (anh duyệt): ghi lại chuẩn **cả hai** — `node tests/chuan_tao.js <tên>` (t179, chữ) và `node tests/t435.js --ghi <tên>` (bố cục).
+- TK 1 kiểm xong mỗi việc → 1 dòng hộp thư (đạt / lệch, số đếm); lệch thì TK 2 sửa trước việc mới.
+
 ## 3. Nhịp làm việc
 - Mỗi phiên chỉ đọc: `TRANG_THAI_CHUNG.md` + bảng này + mục đầu nhật ký vai.
 - Mỗi bản gộp liền khi phép thử khối đạt (anh 28/11). Bản kế chỉ bắt đầu khi 5 kiểm tra GitHub của bản trước đã xanh.

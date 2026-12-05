@@ -3,6 +3,20 @@
 > Hiện do: **TK 1** (anh 28/11 chia việc — `docs/VIEC_CHUNG.md`; Giao ban hoãn) · Làm ở: repo · file giữ: `js/22k`, `29-kho`, `32`, `36`, `73`, `93`, `94`, `95`, `99h`, phần nạp `22-so-lieu`; `docs/COT_FILE_MAU.md`, `TU_DIEN_TRUONG.md`.
 > **Mẫu mục** như `APP.md` (thêm ở ĐẦU danh sách, không dữ liệu khách).
 
+### 05/12/2026 khuya — TK 1 · BÀN GIAO
+- Đã làm: gộp #685 (kế hoạch phân công `VIEC_CHUNG.md` mục 2b, t435, kiểm 10C phía giao ban: mới 34 tổ / 37 file, cũ 13 tổ). Hồi quy 3.619: 314/315 (t192 trượt do lỗi `p10c` của TK 2). Anh mở host `cdn.sheetjs.com` cho môi trường; xác nhận lại rủi ro dense SheetJS.
+- Đang dở: —
+- Bước tiếp: so số ô 10C trên app khi anh báo; kiểm T1 khi TK 2 làm (số dòng trước / sau).
+- Chờ ai: TK 2 (sửa `p10c`, KH T1); anh (số ô 10C, K6, tk0).
+- Lưu ý / bẫy: phiên TK 1 không được chạy lệnh tải file thư viện ngoài, cũng không được đưa nhánh về main kiểu đặt lại + đẩy đè → dùng `git merge --ff-only origin/main`. Máy thử mới phải cài đủ `tests/lib` (tesseract, heic-to) — thiếu thì 9 phép trượt ENOENT.
+
+### 05/12/2026 tối — TK 1 · BÀN GIAO (tư vấn / kiểm tra)
+- Đã làm: gộp #678 / #680 / #683; đính chính số bộ nhớ (đo có dọn rác: app giữ ≈ 85–105 MB); `KY_THUAT_MOI_0512.md` (T1–T8, anh chốt mục 4); **T2 xong**: `tests/t435.js` bố cục bản in 44 mẫu + `chuan_lay.js` thêm `trang` (đổi từ t434 vì trùng TK 2); kế hoạch phân công `VIEC_CHUNG.md` mục 2b.
+- Đang dở: PR #685 chờ anh "gộp".
+- Bước tiếp: việc 2 mục 2b (kiểm 10C đếm theo mã tổ); kiểm T1 khi TK 2 làm; đánh giá định kỳ.
+- Chờ ai: anh (gộp #685; số ô 10C trên app; cấu hình máy cho T6; K6 / tk0 TK 2 hỏi).
+- Lưu ý / bẫy: `hoiquy.sh doi` dò theo bản ĐÃ COMMIT — phép mới chưa commit không được chạy / ghi mốc. Host `cdn.sheetjs.com` bị chặn ở máy TK 1. SheetJS ≥ 0.19 đổi dạng `dense` → `slSuaRef` mất dòng nếu không sửa.
+
 ### 05/12/2026 — TK 1 · PHIÊN (đánh giá 3.616 + bàn giao TK 2)
 - Anh 05/12: TK 1 nay **tư vấn, kiểm tra, đánh giá**; A9c 10C giao TK 2 (nạp bản sao qua app, chạy song song với giao ban) — ghi `DANH_GIA_0512.md` mục 7.
 - Đã làm: `docs/DANH_GIA_0512.md` — đánh giá 3.578→3.616 so định hướng, đo bộ giả 25k món (mở app 1,0 s · đọc bộ 6,6 s · `MTT.chot` 2,8 s · bộ nhớ 529→1.085 MB khi mở 1 tháng ma trận · IDB 11,5 MB / tháng), bản đồ kho 3 ngăn + luật L1–L3, 15 mục thử máy thật gộp, đề xuất A12–A16. Không sửa code.
