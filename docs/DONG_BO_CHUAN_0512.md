@@ -75,3 +75,28 @@ Không lỗi: chặn ghi trống (khối, chimuc) · dấu xóa không làm mụ
 - duyệt phương án;
 - chọn (a) hoặc (b) cho MTT;
 - cho biết 2 máy hay lệch là những máy nào (máy tính + iPhone?) và lỗi thường thấy là gì (mất mục, không thấy file mới, hay bị trùng) để em ưu tiên đúng chỗ.
+
+## 5. Yêu cầu của anh (05/12, nguyên văn) và mô hình đề xuất — CHỜ ANH DUYỆT
+
+> "Máy nào ghi trước và được xác nhận thì máy mở sau đó phải đồng bộ tuần tự theo thứ tự thời gian."
+
+Mô hình hiện tại không đáp ứng đủ yêu cầu này, vì 3 lẽ:
+- (1) mỗi máy **ghi đè cả sổ**, nên máy sau có thể xóa mất phần máy trước đã được xác nhận (Đ1–Đ3, Đ6);
+- (2) "mới hơn thắng" dùng **giờ của từng máy** (`luc = new Date()`). Máy nào lệch giờ (điện thoại để sai giờ, máy tính chạy chậm) thì thứ tự sai;
+- (3) máy mở sau được phép ghi **trước khi kéo hết** phần đã xác nhận.
+
+**Mô hình đề xuất: sổ gốc + nhật ký thay đổi**, áp cho sổ số liệu, sổ Ma trận PDF, khối danh sách, cài đặt:
+1. **Ghi = thêm, không đè:** mỗi lần lưu, máy tạo **1 file thay đổi nhỏ mới** trên Drive, chỉ chứa các mục vừa đổi, kèm mã thay đổi duy nhất. Không bao giờ sửa file của máy khác.
+2. **Xác nhận = Drive nhận:** khi Drive trả mã file và **giờ tạo do máy chủ Google cấp**, thay đổi mới tính là "đã xác nhận". Chưa nhận thì giữ chờ trong máy, thử lại; mã duy nhất bảo đảm không bị ghi 2 lần.
+3. **Thứ tự = giờ Drive, không dùng giờ máy:** mọi máy áp thay đổi theo giờ tạo trên Drive, trùng giờ thì xếp theo mã. Cùng một mục bị sửa ở 2 máy thì **bản được xác nhận sau thắng**.
+4. **Máy mở sau phải đồng bộ xong mới được ghi:**
+   - mở app thì tải sổ gốc, rồi áp **lần lượt** mọi thay đổi sau mốc của sổ gốc;
+   - trong lúc chưa xong, thanh trạng thái hiện "đang đồng bộ đến …"; máy vẫn lưu trong máy bình thường, chỉ chưa đẩy lên Drive;
+   - xong thì đẩy phần của mình.
+5. **Gộp định kỳ:** máy rảnh gộp các thay đổi cũ hơn 7 ngày vào sổ gốc (sổ gốc ghi "đã gồm đến thay đổi X"). File thay đổi đã gộp quá 30 ngày thì chuyển vào Thùng rác Drive. Sổ gốc giữ **đúng định dạng cũ**, nên máy chưa cập nhật vẫn đọc được.
+
+Ảnh hưởng:
+- Hết lỗi ghi đè từ gốc (Đ1, Đ2, Đ3, Đ6). Đ5 cũng hết vì file thay đổi luôn là file mới.
+- Thêm nhiều file nhỏ: mỗi lượt kéo về chỉ cần 1 lệnh liệt kê "file thay đổi mới hơn mốc".
+- Việc lớn hơn khuôn `DBC.ghiSo` ở mục 3, nên **thay đợt 2 + 3** bằng: làm cho sổ số liệu trước (đợt 2a), chạy ổn rồi mới mở sang Ma trận PDF, khối danh sách, cài đặt (đợt 2b).
+- **Đợt 1 giữ nguyên:** sửa vài dòng, chặn mất dữ liệu ngay trong lúc chờ làm mô hình mới.
