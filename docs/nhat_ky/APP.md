@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 05/12/2026 08:30 — TK 2 · PHIÊN
+- Đã làm: hồi quy đủ 3.615 311/311 (PR #674). Rà kế hoạch b3 trước khi code → **anh 05/12 "ok tiếp" = bỏ b3** (ghi VIEC_CHUNG K3).
+- Đang dở: —
+- Bước tiếp: A9c Mẫu 10C (chờ quy tắc tên); kế hoạch chuyển 7 chỗ cũ đọc thẳng TO_KS qua KHO (nếu anh muốn).
+- Chờ ai: anh (thử máy thật 3.592–3.615; quy tắc tên 10C).
+- Lưu ý / bẫy: ma trận chốt chỉ giữ dòng Mẫu 31 + tổ + KQGD/CLT — **không** thay được bộ kỳ đầy đủ (file Nợ QH / khoanh, cây tổ); đừng cho màn hình đọc ma trận thay KHO.nap.
+
 ### 04/12/2026 21:40 — TK 2 · PHIÊN
 - Đã làm: **3.615** tuân thủ quy tắc kho (anh "phải tuân thủ quy tắc, cắm rút, mọi thứ phải qua kho, lưu trữ theo đúng quy định"): cửa `KHO.daDung / kyDat / pdf / giuTen / laGiuTen`; MTT + SOPDF đọc qua KHO; Excel `MA_TRAN_<ngày cuối tháng>.xlsx` + ghi mã file; Tìm rác giữ DOI_CHIEU_MON_APP; kiem dò thêm TO_KS (mốc 7).
 - Đang dở: hồi quy đủ 3.615 (đụng KHO).
