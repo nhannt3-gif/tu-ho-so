@@ -1,6 +1,6 @@
 # BẢN ĐỒ MÃ (tự sinh bởi `tests/bando.py`, đừng sửa tay)
 
-Bản 3.620 · 05/12/2026 20:16 · 174 file · 50054 dòng · 3770 hàm cấp ngoài · 680 biến toàn cục.
+Bản 3.621 · 06/12/2026 00:18 · 174 file · 50062 dòng · 3770 hàm cấp ngoài · 680 biến toàn cục.
 
 Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" js/*.js` hoặc đọc đúng khoảng dòng (Read offset/limit). Thứ tự nạp = thứ tự bảng 1 (đúng như các khối <script> trước khi tách). `python3 tests/ghep.py ra.html` ghép lại 1 file. Số dòng đổi theo bản — chạy lại script khi cần.
 
@@ -172,9 +172,9 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 | `js/99h-tu-quet.js` | 65 | 0 | /*   3.574 (anh 28/11/2026 "em làm phần tự nạp file PDF KQGD có sẵn vào kho chưa" → đề xuất tự quét → "duyệt t |
 | `js/99i-ma-tran-pdf.js` | 229 | 0 | /*   3.579 (anh 01/12/2026 "khôi phục lại chức năng ma trận như lúc xưa để nạp sẵn các file PDF của chương trì |
 | `js/99ia-kho-pdf.js` | 111 | 0 | /*   3.596 A9a (anh 03/12/2026: "phần KQGD và CLT em nên rút ra không gắn chỗ Nạp và KT, coi như đây là 1 chức |
-| `js/99ib-10c-pdf.js` | 132 | 0 | /*   3.618 A9c (anh 05/12/2026: "Nên nạp bản sao qua app, 2 bên vẫn giữ ban đầu, khi nào ổn sẽ bỏ bên giao ban |
+| `js/99ib-10c-pdf.js` | 135 | 0 | /*   3.618 A9c (anh 05/12/2026: "Nên nạp bản sao qua app, 2 bên vẫn giữ ban đầu, khi nào ổn sẽ bỏ bên giao ban |
 | `js/99j-so-pdf.js` | 72 | 0 | /*   3.610 (anh 04/12/2026: bước a "đưa KQGD vào ma trận món chuẩn" → "code và gộp và ghi lại để khi truy vấn  |
-| `js/99k-ma-tran-thang.js` | 148 | 0 | /*   3.612 b1 (anh 04/12/2026: "cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như Mẫu 31 dạng dễ đọc, app có |
+| `js/99k-ma-tran-thang.js` | 153 | 0 | /*   3.612 b1 (anh 04/12/2026: "cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như Mẫu 31 dạng dễ đọc, app có |
 | `js/mau/0hst.js` | 149 | 0 | /*   3.452 (anh 02/11 "làm tiếp 10B, 10C theo đúng quy chuẩn 10A") — PHẦN CHUNG mẫu Hồ sơ Tổ làm lại theo QUY_ |
 | `js/mau/10c.js` | 148 | 0 | /*   3.223 M6 — MẪU 10C/TD MỚI (QĐ 70, từ 01/10/2026) Biên bản họp kết nạp, cho ra khỏi Tổ — trên nền ô, dựng  |
 | `js/mau/10ccu.js` | 84 | 0 | /*   3.223 M6 — MẪU 10C/TD CŨ (vào tổ đến 30/09/2026) Biên bản họp kết nạp bổ sung, cho ra khỏi Tổ — trên nền  |

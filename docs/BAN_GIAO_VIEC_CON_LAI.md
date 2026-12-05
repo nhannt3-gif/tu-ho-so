@@ -224,11 +224,22 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.621)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Để app rảnh 10 phút sau khi 10C đã lấy xong | Không báo lặp, máy không chậm | |
+
+**Ghi chú kỹ thuật 3.621:** việc rảnh: P10C.sau (30 phút), MTT.loi / ghiLoi / choLoi.
+
 ### Danh sách thử trên máy thật (3.620)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
 | 1 | Ma trận PDF › 10C khi CHƯA bật tự quét hộp đến | Dòng báo cần quyền chỉ đọc Drive + chỗ bật | |
 | 2 | Bật ⋯ Nạp & KT › 🔄 Bật tự quét hộp đến (Google hỏi quyền đọc) → Ma trận PDF › 10C › 🔄 Lấy ngay | Lấy được biên bản 10C từ thư mục giao ban | |
+| 3 | **TK 105 (chưa kiểm — anh 05/12 "ý 105 anh chưa kiểm tra được")**: Sao kê › Khách hàng › TK 105 của khách vay trong tổ (tk0) T11 | Chủ yếu ① ~32 khách chưa có TK 105; không còn hàng loạt ② | |
+| 4 | Báo cáo chuẩn (giao ban) T11: cột tiền gửi theo điểm / Hội | Có số (mô phỏng ~68,38 tỷ sổ gắn tổ); trước 3.620 có thể trống | |
+| 5 | Tab Tổ › 1 tổ › khách vay: số TK 105 | Số 10 số theo Mẫu 18 (khách tất nợ: theo Sao kê TK 105) | |
+| 6 | Kiểm tra kỳ T11 nhóm 6 | Mục "Ấp của tổ: Mẫu 31 khác File Tổ trưởng" = khớp | |
 
 **Ghi chú kỹ thuật 3.620:** T1 còn bước tải `xlsx.full.min.js` 0.20.3 — phiên sau trên môi trường `tu-ho-so` (mở host cdn.sheetjs.com).
 
