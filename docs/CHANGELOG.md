@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.623 — 06/12/2026 — Ghép tổ KQGD nhanh ~10× (theo rà mã TK 1) (TK 2)
+- **Nguồn:** TK 1 rà SOPDF 05/12 ý (1) → anh 06/12 "nhận các góp ý từ TK 1 … nếu đúng thì sửa lỗi" + "code và gộp".
+- **js/99b KQPDF.toCua:** chuẩn hóa tên tổ trưởng **1 lần / bảng tổ của điểm** (`KQPDF.chuanTo`, đệm ẩn trên bảng tổ, tự dựng lại khi số tổ đổi) thay vì mỗi dòng PDF lọc + chuẩn hóa lại toàn bộ tổ. **Cách ghép giữ nguyên** (cùng Hội + tên tổ trưởng khớp đúng 1 tổ; tên ≥ 8 ký tự khớp phần đầu đúng 1 tổ; không chắc → trống). `KQPDF.toCuaCu` = bản gốc, giữ cho phép thử so.
+- **Phép thử:** t437 (mới, 4 — dữ liệu giả 4.000 dòng: mới = cũ từng dòng, đệm không lộ, thêm tổ dựng lại, đo nhanh ~10×).
+
 ## 3.622 — 06/12/2026 — Sửa theo rà mã TK 1: kho Ma trận PDF + bảng số liệu PDF (TK 2)
 - **Nguồn:** TK 1 rà mã 05/12 (hộp thư: KPDF 3.596–3.618, SOPDF 3.610–3.611) → anh 06/12 "nhận các góp ý từ TK 1 để xem lại nếu đúng thì sửa lỗi". TK 2 kiểm mã: đúng.
 - **js/99ia KPDF.dongBo:** đọc sổ `so_ma_tran_pdf.json` trên Drive lỗi (mạng chập chờn) → **không ghi đè sổ Drive** lượt đó (trước: ghi đè bằng sổ máy này — có thể mất mục máy khác vừa thêm / dấu xóa); gọi lúc đang đồng bộ → xong lượt **chạy bù 1 lượt** (file vừa ghi có id ngay, máy khác mở được PDF).

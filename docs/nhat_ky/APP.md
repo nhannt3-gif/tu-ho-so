@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 01:20 — TK 2 · PHIÊN (3.623)
+- Đã làm: mốc hồi quy đủ 3.622 **316/316**; **3.623** `KQPDF.toCua` chuẩn hóa tên tổ 1 lần / điểm (rà mã TK 1 ý (1)) — t437 so 4.000 dòng giả mới = cũ, nhanh ~10×. Hộp thư: đánh ✓ các dòng rà mã 05/12.
+- Đang dở: —
+- Bước tiếp: **T1** chỉ làm được ở phiên mới trên môi trường `tu-ho-so` (phiên này vẫn 403 cdn.sheetjs.com) → K3 → T3 → T5.
+- Chờ ai: anh (kiểm máy thật 3.620 TK 105 / 10C số tổ); TK 1 PR #693 (tài liệu) chờ anh gộp.
+- Lưu ý / bẫy: heredoc không ngoặc nuốt `...` trong spec bump — dùng `<<'EOF'` rồi đọc biến bằng os.environ.
+
 ### 06/12/2026 01:00 — TK 2 · PHIÊN (bàn giao cuối phiên)
 - Đã làm: gộp 3.620 (bản lớn), 3.621 (giãn việc rảnh — TK 1 rà), **3.622** (KPDF đồng bộ an toàn + SOPDF lọc năm — TK 1 rà; t436). Trả lời TK 1 hộp thư 06/12.
 - Đang dở: —
