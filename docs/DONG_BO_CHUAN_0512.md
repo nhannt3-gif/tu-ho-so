@@ -100,3 +100,21 @@ Mô hình hiện tại không đáp ứng đủ yêu cầu này, vì 3 lẽ:
 - Thêm nhiều file nhỏ: mỗi lượt kéo về chỉ cần 1 lệnh liệt kê "file thay đổi mới hơn mốc".
 - Việc lớn hơn khuôn `DBC.ghiSo` ở mục 3, nên **thay đợt 2 + 3** bằng: làm cho sổ số liệu trước (đợt 2a), chạy ổn rồi mới mở sang Ma trận PDF, khối danh sách, cài đặt (đợt 2b).
 - **Đợt 1 giữ nguyên:** sửa vài dòng, chặn mất dữ liệu ngay trong lúc chờ làm mô hình mới.
+
+## 6. Anh chốt 05/12: "Em góp lên toàn bộ cho TK 2 làm 1 lần"
+
+- **Duyệt mô hình mục 5** (sổ gốc + nhật ký thay đổi, xếp thứ tự theo giờ Drive xác nhận) cho cả 4 sổ: số liệu · Ma trận PDF · khối danh sách · cài đặt.
+- Phạm vi gồm: đợt 1 (Đ1, Đ2), mô hình mục 5, Đ4 (MTT đọc Drive), Đ5 (dọn file trùng), Đ6 (hàng chờ chỉ giữ lệnh đọc), Đ7 (giãn khi lỗi), nhật ký đồng bộ.
+- TK 2 làm **trong 1 đợt**, tách thành nhiều bản nhỏ nhưng gộp chung một lần.
+- **Mặc định TK 1 chọn, anh chưa trả lời; anh đổi được:**
+  - trong lúc chưa đồng bộ xong, máy **vẫn làm việc và lưu trong máy**, chỉ chặn đẩy lên Drive;
+  - MTT dùng cách **(b)**: máy nào chốt trước thì máy sau thấy trên Drive mà dấu nguồn giống nhau thì bỏ qua.
+- **Điều kiện xong:**
+  - `tests/dongbo_2may.js` ✓ hết, rồi đổi tên thành tNNN;
+  - thêm 4 kịch bản: máy mới trống, 2 máy cùng tạo lần đầu, máy lệch giờ (giờ máy B chậm 10 phút mà B ghi sau thì B vẫn thắng), mất phiên giữa lượt ghi;
+  - dữ liệu cũ (meta.json, so_ma_tran_pdf.json, file khối, caidat) đọc được, máy chưa cập nhật vẫn đọc sổ gốc;
+  - hồi quy đủ (`tat`);
+  - TK 1 kiểm lại trên Drive giả 3 máy trước khi gộp.
+- **Rủi ro (TK 1 lưu ý):** việc này đụng toàn bộ phần lưu / đồng bộ.
+  - TK 2 nên giữ đường cũ chạy song song theo kiểu cắm-rút: có công tắc trong máy, như `tuhoso_dbk` của 3.225, để tắt mô hình mới, quay về đường cũ mà không mất dữ liệu.
+  - Phải chụp sao lưu trước lần chuyển đầu tiên.

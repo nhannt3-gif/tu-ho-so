@@ -67,7 +67,7 @@
 |---|---|---|---|---|
 | 1 | **Lỗi anh báo khi dùng** (V1 — anh 05/12 "chưa thử tạm coi là ổn, có sai anh báo") | TK 2 | TK 1 | luôn đứng trước việc mới |
 | 2 | **Kiểm 10C 3.618–3.619**: đếm theo mã tổ thư mục `Mau 10C cu / moi` bên giao ban ↔ danh sách kiểm tra 10C ↔ app (chỉ số đếm vào repo) | **TK 1** | — | anh mở app xem ô 10C, báo số "đã có / thiếu" để TK 1 so |
-| 2c | **Đồng bộ Drive 2 máy** (`DONG_BO_CHUAN_0512.md`, anh 05/12 "ưu tiên trước sau"): **đợt 1** Đ1 + Đ2 tải lỗi → không ghi đè sổ (js/22 `slDayMeta`, js/99ia `KPDF.dongBo`) → đợt 2 khuôn chung `DBC.ghiSo` + dọn trùng + MTT đọc Drive → đợt 3 khối ghi chen, hàng chờ, giãn lỗi, nhật ký | **TK 2** | TK 1: `node tests/dongbo_2may.js` chuyển ✓ + hồi quy | đợt 2 cần anh chọn MTT (a)/(b) |
+| 2c | **Đồng bộ Drive 2 máy — làm 1 lần TOÀN BỘ** (anh 05/12 "góp lên toàn bộ cho TK 2 làm 1 lần" — `DONG_BO_CHUAN_0512.md` mục 5–6): sổ gốc + nhật ký thay đổi, thứ tự theo giờ Drive xác nhận, máy mở sau đồng bộ xong mới đẩy — áp cho số liệu · Ma trận PDF · khối · cài đặt; + Đ1 Đ2 Đ4 Đ5 Đ6 Đ7 + nhật ký đồng bộ; có công tắc quay về đường cũ | **TK 2** | TK 1: `tests/dongbo_2may.js` + 4 kịch bản thêm + Drive giả 3 máy + hồi quy đủ | mặc định: vẫn lưu trong máy khi chưa đồng bộ xong · MTT (b) — anh đổi được |
 | 3 | **T1** nâng SheetJS 0.20.3, chép vào repo (`KY_THUAT_MOI_0512.md` mục 4: **sửa `slSuaRef` cho `dense` mới**) | **TK 2** (KH ngắn → anh duyệt) | TK 1: số dòng từng bảng trước / sau, hồi quy đủ | máy TK 1 bị chặn `cdn.sheetjs.com` — nếu máy TK 2 cũng chặn, anh cho phép host này 1 lần |
 | 4 | **K3** gói số liệu kỳ (có KQGD + CLT02) | TK 2 | TK 1 (đọc thử từ phía giao ban) | đang mở |
 | 5 | **T3** Drive Changes cho tự quét / đồng bộ | TK 2 | TK 1 | sau T1 |
