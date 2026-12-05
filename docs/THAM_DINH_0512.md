@@ -79,3 +79,9 @@
 | 6 | Đ-D trạm sự kiện | TK 2 làm dần | Lợi dài hạn |
 
 **Cần anh:** duyệt từng mục (hoặc "theo ý em" cả bảng). Riêng Đ-A cần anh đồng ý đổi đường dẫn đang mở app và cách "lên bản".
+
+## 5. Anh chốt 05/12: "Chỉ sửa lỗi, các cải tiến chưa phù hợp"
+
+- **Làm:** TĐ1, lỗi bộ đệm chạy không mạng phình không giới hạn. Giao **TK 2** (Đ-E1: kho theo bản + xóa kho cũ, phép thử mở 3 bản thì còn 1).
+- **Không làm lúc này:** Đ-A hai kênh · Đ-B hộp đen từ xa · Đ-C phép thử hỗn loạn · Đ-D trạm sự kiện · Đ-E2 / TĐ3 CSP. Giữ lại làm hồ sơ tham khảo, khi nào anh gọi mới làm.
+- TK 1 tiếp tục vai: kiểm, đánh giá, **chỉ báo lỗi**. Cải tiến chỉ ghi khi anh hỏi.
