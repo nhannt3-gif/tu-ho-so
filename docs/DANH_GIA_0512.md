@@ -127,3 +127,17 @@
 2. **Chạy song song:** bên giao ban giữ nguyên thư mục + danh sách kiểm tra 10C như hiện nay; app giữ bản của app. **Khi app chạy ổn (anh xác nhận) mới bỏ bên giao ban**, lấy số trên app.
 3. **TK 2 làm A9c** (lập kế hoạch ngắn → anh duyệt → code). **TK 1 tư vấn, kiểm tra, đánh giá**: góp ý kế hoạch, soát bản làm xong so với quy tắc tên trên và so với danh sách kiểm tra bên giao ban (chỉ số đếm, không tên thật vào repo).
 4. Còn để TK 2 đề xuất trong kế hoạch: ô ma trận theo tổ (cũ ✓ / mới ✓ / chưa); bảng quy đổi GL / TM1 / TM2 ↔ điểm app; tên chưa rõ tổ (`ChuaRoTo`) xử lý thế nào khi nạp.
+
+**Tư vấn TK 1 (05/12, đọc mã 3.616) — app đã có sẵn 2 phần 10C, A9c nên nối vào, không làm lại:**
+| Đã có | Chỗ | Làm gì |
+|---|---|---|
+| `M10C` (3.565) | `js/99-10c.js` | Đọc file giao ban `Danh_sach_kiem_tra_10C_da_scan.xlsx` (loại `ds10c`, bản mới nhất), ghép theo **mã tổ 7 số** → cột "10C mới" ở Tra cứu KH › bảng tổ, In DS tổ, ma trận món chuẩn. Bấm ô → **tìm tên file trên Drive** (`M.url` = tìm theo tên, tức file ở thư mục giao ban) |
+| Chip `10C` ở Ma trận PDF (3.588) | `js/99i-ma-tran-pdf.js` dòng 30–34 | Chỉ giữ **danh sách Excel** `ds10c` (1 hàng Toàn PGD, ô = ngày cập nhật), **chưa giữ PDF từng tổ** |
+
+Gợi ý cho kế hoạch A9c (TK 2 quyết, anh duyệt):
+- **Bên app (mới):** PDF 10C nạp qua Ma trận PDF → `KPDF` lưu bản sao, khóa = mã tổ (+ `cu` / `moi`, + số bản `_2`). Không cần "kỳ".
+- **Bên giao ban (giữ song song):** `ds10c` + `M10C` để nguyên. Cột "10C mới" ở Tra cứu KH: **có bản app thì mở bản app, không có thì vẫn tìm trên Drive như cũ** → không mất chức năng đang dùng.
+- **Ô đối chiếu 2 bên** (để anh biết lúc nào "ổn" mà bỏ giao ban): theo tổ, so "app có bản" ↔ `ds10c` "đã scan" → đếm khớp / app thiếu / giao ban thiếu. Đây là chỗ TK 1 sẽ dùng để kiểm.
+- Phép thử: tên giả theo quy tắc trên (đủ `_2`, `ChuaRoTo`, mẫu cũ / mới), không dùng tên thật.
+
+**Anh chốt thêm 05/12:** *"Nên lưu 10C qua ma trận của app cho dễ quản lý"* → PDF 10C **lưu ở Ma trận PDF của app** (chip `10C`, ô theo tổ), là chỗ quản lý chính về sau. Phần giao ban (`ds10c`, thư mục 10C gốc) vẫn giữ song song đến khi anh xác nhận ổn. TK 2 lập kế hoạch theo hướng này → anh duyệt.

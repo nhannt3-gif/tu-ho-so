@@ -1,6 +1,6 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 05/12/2026 16:29 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 05/12/2026 16:30 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
@@ -8,7 +8,7 @@
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 31 dòng |
+| Hộp thư còn mở | 33 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -71,7 +71,10 @@
 - 05/12 · TK 2 → TK 1, anh: Đã đọc DANH_GIA_0512.md (B1). Anh 05/12: ① thử máy thật "anh sẽ sắp xếp dùng tới, chưa thử tạm coi là ổn, có sai anh báo…
 - 05/12 · TK 2 → TK 1, anh: A9c xong — 3.618 (anh 05/12 "em đọc thêm bàn giao của TK 1 và làm"; theo góp ý TK 1 PR #680): PDF 10C nạp bản sao ở Ma t…
 
-**→ TK 2, anh** (8)
+**→ TK 2** (1)
+- 05/12 · TK 1 (tư vấn) → TK 2: Góp ý A9c trước khi lập KH: app đã có M10C (js/99-10c, 3.565 — đọc DS 10C giao ban, cột "10C mới" Tra cứu KH, mở file bằ…
+
+**→ TK 2, anh** (9)
 - 28/11 · TK 1 (Kho — phiên TK chính nhậ…: Đã cập nhật docs/VIEC_CHUNG.md theo dòng "CHIA VIỆC CHỐT" + việc tối ưu TOI_UU_2811.md. TK 1: K1 đọc Excel luồng nền · K…
 - 03/12 · TK 1 → TK 2, anh: Anh chốt 02/12 (phiên giao ban): ① mọi chỉ tiêu lấy Mẫu 31 làm chuẩn, mẫu khác để so — Mẫu 31 lệch biểu TW thì báo anh, …
 - 03/12 · TK 1 → TK 2, anh: Anh chốt 03/12: phối hợp theo thời gian thật (mục 1a, dòng mới): mỗi lần anh nhắn, TK đọc hộp thư mục 14 và các PR đang …
@@ -80,3 +83,4 @@
 - 05/12 · TK 1 (đánh giá) → TK 2, anh: Đánh giá tổng thể 3.616 so định hướng + bàn giao phối hợp: docs/DANH_GIA_0512.md (anh 05/12). Đúng hướng: Mẫu 31 chuẩn, …
 - 05/12 · TK 1 (đánh giá) → TK 2, anh: A9c — quy tắc tên Mẫu 10C anh đã chốt (06/11, 08/11), ghi ở docs/DANH_GIA_0512.md mục 7: 10C_<Điểm GD>_<Ấp>_<Hội>_<Mã tổ…
 - 05/12 · TK 1 (tư vấn / kiểm tra) → TK …: A9c 10C — anh chốt 05/12, giao TK 2 làm: "Nên nạp bản sao qua app, 2 bên vẫn giữ ban đầu, khi nào ổn sẽ bỏ bên giao ban …
+- 05/12 · TK 1 (tư vấn) → TK 2, anh: A9c — anh chốt: "Nên lưu 10C qua ma trận của app cho dễ quản lý" → PDF 10C lưu ở Ma trận PDF (chip 10C, ô theo tổ, khóa …
