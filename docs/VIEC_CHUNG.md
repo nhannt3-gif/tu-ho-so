@@ -55,7 +55,7 @@
 | **A10** | **Nạp & KT gọn lại** (anh 03/12 "hiện đang hơi rối · lên KH trước, lọc bỏ các chức năng không cần thiết") | TK 2 | — | **✓ 3.599–3.602** (A10a gập nhóm · A10b ô gọn · A10c kiểm tra gọn · A10d thanh + ⋯) |
 | **A11** | **Mở app hết đơ** (chỉ dựng sẵn kỳ đang dùng + tháng trước; B: lưu bộ đã dựng) | TK 2 | — | **✓ 3.598** (anh 04/12 "code và gộp"; bước B lưu bộ đã dựng: chưa) |
 | — | ~~C1 giao việc tự chấm~~: anh 28/11 *"Để bên giao ban"*, **hoãn ở app** | — | Giao ban mở lại | hoãn |
-| **V1** | Anh thử máy thật 30 phút: Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone | anh | — | mở |
+| **V1** | Anh thử máy thật 30 phút: Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone | anh | — | **đổi 05/12** — anh: "việc thử máy thật anh sẽ sắp xếp dùng tới, còn anh chưa thử tạm coi là ổn, nếu có sai anh sẽ báo khi dùng tới chức năng đó" → không chặn bản mới chờ thử; mục chưa thử = tạm ổn, lỗi anh báo khi dùng → TK 2 sửa trước việc mới |
 
 ## 3. Nhịp làm việc
 - Mỗi phiên chỉ đọc: `TRANG_THAI_CHUNG.md` + bảng này + mục đầu nhật ký vai.

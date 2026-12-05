@@ -12,6 +12,12 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 05/12/2026 16:00 — TK 2 · PHIÊN
+- Đã làm: đọc bàn giao TK 1 `docs/DANH_GIA_0512.md` (PR #678, chưa gộp). Anh 05/12 về thử máy thật: "anh sẽ sắp xếp dùng tới, chưa thử tạm coi là ổn, nếu có sai anh sẽ báo khi dùng tới" → ghi VIEC_CHUNG V1.
+- Bước tiếp: anh gộp #678 → ghi hộp thư xác nhận (B1); chờ anh chọn A12–A16 (em đề xuất A12 + A13; A15 tạm dừng tính năng không cần nữa theo ý anh trên).
+- Chờ ai: anh (gộp #678; A12–A16; K6 giữ hết; tk0 số TK hệ thống ở tổ khác ② hay ③; quy tắc tên 10C).
+- Lưu ý / bẫy: anh báo lỗi khi dùng tới chức năng nào → sửa ngay, ưu tiên hơn việc mới.
+
 ### 05/12/2026 15:30 — TK 2 · PHIÊN
 - Đã làm: hồi quy đủ 3.616 312/312. Anh "code và gộp các việc chưa xong": K2 đóng · K4 t328 C09-1 đo ở file đối chiếu (40/41) · K5 phần 2 t433 6/6 (cgn, m105, tk0, noxh, pkto — không lệch) · K6 phần 2 rà 313 phép (giữ hết, chờ anh duyệt). Chỉ phép thử + tài liệu, không đổi app (không lên số bản).
 - Đang dở: —
