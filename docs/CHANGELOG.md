@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.626 — 06/12/2026 — DBN cho sổ Ma trận PDF (TK 2)
+- **js/99ia KPDF:** bộ nối DBN sổ `kp` (`m|ô` = 1 file PDF đã đọc bỏ choDay/cuId; `x|ô` = dấu xóa; PDF chưa đẩy = giữ chỗ). `dongBo`: đọc sổ gốc → mục có tem theo tem, còn lại gộp kiểu cũ → chuyển / đẩy PDF → `DBN.dong('kp')` (kéo xong mới đẩy; lỗi → không ghi sổ gốc) → ghi sổ gốc + `dbn.tem`.
+- **js/36b DBN:** khuôn chung `chupTu` / `locGoc` (sổ số liệu js/22 dùng lại).
+- **Phép thử:** t440 (mới, 7 — 5 máy giả; tắt DBN thì lệch giờ trượt). t436, t418, t430, t432–t434, t439 đạt.
+
 ## 3.625 — 06/12/2026 — Đồng bộ nhật ký thay đổi (DBN) — sổ số liệu (TK 2)
 - **Nguồn:** anh 05/12 "máy nào ghi trước và được xác nhận thì máy mở sau đó phải đồng bộ tuần tự theo thứ tự thời gian" + "góp lên toàn bộ cho TK 2 làm 1 lần" (`docs/DONG_BO_CHUAN_0512.md` mục 5–6) → anh 06/12 "code và gộp" (mặc định: vẫn lưu trong máy khi chưa đồng bộ xong; MTT cách (b)).
 - **Gói mới `js/36b-dong-bo-nhat-ky.js` (DBN, 1 không gian tên):** ghi = thêm file `td_<sổ>_<giờ>_<máy>_<ngẫu nhiên>.json` (chỉ mục vừa đổi) · tem mục = giờ tạo Drive cấp + id file → bản Drive xác nhận sau thắng (không theo giờ máy) · `DBN.dong` = kéo xong mới đẩy · sổ gốc giữ định dạng cũ + `dbn.tem` · lần đầu bật: chỉ mục trùng sổ gốc coi là đã đồng bộ, chụp sao lưu sổ trong máy (`dbn_sl_truoc`) · dọn file thay đổi > 30 ngày (1 lần / ngày) · cắm rút `localStorage tuhoso_dbn = tat`.

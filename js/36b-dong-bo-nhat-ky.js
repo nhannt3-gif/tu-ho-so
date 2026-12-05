@@ -85,6 +85,15 @@ var DBN = (function(){
     var truoc = new Date(Date.now()-M.GIU*864e5).toISOString();
     return M.ds(ten, idTM, '', truoc).then(function(fs){ return fs.reduce(function(p, f){ return p.then(function(){ return typeof xoaFileDrive==='function' ? xoaFileDrive(f.id).catch(function(){}) : null; }); }, Promise.resolve()).then(function(){ return M.luu(ten); }).then(function(){ return fs.length; }); })
       .catch(function(){ return 0; }); };
+  /* khuôn chung cho sổ dạng {nhóm: {ô: giá trị}}: bo = {chữ khóa: tên nhóm} · chuan(l, v, goc) chuẩn hóa giá trị (bỏ trường chỉ máy này dùng) */
+  M.chupTu = function(S, bo, chuan, goc){ var c = {}; if(!S) return c;
+    Object.keys(bo).forEach(function(l){ var m = S[bo[l]] || {}; Object.keys(m).forEach(function(o){ var v = chuan ? chuan(l, m[o], goc) : m[o]; if(v!==undefined) c[l+'|'+o] = v; }); }); return c; };
+  /* đọc sổ gốc: mục có tem → theo tem (M.goc), trả bản sao r đã bỏ các mục có tem để gộp kiểu cũ không đè */
+  M.locGoc = function(ten, r, bo, chuan){ M.nGoc = 0; if(!M.bat() || !r || !M.TT[ten] || !M.TT[ten].goc) return r;
+    M.nGoc = M.goc(ten, function(k){ var i = k.indexOf('|'), v = (r[bo[k.slice(0, i)]] || {})[k.slice(i+1)]; if(v===undefined) return null; v = chuan ? chuan(k.slice(0, i), v, 1) : v; return v===undefined ? null : v; }, (r.dbn && r.dbn.tem) || {});
+    var ra = JSON.parse(JSON.stringify(r)); delete ra.dbn;
+    Object.keys(bo).forEach(function(l){ var m = ra[bo[l]] || {}; Object.keys(m).forEach(function(o){ if(M.laTem(ten, l+'|'+o)) delete m[o]; }); });
+    return ra; };
   M.laTen = function(s){ return /^td_[a-z0-9]+_.+\.json$/i.test(String(s||'')); };
   return M;
 })();

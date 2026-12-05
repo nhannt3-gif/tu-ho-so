@@ -880,12 +880,9 @@ function slDayMeta(){
 /* ---------- 3.625: đồng bộ nhật ký thay đổi (js/36b DBN) — bộ nối sổ số liệu ---------- */
 /* mục: b|<ô> = 1 bảng đã nạp (bỏ trường chỉ máy này dùng) · x|<ô> = dấu xóa · k|<tháng> / g|<khóa> = kết quả kiểm tra; ndt, dbLuc gộp kiểu cũ */
 function slDbnBang(e){ if(!e) return undefined; if(e.choDay) return {__cho:1};   /* chưa đẩy xong file → giữ chỗ (chặn máy khác đè, chưa đẩy) */ var b = {}; Object.keys(e).forEach(function(k){ if(['canTai', 'choDay', 'cuGoc', 'cuDl'].indexOf(k)<0) b[k] = e[k]; }); return b; }
-function slDbnChup(S, goc){ var c = {}; if(!S) return c;
-  Object.keys(S.bang||{}).forEach(function(k){ var e = S.bang[k]; if(goc && e){ e = JSON.parse(JSON.stringify(e)); delete e.choDay; } var b = slDbnBang(e); if(b) c['b|'+k] = b; });
-  Object.keys(S.xoa||{}).forEach(function(k){ c['x|'+k] = S.xoa[k]; });
-  Object.keys(S.kt||{}).forEach(function(k){ c['k|'+k] = S.kt[k]; });
-  Object.keys(S.ktg||{}).forEach(function(k){ c['g|'+k] = S.ktg[k]; });
-  return c; }
+var SL_DBN_BO = {b:'bang', x:'xoa', k:'kt', g:'ktg'};
+function slDbnChuan(l, v, goc){ if(l!=='b') return v; if(goc && v){ v = JSON.parse(JSON.stringify(v)); delete v.choDay; } return slDbnBang(v); }
+function slDbnChup(S, goc){ return DBN.chupTu(S, SL_DBN_BO, slDbnChuan, goc); }
 function slDbnDangKy(){ if(typeof DBN==='undefined' || DBN.SO.sl) return; DBN.dangKy('sl', {
   chup:function(){ return typeof SLM==='undefined' ? {} : slDbnChup(SLM); },
   ap:function(k, v){ var i = k.indexOf('|'), l = k.slice(0, i), o = k.slice(i+1);
@@ -897,12 +894,7 @@ function slDbnDangKy(){ if(typeof DBN==='undefined' || DBN.SO.sl) return; DBN.da
     SLM[bo] = SLM[bo] || {}; if(v===null) delete SLM[bo][o]; else SLM[bo][o] = v; }
 }); }
 /* gọi từ js/22 khi đọc sổ gốc meta.json: mục có tem → theo tem (bỏ khỏi r để gộp kiểu cũ không đè); trả r còn lại */
-function slDbnGoc(r){ DBN.nGoc = 0; if(!DBN.bat() || !r || !DBN.TT.sl || !DBN.TT.sl.goc) return r;
-  var tem = (r.dbn && r.dbn.tem) || {}, bo = {b:'bang', x:'xoa', k:'kt', g:'ktg'};
-  DBN.nGoc = DBN.goc('sl', function(k){ var i = k.indexOf('|'), m = r[bo[k.slice(0, i)]] || {}, v = m[k.slice(i+1)]; if(v===undefined) return null; if(k.charAt(0)!=='b') return v; v = JSON.parse(JSON.stringify(v)); delete v.choDay; return slDbnBang(v) || null; }, tem);
-  var ra = JSON.parse(JSON.stringify(r)); delete ra.dbn;
-  Object.keys(bo).forEach(function(l){ var m = ra[bo[l]] || {}; Object.keys(m).forEach(function(o){ if(DBN.laTem('sl', l+'|'+o)) delete m[o]; }); });
-  return ra; }
+function slDbnGoc(r){ return DBN.locGoc('sl', r, SL_DBN_BO, slDbnChuan); }
 /* máy khác: kéo chỉ mục số liệu + danh bạ về (dữ liệu từng bảng tải khi cần) */
 function slTaiTuDrive(){
   if(!coTheNoiDrive()) return Promise.resolve(0);

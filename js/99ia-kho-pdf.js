@@ -51,16 +51,31 @@ var KPDF = (function(){
   M.day1 = function(e){ return M.layGoc(e).then(function(blob){ if(!blob) return;
     return baoDamDuong(M.thuMucLoai(e)).then(function(idTM){ return slGhiBlob(M.ten(e), idTM, blob, '', {description:'Tên gốc: '+(e.tenFile||'')}); })
       .then(function(r){ e.id = r.id; delete e.choDay; (e.cuId ? String(e.cuId).split(',') : []).forEach(function(id){ if(id) xoaFileDrive(id).catch(function(){}); }); delete e.cuId; }); }); };
+  /* ---------- 3.626: đồng bộ nhật ký thay đổi (js/36b DBN) — sổ 'kp' (m|ô = 1 file PDF đã đọc, x|ô = dấu xóa) ---------- */
+  M.DBN_BO = {m:'muc', x:'xoa'};
+  M.dbnChuan = function(l, v, goc){ if(l!=='m' || !v) return v; if(v.choDay && !goc) return {__cho:1};   /* PDF chưa đẩy xong → giữ chỗ */
+    var b = {}; Object.keys(v).forEach(function(k){ if(['choDay', 'cuId'].indexOf(k)<0) b[k] = v[k]; }); return b; };
+  M.dbnDangKy = function(){ if(typeof DBN==='undefined' || DBN.SO.kp) return; DBN.dangKy('kp', {
+    chup:function(){ return DBN.chupTu(M.S, M.DBN_BO, M.dbnChuan); },
+    ap:function(k, v){ var i = k.indexOf('|'), l = k.slice(0, i), o = k.slice(i+1), a = M.S.muc[o];
+      if(l==='x'){ if(v===null) delete M.S.xoa[o]; else M.S.xoa[o] = v; return; }
+      if(l!=='m') return; M.RAM = {};
+      if(v===null){ if(a){ delete M.S.muc[o]; xoaFile('kpdf_g_'+a.loai+'_'+a.ky); } return; }
+      M.S.muc[o] = JSON.parse(JSON.stringify(v)); if(a && a.hash!==v.hash) xoaFile('kpdf_g_'+a.loai+'_'+a.ky); } }); };
   M.dongBo = function(){
     if(!coTheNoiDrive() || !DR.sanSang) return M.nap();
     if(M.dongDang){ M.canLai = 1; return M.dongDang; }   /* 3.622 (TK 1 rà mã): gọi lúc đang chạy → xong lượt chạy bù 1 lượt (file vừa ghi được đẩy + có id) */
-    var idTM = '', so = null, loiSo = false;
-    return M.dongDang = M.nap().then(function(){ return baoDamDuong(M.thuMuc()); }).then(function(id){ idTM = id; return M.timSo(idTM); }).then(function(f){ so = f;
-      return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(r){ if(!r || !r.muc) loiSo = true; else M.gop(r); }).catch(function(){ loiSo = true; }) : null; })   /* 3.622 (TK 1 rà mã): đọc sổ Drive lỗi → KHÔNG ghi đè sổ Drive lượt này */
+    M.dbnDangKy(); var dbn = typeof DBN!=='undefined' && DBN.bat();   /* 3.626: tắt ('tuhoso_dbn'='tat') thì như 3.622 */
+    var idTM = '', so = null, loiSo = false, gocDr = null;
+    return M.dongDang = M.nap().then(function(){ return dbn ? DBN.nap('kp') : null; }).then(function(){ return baoDamDuong(M.thuMuc()); }).then(function(id){ idTM = id; return M.timSo(idTM); }).then(function(f){ so = f;
+      return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(r){ if(!r || !r.muc) loiSo = true; else { gocDr = r; M.gop(dbn ? DBN.locGoc('kp', r, M.DBN_BO, M.dbnChuan) : r); } }).catch(function(){ loiSo = true; }) : null; })   /* 3.622 (TK 1 rà mã): đọc sổ Drive lỗi → KHÔNG ghi đè sổ Drive lượt này */
       .then(M.chuyen)
       .then(function(){ var cho = M.ds(function(e){ return e.choDay; }); return cho.reduce(function(p, e){ return p.then(function(){ return M.day1(e).catch(function(){}); }); }, Promise.resolve()); })
+      .then(function(){ if(!dbn || loiSo) return;   /* 3.626: kéo nhật ký xong mới đẩy phần mình; lỗi → không ghi sổ gốc */
+        return DBN.khoiDau('kp', DBN.chupTu(gocDr, M.DBN_BO, M.dbnChuan, 1)).then(function(){ return DBN.dong('kp', idTM); }).catch(function(e){ console.warn('Nhật ký Ma trận PDF chưa đồng bộ được', e); loiSo = true; }); })
       .then(function(){ M.S.luc = new Date().toISOString(); return M.luu(); })
-      .then(function(){ if(loiSo) return; return slGhiBlob(M.SO, idTM, new Blob([JSON.stringify(M.S)], {type:'application/json'}), so ? so.id : ''); })
+      .then(function(){ if(loiSo) return; var ban = M.S; if(dbn){ ban = JSON.parse(JSON.stringify(M.S)); ban.dbn = {tem:DBN.temGhi('kp')}; }
+        return slGhiBlob(M.SO, idTM, new Blob([JSON.stringify(ban)], {type:'application/json'}), so ? so.id : '').then(function(){ if(dbn) DBN.don('kp', idTM); }); })
       .then(function(){ M.dongDang = null; if(M.canLai){ M.canLai = 0; return M.dongBo(); } return M.S; }, function(er){ M.dongDang = null; M.canLai = 0; throw er; });
   };
   /* ---------- chuyển 1 lần từ kho Số liệu ---------- */
