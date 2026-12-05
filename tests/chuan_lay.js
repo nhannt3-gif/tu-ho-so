@@ -7,8 +7,8 @@ module.exports = async function(p){
   const R = await p.evaluate(async(files)=>{ await xongTV; try{dongHop()}catch(e){} const w = t=>new Promise(r=>setTimeout(r, t)); window.SL_KHONG_TU_KIEM = 1;
     window.nay = ()=>new Date(2026, 9, 17, 9, 0, 0);   /* 3.339: "hôm nay" cố định = ngày ghi chuẩn (17/10/2026) — GDX chọn điểm có ngày GD gần nhất theo hôm nay → chạy ngày khác lệch nhầm (t179 trượt từ 24/10) */
     for(const f of files){ const bin = atob(f.b), u = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i); const kq = await slDocFile(new File([u], f.n)); if(!kq.loi && kq.ky){ try{ await slGhi(kq); }catch(e){} } }
-    const out = {}, loi = [];
-    const lay = (ten, f) => { try { const x = f(); out[ten] = typeof x==='string' ? x : (x.h || (x.ds||[]).map(y=>y.h).join('\n<!--trang-->\n')); } catch(e){ out[ten] = 'LỖI '+e.message; loi.push(ten); } };
+    const out = {}, loi = [], trang = {};   /* trang (3.618 T2): bản in ĐỦ (có CSS) — t434 đo bố cục */
+    const lay = (ten, f) => { try { const x = f(); out[ten] = typeof x==='string' ? x : (x.h || (x.ds||[]).map(y=>y.h).join('\n<!--trang-->\n')); trang[ten] = typeof x==='string' ? x : (x.trang || ''); } catch(e){ out[ten] = 'LỖI '+e.message; loi.push(ten); } };
     kyChungDoi('2026-08'); delete D.cauHinh.hoMoi; delete D.cauHinh.hsoBo; delete D.cauHinh.gdx; D.cauHinh.hsoO = {}; D.cauHinh.hsoKB = {};
     /* ---- Giao dịch xã (mẫu khóa) ---- */
     slDoiTab('gdx'); doiNgan(7); for(let i=0;i<50 && !document.querySelector('#gdx-cay .loc-khoi');i++) await w(200); await w(400);
@@ -45,12 +45,13 @@ module.exports = async function(p){
     let g06 = null; lay('kt_06', ()=>{ g06 = ktGiaTri06(best, ktDaChon(), {dv:'Hội Giả', ngay:'2026-10-03', md:'nganh'}); return ktHTML06(g06); });
     lay('kt_16', ()=>ktHTML16(ktGiaTri16(best, [], {nx:'so'})));
     lay('kt_04', ()=>ktHTML04([ktBC04([{t:best}])[0]]));
-    return {out, loi};
+    return {out, loi, trang};
   }, files);
   const hom = new Date(2026, 9, 17), dd = String(hom.getDate()).padStart(2, '0'), mm = String(hom.getMonth()+1).padStart(2, '0'), yy = hom.getFullYear();
   const chuan = s => String(s).split(dd+'/'+mm+'/'+yy).join('{NGAY}').split(yy+'-'+mm+'-'+dd).join('{NGAY}')
     .replace(new RegExp('ngày ([^0-9]{0,40})'+dd+'([^0-9]{1,40})tháng([^0-9]{1,40})'+mm+'([^0-9]{1,40})năm([^0-9]{1,40})'+yy, 'gi'), 'ngày $1{D}$2tháng$3{M}$4năm$5{Y}')
     .replace(/\bhm[a-z0-9]{8,}\b/g, '{HO}').replace(/\?v=[0-9.]+/g, '?v={BAN}');
   const o = {}; Object.keys(R.out).sort().forEach(k=>{ o[k] = chuan(R.out[k]); });
-  return {out:o, loi:R.loi, chuan:chuan};   /* 3.320: t179 chuẩn hóa cả bản chuẩn — ngày giả trong số liệu trùng ngày chạy (vd 23/10/2026) không báo lệch nhầm */
+  const tr = {}; Object.keys(R.trang).sort().forEach(k=>{ if(R.trang[k]) tr[k] = chuan(R.trang[k]); });
+  return {out:o, loi:R.loi, chuan:chuan, trang:tr};   /* 3.320: t179 chuẩn hóa cả bản chuẩn — ngày giả trong số liệu trùng ngày chạy (vd 23/10/2026) không báo lệch nhầm */
 };

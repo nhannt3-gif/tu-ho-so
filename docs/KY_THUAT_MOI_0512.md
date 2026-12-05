@@ -1,4 +1,4 @@
-# KỸ THUẬT MỚI CÓ THỂ BỔ SUNG — 05/12/2026 (TK 1 tư vấn) · **chờ anh chọn**
+# KỸ THUẬT MỚI CÓ THỂ BỔ SUNG — 05/12/2026 (TK 1 tư vấn) · **anh đã chốt — mục 4**
 
 > Anh 05/12: *"nghiên cứu sâu hơn giúp anh về các kỹ thuật mới có thể bổ sung"*.
 > Cách làm: dò mã 3.617 xem app **đã có** gì, rồi tra nguồn chính thức (Chrome / Google / cơ sở dữ liệu lỗ hổng). **Chưa sửa code.** Anh chọn việc nào → TK 2 lập kế hoạch ngắn → anh duyệt → code.
@@ -31,6 +31,26 @@
 3. **T5** làm dần · **T6** thử nghiệm khi anh cho cấu hình máy · **T7** khi anh cần tra cứu.
 
 **Anh trả lời giúp:** (1) T1 nạp thư viện cách nào — chép vào repo (em khuyên, chạy offline, có SRI) hay `cdn.sheetjs.com`? (2) Điện thoại anh Android hay iPhone (T4)? (3) Máy làm việc: RAM bao nhiêu, có card đồ họa rời không (T6)? (4) Chọn những mục nào làm.
+
+## 4. Anh chốt 05/12 + phân việc
+> Anh: *"Anh dùng iPhone, em lên kế hoạch và làm luôn hoặc báo TK 2 làm"*.
+
+| # | Quyết định | Ai | Trạng thái |
+|---|---|---|---|
+| T4 | **Bỏ** — iPhone không nhận file chia sẻ vào app web | — | bỏ |
+| **T2** | Làm — phép thử, không đụng `js/` | **TK 1** | **✓ 05/12** `tests/t434.js` + `tests/chuan/bocuc.json` (44 mẫu, 45/45 đạt); thử làm lệch `letter-spacing` 0,2 px → 39 / 44 mẫu báo, t179 không thấy. Không lên số bản |
+| **T1** | Làm — cách nạp: **chép file vào repo** (em khuyên, chạy offline, có SRI) | **TK 2** (giữ `js/`) | chờ TK 2 lập KH ngắn |
+| T3 | Làm sau T1 | TK 2 | chờ |
+| T5 | Làm dần khi sửa tới khối | TK 2 | thường trực |
+| T6 | Chờ anh cho cấu hình máy (RAM, card đồ họa) | — | chờ anh |
+| T7 | Khi anh cần tra cứu | — | chờ anh |
+| T8 | Không làm | — | — |
+
+**Ghi chú kỹ thuật cho TK 2 — T1 (TK 1 đã dò trước):**
+1. **Lấy file:** `https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js` + `LICENSE` (Apache-2.0). Máy TK 1 bị chặn host `cdn.sheetjs.com` (proxy 403) → TK 2 thử ở máy mình; nếu cũng chặn thì nhờ anh cho phép host này trong cài đặt môi trường (1 lần). **Không** dùng bản chép lại trên npm của người khác (`@e965/xlsx`…) — không phải nguồn chính chủ.
+2. **Rủi ro hồi quy lớn nhất — chế độ `dense`:** app đọc với `dense:true` (`SL_XLSX_CH`, js/22). Ở 0.18.5 trang tính dense là **mảng dòng** (`Array.isArray(ws)`); theo tài liệu SheetJS, từ 0.19 trang dense là **đối tượng có `ws["!data"]`**. `slSuaRef` (js/22 dòng 123–129, sửa vùng khai sai 3.108 — DSTO khai `A1:AA14` mà dữ liệu tới dòng 382) đang dựa vào `Array.isArray(ws)` → sang bản mới sẽ rơi vào nhánh đối tượng, **không mở rộng vùng → mất dòng âm thầm**. Phải sửa `slSuaRef` đọc `ws['!data']` (giữ nhánh cũ) + phép thử file khai vùng sai. Kiểm thêm mọi chỗ đọc thẳng ô `ws['A1']` khi dense (TK 1 mới dò js/22; còn js/05, 10, 18, 48 đọc không dense).
+3. **Đo trước / sau:** đọc bộ gia31 (t426 + số đo `TOI_UU_2811.md`), số dòng từng bảng phải y nguyên; hồi quy **đủ** (`tat`) vì là thư viện chung; t434 + t179 cho phần xuất Excel ma trận / mẫu.
+4. Cập nhật danh mục thư viện QUY_CHUAN mục 10 (SheetJS 0.20.3, nạp từ repo), `TV_DAU`, `tests/README` (cài `tests/lib`), sổ cấu hình nếu có.
 
 ## Nguồn
 - SheetJS: [NVD CVE-2023-30533](https://nvd.nist.gov/vuln/detail/cve-2023-30533) · [NVD CVE-2024-22363](https://nvd.nist.gov/vuln/detail/CVE-2024-22363) · [GitLab advisory 30533](https://advisories.gitlab.com/npm/xlsx/CVE-2023-30533/) · [GitLab advisory 22363](https://advisories.gitlab.com/npm/xlsx/CVE-2024-22363/) · [SheetJS issue: 0.19.3 không lên npm](https://git.sheetjs.com/sheetjs/sheetjs/issues/2961)
