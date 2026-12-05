@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.617 — 05/12/2026 — A12 bản đồ kho 3 ngăn + A13 giảm bộ nhớ ma trận chốt (TK 2)
+- **Nguồn:** TK 1 đánh giá 05/12 (`docs/DANH_GIA_0512.md` mục 4, 6 — A12, A13) → anh 05/12 "gộp và code vấn đề kho em tối ưu".
+- **A12 — QUY_CHUAN mục 15:** bản đồ kho 3 ngăn (① Số liệu gốc · ② Ma trận PDF · ③ Ma trận chốt tháng) + luật L1 (màn hình đọc ① qua `KHO.nap`; ③ chỉ xuất / lưu vết / so) · L2 (không dời dữ liệu giữa ngăn nếu không có lý do nghiệp vụ mới; dời phải kiểm số đếm file thật) · L3 (loại file mới: ảnh hưởng số liệu kỳ → ①, lưu xem / đối chiếu → ②). `tests/kiem.py` thước đo mới **đọc ma trận chốt ngoài gói** (mốc 0).
+- **A13 — js/99k + js/29-kho:** `KHO.maTran(tháng, {bang, cot})` chỉ mở bảng / cột cần (không có = đủ như cũ — hợp đồng giữ nguyên); Excel ma trận chỉ giải nén 25 / 182 cột món (`MTT.cotMon` đọc tên trường từ chính hàm cột); trên máy chỉ giữ 1 bản `_truoc` (tháng vừa chốt lại).
+- **Đo (bộ giả gia31, 25.001 món, Chromium không giao diện):** mở 1 tháng đủ cột +62 MB tạm / 0,5–0,7 s → chỉ cột cần +30 MB / 0,3 s; sau dọn rác chỉ giữ +18 MB (số 270 MB ở đánh giá là bộ nhớ tạm chưa dọn); xuất Excel đỉnh ~285 MB do bộ ghi Excel, không đổi; mỗi bản `_truoc` ~11 MB trên máy. Excel 4 sheet giống hệt bản đọc đủ (gianho31 + gia31).
+- **Phép thử:** t431 +1 (A13); t432, t427, t430, t113, t418 đạt.
+
 ## 3.616 — 05/12/2026 — 7 chỗ cũ đọc thẳng TO_KS chuyển qua cửa KHO (TK 2)
 - **Nguồn:** anh 04/12 "mọi thứ phải qua kho" → 3.615 đặt mốc 7 chỗ cũ → kế hoạch 3.616 → anh 05/12 "code và gộp".
 - **js/29-kho — cửa mới:** `KHO.dsDaDung()` (kỳ đã dựng, mới → cũ) · `KHO.boTinhLai(trường)` (xóa trường tính tạm trên mọi bộ đã dựng) · `KHO.lamMoiBo()` (bỏ bộ kỳ / bộ tháng / bản đồ tổ / bộ lọc phạm vi — không đụng bảng đã nạp). Đã grep: 3 tên chưa dùng.

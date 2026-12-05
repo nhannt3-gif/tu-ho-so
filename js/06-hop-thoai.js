@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.616', ds:[
+var CO_GI_MOI = {ban:'3.617', ds:[
+  ["🧱 Kho tối ưu: ghi rõ kho 3 ngăn (Số liệu gốc · Ma trận PDF · Ma trận chốt tháng) và luật dùng; mở ma trận chốt chỉ phần cần (nhẹ máy hơn), trên máy chỉ giữ 1 bản chốt trước", "slDoiTab('nkt')"],
   ["🧱 Dọn kiến trúc: tab Tổ, thanh trạng thái, Sổ tổ viên, Đo tốc độ đọc bộ số liệu đã dựng qua cửa KHO (không đổi giao diện, không đổi số)", "slDoiTab('nkt')"],
   ["🧱 Ma trận số liệu đúng quy tắc kho: đọc mọi số qua KHO, file Excel đổi tên theo quy tắc kho Số liệu MA_TRAN_<ngày cuối tháng>.xlsx (vd MA_TRAN_2026-11-30.xlsx); 🧹 Tìm file rác không báo nhầm file đối chiếu DOI_CHIEU_MON_APP", "slDoiTab('nkt')"],
   ["📊 Excel ma trận số liệu tháng: Số liệu/<tháng>/MA_TRAN_<tháng>.xlsx — 4 sheet Thông tin · Món · Tổ · Điểm KQGD; app tự lưu lên Drive khi máy rảnh, ⋯ › Tải & xuất có nút 📊 Tải Excel ma trận", "slDoiTab('nkt')"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.616', ds:[
   ["📥 Nạp & KT: ô ghi lại số + bổ sung chỉ tiêu cơ bản — dòng 1 chỉ tiêu chính ▲▼ so đầu tháng (Mẫu 31 dư nợ · Danh sách tổ số tổ · KHĐ số món · QH / khoanh số tiền …), dòng 2 chỉ tiêu phụ (món · KH · tổ · QH · KN …); rê chuột thêm so đầu năm", "slDoiTab('nkt')"],
   ["🗂 Ma trận PDF › CLT02: mỗi ô 1 viên đôi T │ ĐK — T luôn bên trái, ĐK bên phải, mỗi xã 1 hàng; nửa có file xanh (bấm xem), nửa chưa có mờ (bấm để nạp)", "dhSL('mtp')"],
   ["🗄 CLT02 (tháng / định kỳ) lưu riêng trong 🗂 Ma trận PDF (Tủ hồ sơ › Ma trận PDF/CLT02/<năm>) như KQGD — ra khỏi kho Số liệu; thẻ tổ, phiếu phiên, CT180 vẫn thấy xếp loại CLT02", "dhSL('mtp')"],
-  ["Nạp & KT: nút ☁ Hộp đến đứng ngay cạnh 📥 Nạp file (đúng kế hoạch A10d)", "slDoiTab('nkt')"],
-  ["🗂 Ma trận PDF thành 1 tab của Tủ tài liệu (như Văn bản): mở trong vùng chính, tiêu đề \"Tủ tài liệu › Ma trận PDF\", nút ← → dùng được; hộp nổi chỉ còn khi xem 1 file PDF / xem trước khi nạp", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["Nạp & KT: nút ☁ Hộp đến đứng ngay cạnh 📥 Nạp file (đúng kế hoạch A10d)", "slDoiTab('nkt')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.617 · ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11: file như cũ (4 sheet), ra nhanh hơn chút",
     "3.616 · Tab Tổ › Thử lại: dựng lại bình thường",
     "3.616 · Thanh trạng thái lúc rảnh vẫn ghi ⚡ Số liệu sẵn dùng …",
     "3.615 · ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11 → tên MA_TRAN_2026-11-30.xlsx",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.616', ds:[
     "3.610 · Sao kê › Khách hàng › Bảng món chuẩn (hoặc 🧩 Báo cáo của tôi gộp theo tổ): có cột KQGD từng phiên, dư nợ phiên cuối…",
     "3.609 · Nạp & KT: ô Mẫu 31 \"758,90 tỷ ▲ …\" + dòng \"… món · … KH · … tổ · QH … · KN …\"; KHĐ \"n món\"; Nợ quá hạn / khoanh số tiền + số món",
     "3.609 · Rê chuột ô tháng: có \"so đầu năm (31/12/2025)\" hoặc \"(T1/2026 — chưa có số 31/12/2025)\"",
-    "3.608 · Ma trận PDF › chip CLT02: mọi ô có file hiện \"T │ ĐK\" cùng thứ tự; tháng thiếu 1 loại thì nửa đó mờ",
-    "3.607 · Tủ tài liệu › 🗂 Ma trận PDF › chip CLT02 › 📥 Nạp nhiều file (hoặc ☁ Hộp đến) file CLT02 → Lưu → ô tháng có T / ĐK; Drive: Tủ hồ sơ/Ma trận PDF/CLT02/2026/"],
+    "3.608 · Ma trận PDF › chip CLT02: mọi ô có file hiện \"T │ ĐK\" cùng thứ tự; tháng thiếu 1 loại thì nửa đó mờ"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

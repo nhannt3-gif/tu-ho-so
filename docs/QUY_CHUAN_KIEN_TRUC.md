@@ -300,6 +300,19 @@ Mỗi quy tắc anh chốt: **số · nội dung · bản / ngày chốt · căn
 
 - **3.384:** Giao dịch xã, Tra cứu, thành viên / TK 104–105 (`js/28`), Đăng ký báo cáo (`js/62`), Báo cáo tối (`js/63`), KTGS / tab Tổ còn sót đều đọc qua kho (`kcGoc`, `kcBang`, `kcLap`, `kcTK`, `KHO.monKy` / `dongTo` / `saoKeKy`). `tests/kiem.py` có thước đo **đọc thẳng bảng gốc** (`B.co.hstd / tv01 / nqh…`, `B.theoKH`, `B.mon` ngoài lõi nạp + kho) — mốc 0, tăng thì ⚠.
 
+- **3.617 — Bản đồ kho 3 ngăn + luật L1–L3 (TK 1 đánh giá 05/12 `DANH_GIA_0512.md` mục 4 → anh 05/12 "gộp và code vấn đề kho em tối ưu"):** "1 kho" = 1 cửa `KHO` đọc 3 ngăn:
+
+| Ngăn | Chứa gì | Ai ghi | Lưu máy / Drive | Cửa đọc |
+|---|---|---|---|---|
+| **① Kho Số liệu** (gốc) | Mẫu 31 + file TW / chi tiết theo kỳ | Nạp & KT | IDB `sl_*` · Drive `Số liệu/<tháng>/` + sổ `DANH_MUC_NAP.csv` | `KHO.nap / bo / kc*` |
+| **② Kho Ma trận PDF** (file phụ) | PDF KQGD, CLT02 (10C sắp vào) + bảng đã đọc | Tủ tài liệu › Ma trận PDF | IDB `kpdf_*` · Drive `Ma trận PDF/<loại>/<năm>/` + `so_ma_tran_pdf.json` | `KHO.pdf` · `SOPDF`; số bơm vào bộ kỳ qua `KHO.boThem` |
+| **③ Ma trận chốt tháng** (bản chụp) | Món · tổ · điểm 1 tháng, chụp từ ① + ② khi tháng Đạt | Tự chốt khi rảnh | IDB `mtt_*` (1 bản `_truoc` — tháng vừa chốt lại) · Drive `_Hệ thống/ma_tran/` + `Số liệu/<tháng>/MA_TRAN_<ngày>.xlsx` | `KHO.maTran(tháng, {bang, cot})` |
+
+  - **L1:** màn hình luôn đọc ① qua `KHO.nap`, số phụ từ ② qua `KHO.boThem`. **③ chỉ để xuất** (Excel giao ban, lưu vết) và so "đã chốt ↔ hiện tại" — không dùng thay bộ kỳ (③ không giữ file Nợ QH / khoanh, cây tổ đầy đủ). `tests/kiem.py` thước đo **đọc ma trận chốt ngoài gói** (gọi `KHO.maTran` / `MTT.doc` ngoài js/99k, js/29-kho) — mốc 0.
+  - **L2:** không dời dữ liệu giữa các ngăn nữa nếu không có lý do nghiệp vụ mới; mỗi lần dời phải có kế hoạch riêng + kiểm số đếm trên file thật trước khi gộp.
+  - **L3:** loại file mới chọn ngăn ngay từ đầu: **ảnh hưởng số liệu kỳ → ①; lưu để xem / đối chiếu → ②** (anh 01/12 "phụ, chỉ lưu để xem").
+  - Đọc ③ chỉ mở bảng / cột cần (`{bang:['to'], cot:{mon:[…]}}`) — mở đủ 1 tháng cỡ 25 nghìn món tốn ~+60 MB tạm (đo 3.617).
+
 ## 16. Hiện tổ — chỉ hiện tổ CHƯA ĐÓNG (anh 26/10/2026: "nguyên tắc chỉ hiện các tổ chưa đóng; tổ đóng rồi không hiện nữa, nếu cần sẽ sao kê bên tab Sao kê"; "em tự chốt quy tắc, anh kiểm tra phản hồi" — bản 3.383.6)
 Một chỗ quyết định: `toDong0` (`js/22g-to.js`) lúc dựng cây tổ của kỳ — mọi tab đọc `K.to` (cây, bộ lọc, Tra cứu, Tổ của điểm GD, KTGS…) nên theo cùng 1 luật. Tab không tự lọc lại.
 

@@ -130,6 +130,8 @@ if len(sys.argv)<2:
     do={'js_kb':sum(len(t.encode()) for t in nd.values())//1024, 'css_kb':css//1024, 'ham':len(top), 'bien':len(set(re.findall(r'^var\s+([\w$]+)',js,re.M))),
         'mo_coi':len(mo_coi), 'dong_dai':sum(1 for t in nd.values() for l in t.split('\n') if len(l)>400), 'onclick':len(re.findall(r'on(?:click|change|input)=\\?"',js)),
         'file_lon':sum(1 for t in nd.values() if len(t.encode())>150*1024), 'kho_thang':kho, 'bang_goc':bang,
+        # 3.617 A12 (QUY_CHUAN 15 luật L1, anh 05/12): ma trận chốt tháng (ngăn ③) chỉ để xuất / lưu vết — màn hình đọc bộ kỳ KHO.nap; gọi KHO.maTran / MTT.doc ngoài js/99k (gói ma trận) + js/29-kho (cửa) → ⚠
+        'ma_tran_ngoai':sum(len(re.findall(r'\b(?:KHO\.maTran|MTT\.doc)\s*\(', boChuoi(t))) for p,t in nd.items() if not re.search(r'js/(99k-ma-tran-thang|29-kho)\.js$', p)),
         # 3.462 (KE_HOACH_DON_NEN D2): nhánh riêng theo mẫu ở khung Hồ sơ (js/25, 25b, 25c) — mẫu mới gắn qua hsoMauGan, con số này chỉ được giảm
         'nhanh_mau':sum(len(re.findall(r"\bM\.k\s*[!=]==|\.test\(M\.k\)", boChuoi(t))) for p,t in nd.items() if re.search(r'js/25[bc]?-', p)),
         # 3.464 (anh 04/11 "hạn chế code rác" — KE_HOACH_DON_NEN 7.2): mã rác — không được tăng (mốc sau bản dọn: hàm chết 0 · lớp CSS chết 0; hàm trùng 2 = có lý do, xem KE_HOACH_DON_NEN 7.5)
@@ -140,7 +142,7 @@ if len(sys.argv)<2:
         # 3.557 (anh 20/11 "rà soát chuẩn hóa code cho gọn"): hàm bị THAY HẲN — `function x(){…}` rồi file sau gán `x = function…` mà không giữ bản cũ (bọc) → thân cũ là mã chết; mốc 0
         'thay_han':len(thay_han(js2)),
         'cau_hinh_la':len(set(k for t in nd.values() for k in re.findall(r'\bcauHinh\.([A-Za-z_$][\w$]*)', t)) - set(json.load(open(os.path.join(G,'tests','cau_hinh.json'),encoding='utf-8'))['khoa']) if os.path.exists(os.path.join(G,'tests','cau_hinh.json')) else set())}
-    ten={'js_kb':'JS KB','css_kb':'CSS KB','ham':'hàm chung','bien':'biến chung','mo_coi':'mồ côi','dong_dai':'dòng >400','onclick':'onclick','file_lon':'file >150 KB','kho_thang':'đọc thẳng biến kho','bang_goc':'đọc thẳng bảng gốc','nhanh_mau':'nhánh mẫu riêng (js/25*)','ham_chet':'hàm không tới được','ham_trung':'hàm trùng','css_chet':'lớp CSS chết','goi_moi':'hàm rời ở gói mới','cau_hinh_la':'khóa cấu hình chưa ghi sổ','thay_han':'hàm bị thay hẳn'}
+    ten={'js_kb':'JS KB','css_kb':'CSS KB','ham':'hàm chung','bien':'biến chung','mo_coi':'mồ côi','dong_dai':'dòng >400','onclick':'onclick','file_lon':'file >150 KB','kho_thang':'đọc thẳng biến kho','ma_tran_ngoai':'đọc ma trận chốt ngoài gói','bang_goc':'đọc thẳng bảng gốc','nhanh_mau':'nhánh mẫu riêng (js/25*)','ham_chet':'hàm không tới được','ham_trung':'hàm trùng','css_chet':'lớp CSS chết','goi_moi':'hàm rời ở gói mới','cau_hinh_la':'khóa cấu hình chưa ghi sổ','thay_han':'hàm bị thay hẳn'}
     pm=os.path.join(G,'tests','do_moc.json'); moc=json.load(open(pm,encoding='utf-8')) if os.path.exists(pm) else {}
     if MOC or not moc: json.dump(do,open(pm,'w',encoding='utf-8'),ensure_ascii=False,indent=1); moc=do
     vuot=[k for k in do if k in moc and do[k]>moc[k] and k not in ('js_kb','css_kb','ham','bien')]
