@@ -42,6 +42,7 @@
 | `KE_HOACH_C1_GIAO_VIEC.md` | **28/11: kế hoạch C1 giao việc tự chấm — HOÃN, để bên Giao ban (anh 28/11)** |
 | `TOI_UU_2811.md` | **28/11: đo tốc độ 3.574 (Sao kê toàn PGD 8–27 s), rác, kiểm logic + chia việc T1–T5 — chờ TK 2 / anh** |
 | `KY_THUAT_MOI_0512.md` | **05/12: kỹ thuật mới có thể bổ sung T1–T8 (vá SheetJS, so ảnh mẫu in, Drive Changes, nhận file chia sẻ, AI trong máy, ô hỏi số liệu) — anh chốt mục 4: T2 TK 1 xong (t435), T1 / T3 / T5 giao TK 2, T4 bỏ** |
+| `DONG_BO_CHUAN_0512.md` | **05/12: rà đồng bộ Drive 2 máy — 7 lỗi Đ1–Đ7 (Đ1 sổ số liệu ghi đè khi tải lỗi, đã chứng minh `tests/dongbo_2may.js`) + phương án chuẩn 1 khuôn `DBC.ghiSo` — CHỜ ANH DUYỆT** |
 | `DANH_GIA_0512.md` | **05/12: đánh giá 3.616 so định hướng (số đo bộ nhớ / ma trận chốt), bản đồ kho 3 ngăn, 15 mục thử máy thật, bàn giao TK 2 (A12–A16 chờ anh)** |
 | `luu_tru/HOP_THU_DEN_2811.md` · `luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` | **29/11 (K6 dọn rác):** hộp thư cũ + mục thử máy thật / ghi chú kỹ thuật trước 3.540, chuyển nguyên văn |
 | `KE_HOACH_CHUAN_HOA.md` · `KE_HOACH_BAN_LON.md` · `KE_HOACH_GON_GIAO_DIEN.md` | Chuẩn hóa code / mẫu / giao diện (nhiều mục đã xong — code còn trỏ tới) |
