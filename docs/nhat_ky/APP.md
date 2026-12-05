@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 05/12/2026 15:30 — TK 2 · PHIÊN
+- Đã làm: hồi quy đủ 3.616 312/312. Anh "code và gộp các việc chưa xong": K2 đóng · K4 t328 C09-1 đo ở file đối chiếu (40/41) · K5 phần 2 t433 6/6 (cgn, m105, tk0, noxh, pkto — không lệch) · K6 phần 2 rà 313 phép (giữ hết, chờ anh duyệt). Chỉ phép thử + tài liệu, không đổi app (không lên số bản).
+- Đang dở: —
+- Bước tiếp: đọc bàn giao đánh giá tổng thể app của TK 1 (anh nhắc — chưa thấy file trên Drive / repo, đã hỏi anh chỗ để).
+- Chờ ai: anh (chỗ để bàn giao TK 1; duyệt K6; ý tk0 số TK hệ thống ở tổ khác; quy tắc tên 10C).
+- Lưu ý / bẫy: dòng Mẫu 31 giả CLOSE + gn 0 + dn 0 = KU hủy (bị loại) — món đã tất phải có gn > 0. Sổ 105 = 10 số; 13–14 số là số TK hệ thống.
+
 ### 05/12/2026 09:30 — TK 2 · PHIÊN
 - Đã làm: **3.616** 7 chỗ cũ đọc thẳng TO_KS qua cửa KHO (`dsDaDung`, `boTinhLai`, `lamMoiBo`, `daDung`); kiem "đọc thẳng biến kho" về 0; t432 mới.
 - Đang dở: hồi quy đủ 3.616 (đụng KHO).
