@@ -224,6 +224,24 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.619)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Nối Drive, để máy rảnh 1–2 phút (hoặc Ma trận PDF › 10C › 🔄 Lấy ngay) | Báo "Đã lấy n biên bản 10C…"; ô Mới / Cũ đúng thư mục giao ban; thư mục giao ban không đổi | |
+| 2 | Bảng tổ › Tổ trong DS giao ban | Chỉ tổ GL / TM1 / TM2; dòng đối chiếu khớp / app thiếu / giao ban thiếu | |
+
+**Ghi chú kỹ thuật 3.619:** lần đầu ~50 file (~40 MB) tải dần khi rảnh, 5 file / lượt; khóa `D.cauHinh.p10c` {tm, xem}.
+
+### Danh sách thử trên máy thật (3.618)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ma trận PDF › 10C › 📥 Nạp nhiều file: vài PDF 10C mẫu mới | Xem trước: tên chuẩn có tên điểm đầy đủ; ChuaRoTo báo không nạp; Ghi → ô Mới ở bảng tổ | |
+| 2 | Nạp 1 file mẫu cũ, chọn "Mẫu cũ" ở xem trước | Ô Cũ; Drive Ma trận PDF/10C/Mau 10C cu/ | |
+| 3 | Dòng đối chiếu dưới tiêu đề bảng tổ | Số tổ khớp / app thiếu / giao ban thiếu hợp lý với DS 10C giao ban | |
+| 4 | Tra cứu KH › bảng tổ › 10C mới của tổ đã nạp | Mở PDF bản app | |
+
+**Ghi chú kỹ thuật 3.618:** loại mới vào kho PDF qua `KPDF.THEM.push({la, thuMuc, ten})`; 10C không có kỳ số liệu (khóa theo tổ).
+
 ### Danh sách thử trên máy thật (3.617)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

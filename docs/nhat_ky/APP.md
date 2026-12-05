@@ -12,6 +12,20 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 05/12/2026 21:00 — TK 2 · PHIÊN
+- Đã làm: gộp 3.618 (#684) + #683 TK 1. Đọc nhật ký Quản lý Tổ (quy trình scan 10C giao ban). **3.619** 10C tự đồng bộ từ thư mục giao ban (chỉ đọc, mẫu theo thư mục, md5) + bảng tổ lọc DS giao ban; t434 13/13.
+- Đang dở: hồi quy đủ 3.618 (chạy nền) → hồi quy theo đổi 3.619.
+- Bước tiếp: chờ anh dùng thử 10C; TK 1 kiểm đối chiếu.
+- Chờ ai: anh (K6 giữ hết?; tk0 ② hay ③).
+- Lưu ý / bẫy: thư mục giao ban tìm theo TÊN — đổi tên thì app báo "không thấy". Nhóm "Tổ không còn trong Mẫu 31" phải so Mẫu 31 thật, không so danh sách đã lọc.
+
+### 05/12/2026 19:30 — TK 2 · PHIÊN
+- Đã làm: hồi quy đủ 3.617 313/313 (#682). **3.618 A9c** 10C từng tổ ở Ma trận PDF (js/99ib P10C; gắn KPDF.THEM, 99i, 99-10c) — anh: chưa rõ tổ không nạp, tên điểm đầy đủ; t434 mới 9/9. PR chờ anh "gộp".
+- Đang dở: —
+- Bước tiếp: anh gộp → hồi quy đủ 3.618 (đụng kho PDF + Ma trận PDF); TK 1 kiểm đối chiếu 10C trên file thật.
+- Chờ ai: anh (gộp 3.618, #680 TK 1; K6 giữ hết?; tk0 ② hay ③).
+- Lưu ý / bẫy: hộp xem trước Ma trận PDF đóng thì DOM cũ vẫn còn (ẩn) — phép thử phải lọc `offsetParent` + chờ `MTP.NAP` rỗng sau Ghi.
+
 ### 05/12/2026 18:00 — TK 2 · PHIÊN
 - Đã làm: gộp #678 (đánh giá TK 1) — sửa xung đột VIEC_CHUNG giữ cả 2 dòng; hộp thư B1 xác nhận. **3.617** A12 (QUY_CHUAN 15 kho 3 ngăn + L1–L3, kiem "đọc ma trận chốt ngoài gói" mốc 0) + A13 (`KHO.maTran` {bang, cot}, Excel 25/182 cột, 1 bản `_truoc`). Đo gia31 trước / sau ghi CHANGELOG.
 - Đang dở: hồi quy đủ 3.617 (đụng KHO).

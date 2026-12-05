@@ -12,12 +12,14 @@
    ES5, 1 không gian tên (QUY_CHUAN mục 13). Cắm rút: bỏ dòng <script> → KQGD quay về kho Số liệu như 3.595 (dữ liệu đã chuyển nằm ở sổ riêng, không mất). */
 var KPDF = (function(){
   var M = {S:{v:1, muc:{}, xoa:{}}, da:false, dang:null, dongDang:null, THU:'Ma trận PDF', SO:'so_ma_tran_pdf.json'};
-  M.la = function(loai){ return (typeof KQPDF!=='undefined' && KQPDF.laLoai(loai)) || M.laCLT(loai); };   /* 3.596 KQGD · 3.607 A9b CLT02 */
+  M.THEM = [];   /* 3.618 A9c: gói khác đăng ký loại của mình {la(loai), thuMuc(e), ten(e)} — vd 10C (js/99ib P10C) */
+  M.them = function(loai){ return M.THEM.find(function(x){ return x.la(loai); }) || null; };
+  M.la = function(loai){ return (typeof KQPDF!=='undefined' && KQPDF.laLoai(loai)) || M.laCLT(loai) || !!M.them(loai); };   /* 3.596 KQGD · 3.607 A9b CLT02 · 3.618 gói đăng ký */
   M.laCLT = function(loai){ return typeof CLT!=='undefined' && CLT.laLoai(loai) && loai!=='cltT_X'; };
   M.khoa = function(loai, ky){ return loai+'|'+ky; };
   M.thuMuc = function(){ return D.cauHinh.thumuc+'/'+M.THU; };
-  M.thuMucLoai = function(e){ return M.thuMuc()+'/'+(M.laCLT(e.loai) ? 'CLT02' : 'KQGD')+'/'+String(e.ngay || e.ky).slice(0, 4); };
-  M.ten = function(e){ return slTenGoc(e); };   /* tên chuẩn KQGD_<TênĐiểm>_<ngày>.pdf (SL_MA từ js/99b) */
+  M.thuMucLoai = function(e){ var x = M.them(e.loai); if(x) return x.thuMuc(e); return M.thuMuc()+'/'+(M.laCLT(e.loai) ? 'CLT02' : 'KQGD')+'/'+String(e.ngay || e.ky).slice(0, 4); };
+  M.ten = function(e){ var x = M.them(e.loai); return x ? x.ten(e) : slTenGoc(e); };   /* tên chuẩn KQGD_<TênĐiểm>_<ngày>.pdf (SL_MA từ js/99b) */
   M.nap = function(){ if(M.da) return Promise.resolve(M.S); if(M.dang) return M.dang;
     return M.dang = docFile('kpdf_so').then(function(s){ if(s && s.muc) M.S = s; M.S.xoa = M.S.xoa || {}; M.da = true; M.dang = null; return M.S; }, function(){ M.da = true; M.dang = null; return M.S; }); };
   M.luu = function(){ return luuFile('kpdf_so', M.S); };
