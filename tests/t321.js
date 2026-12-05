@@ -1,5 +1,5 @@
 // 3.401 (anh chốt 28/10 — Tèo QT-C-10 / 11, docs/QUY_TAC_SO_LIEU.md): chuỗi món → tổ → ấp → điểm GD.
-//   Ấp của tổ = mã thôn (MADP) File Tổ trưởng (ghi đè ấp theo Mẫu 31) · món trực tiếp theo tổ cùng ấp trước danh mục địa bàn, ấp chưa có tổ → tạm GDXA (báo)
+//   (3.620 anh 05/12 "tất cả theo Mẫu 31": ấp của tổ = ấp đa số món Mẫu 31; File Tổ trưởng chỉ đối chiếu / bù trống) — trước: Ấp của tổ = mã thôn (MADP) File Tổ trưởng · món trực tiếp theo tổ cùng ấp trước danh mục địa bàn, ấp chưa có tổ → tạm GDXA (báo)
 //   · Kiểm tra kỳ nhóm 6: món lệch ấp so với tổ, ấp nhiều điểm, món trực tiếp gán tạm — chỉ báo. Bộ GIẢ tests/gianho31 + File Tổ trưởng giả dựng trong phép thử.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const fs=require('fs'), path=require('path');
@@ -37,7 +37,7 @@ const fs=require('fs'), path=require('path');
    ok('QT-C-10: ấp có tổ thuộc 2 điểm → danh sách ấp nhiều điểm', q.apNhieu.length===1 && q.apNhieu[0][1]==='22' && /Điểm Hai \(1 tổ\)/.test(q.apNhieu[0][3]) && /Điểm Một \(1 tổ\)/.test(q.apNhieu[0][3]), JSON.stringify(q.apNhieu));
    ok('QT-C-11: món trực tiếp gán tạm → danh sách (không có món theo ấp / danh mục)', q.ttTam.length===1 && q.ttTam[0][0]==='M5' && q.ttTam[0][6]==='chưa rõ điểm GD', JSON.stringify(q.ttTam));
    const kq = []; slKTAp(K, function(n, ten, okk, chu, chi, cot, ds, muc){ kq.push({n, ten, okk, chu, n2:(ds||[]).length, muc}); });
-   ok('Kiểm tra kỳ: 4 mục nhóm 6 (3.406 + tổ còn dư nợ không chuẩn), có lệch → "canh" (chỉ báo, không làm trượt Đạt)', kq.length===4 && kq.every(x=>x.n===6) && kq.filter(x=>x.muc==='canh').length===3 && /1 món — cần sửa ấp/.test(kq[0].chu) && /cả 1 tổ có dư nợ đều đúng/.test(kq[2].chu), JSON.stringify(kq));
+   ok('Kiểm tra kỳ: 5 mục nhóm 6 (3.620 + đối chiếu ấp File Tổ trưởng; 3.406 + tổ còn dư nợ không chuẩn), có lệch → "canh" (chỉ báo, không làm trượt Đạt)', kq.length===5 && kq.every(x=>x.n===6) && kq.filter(x=>x.muc==='canh').length===3 && /^khớp$/.test(kq[0].chu) && /1 món — cần sửa ấp/.test(kq[1].chu) && /cả 1 tổ có dư nợ đều đúng/.test(kq[3].chu), JSON.stringify(kq));
    /* 2. tích hợp: File Tổ trưởng ghi đè ấp của tổ (Mẫu 31 ghi ấp khác) + Kiểm tra kỳ chạy không lỗi */
    for(const f of files){ const bin=atob(f.b), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); const k = await slDocFile(new File([u], f.n)); if(!k.loi && k.ky) await slGhi(k); }
    SL_BO = {}; TO_KS = {}; let K8 = await toNap('2026-08');
@@ -49,11 +49,11 @@ const fs=require('fs'), path=require('path');
    const kD = await slDocFile(new File([XLSX.write(wb, {type:'array', bookType:'xlsx'})], 'to truong nhanh.xlsx')); if(!kD.loi && kD.ky) await slGhi(kD);
    ok('File Tổ trưởng giả nạp vào ô 2026-08', kD.loai==='dsto' && !!SLM.bang['dsto|2026-08'], kD.loi || kD.loai+' '+kD.ky);
    SL_BO = {}; TO_KS = {}; K8 = await toNap('2026-08'); const t1 = K8.to[ma];
-   ok('QT-C-10: ấp của tổ lấy theo MADP File Tổ trưởng, ghi lại ấp cũ theo Mẫu 31', t1.thon==='99999999' && t1.thonTT && t1.thonM31===thonCu && t1.tenThon==='Ấp Giả Mới', t1.thon+' · '+t1.thonM31);
-   ok('QT-C-10: các món của tổ (ấp theo Mẫu 31) → vào danh sách lệch ấp', K8.qtc && K8.qtc.lechAp.some(r=>r[3]===ma && r[5]==='99999999'), K8.qtc && K8.qtc.lechAp.length);
+   ok('3.620 (anh 05/12 "tất cả theo Mẫu 31"): ấp của tổ GIỮ theo Mẫu 31, File Tổ trưởng ghi ấp khác → chỉ ghi để đối chiếu (thonDS)', t1.thon===thonCu && t1.thonDS==='99999999' && t1.tenThon!=='Ấp Giả Mới', t1.thon+' · '+t1.thonDS);
+   ok('3.620: món của tổ cùng ấp Mẫu 31 → không lệch ấp; tổ vào danh sách "Ấp của tổ: Mẫu 31 khác File Tổ trưởng"', K8.qtc && !K8.qtc.lechAp.some(r=>r[3]===ma) && K8.qtc.apDS.some(r=>r[0]===ma && /^99999999/.test(r[4])), K8.qtc && JSON.stringify(K8.qtc.apDS));
    await slKiemTra('2026-08', true); await w(300);
-   const kt = SLM.kt['2026-08'], m10 = kt && kt.kq.find(x=>/QT-C-10 · Món vay ở ấp khác/.test(x.ten));
-   ok('Kiểm tra kỳ có mục QT-C-10 (nhóm 6) với danh sách món lệch', !!m10 && m10.nhom===6 && m10.n>0, m10 && m10.chu);
+   const kt = SLM.kt['2026-08'], m10 = kt && kt.kq.find(x=>/QT-C-10 · Ấp của tổ: Mẫu 31 khác File Tổ trưởng/.test(x.ten));
+   ok('Kiểm tra kỳ có mục QT-C-10 (nhóm 6) đối chiếu ấp File Tổ trưởng với danh sách tổ khác ấp', !!m10 && m10.nhom===6 && m10.n>0, m10 && m10.chu);
    return o;
  }, files);
  R.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,5));

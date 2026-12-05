@@ -204,6 +204,12 @@ function toNap0(ky){
     var lay = function(ma){ return T[ma] = T[ma] || {ma:ma}; };
     var chung = [['xa','xa'],['tenXa','tenXa'],['thon','thon'],['tenThon','tenThon'],['dv','dv'],['ten','toTen']];
     K.hs.forEach(function(o){ if(!o.to || o.to===TO_GIA) return; var t0 = lay(o.to); toDien(t0, o, chung); if(o.ttKH && !t0.cif) t0.cif = o.ttKH; if(o.raTo) return; (KH[o.to] = KH[o.to] || []).push(o); });   /* 3.138.1: khách đã ra khỏi tổ không tính tổ viên */   /* 3.92: tổ 0000000 = khách chỉ gửi TK (xã giả 482000), không lên cây */
+    /* 3.620 (anh 05/12 "tất cả theo Mẫu 31" — thay QT-C-10 3.401 "ấp của tổ = mã thôn File Tổ trưởng"): ấp của tổ = ấp ĐA SỐ món còn dư nợ của tổ trên Mẫu 31
+       (không có món còn nợ → dòng đầu như cũ); File Tổ trưởng chỉ đối chiếu + bù chỗ trống. Kiểm file thật 30/11 (chỉ đếm): 253/253 tổ trùng ấp File Tổ trưởng, 0 món lệch ấp. */
+    Object.keys(KH).forEach(function(m){ var t = T[m], dem = {}, ten = {}, best = '', n = 0; if(!t) return;
+      KH[m].forEach(function(o){ if(!o.thon || !o.ku || !((o.dn||0)>0)) return; var k = String(o.thon); dem[k] = (dem[k]||0)+1; if(o.tenThon && !ten[k]) ten[k] = o.tenThon; });
+      Object.keys(dem).forEach(function(k){ if(dem[k]>n){ n = dem[k]; best = k; } });
+      if(best){ t.thon = best; if(ten[best]) t.tenThon = ten[best]; } if(t.thon) t.thon31 = true; });
     (Bm.co.dnct||[]).forEach(function(o){ var t = o.to && T[o.to]; if(t && o.ttKH && !t.cif) t.cif = o.ttKH; if(!t || t.diem || !o.diem) return; toDien(t, o, [['diem','diem'],['tenDiem','tenDiem'],['ngayGD','ngayGD']]); t.diemTu = 'Dư nợ chi tiết '+slKyChu(Bm.nguon.dnct || K.thang); });   /* 3.120 (anh chốt): điểm GD xã lấy thẳng từ file Dư nợ chi tiết (ưu tiên) */
     var coTT = {}; (Bm.co.tt||[]).forEach(function(o){ coTT[o.to] = 1; });
     /* 3.409 (anh 30/10 "nên quay lại lấy như cũ nhưng Mẫu 31 vẫn là chính"): File Tổ trưởng vẫn lấy bản gần nhất như cũ (3.202);
@@ -214,7 +220,7 @@ function toNap0(ky){
     K.dsDung.forEach(function(o){ var t = lay(o.to), co = !!t.diem; t.ds = o;   /* 3.145 (anh chốt Q16): DSTO là file bắt buộc → điền TRƯỚC Thông tin tổ trưởng (SĐT, tổ phó lấy theo DSTO) */
       toDien(t, o, [['diem','diem'],['tenDiem','tenDiem'],['tenXa','tenXa'],['tenThon','tenThon'],['ten','toTen'],['sdt','sdt'],['pho','phoTen']]);
       if(!t.dv && o.dvTen) t.dv = toDvTuTen(o.dvTen);
-      if(o.thon && !(K.dsLech && t.thon)){ if(t.thon && String(t.thon)!==String(o.thon)) t.thonM31 = t.thon; t.thon = String(o.thon); if(o.tenThon) t.tenThon = o.tenThon; t.thonTT = true; }   /* 3.401 QT-C-10 (anh chốt 28/10): ấp của tổ = mã thôn (MADP) trên File Tổ trưởng */
+      if(o.thon){ if(!t.thon){ t.thon = String(o.thon); if(o.tenThon) t.tenThon = o.tenThon; } else if(String(t.thon)!==String(o.thon)){ t.thonDS = String(o.thon); t.thonDSTen = o.tenThon || ''; } }   /* 3.620: Mẫu 31 chuẩn — File Tổ trưởng chỉ bù ấp trống, khác thì ghi để đối chiếu (trước 3.401–3.619: đè ấp Mẫu 31) */   /* 3.401 QT-C-10 (anh chốt 28/10): ấp của tổ = mã thôn (MADP) trên File Tổ trưởng */
       if(!co && t.diem && !coTT[o.to]) t.diemTu = 'Danh sách tổ '+slKyChu(Bm.nguon.dsto || K.thang); });
     (Bm.co.tt||[]).forEach(function(o){ var t = lay(o.to); t.tt = o; toDien(t, o, chung.concat([['diem','diem'],['tenDiem','tenDiem'],['ngayGD','ngayGD'],['sdt','sdt'],['pho','phoTen']])); });   /* Thông tin tổ trưởng: file phụ — chỉ bù chỗ DSTO trống */
     /* 3.504 (bộ giả "giống file thật" t385 — cùng kiểu lỗi tên xã 3.479): File Tổ trưởng / Thông tin tổ trưởng ghi TÊN THÔN TOÀN CHỮ HOA → cách viết của Mẫu 31 cùng mã thôn,
@@ -361,10 +367,11 @@ function toGanTrucTiep(K, Bm){
    K.qtc = {lechAp: món ở ấp khác ấp của tổ (ấp tổ theo File Tổ trưởng), apNhieu: ấp có tổ thuộc nhiều điểm GD, ttTam: món trực tiếp chưa gán được theo ấp} */
 var TO_TT_CACH = {gdxa:'tạm theo ngày GDXA (ấp chưa có tổ)', xa1:'xã chỉ có 1 điểm GD', chua:'chưa rõ điểm GD'};
 function toKiemAp(K){
-  var T = K.to, q = {lechAp:[], apNhieu:[], ttTam:[]}, ap = {};
+  var T = K.to, q = {lechAp:[], apNhieu:[], ttTam:[], apDS:[]}, ap = {};
   Object.keys(T).forEach(function(m){ var t = T[m]; if(t.trucTiep) return;
     if(t.thon && t.diem){ var k = t.xa+'|'+t.thon, a = ap[k] = ap[k] || {xa:t.tenXa||t.xa, thon:t.thon, ten:t.tenThon||'', d:{}}; a.d[t.diem] = a.d[t.diem] || {ten:t.tenDiem||t.diem, n:0}; a.d[t.diem].n++; }
-    if(!t.thonTT) return;
+    if(t.thonDS) q.apDS.push([m, t.ten || '', t.tenXa || t.xa || '', String(t.thon)+(t.tenThon ? ' · '+t.tenThon : ''), t.thonDS+(t.thonDSTen ? ' · '+t.thonDSTen : '')]);   /* 3.620 đối chiếu ấp File Tổ trưởng */
+    if(!t.thon) return;   /* 3.620: ấp của tổ theo Mẫu 31 (trước: chỉ khi có File Tổ trưởng) */
     (K.kh[m]||[]).forEach(function(o){ if(o.ku && o.thon && String(o.thon)!==String(t.thon) && ((o.dn||0)>0 || (o.qh||0)>0)) q.lechAp.push([o.ku, o.kh||'', o.ten||'', m, String(o.thon), String(t.thon), o.dn||0]); });
   });
   Object.keys(ap).forEach(function(k){ var a = ap[k], ds = Object.keys(a.d); if(ds.length<2) return;
