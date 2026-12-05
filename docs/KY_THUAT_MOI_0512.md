@@ -1,0 +1,41 @@
+# KỸ THUẬT MỚI CÓ THỂ BỔ SUNG — 05/12/2026 (TK 1 tư vấn) · **chờ anh chọn**
+
+> Anh 05/12: *"nghiên cứu sâu hơn giúp anh về các kỹ thuật mới có thể bổ sung"*.
+> Cách làm: dò mã 3.617 xem app **đã có** gì, rồi tra nguồn chính thức (Chrome / Google / cơ sở dữ liệu lỗ hổng). **Chưa sửa code.** Anh chọn việc nào → TK 2 lập kế hoạch ngắn → anh duyệt → code.
+> Giữ luật cũ: ES5, không build / npm, thư viện chỉ theo danh mục anh duyệt (QUY_CHUAN 10), không gửi dữ liệu khách ra ngoài, không phá cái đang chạy.
+
+## 0. Đã có — không đề xuất lại
+Đọc Excel ở luồng nền + đọc song song + tùy chọn đọc gọn (`dense`, bỏ định dạng — 3.86 / 3.578) · nén gzip (`CompressionStream`) · chạy không mạng (service worker) · cài ra màn hình chính (manifest) · xin lưu bền · khóa giữa các tab (`BroadcastChannel`) · chọn thư mục máy (`showDirectoryPicker`) · dấu vân tay thư viện (SRI) · đọc QR gốc của trình duyệt (`BarcodeDetector`, js/41) · đọc chữ trong máy (Tesseract) · bộ kỳ giữ sẵn, khung xem 20 trang đầu. Các mục E / F của `DANH_GIA_CHUYEN_GIA_1511.md` 4b phần lớn đã làm.
+
+## 1. Đề xuất — xếp theo lợi / công
+| # | Kỹ thuật | Giải quyết gì cho anh | Căn cứ / độ chắc | Công | Khuyên |
+|---|---|---|---|---|---|
+| **T1** | **Nâng SheetJS 0.18.5 → 0.20.3** (thư viện đọc / ghi Excel) | Vá 2 lỗi đã công bố: **CVE-2023-30533** (file Excel độc làm "nhiễm" dữ liệu chung — vá từ 0.19.3) và **CVE-2024-22363** (file độc làm treo máy — vá 0.20.2). App đọc file người khác gửi (Tổ trưởng, giao ban, Zalo) nên nên vá | Chắc (NVD, GitLab advisory). **Vướng:** bản vá **không có trên npm / jsDelivr** (npm dừng ở 0.18.5) → phải **chép file thư viện vào repo** (giấy phép Apache-2.0, không phải dữ liệu) hoặc nạp từ `cdn.sheetjs.com` (thêm nguồn vào danh mục). Tốc độ bản mới: phải đo, chưa biết | ít – vừa | **Làm** (anh duyệt cách nạp) |
+| **T2** | **Ảnh mẫu in chuẩn (so ảnh)** cho các khuôn in đã khóa | Sửa CSS / khung chung mà mẫu in lệch 1 dòng thì phép thử hiện tại (so HTML, t165) có thể không thấy. Thêm phép chụp ảnh trang in trên **dữ liệu giả**, so điểm ảnh với ảnh chuẩn → lệch là báo | Chắc (Playwright đã có sẵn trong máy thử) | ít | **Làm** — bảo vệ "không phá cái đang chạy" |
+| **T3** | **Drive "Changes"** (`changes.getStartPageToken` + `changes.list`) | Tự quét hộp đến (js/99h) và đồng bộ khối (js/36) hiện **liệt kê lại cả thư mục / so ngày sửa từng file** mỗi lần. Dùng "sổ thay đổi" của Drive: 1 lần gọi biết file nào mới / đổi / xóa từ lần trước; mã đánh dấu không hết hạn | Chắc (tài liệu Drive API). Lưu ý: sổ thay đổi là **cả Drive tài khoản**, app phải lọc theo thư mục cha; cần quyền đọc Drive (đã có từ 3.574) | vừa | Làm khi rảnh — bớt gọi mạng, quét nhanh hơn (chưa đo) |
+| **T4** | **Nhận file chia sẻ trên điện thoại** (Web Share Target) | Trên Android: từ Zalo / Thư viện ảnh bấm **Chia sẻ → Tủ hồ sơ** là PDF / ảnh vào thẳng app (hộp đến / Scan / Ma trận PDF — vd 10C, KQGD gửi qua Zalo), không phải tải về rồi chọn file | Chắc với **Android Chrome** (khai `share_target` trong manifest + service worker đã có). **iPhone không hỗ trợ** (theo hiểu biết, chưa tra lại). App phải được cài ra màn hình chính | vừa | Làm nếu anh hay nhận file qua Zalo trên điện thoại Android |
+| **T5** | **Nhường máy giữa việc dài** (`scheduler.yield`) | Dựng bộ kỳ, chốt ma trận, vẽ bảng lớn: chia nhỏ để bấm / cuộn không bị khựng. Khác E5 cũ (chỉ chạy lúc rảnh) | Chắc: Chrome / Edge 129+, Firefox 142+; Safari chưa có → kèm dự phòng `setTimeout` | ít, làm dần | Làm dần khi sửa tới khối |
+| **T6** | **AI chạy trong máy của Chrome** (Summarizer API, Prompt API — mô hình Gemini Nano) | Tóm tắt văn bản mới (tab Văn bản), gợi ý loại / nhãn văn bản, rút ý chính. **Dữ liệu không ra khỏi máy** → không vi phạm luật "không gửi dữ liệu khách cho AI ngoài" | Summarizer: chính thức từ Chrome 138 (chắc). Prompt API: báo chính thức Chrome 148 (chưa xác minh trang chính). **Điều kiện máy:** card đồ họa > 4 GB, hoặc RAM ≥ 16 GB + 4 nhân; trống ~22 GB; **không chạy trên điện thoại**. Chất lượng tiếng Việt: **chưa biết** | vừa | **Thử nghiệm nhỏ** (gói cắm rút, chỉ hiện nút khi máy đủ) — trước hết anh cho biết cấu hình máy |
+| **T7** | **Ô "Hỏi số liệu"** trên ma trận chốt tháng | Anh 04/12: *"app có thể truy vấn dễ dàng tất cả số liệu"*. Bộ lọc dựng sẵn: chọn bảng (món / tổ / điểm) → điều kiện → cột → nhóm / cộng → xem / xuất Excel. Đúng luật L1 (ma trận chốt để tra cứu / xuất) | Suy luận thiết kế; không cần thư viện mới | vừa | Làm khi anh cần; sau có thể nối T6 (gõ câu hỏi tiếng Việt → bộ lọc) |
+| T8 | Lưu file lớn bằng **OPFS** (ổ đĩa riêng của trình duyệt) thay IndexedDB | Ghi / đọc khối lớn nhanh hơn (nguồn ngoài báo 3–10 lần, đo không đồng nhất) | Hiện ghi kho 2,9 s / bộ, ma trận 11 MB / tháng — **IndexedDB đang đủ** | vừa – lớn | **Chưa cần** — chỉ xem lại nếu lưu nhiều năm thấy chậm |
+
+## 2. Không khuyên
+- **DuckDB / SQLite chạy trong trình duyệt:** nặng (vài chục MB), cần module / build — trái luật ES5 không build; T7 làm được bằng bộ lọc sẵn.
+- **pdf.js 4 trở lên:** chỉ phát hành dạng module (ESM) → phá cách nạp ES5; giữ 3.11.174 (đã có SRI).
+- **CSP chặt lại:** đã thử 3.551, vỡ iPhone + 5 phép thử → gỡ 3.553; chỉ xem lại sau khi hết `onclick` cũ (anh 22/11 không đổi hàng loạt).
+- **AI qua mạng (gửi văn bản / số liệu ra ngoài):** giữ luật cũ.
+
+## 3. Thứ tự em đề xuất
+1. **T1 + T2** (an toàn + bảo vệ mẫu in) — 1 bản, TK 2 làm, TK 1 kiểm.
+2. **T3** (tự quét / đồng bộ nhẹ hơn) · **T4** nếu anh dùng Android nhận file Zalo.
+3. **T5** làm dần · **T6** thử nghiệm khi anh cho cấu hình máy · **T7** khi anh cần tra cứu.
+
+**Anh trả lời giúp:** (1) T1 nạp thư viện cách nào — chép vào repo (em khuyên, chạy offline, có SRI) hay `cdn.sheetjs.com`? (2) Điện thoại anh Android hay iPhone (T4)? (3) Máy làm việc: RAM bao nhiêu, có card đồ họa rời không (T6)? (4) Chọn những mục nào làm.
+
+## Nguồn
+- SheetJS: [NVD CVE-2023-30533](https://nvd.nist.gov/vuln/detail/cve-2023-30533) · [NVD CVE-2024-22363](https://nvd.nist.gov/vuln/detail/CVE-2024-22363) · [GitLab advisory 30533](https://advisories.gitlab.com/npm/xlsx/CVE-2023-30533/) · [GitLab advisory 22363](https://advisories.gitlab.com/npm/xlsx/CVE-2024-22363/) · [SheetJS issue: 0.19.3 không lên npm](https://git.sheetjs.com/sheetjs/sheetjs/issues/2961)
+- Drive Changes: [Retrieve changes](https://developers.google.com/workspace/drive/api/guides/manage-changes) · [changes.list](https://developers.google.com/workspace/drive/api/v3/reference/changes/list)
+- Web Share Target: [Chrome — Receiving shared data](https://developer.chrome.com/docs/capabilities/web-apis/web-share-target)
+- scheduler.yield: [Chrome blog](https://developer.chrome.com/blog/use-scheduler-yield) · [caniuse](https://caniuse.com/mdn-api_scheduler_yield) · [MDN](https://developer.mozilla.org/docs/Web/API/scheduler/yield)
+- AI trong Chrome: [Built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis) · [Summarizer API](https://developer.chrome.com/docs/ai/summarizer-api) · [blink-dev Intent to Ship: Prompt API](https://groups.google.com/a/chromium.org/g/blink-dev/c/iR6R7-nQeHI)
+- OPFS: [MDN Origin private file system](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system) · [RxDB OPFS](https://rxdb.info/rx-storage-opfs.html)
