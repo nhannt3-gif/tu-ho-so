@@ -3,8 +3,8 @@
 //   → sửa CSS chung làm chữ dời / nhảy trang thì t179 không thấy. Phép này dựng ĐỦ trang in (inChuan, như khi bấm In),
 //   đo vị trí + cỡ mọi dòng chữ (px, lệch ≤ 1 px bỏ qua) + chiều cao trang, so với tests/chuan/bocuc.json.
 //   Dữ liệu GIẢ (tests/gianho31, qua chuan_lay.js). Chỉ ghi lại chuẩn mẫu anh đã duyệt đổi:
-//     node tests/t434.js --ghi            → ghi mẫu CHƯA có chuẩn bố cục
-//     node tests/t434.js --ghi tên1 tên2  → ghi đè đúng các mẫu đó
+//     node tests/t435.js --ghi            → ghi mẫu CHƯA có chuẩn bố cục
+//     node tests/t435.js --ghi tên1 tên2  → ghi đè đúng các mẫu đó
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const fs = require('fs'), path = require('path');
 const F = path.join(__dirname, 'chuan', 'bocuc.json'), LECH = 1;
@@ -31,7 +31,7 @@ const F = path.join(__dirname, 'chuan', 'bocuc.json'), LECH = 1;
     fs.writeFileSync(F, '{\n'+Object.keys(o).map(k=>JSON.stringify(k)+':'+JSON.stringify(o[k])).join(',\n')+'\n}\n'); console.log('đã ghi '+g+' mẫu'); return; }
   const R = [], ok = (ten, dk, chi) => R.push((dk ? '✓ ' : '✗ ')+ten+(chi ? ' — '+chi : ''));
   Object.keys(DO).sort().forEach(k=>{ const a = chuan[k], c = DO[k];
-    if(!a) return ok('bố cục '+k, false, 'chưa có chuẩn (node tests/t434.js --ghi)');
+    if(!a) return ok('bố cục '+k, false, 'chưa có chuẩn (node tests/t435.js --ghi)');
     if(Math.abs(a.cao-c.cao)>LECH) return ok('bố cục '+k, false, 'chiều cao trang in '+a.cao+' → '+c.cao+' px (nhảy trang / thêm bớt dòng?)');
     if(a.o.length!==c.o.length) return ok('bố cục '+k, false, 'số dòng chữ '+a.o.length+' → '+c.o.length);
     const i = a.o.findIndex((x, j)=>x.some((v, m)=>Math.abs(v-c.o[j][m])>LECH));
