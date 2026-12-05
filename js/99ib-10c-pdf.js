@@ -111,12 +111,15 @@ var P10C = (function(){
   M.coQuyen = function(){ return typeof TUQ!=='undefined' && TUQ.bat ? TUQ.bat() : true; };
   M.dongBo = function(ngay){ if(M.dang) return M.dang; if(typeof coTheNoiDrive!=='function' || !coTheNoiDrive() || typeof DR==='undefined' || !DR.sanSang) return Promise.resolve(-1);
     if(!M.coQuyen()){ M.tinhTrang = 'quyen'; return Promise.resolve(-2); }
-    var n = 0, con = 0;
-    return M.dang = KPDF.nap().then(M.timTM).then(function(tm){ if(!tm) return []; return M.dsNguon(tm); }).then(function(ds){ var can = ds.filter(M.can); con = Math.max(0, can.length-M.LO);
+    var n = 0, con = 0; M.conLai = 0;
+    return M.dang = KPDF.nap().then(M.timTM).then(function(tm){ if(!tm) return []; return M.dsNguon(tm); }).then(function(ds){ var can = ds.filter(M.can); con = Math.max(0, can.length-M.LO); M.conLai = ngay ? 0 : con;
         return can.slice(0, ngay ? can.length : M.LO).reduce(function(p, f){ return p.then(function(){ return M.lay1(f).then(function(){ n++; }, function(er){ console.warn('P10C lấy', f.name, er); }); }); }, Promise.resolve()); })
       .then(function(){ M.dang = null; M.lan = new Date().toISOString(); if(n){ var t = '📄 Đã lấy '+n+' biên bản 10C từ thư mục giao ban vào Ma trận PDF'+(con && !ngay ? ' (còn '+con+', lấy tiếp khi máy rảnh)' : '');
           if(typeof ttTin==='function') ttTin(t); else bao(t, 5); if(MTP.dangTab && MTP.dangTab()) MTP.veLai(); } return n; }, function(er){ M.dang = null; console.warn('P10C đồng bộ', er); return 0; }); };
-  M.ranh = function(){ if(window.SL_KHONG_TU_KIEM || M.dang || Date.now()-M.luc < M.RANH) return; M.dongBo(false); };
+  /* 3.621 (TK 1 rà mã 05/12): giãn khi rảnh — tab ẩn thì bỏ; lượt trước không còn file mới / lỗi → chờ 30 phút mới quét lại (trước: cứ 30 s gọi Drive 3–4 lần) */
+  M.GIAN = 30*60000; M.sau = 0;
+  M.ranh = function(){ if(window.SL_KHONG_TU_KIEM || M.dang || Date.now()-M.luc < M.RANH || (typeof document!=='undefined' && document.hidden) || Date.now()<M.sau) return;
+    M.dongBo(false).then(function(n){ if(!(n>0) || !M.conLai) M.sau = Date.now()+M.GIAN; }, function(){ M.sau = Date.now()+M.GIAN; }); };
   if(typeof setInterval!=='undefined') setInterval(M.ranh, 30000);
   M.dongTM = function(){ var c = M.ch();
     if(M.tinhTrang==='quyen' || !M.coQuyen()) return 'Để app tự lấy 10C từ thư mục giao ban cần quyền CHỈ ĐỌC Drive — bật 1 lần ở ⋯ Nạp &amp; KT › 🔄 Bật tự quét hộp đến (file giao ban không do app tạo nên quyền thường không thấy).';
