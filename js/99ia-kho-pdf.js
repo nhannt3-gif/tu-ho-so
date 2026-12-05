@@ -53,15 +53,15 @@ var KPDF = (function(){
       .then(function(r){ e.id = r.id; delete e.choDay; (e.cuId ? String(e.cuId).split(',') : []).forEach(function(id){ if(id) xoaFileDrive(id).catch(function(){}); }); delete e.cuId; }); }); };
   M.dongBo = function(){
     if(!coTheNoiDrive() || !DR.sanSang) return M.nap();
-    if(M.dongDang) return M.dongDang;
-    var idTM = '', so = null;
+    if(M.dongDang){ M.canLai = 1; return M.dongDang; }   /* 3.622 (TK 1 rà mã): gọi lúc đang chạy → xong lượt chạy bù 1 lượt (file vừa ghi được đẩy + có id) */
+    var idTM = '', so = null, loiSo = false;
     return M.dongDang = M.nap().then(function(){ return baoDamDuong(M.thuMuc()); }).then(function(id){ idTM = id; return M.timSo(idTM); }).then(function(f){ so = f;
-      return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(r){ M.gop(r); }).catch(function(){}) : null; })
+      return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(r){ if(!r || !r.muc) loiSo = true; else M.gop(r); }).catch(function(){ loiSo = true; }) : null; })   /* 3.622 (TK 1 rà mã): đọc sổ Drive lỗi → KHÔNG ghi đè sổ Drive lượt này */
       .then(M.chuyen)
       .then(function(){ var cho = M.ds(function(e){ return e.choDay; }); return cho.reduce(function(p, e){ return p.then(function(){ return M.day1(e).catch(function(){}); }); }, Promise.resolve()); })
       .then(function(){ M.S.luc = new Date().toISOString(); return M.luu(); })
-      .then(function(){ return slGhiBlob(M.SO, idTM, new Blob([JSON.stringify(M.S)], {type:'application/json'}), so ? so.id : ''); })
-      .then(function(){ M.dongDang = null; return M.S; }, function(er){ M.dongDang = null; throw er; });
+      .then(function(){ if(loiSo) return; return slGhiBlob(M.SO, idTM, new Blob([JSON.stringify(M.S)], {type:'application/json'}), so ? so.id : ''); })
+      .then(function(){ M.dongDang = null; if(M.canLai){ M.canLai = 0; return M.dongBo(); } return M.S; }, function(er){ M.dongDang = null; M.canLai = 0; throw er; });
   };
   /* ---------- chuyển 1 lần từ kho Số liệu ---------- */
   M.cu = function(){ return typeof KHO==='undefined' ? [] : KHO.dsBang().filter(function(e){ return e && M.la(e.loai); }); };

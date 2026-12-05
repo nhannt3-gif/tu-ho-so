@@ -27,7 +27,7 @@ var SOPDF = (function(){
     (ds.length ? ds : (tos||[]).filter(function(t){ return t && !t.trucTiep; })).forEach(function(t){ A[t.ma] = {t:t}; }); return A; };
   M.kqgd = function(tos, thang){
     var ra = [];
-    M.file(function(l){ return typeof KQPDF!=='undefined' && KQPDF.laLoai(l); }).forEach(function(e){ var d = M.ngay(e); if(thang && d.slice(0, 7)!==thang) return;
+    M.file(function(l){ return typeof KQPDF!=='undefined' && KQPDF.laLoai(l); }).forEach(function(e){ var d = M.ngay(e); if(thang && d.slice(0, String(thang).length)!==String(thang)) return;   /* 3.622: thang = 'YYYY-MM' hoặc 'YYYY' (năm — TK 1 rà mã: lọc file trước khi đọc bảng) */
       var t = e.tong || {}, A = M.toDiem(tos, t.diem || ''), rows = KHO.pdf.dong(e);
       rows.forEach(function(o){ if(!o || (o.cap!=='to' && o.cap!=='hoi')) return; var b = o.cap==='to' ? KQPDF.toCua(o, o.hoi, A) : null;
         var r = {ngay:d, xa:t.xa || '', diem:t.diem || '', loai:e.loai, cap:o.cap, hoi:o.hoi || '', ten:o.cap==='to' ? (o.ten || '') : '', mato:b ? b.t.ma : '',
@@ -38,7 +38,7 @@ var SOPDF = (function(){
   M.clt = function(tos, thang){
     var ra = [], theoXa = {};
     (tos||[]).forEach(function(t){ if(t && !t.trucTiep && t.tenXa) (theoXa[CLT.ma(t.tenXa)] = theoXa[CLT.ma(t.tenXa)] || []).push(t); });
-    M.file(function(l){ return typeof CLT!=='undefined' && CLT.laLoai(l) && l!=='cltT_X'; }).forEach(function(e){ var th = String(e.ky).slice(0, 7); if(thang && th!==thang) return;
+    M.file(function(l){ return typeof CLT!=='undefined' && CLT.laLoai(l) && l!=='cltT_X'; }).forEach(function(e){ var th = String(e.ky).slice(0, 7); if(thang && th.slice(0, String(thang).length)!==String(thang)) return;
       var m = String(e.loai).match(/^clt(T|DK)_(.+)$/), ds = theoXa[m[2]] || [], t0 = e.tong || {};
       KHO.pdf.dong(e).forEach(function(o){ var t = ds.filter(function(x){ return CLT.ghep(x, [o]); }); t = t.length===1 ? t[0] : null;
         var den = t0.den || String(e.ngay || '').slice(0, 10), ky = m[1]==='T' ? 'Tháng '+kyVN(th) : 'Định kỳ '+(t0.tu ? ngayVNsl(t0.tu) : '01/01/'+th.slice(0, 4))+' – '+(den ? ngayVNsl(den) : kyVN(th));
@@ -47,6 +47,7 @@ var SOPDF = (function(){
         Object.keys(o).forEach(function(k){ if(/^c\d+$/.test(k)) r[k] = o[k]; }); ra.push(r); }); });
     return ra.sort(function(a, b){ return a.thang<b.thang ? -1 : a.thang>b.thang ? 1 : (a.xa<b.xa ? -1 : a.xa>b.xa ? 1 : (a.loai<b.loai ? 1 : a.loai>b.loai ? -1 : 0)); });
   };
+  M.phienTu = function(rows){ var g = {}; (rows || []).forEach(function(r){ if(r.cap==='to' && r.mato) (g[r.mato] = g[r.mato] || []).push(r); }); return g; };   /* 3.622: tách tổ từ kết quả kqgd đã dựng (không dựng 2 lần) */
   M.phienTo = function(tos, thang){ var g = {}; M.kqgd(tos, thang).forEach(function(r){ if(r.cap==='to' && r.mato) (g[r.mato] = g[r.mato] || []).push(r); }); return g; };
   /* ---------- ma trận món chuẩn: trường KQGD cấp tổ ---------- */
   var tien = function(v){ return typeof tdnTr==='function' ? tdnTr(v||0) : String(v||0); };
