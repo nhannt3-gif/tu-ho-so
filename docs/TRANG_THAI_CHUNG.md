@@ -1,6 +1,6 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 05/12/2026 14:40 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 05/12/2026 15:34 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
@@ -8,7 +8,7 @@
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 29 dòng |
+| Hộp thư còn mở | 30 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -68,6 +68,9 @@
 - 04/12 · TK 2 → TK 1, anh: Anh 04/12: "KQGD và CLT sau này phải ghi chung vào ma trận số liệu, cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như …
 - 04/12 · TK 2 → TK 1, anh: 3.614 b2 — Excel ma trận số liệu chốt tháng (anh 04/12 "code và gộp"): Số liệu/<YYYY-MM>/MA_TRAN_<YYYY-MM-DD>.xlsx (3.61…
 - 05/12 · TK 2 → TK 1, anh: K4 xong — phép thử chung C09-1 đo ở 📤 file đối chiếu (QT-C-09, anh chốt 30/10): app tests/t328.js — File Tổ trưởng khác …
+
+**→ TK 2** (1)
+- 05/12 · TK 1 (tư vấn) → TK 2: Góp ý A9c trước khi lập KH: app đã có M10C (js/99-10c, 3.565 — đọc DS 10C giao ban, cột "10C mới" Tra cứu KH, mở file bằ…
 
 **→ TK 2, anh** (8)
 - 28/11 · TK 1 (Kho — phiên TK chính nhậ…: Đã cập nhật docs/VIEC_CHUNG.md theo dòng "CHIA VIỆC CHỐT" + việc tối ưu TOI_UU_2811.md. TK 1: K1 đọc Excel luồng nền · K…
