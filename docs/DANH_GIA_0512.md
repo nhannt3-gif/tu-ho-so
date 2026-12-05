@@ -53,7 +53,7 @@
 | R5 | **Bộ nhớ** | Mục 2: mở 1 tháng ma trận +270 MB; app ≈ 0,6 GB sau nạp. Excel `MA_TRAN` (3.614) đọc ma trận — nếu sau này xuất nhiều tháng / so nhiều tháng thì dễ quá tải | Vừa (suy luận) |
 | R6 | Code tăng | +108 KB / 6 ngày; biến chung +9 (669 → 678); gói mới đúng chuẩn nhưng phần cũ không giảm (N3) | Thấp |
 | R7 | Sổ chung phình lại | `PHOI_HOP_CHUNG.md` 42 KB (29/11) → 62 KB; dòng `VIEC_CHUNG.md` dài (một ô > 500 chữ) | Thấp |
-| R8 | Việc treo lâu | K4 QT-C-09 mở từ 30/10; K2 chờ anh đóng; quy tắc tên 10C (A9c); K8 / A6 CSP chờ V1 | Thấp |
+| R8 | Việc treo lâu | K8 / A6 CSP chờ V1 (K2 đóng, K4 xong 05/12 — TK 2; quy tắc tên 10C đã có — mục 7) | Thấp |
 
 ## 4. Bản đồ kho hiện tại (thực tế 3.616) + đề xuất luật — **chờ anh duyệt rồi ghi vào QUY_CHUAN 15**
 | Ngăn | Chứa gì | Ai ghi | Lưu máy / Drive | Cửa đọc |
@@ -102,4 +102,27 @@
 | A15 | **Tạm dừng tính năng mới đến khi anh xong mục 5** (trừ sửa lỗi) | R1 |
 | A16 | Dọn hộp thư mỗi tuần (như K6 29/11): dòng ✓ sang `luu_tru/HOP_THU_<ngày>.md`; ô `VIEC_CHUNG` ≤ 2 câu, chi tiết để ở CHANGELOG | R7 |
 
-**Cần anh quyết (gom 1 chỗ):** K2 đóng? · quy tắc tên 10C (A9c) · A12–A16 làm hay không · lịch 1 buổi thử mục 5.
+**Cần anh quyết (gom 1 chỗ):** A12–A16 làm hay không · lịch 1 buổi thử mục 5 · 3 câu A9c ở mục 7. (K2 đóng, K4 xong 05/12.)
+
+## 7. Quy tắc tên Mẫu 10C (A9c) — anh đã chốt, ghi lại cho TK 2
+> Anh 05/12: *"Quy tắc đặt tên 10C anh đã ghi trong project họp giao ban phần scan"*. Nguồn: nhật ký Quản lý Tổ TK&VV trên Drive (mục 5, 8, 9 — chốt 06/11 và 08/11/2026) + file danh sách kiểm tra 10C đã scan (21/11). Ví dụ dưới là **giả**, không chép tên thật vào repo.
+
+**Tên chuẩn (cả bản scan lẫn bản lập):** `10C_<Điểm GD>_<Ấp>_<Hội>_<Mã tổ>-<Tổ trưởng>.pdf`
+- Ví dụ giả: `10C_TM1_Ap1_HND_0012345-NguyenVanA.pdf`.
+- **Không ghi ngày.** **Bỏ đuôi KN / RA** (từ 08/11/2026 — một biên bản có thể vừa kết nạp vừa cho ra; loại KN / RA chỉ theo dõi ở Excel đối chiếu).
+- Một tổ có 2 biên bản → thêm `_2` (`…-NguyenVanA_2.pdf`).
+- **Điểm GD:** `GL` (Gia Lộc, gồm Gia Lộc 2 cũ) · `TM1` (Truông Mít) · `TM2` (Truông Mít 2). **Hội:** `HND` · `HPN` · `HCCB` · `DTN`. Ấp và tên tổ trưởng viết không dấu, liền chữ (vd `Ap1`, `ThuanTan`).
+- **Khóa nhận diện = mã tổ 7 số** trong tên file (không dựa vào tên tổ trưởng).
+- **2 loại mẫu, lưu tách:** mẫu cũ → thư mục `Mau 10C cu`; mẫu mới theo VB 4336 (từ 01/10/2026) → `Mau 10C moi`.
+- **Chưa nhận được tổ:** `10C_<Điểm|X>_<Ấp|X>_<Hội|X>_ChuaRoTo.pdf` (thiếu cả loại mẫu thì thêm `_ChuaRoMau`), để ở `00_CHO_XU_LY/_Chua_nhan_dien`, chờ anh xác nhận.
+- Thực tế: phần lớn bản scan chỉ có **trang ký** (trang 2), không có trang 1 → máy không tự đọc được tổ; tên Trưởng ấp in sẵn có thể trùng tên Tổ trưởng → không dùng để nhận tổ.
+
+**Lưu ý cho TK 2 khi làm A9c (phản biện, chưa phải quyết định):**
+- Mã điểm trong tên 10C (`GL / TM1 / TM2`) **khác** mã điểm của app (`TXN054…`, tên điểm theo Mẫu 31 — 3.593) → cần **bảng quy đổi** (GL ↔ điểm Gia Lộc…); không đoán, lấy theo Mẫu 31 + hỏi anh.
+- Tên không có ngày nên **không có "kỳ"** như KQGD / CLT02 → ô ma trận 10C nên theo **tổ** (có / chưa có, cũ / mới), không theo tháng.
+- Bộ 10C hiện đã nằm trên Drive ở thư mục Quản lý Tổ TK&VV (anh và Claude bên Project giao ban đang dùng, có script kiểm tra). **Không dời** các file đó (luật L2 mục 4) khi chưa có ý anh.
+
+**Cần anh chốt trước khi TK 2 lập kế hoạch A9c:**
+1. App **đọc thẳng thư mục 10C đang có** trên Drive (chỉ đọc, không dời), hay anh nạp bản sao vào `Ma trận PDF/10C/`?
+2. Ô ma trận 10C: theo tổ, mỗi tổ hiện **cũ ✓ / mới ✓ / chưa** — đủ chưa?
+3. DS 10C bên giao ban (`ds10c`) giữ hay bỏ khi app có ma trận 10C?
