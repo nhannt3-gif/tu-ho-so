@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 05/12/2026 23:30 — TK 2 · PHIÊN (TK 105)
+- Đã làm: TK 105 theo anh ("Mẫu 31 gốc, số TK từ Mẫu 18 gán vào, thiếu lấy Sao kê 105; báo cáo cũ không đổi cách lấy") — `slGanTK105` (js/22 dựng bộ kỳ), tk0 trả về cách cũ; kiểm file thật 30/11 (chỉ đếm): Mẫu 31 0 số 10 số, gán Mẫu 18 17.636 dòng, bù Sao kê 5.950, còn 1. Hồi quy đủ 315/315.
+- Đang dở: chờ anh "gộp" #687 (bản lớn 3.620).
+- Bước tiếp: T1 trên môi trường `tu-ho-so`; ý ấp của tổ (QT-C-10) chờ anh.
+- Chờ ai: anh (gộp; đồng ý báo cáo tiền gửi theo sổ đổi 0 → có số; ấp của tổ).
+- Lưu ý / bẫy: Mẫu 31 thật chỉ có số TK hệ thống 13–14 số — dữ liệu giả phải đúng dạng này (t433); mã KH giả 10 số (Mẫu 18 đọc chuẩn hóa mã KH).
+
 ### 05/12/2026 22:30 — TK 2 · PHIÊN (bản lớn 3.620)
 - Đã làm: anh "phiên toàn diện" → "làm 1 bản lớn": gom vào 3.620 (PR #687) — gộp T2 TK 1 (t434 → **t435**, trùng tên), phân việc T1–T8 (T4 / T6 / T8 bỏ), T1 chuẩn bị (`slSuaRef` đọc `ws['!data']`), T5 `nhuongMay`, 10C cần quyền chỉ đọc Drive, ghi `p10c` vào sổ cài đặt js/17b. Lập môi trường `tu-ho-so` mở `cdn.sheetjs.com` (phiên này không chuyển được).
 - Đang dở: hồi quy đủ 3.620; chờ anh "gộp" #687.
