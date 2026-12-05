@@ -38,8 +38,9 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    const out = {}; for(const k of ['cgn', 'm105', 'tk0', 'noxh', 'pkto']){ C.bc = {}; C.bc[k] = 1; C.man = 'xem'; SK_XEM = [];
      try{ await skXem(); await w(150); const x = [].concat(SK_XEM||[]); out[k] = {aoa:(x[0] && x[0].aoa)||[], chu:x.map(t=>(t.html||'').replace(/<[^>]+>/g, ' ')).join(' ').slice(0, 4000)}; }catch(e){ out[k] = {loi:String(e && e.message || e)}; } }
    const B = await KHO.bo(ky), mon = {}; kcGoc(B).forEach(x=>{ if(x.ku && !mon[x.ku]) mon[x.ku] = {dn:x.dn||0, ct:String(x.ct||''), to:x.to||'', nv:x.nv||'', kh:x.kh, gnT:x.gnT||0, stk:x.stk||'', t105:x.t105||0}; });
-   const mau18 = (out.tk0.chu||'').indexOf('theo Mẫu 18')>=0, soDung = (out.tk0.aoa||[]).length;
-   return {G, out, mon, mau18, soDung}; }, files);
+   const B9 = await KHO.bo('2026-08'), d = kcGoc(B9).find(o=>o.ku && /\d{13,14}/.test(String(o.stk||'')) && slStk(o.stk).length), dA = kcGoc(B9).find(o=>o.ku==='9300000000000009');
+   const gan = {so:!!d, tu:!!(d && /Mẫu 18/.test(d._stkTu||'')), giu:!!(d && /\d{13,14}/.test(d.stk)), kA:!!(dA && slStk(dA.stk)[0]==='7093000001')};
+   return {G, out, mon, gan}; }, files);
  const v = c=>(c && typeof c==='object') ? (c.v!==undefined ? c.v : c.t) : c, so = c=>{ const x = v(c); return typeof x==='number' ? x : +String(x||'').replace(/[^\d.-]/g, '')||0; };
  const cot = (a, ten)=>{ const h = a.find(d=>d.some(c=>String(v(c)).trim()===ten)); return h ? h.findIndex(c=>String(v(c)).trim()===ten) : -1; };
  const dongSTT = a=>a.filter(d=>/^\d+$/.test(String(v(d[0])).trim()));
@@ -58,7 +59,11 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  const dongKH = kh=>aT.filter(d=>d.some(c=>String(v(c)).trim()===kh)).map(d=>d.map(v).join(' | ')).join(' // ');
  ok('tk0 (3.620 theo Mẫu 18): sổ 105 chỉ ở dòng Mẫu 18 tổ khác → ③ (ghi tổ khác); có số dư 105, không sổ → ②; chưa có sổ ở đâu → ①; khách có sổ đúng tổ không báo', /tổ khác|TỔ KHÁC/i.test(dongKH(r.G.tk0.khac)+txt) && dongKH(r.G.tk0.khac).indexOf(r.G.tk0.toKhac)>=0 && /số dư 105/.test(dongKH(r.G.tk0.gan)) && r.G.tk0.mo.every(k=>/Không thấy TK 105/.test(dongKH(k))),
    JSON.stringify({khac:dongKH(r.G.tk0.khac).slice(0, 300), gan:dongKH(r.G.tk0.gan).slice(0, 300), mo:dongKH(r.G.tk0.mo[0]).slice(0, 300)}));
- ok('tk0 lấy số TK 105 + tổ của sổ theo Mẫu 18 (Mẫu 31 không có số 10 số) — khách thường có sổ đúng tổ trên Mẫu 18 không lọt vào danh sách', r.mau18 && /^dnct 2026-08/.test(r.G.dnct) && dongSTT(r.out.tk0.aoa||[]).length<=8, JSON.stringify({mau18:r.mau18, dnct:r.G.dnct, n:dongSTT(r.out.tk0.aoa||[]).length}));
+ ok('3.620 lõi kho: số TK 105 (10 số) từ Mẫu 18 gán vào dòng Mẫu 31 theo số khế ước (giữ số hệ thống 13–14 số); báo cáo tk0 giữ cách lấy cũ', r.gan.so && r.gan.tu && r.gan.giu && r.gan.kA, JSON.stringify(r.gan));
+ const sk = await p.evaluate(async()=>{ const B = {co:{hstd:[{ku:'1', kh:'K1', stk:'10500000000011', t105:500}, {ku:'2', kh:'K2', stk:'10500000000022', t105:700}, {ku:'3', kh:'K3', stk:'10500000000033', t105:900}, {ku:'4', kh:'K4', stk:'7000000004', t105:100}]}, lap:[], nguon:{}};
+   const S = {ky:'2026-08-31', rows:[{kh:'K1', stk:'7100000001', t105:500}, {kh:'K2', stk:'7200000002', t105:300}, {kh:'K2', stk:'7200000022', t105:700}, {kh:'K3', stk:'7300000003', t105:1}, {kh:'K3', stk:'7300000033', t105:2}, {kh:'K4', stk:'7400000004', t105:100}]};
+   const n = await slGanTK105(B, '2026-08', S), h = B.co.hstd; return {n, k1:slStk(h[0].stk).join(), k2:slStk(h[1].stk).join(), k3:slStk(h[2].stk).join(), k4:slStk(h[3].stk).join(), tu:h[0]._stkTu||'', giu:/10500000000011/.test(h[0].stk)}; });
+ ok('3.620 Mẫu 31 còn thiếu số TK → bù từ Sao kê TK 105: khách 1 sổ → sổ đó; nhiều sổ → sổ cùng số dư; không chắc → để trống (không đoán); dòng đã có số 10 số giữ nguyên', sk.k1==='7100000001' && sk.k2==='7200000022' && sk.k3==='' && sk.k4==='7000000004' && sk.n===2 && /Sao kê TK 105/.test(sk.tu) && sk.giu, JSON.stringify(sk));
  /* noxh / pkto */
  const kuN = lay('noxh', 'Số KU'), laPK = ku=>{ const m = r.mon[ku]; return m && m.dn>0 && (m.ct==='12' || !m.to || m.nv>='2026-03-01'); };
  const aN = r.out.noxh.aoa || [], jD = cot(aN, 'Dư nợ'), dnN = jD<0 ? null : dongSTT(aN).reduce((s, d)=>s+so(d[jD]), 0), dnM = kuN.reduce((s, ku)=>s+((r.mon[ku] || {}).dn||0), 0);
