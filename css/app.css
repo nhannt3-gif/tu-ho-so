@@ -2666,6 +2666,9 @@
 #tt-khoi .tt-thanh i{display:block;height:100%;width:0;background:#f5a524;transition:width .3s}
 #tt-khoi .tt-thanh.chay i{width:8%}
 #tt-khoi .tt-thanh.lap i{width:35% !important;animation:tt-lap 1.2s linear infinite}
+/* 3.634 TIEN: danh sách việc chạy ngầm trong hộp Tin gần đây */
+.tien-ds{margin:4px 0 10px;padding:8px;border:1px solid var(--vien,#d0d5dd);border-radius:8px}.tien-dong{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:13px}
+.tien-dong .tt-thanh{display:block;height:4px;border-radius:2px;background:rgba(127,127,127,.25);overflow:hidden}.tien-dong .tt-thanh i{display:block;height:100%;background:#f5a524}.tien-dong .tt-thanh.lap i{width:35% !important;animation:tt-lap 1.2s linear infinite}
 @keyframes tt-lap{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
 .tt-ds{max-height:60vh;overflow:auto;font-size:calc(13px*var(--co));text-align:left}.tt-ds > div{padding:4px 0;border-bottom:1px solid var(--vien)}.tt-ds small{color:var(--chu-phu)}.tt-ds .do{color:var(--do)}
 .day #tt-khoi{flex:1 1 auto;margin-right:8px}

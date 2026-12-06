@@ -138,7 +138,7 @@ function ttTin(t, loi){
 }
 function ttDen(){
   if(typeof DR!=='undefined' && DR.online===false) return 'do';
-  if(TTB.chay || TTB.pt>=0) return 'vang';   /* đang chạy ưu tiên hơn lỗi cũ */
+  if(TTB.chay || TTB.pt>=0 || (typeof TIEN!=='undefined' && TIEN.chu())) return 'vang';   /* đang chạy ưu tiên hơn lỗi cũ (3.634: + việc ngầm) */
   if(TTB.loi && Date.now()-TTB.loi < 12000) return 'do';
   if(typeof DR!=='undefined' && DR.sanSang) return 'xanh';
   return 'xam';
@@ -152,16 +152,17 @@ function ttNghi(){   /* chữ lúc rảnh: trạng thái Drive + kỳ đang gi�
 function ttVe(){
   var o = TTB.o; if(!o) return;
   var moi = TTB.chu && (Date.now()-TTB.luc < (TTB.loi===TTB.luc ? 12000 : 8000));
-  var chu = TTB.chay || (moi ? TTB.chu : ttNghi()), den = ttDen();
+  var ngam = !TTB.chay && typeof TIEN!=='undefined' ? TIEN.chu() : '';   /* 3.634: việc chạy ngầm (js/36c) — việc bấm tay ưu tiên */
+  var chu = TTB.chay || ngam || (moi ? TTB.chu : ttNghi()), den = ttDen();
   o.querySelector('.tt-den').className = 'tt-den '+den;
   o.querySelector('.tt-den').title = {xanh:'Ổn — Drive đã nối', vang:'Đang chạy', do:'Lỗi / mất mạng — bấm xem', xam:'Chưa nối Drive'}[den];
   var c = o.querySelector('.tt-chu'); c.textContent = chu; c.title = chu+' — bấm xem 20 tin gần nhất';
-  var th = o.querySelector('.tt-thanh'), pt = TTB.pt;
+  var th = o.querySelector('.tt-thanh'), pt = TTB.pt; if(pt<0 && ngam) pt = TIEN.pt();
   th.classList.toggle('chay', pt>=0); th.classList.toggle('lap', pt===101);
   th.querySelector('i').style.width = (pt>=0 && pt<=100 ? Math.max(4, pt) : 100)+'%';
 }
 function ttDs(){
-  moHop('<div class="hop-tit">🔔 Tin gần đây</div>'+(TTB.ds.length ? '<div class="tt-ds">'+TTB.ds.map(function(x){ return '<div class="'+(x.loi ? 'do' : '')+'"><small>'+hai(x.luc.getHours())+':'+hai(x.luc.getMinutes())+':'+hai(x.luc.getSeconds())+'</small> '+coChuHTML(x.t)+'</div>'; }).join('')+'</div>' : '<div class="rong">Chưa có tin nào trong lần mở app này.</div>')+
+  moHop('<div class="hop-tit">🔔 Tin gần đây</div>'+(typeof TIEN!=='undefined' ? TIEN.dsHTML() : '')+(TTB.ds.length ? '<div class="tt-ds">'+TTB.ds.map(function(x){ return '<div class="'+(x.loi ? 'do' : '')+'"><small>'+hai(x.luc.getHours())+':'+hai(x.luc.getMinutes())+':'+hai(x.luc.getSeconds())+'</small> '+coChuHTML(x.t)+'</div>'; }).join('')+'</div>' : '<div class="rong">Chưa có tin nào trong lần mở app này.</div>')+
     '<div class="hang-nut"><button class="nho" data-lenh="hop.dong">Đóng (Esc)</button></div>');
 }
 function ttDenBam(){ if(typeof bamChip==='function') bamChip(); }

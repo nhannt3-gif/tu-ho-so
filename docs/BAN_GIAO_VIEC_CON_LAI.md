@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.634)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Để app tự lấy 10C / đồng bộ | Ô trạng thái hiện tên việc + n/tổng · %, xong báo ✓ | |
+| 2 | Bấm ô trạng thái khi đang chạy | Hộp có mục Đang chạy | |
+| 3 | iPhone | Thanh tiến độ trên thanh đáy | |
+
+**Ghi chú kỹ thuật 3.634:** TIEN.CHO = 700 ms; vẽ lại 0,5 s khi còn việc; mã việc: p10c, kpdf, slday, slkeo, kdday, kdkeo, dbn_<sổ>, ch, mtt, mttxl, hangcho.
+
 ### Danh sách thử trên máy thật (3.633)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

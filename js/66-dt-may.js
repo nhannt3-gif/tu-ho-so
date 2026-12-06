@@ -29,7 +29,7 @@ function dtmKhoi2(){ if(typeof DT_NUT!=='undefined' && typeof dtVe==='function')
   if(typeof GD!=='undefined') GD.dangKy('dtm', {banGon:function(){ location.href = 'dt.html'; }});   /* như nút 📱 của TK 3 (js/60, 3.370): sang bản gọn, không nhớ cờ */
   if(typeof ttVe==='function'){ var dtmTtGoc = ttVe;
     ttVe = function(){ var r = dtmTtGoc.apply(this, arguments);
-      try { var moi = TTB.chay || (TTB.chu && Date.now()-TTB.luc < (TTB.loi===TTB.luc ? 12000 : 8000)); document.body.classList.toggle('dtm-tt', !!moi); } catch(e){} return r; }; }
+      try { var moi = TTB.chay || (TTB.chu && Date.now()-TTB.luc < (TTB.loi===TTB.luc ? 12000 : 8000)) || (typeof TIEN!=='undefined' && TIEN.chu());   /* 3.634: việc ngầm cũng hiện ô trạng thái */ document.body.classList.toggle('dtm-tt', !!moi); } catch(e){} return r; }; }
   try { if(document.getElementById('thanh-duoi')) dtVe(); } catch(e){}
 } }
 

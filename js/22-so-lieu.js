@@ -810,9 +810,11 @@ function slGhiBlob(ten, idTM, blob, cuId, them, khongCho){   /* 3.628: khongCho 
 function slDay(){
   if(!coTheNoiDrive() || SL_DANG_DAY) return Promise.resolve();
   SL_DANG_DAY = true;
-  var cho = Object.keys(SLM.bang).filter(function(k){ return SLM.bang[k].choDay; });
+  var cho = Object.keys(SLM.bang).filter(function(k){ return SLM.bang[k].choDay; }), daTD = 0;
+  if(typeof TIEN!=='undefined') TIEN.bat('slday', 'Đồng bộ số liệu lên Drive', cho.length);   /* 3.634 tiến độ (tổng 0 = chỉ sổ) */
   return cho.reduce(function(p, k){
     return p.then(function(){
+      if(typeof TIEN!=='undefined') TIEN.toi('slday', ++daTD);
       var e = SLM.bang[k]; if(!e) return;
       return Promise.all([docFile('sl_g_'+e.loai+'_'+e.ky), docFile(slIDB(e.loai, e.ky))]).then(function(r){
         var buoc = Promise.resolve();
@@ -839,8 +841,8 @@ function slDay(){
     }).then(function(){ SLM.choDayDB = false; });
   }).then(slDayMeta).then(function(){ return typeof slDmnDay==='function' ? slDmnDay() : null; }).then(function(){
     luuFile('sl_meta', JSON.stringify(SLM));
-    SL_DANG_DAY = false; if(nganHienTai===7) veSoLieu();
-  }).catch(function(er){ SL_DANG_DAY = false; console.warn('Đồng bộ số liệu lỗi', er); });
+    SL_DANG_DAY = false; if(typeof TIEN!=='undefined') TIEN.xong('slday'); if(nganHienTai===7) veSoLieu();
+  }).catch(function(er){ SL_DANG_DAY = false; if(typeof TIEN!=='undefined') TIEN.xong('slday', er); console.warn('Đồng bộ số liệu lỗi', er); });
 }
 /* gộp chỉ mục số liệu với bản trên Drive: mỗi ô (loại × kỳ) bản ghi nhận sau thắng; ô đã xóa (có dấu xóa mới hơn) thì bỏ */
 function slGopMeta(r){
@@ -898,6 +900,7 @@ function slDbnGoc(r){ return DBN.locGoc('sl', r, SL_DBN_BO, slDbnChuan); }
 /* máy khác: kéo chỉ mục số liệu + danh bạ về (dữ liệu từng bảng tải khi cần) */
 function slTaiTuDrive(){
   if(!coTheNoiDrive()) return Promise.resolve(0);
+  if(typeof TIEN!=='undefined') TIEN.bat('slkeo', 'Nhận số liệu từ máy khác', 0);   /* 3.634 tiến độ */
   slDbnDangKy(); var dbn = typeof DBN!=='undefined' && DBN.bat();   /* 3.625: sổ gốc → mục có tem theo tem; rồi áp nhật ký thay đổi theo giờ Drive */
   return (dbn ? DBN.nap('sl') : Promise.resolve()).then(function(){ return baoDamDuong(slThuMuc()); }).then(function(idTM){ return dbn ? DBN.ganTM('sl', idTM).then(function(){ return idTM; }) : idTM; }).then(function(idTM){
     return timFileTrong('meta.json', idTM).then(function(f){
@@ -919,8 +922,9 @@ function slTaiTuDrive(){
   }).then(function(n){
     if(Object.keys(SLM.bang).some(function(k){ return SLM.bang[k].choDay; }) || SLM.choDayDB || SLM.choDayMeta) slHenDay();
     if(n && nganHienTai===7) veSoLieu();
+    if(typeof TIEN!=='undefined') TIEN.xong('slkeo');
     return n;
-  }).catch(function(e){ console.warn('Không tải được chỉ mục số liệu', e); return 0; });
+  }).catch(function(e){ if(typeof TIEN!=='undefined') TIEN.xong('slkeo', e); console.warn('Không tải được chỉ mục số liệu', e); return 0; });
 }
 
 /* ---------- 10. BỘ DỮ LIỆU KỲ: nối các bảng ---------- */

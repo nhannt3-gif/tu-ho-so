@@ -129,9 +129,10 @@ var P10C = (function(){
     if(!M.coQuyen()){ M.tinhTrang = 'quyen'; return Promise.resolve(-2); }
     var n = 0, con = 0; M.conLai = 0;
     return M.dang = KPDF.nap().then(M.timTM).then(function(tm){ if(!tm) return []; return M.dsNguon(tm); }).then(function(ds){ var can = ds.filter(M.can); con = Math.max(0, can.length-M.LO); M.conLai = ngay ? 0 : con;
-        return can.slice(0, ngay ? can.length : M.LO).reduce(function(p, f){ return p.then(function(){ return M.lay1(f).then(function(){ n++; }, function(er){ console.warn('P10C lấy', f.name, er); }); }); }, Promise.resolve()); })
-      .then(function(){ M.dang = null; M.lan = new Date().toISOString(); if(n){ var t = '📄 Đã lấy '+n+' biên bản 10C từ thư mục giao ban vào Ma trận PDF'+(con && !ngay ? ' (còn '+con+', lấy tiếp khi máy rảnh)' : '');
-          if(typeof ttTin==='function') ttTin(t); else bao(t, 5); if(MTP.dangTab && MTP.dangTab()) MTP.veLai(); } return n; }, function(er){ M.dang = null; console.warn('P10C đồng bộ', er); return 0; }); };
+        var lay = can.slice(0, ngay ? can.length : M.LO), da = 0; if(lay.length && typeof TIEN!=='undefined' && 1) TIEN.bat('p10c', 'Lấy 10C từ giao ban', lay.length);   /* 3.634 tiến độ */
+        return lay.reduce(function(p, f){ return p.then(function(){ return M.lay1(f).then(function(){ n++; }, function(er){ console.warn('P10C lấy', f.name, er); }).then(function(){ da++; if(typeof TIEN!=='undefined' && 1) TIEN.toi('p10c', da); }); }); }, Promise.resolve()); })
+      .then(function(){ if(typeof TIEN!=='undefined' && 1) TIEN.xong('p10c'); M.dang = null; M.lan = new Date().toISOString(); if(n){ var t = '📄 Đã lấy '+n+' biên bản 10C từ thư mục giao ban vào Ma trận PDF'+(con && !ngay ? ' (còn '+con+', lấy tiếp khi máy rảnh)' : '');
+          if(typeof ttTin==='function') ttTin(t); else bao(t, 5); if(MTP.dangTab && MTP.dangTab()) MTP.veLai(); } return n; }, function(er){ M.dang = null; if(typeof TIEN!=='undefined' && 1) TIEN.xong('p10c', er); console.warn('P10C đồng bộ', er); return 0; }); };
   /* 3.621 (TK 1 rà mã 05/12): giãn khi rảnh — tab ẩn thì bỏ; lượt trước không còn file mới / lỗi → chờ 30 phút mới quét lại (trước: cứ 30 s gọi Drive 3–4 lần) */
   M.GIAN = 30*60000; M.sau = 0;
   M.ranh = function(){ if(window.SL_KHONG_TU_KIEM || M.dang || Date.now()-M.luc < M.RANH || (typeof document!=='undefined' && document.hidden) || Date.now()<M.sau) return;

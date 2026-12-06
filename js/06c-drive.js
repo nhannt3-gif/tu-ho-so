@@ -26,8 +26,10 @@ setInterval(function(){
 function chayHangCho(){
   if(!DR.hangCho.length) return;
   var viec = DR.hangCho.slice(); DR.hangCho = []; capNhatChip();
+  var daG = 0, tien = typeof TIEN!=='undefined'; if(tien) TIEN.bat('hangcho', 'Gửi việc chờ lên Drive', viec.length);   /* 3.634 tiến độ */
+  var mot = function(){ daG++; if(tien){ TIEN.toi('hangcho', daG); if(daG>=viec.length) TIEN.xong('hangcho'); } };
   viec.forEach(function(v){
-    goiDrive(v.duong, v.tuyChon).then(v.giaiQuyet).catch(v.tuChoi);
+    goiDrive(v.duong, v.tuyChon).then(function(r){ mot(); v.giaiQuyet(r); }).catch(function(e){ mot(); v.tuChoi(e); });
   });
 }
 
