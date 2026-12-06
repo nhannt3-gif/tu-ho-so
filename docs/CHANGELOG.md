@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.633 — 06/12/2026 — Sửa thanh bên kẹt "Đang tải…" (TK 2)
+- **Nguồn:** anh 06/12 (ảnh): "thấy có chữ đang tải nhưng không thấy chạy gì".
+- **Nguyên nhân:** thanh bên (js/23) chép chữ ô `#donvi` lúc vẽ; vẽ trước khi `capNhatDau` (js/20) điền tên đơn vị → giữ "Đang tải…" đến lần vẽ sau (không phải app treo). Tái hiện được trên mã cũ (mở app trống).
+- **Sửa:** chữ thanh bên có `id="tb-donvi"`; `capNhatDau` cập nhật luôn chữ này.
+- **Phép thử:** t445 thêm 1 ý.
+
 ## 3.632 — 06/12/2026 — Mở trang tự cập nhật bản mới nhất (TK 2)
 - **Nguồn:** anh 06/12 "phát triển thêm chức năng kiểm tra bản mới nhất" · "khi mở trang sẽ kiểm tra và tự cập nhật bản mới nhất".
 - **js/92 BMN:** mở trang → kiểm ngay (trước chờ 5 giây) → có bản mới thì **tự tải lại** (không bấm); quay lại app sau ≥ 10 phút cũng tự (trừ khi đang mở hộp thoại — chỉ phủ màn hình). Chống lặp: mỗi bản tự thử tối đa 2 lần (sessionStorage `tuhoso_ban_tu`), vẫn cũ → phủ màn hình có nút + lời dặn đóng hẳn trình duyệt. Đang dùng (lượt 30 phút) không tự tải lại — phủ màn hình bắt cập nhật như 3.630 (tránh mất ô đang gõ).

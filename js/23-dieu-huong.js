@@ -58,7 +58,7 @@ function dhVe(){
   var n = document.getElementById('thanh-ben'); if(!n) return;
   var gon = dhGon(), dang = dhDang(), h = '';
   document.body.classList.toggle('tb-gon', gon);
-  h += '<div class="tb-dau"><div class="tb-logo" onclick="doiNgan(0)" title="Hôm nay">TH</div><div class="tb-ten">Tủ hồ sơ <span class="tb-ban" data-lenh="f23.moCaiDat" data-a1="hd" title="Số bản · hướng dẫn">v'+APP_BAN+'</span><small>'+coChuHTML((document.getElementById('donvi')||{}).textContent||'')+'</small><small class="tb-tg" title="Tác giả">NhanNT</small></div>'+
+  h += '<div class="tb-dau"><div class="tb-logo" onclick="doiNgan(0)" title="Hôm nay">TH</div><div class="tb-ten">Tủ hồ sơ <span class="tb-ban" data-lenh="f23.moCaiDat" data-a1="hd" title="Số bản · hướng dẫn">v'+APP_BAN+'</span><small id="tb-donvi">'+coChuHTML((document.getElementById('donvi')||{}).textContent||'')+'</small><small class="tb-tg" title="Tác giả">NhanNT</small></div>'+
     '<button class="tb-gon-nut" data-lenh="f23.dhDoiGon" title="'+(gon ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên')+'">'+(gon ? '»' : '«')+'</button></div><div class="tb-ds">';
   var dg = dhNhomCua(dang);
   var la = function(m, g){ var d = m.dem ? m.dem() : 0, bat = m.k===dang && (!g || g===dg);

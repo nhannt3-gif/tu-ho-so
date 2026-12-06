@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.632', ds:[
+var CO_GI_MOI = {ban:'3.633', ds:[
+  ["🩹 Thanh bên không còn kẹt chữ \"Đang tải…\" dưới tên app (hiện đúng tên đơn vị · số mục)", "doiNgan(0)"],
   ["⟳ Mở trang là tự kiểm và TỰ cập nhật lên bản mới nhất (không phải bấm); quay lại app sau ≥ 10 phút cũng vậy", "dhSL('sl')"],
   ["📄 Xem PDF ở Ma trận PDF: đầu khung gom 1 hàng (nút · tên · ✕), PDF hiện cao hơn; tab 10C bỏ bảng theo tháng, chỉ còn bảng tổ", "dhSL('mtp')"],
   ["⟳ Có bản mới thì PHẢI cập nhật mới dùng tiếp (phủ màn hình, 1 nút Cập nhật) — 2 máy luôn cùng bản", "dhSL('sl')"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.632', ds:[
   ["🛡 Đồng bộ 2 máy an toàn hơn: mạng chập chờn lúc đẩy sổ số liệu không còn làm mất bảng máy kia vừa nạp — lượt sau tự đẩy lại", "dhSL('sl')"],
   ["⚡ Ghép tổ KQGD (PDF phiên) nhanh hơn ~10 lần: bảng số liệu KQGD và báo cáo Đối chiếu KQGD ↔ Mẫu 31 mở nhanh hơn, nhất là trên điện thoại — kết quả ghép giữ y như cũ", "dhSL('mtp')"],
   ["🛡 Ma trận PDF đồng bộ an toàn hơn: mạng chập chờn không làm mất mục của máy khác trên Drive; file vừa lưu lúc đang đồng bộ được đẩy ngay lượt sau; bảng số liệu KQGD / CLT02 chỉ đọc file của năm đang xem (nhẹ hơn)", "dhSL('mtp')"],
-  ["⚙ Việc tự làm khi máy rảnh nhẹ hơn: 10C tự đồng bộ chỉ quét lại sau 30 phút khi không còn file mới; tự chốt ma trận / lưu Excel lỗi thì giãn 30 phút, lỗi 3 lần thì dừng và báo; tab ẩn thì không chạy", "dhSL('mtp')"],
-  ["📄 10C tự đồng bộ: báo đúng khi chưa bật quyền chỉ đọc Drive (⋯ Nạp & KT › 🔄 Bật tự quét hộp đến) — file giao ban không do app tạo nên cần quyền này", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["⚙ Việc tự làm khi máy rảnh nhẹ hơn: 10C tự đồng bộ chỉ quét lại sau 30 phút khi không còn file mới; tự chốt ma trận / lưu Excel lỗi thì giãn 30 phút, lỗi 3 lần thì dừng và báo; tab ẩn thì không chạy", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.633 · Mở app → dưới chữ Tủ hồ sơ hiện \"PGD NHCSXH Gò Dầu · … mục\", không còn \"Đang tải…\"",
     "3.632 · Mở app khi đã có bản mới → app tự tải lại lên bản mới (thấy \"Đang tự cập nhật…\" chớp qua)",
     "3.631 · Ma trận PDF › bấm 1 bản 10C / KQGD: đầu khung 1 hàng, PDF chiếm gần hết màn hình",
     "3.631 · Ma trận PDF › 10C: không còn bảng T1–T12",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.632', ds:[
     "3.622 · Ma trận PDF › KQGD › 📋 Bảng số liệu: đổi tháng / năm nhanh như cũ hoặc nhanh hơn, số không đổi",
     "3.621 · Để app rảnh lâu — thanh trạng thái không báo lặp lại; mạng chập chờn không làm máy chậm",
     "3.620 · Ma trận PDF › 10C: nếu chưa bật tự quét hộp đến → dòng báo cách bật; bật xong → 🔄 Lấy ngay lấy được file giao ban",
-    "3.619 · Nối Drive, để máy rảnh 1–2 phút → thanh trạng thái \"Đã lấy n biên bản 10C từ thư mục giao ban\"; Ma trận PDF › 10C có ô Mới / Cũ",
-    "3.619 · Bảng tổ: chip Tổ trong DS giao ban / Toàn PGD; 🔄 Lấy ngay"],
+    "3.619 · Nối Drive, để máy rảnh 1–2 phút → thanh trạng thái \"Đã lấy n biên bản 10C từ thư mục giao ban\"; Ma trận PDF › 10C có ô Mới / Cũ"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

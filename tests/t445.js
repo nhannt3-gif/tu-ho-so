@@ -44,6 +44,9 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  ok('bấm cột Mã tổ → sắp A→Z, bấm lại → Z→A (trong từng nhóm điểm)', dungTang && dungGiam, JSON.stringify({g1:g1.slice(0,1), g2:g2.slice(0,1)}));
  await p.click('[data-lenh="p10c.boLoc"]'); await p.waitForTimeout(150); const bo = await dong();
  ok('✕ Bỏ lọc / sắp → về đủ như ban đầu', bo.length===tat.length, bo.length+'/'+tat.length);
+ /* 3.633: thanh bên không kẹt chữ "Đang tải…" (anh 06/12) */
+ const r5 = await p.evaluate(()=>({tb:(document.getElementById('tb-donvi')||{}).textContent, dv:document.getElementById('donvi').textContent}));
+ ok('thanh bên hiện tên đơn vị (không kẹt "Đang tải…")', r5.tb===r5.dv && !/Đang tải/.test(r5.tb), JSON.stringify(r5));
  /* 3.631: bỏ bảng theo tháng ở 10C; đầu khung xem PDF gom 1 hàng */
  const r4 = await p.evaluate(async()=>{ MTP.veLai(); const thang = !!document.querySelector('.mtp-bang:not(.p10c-bang)'); const k = Object.keys(KPDF.S.muc).find(x=>/^10c\|/.test(x)), e = KPDF.S.muc[k];
    await luuFile('kpdf_g_10c_'+e.ky, new Blob(['%PDF-1.4'], {type:'application/pdf'})); MTP.moFile('10c', e.ky); await new Promise(z=>setTimeout(z, 400));
