@@ -61,7 +61,7 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  /* 4. xem PDF + đối chiếu */
  r = await p.evaluate(async()=>{ MTP.mo1(); await new Promise(z=>setTimeout(z, 200)); [...document.querySelectorAll('.mtp-ngay')].find(x=>x.textContent==='31').click();
    for(let i=0;i<50 && !document.querySelector('#mtp-xem iframe');i++) await new Promise(z=>setTimeout(z, 100));
-   const f = document.querySelector('#mtp-xem iframe'); return {src:f ? f.src.slice(0, 5) : '', tit:(document.querySelector('.hop-tit')||{}).textContent, phu:(document.querySelector('.hop-phu')||{}).textContent}; });
+   const f = document.querySelector('#mtp-xem iframe'); const d = document.querySelector('.mtp-dau-ten'); return {src:f ? f.src.slice(0, 5) : '', tit:d ? d.textContent : '', phu:d ? d.getAttribute('title') : ''}; });   /* 3.631: đầu khung 1 hàng — tên máy xuất ở chữ rê chuột */
  ok('bấm ngày 31 → xem PDF ngay trong app (bản gốc trong máy), hiện tên chuẩn + tên máy xuất', r.src==='blob:' && /KQGD_GiaLoc_2026-08-31\.pdf/.test(r.tit) && /rptKQGD_20260901_093512\.pdf/.test(r.phu), JSON.stringify(r));
  r = await p.evaluate(async()=>{ document.querySelector('[data-lenh="mtp.dc"]').click(); await new Promise(z=>setTimeout(z, 800)); const C = skCH(); return {bc:Object.keys(C.bc).join(), ky:C.ky, tab:D.cauHinh.slTab, ngan:nganHienTai}; });
  ok('📊 Đối chiếu → Sao kê, báo cáo kqgd31, kỳ Mẫu 31 tháng 8', r.bc==='kqgd31' && r.ky==='2026-08' && r.tab==='sk' && r.ngan===7, JSON.stringify(r));
@@ -147,9 +147,9 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    const xt = [...document.querySelector('.mtp-xt tbody tr').cells].map(td=>td.textContent.trim()); document.querySelector('[data-lenh="mtp.ghi"]').click();
    for(let i=0;i<100 && !document.querySelector('.mtp-bang tbody tr');i++) await new Promise(z=>setTimeout(z, 100)); await new Promise(z=>setTimeout(z, 300));
    const bat = (document.querySelector('[data-lenh="mtp.loai"].bat')||{}).textContent, tr = [...document.querySelectorAll('.mtp-bang tbody tr')].find(t=>t.dataset.ma==='ds10c');
-   const o = tr ? [...tr.cells[12].querySelectorAll('.mtp-ngay')].map(x=>x.textContent) : null; dongHop(); return {coDong, nap, xt, bat, o}; });
+   const o = typeof M10C!=='undefined' ? M10C.ngay() : ''; dongHop(); return {coDong, nap, xt, bat, o}; });   /* 3.631 (anh bỏ bảng theo tháng ở 10C): DS đã ghi = bản mới nhất ngày 21/11 */
  ok('3.588 Nạp & KT: không còn dòng KQGD / CLT02 / 10C; nạp KQGD, DS 10C ở Nạp & KT → báo "nạp ở 🗂 Ma trận PDF", không ghi', !r.coDong && r.nap.length===2 && r.nap.every(x=>/không nạp ở Nạp & KT; nạp ở Tủ tài liệu › 🗂 Ma trận PDF/.test(x.loi)), JSON.stringify(r.nap));
- ok('3.588 chip 10C: nạp DS 10C ở ma trận (tên chuẩn DS10C_<ngày>), ô T11 = ngày 21', /^DS10C_2026-11-21/.test(r.xt[2]) && /^10C/.test(r.bat) && r.o && r.o.join()==='21', JSON.stringify(r));
+ ok('3.588 chip 10C: nạp DS 10C ở ma trận (tên chuẩn DS10C_<ngày>), DS mới nhất ngày 21/11 (3.631 bỏ bảng tháng)', /^DS10C_2026-11-21/.test(r.xt[2]) && /^10C/.test(r.bat) && /21\/11\/2026/.test(r.o), JSON.stringify(r));
  /* 3.592 hộp đến → Ma trận PDF */
  r = await p.evaluate(async()=>{ const P = {Response:{ACTION:'action', DOCUMENTS:'docs'}, Action:{PICKED:'picked'}, Document:{ID:'id', NAME:'name', MIME_TYPE:'mimeType', PARENT_ID:'parentId'}};
    window.google = {picker:P}; const cuTok = window.canToken, cuF = window.fetch; window.canToken = ()=>Promise.resolve(true); DR.token = 'gia';

@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.631 — 06/12/2026 — Ma trận PDF: đầu khung xem gọn 1 hàng · 10C bỏ bảng theo tháng (TK 2)
+- **Nguồn:** anh 06/12 thử máy thật: "tốn chỗ chiều dọc quá, tối ưu chỗ này" (ảnh khung xem 10C) · "bỏ phần theo tháng" (ảnh tab 10C).
+- **js/99i `MTP.moFile`:** tiêu đề + 2 dòng thông tin + hàng nút → **1 hàng** `.mtp-dau` (nút · 📄 tên + thông tin 1 dòng, dài thì cắt, rê chuột xem đủ kể cả tên máy xuất · ✕); PDF cao `calc(94vh - 70px)` (trước 70vh). Điện thoại: tên xuống dòng dưới nút.
+- **10C:** có gói P10C thì bỏ bảng theo tháng (DS 10C giao ban) — chỉ còn bảng tổ; DS giao ban vẫn nạp qua 📥 Nạp nhiều file. Rút js/99ib → như cũ.
+- **Phép thử:** t445 thêm 1 ý; t434 sửa ý bảng DS (anh bỏ); t418, t430–t436 đạt.
+
 ## 3.630 — 06/12/2026 — Bắt buộc cập nhật bản mới · công tắc đồng bộ chung · 10C lọc / sắp, bỏ năm (TK 2)
 - **Nguồn:** anh 06/12 thử máy thật: "xem lại ý này, phải không phụ thuộc vào máy" (công tắc) · "thêm chức năng kiểm tra bản mới nhất phải up lên mới cho chạy, thêm bộ lọc đơn giản Xã, điểm GD, Hội" · "các cột có thể sắp theo A-Z" · "10C thì không cần có năm" + ảnh Ma trận PDF 10C (Năm "0365").
 - **js/92 BMN:** máy chủ có bản mới hơn → **phủ cả màn hình**, chỉ nút ⟳ Cập nhật ngay (bỏ "Để sau"); mất mạng / không hỏi được → dùng bình thường. t402 ④⑤ đổi theo (anh duyệt bỏ Để sau).

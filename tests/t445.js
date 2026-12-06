@@ -44,6 +44,11 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  ok('bấm cột Mã tổ → sắp A→Z, bấm lại → Z→A (trong từng nhóm điểm)', dungTang && dungGiam, JSON.stringify({g1:g1.slice(0,1), g2:g2.slice(0,1)}));
  await p.click('[data-lenh="p10c.boLoc"]'); await p.waitForTimeout(150); const bo = await dong();
  ok('✕ Bỏ lọc / sắp → về đủ như ban đầu', bo.length===tat.length, bo.length+'/'+tat.length);
+ /* 3.631: bỏ bảng theo tháng ở 10C; đầu khung xem PDF gom 1 hàng */
+ const r4 = await p.evaluate(async()=>{ MTP.veLai(); const thang = !!document.querySelector('.mtp-bang:not(.p10c-bang)'); const k = Object.keys(KPDF.S.muc).find(x=>/^10c\|/.test(x)), e = KPDF.S.muc[k];
+   await luuFile('kpdf_g_10c_'+e.ky, new Blob(['%PDF-1.4'], {type:'application/pdf'})); MTP.moFile('10c', e.ky); await new Promise(z=>setTimeout(z, 400));
+   const d = document.querySelector('#hop-in .mtp-dau'); return {thang, dau:d ? Math.round(d.getBoundingClientRect().height) : -1, phu:!!document.querySelector('#hop-in .hop-phu'), nut:d ? d.querySelectorAll('button').length : 0}; });
+ ok('10C không còn bảng theo tháng; đầu khung xem PDF 1 hàng (≤ 48 px, nút + tên + ✕)', !r4.thang && r4.dau>0 && r4.dau<=48 && !r4.phu && r4.nut>=4, JSON.stringify(r4));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t445 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();
