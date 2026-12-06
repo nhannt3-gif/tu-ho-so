@@ -302,7 +302,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t442.js` | 3.627 DBN cài đặt: ghi chen cùng file khối, lệch giờ, Lấy từ Drive, cắm rút. |
 | `node tests/t443.js` | 3.628 Đ4 ma trận chốt 1 file, Đ5 trùng tên chọn bản sớm nhất, Đ6 không xếp hàng ghi đè, Đ7 giãn, đổi thư mục, nhật ký đồng bộ. |
 | `node tests/t444.js` | 3.629 TĐ1: bộ đệm tuhoso-may không phình qua 3 bản (máy chủ tạm đổi ?v=), mất mạng vẫn mở. |
-| `node tests/t445.js` | 3.630 công tắc đồng bộ chung (2 máy giả), 10C không năm, lọc Xã / Điểm / Hội, sắp cột. |
+| `node tests/t445.js` | 3.630 công tắc đồng bộ chung (2 máy giả), 10C không năm, lọc Xã / Điểm / Hội, sắp cột; 3.631 đầu khung xem 1 hàng, 10C bỏ bảng tháng. |
 
 
 

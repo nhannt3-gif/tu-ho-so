@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 09:45 — TK 2 · PHIÊN (3.631, anh thử máy thật)
+- Đã làm: gộp 3.630 (#700, hồi quy 325/325); 3.631 Ma trận PDF đầu khung xem 1 hàng + 10C bỏ bảng theo tháng (anh "tốn chỗ chiều dọc", "bỏ phần theo tháng").
+- Đang dở: — · Chờ ai: anh (thử tiếp, báo lỗi).
+
 ### 06/12/2026 09:20 — TK 2 · PHIÊN (3.630, anh thử máy thật)
 - Đã làm: 3.630 — bắt buộc cập nhật bản mới (phủ màn hình) · công tắc đồng bộ chung `dbnTat` (đề xuất bàn giao 09:00 → anh "code và gộp") · 10C bỏ năm (lỗi "0365") + lọc Xã / Điểm GD / Hội + sắp cột; t445, t402 sửa.
 - Đang dở: —
