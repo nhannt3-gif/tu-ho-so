@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 09:20 — TK 2 · PHIÊN (3.630, anh thử máy thật)
+- Đã làm: 3.630 — bắt buộc cập nhật bản mới (phủ màn hình) · công tắc đồng bộ chung `dbnTat` (đề xuất bàn giao 09:00 → anh "code và gộp") · 10C bỏ năm (lỗi "0365") + lọc Xã / Điểm GD / Hội + sắp cột; t445, t402 sửa.
+- Đang dở: —
+- Bước tiếp: chờ anh báo lỗi máy thật · 10C cũ 0 tổ (anh bấm 🔄 Lấy ngay trên máy có quyền chỉ đọc) · T1 (phiên mới).
+- Chờ ai: anh.
+- Lưu ý / bẫy: khóa cài đặt bật lại phải ghi rõ false (xóa khóa thì gộp kiểu cũ không lan) · `MTP.ngay` chỉ nhận ngày thật.
+
 ### 06/12/2026 09:00 — TK 2 · BÀN GIAO (main = 3.629, anh đang thử máy thật)
 - Đã làm (04–06/12, 3.610 → 3.629, đều đã gộp): ma trận số liệu chốt tháng + Excel (3.610–3.617) · 10C theo tổ + tự đồng bộ từ thư mục giao ban (3.618–3.620) · TK 105 (Mẫu 31 gốc, số TK từ Mẫu 18, thiếu → Sao kê 105) + ấp tổ theo Mẫu 31 (3.620) · sửa theo rà mã TK 1 (3.621–3.623) · **đồng bộ 2 máy theo nhật ký thay đổi DBN `js/36b`** cho số liệu / Ma trận PDF / danh sách / cài đặt + Đ4–Đ7 + nhật ký đồng bộ ở 💾 Sao lưu (3.624–3.628) · TĐ1 bộ đệm không phình (3.629). Hồi quy đủ 323/323 (3.628), theo đổi 29/29 (3.629).
 - Đang dở: — (chưa có code dở).

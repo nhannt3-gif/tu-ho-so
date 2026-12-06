@@ -1057,7 +1057,10 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.629', ds:[
+var CO_GI_MOI = {ban:'3.630', ds:[
+  ["⟳ Có bản mới thì PHẢI cập nhật mới dùng tiếp (phủ màn hình, 1 nút Cập nhật) — 2 máy luôn cùng bản", "dhSL('sl')"],
+  ["🔄 Công tắc đồng bộ theo thứ tự thành CHUNG: bấm 1 máy, máy kia tự theo (💾 Sao lưu)", "hsoKBHop('sl')"],
+  ["📄 10C: bỏ ô Năm (trước hiện nhầm \"0365\"); bảng 10C từng tổ có lọc Xã / Điểm GD / Hội + bấm tiêu đề cột để sắp A→Z / Z→A", "dhSL('mtp')"],
   ["🧹 Bộ đệm chạy không mạng không còn phình theo mỗi bản cập nhật (trước mỗi bản thêm ~5 MB, có thể làm trình duyệt xóa dữ liệu app khi đầy) — nay chỉ giữ 1 bản", "hsoKBHop('sl')"],
   ["🛡 Đồng bộ 2 máy hoàn tất: ma trận chốt không còn 2 file trùng, file trùng tên mọi máy chọn cùng 1 bản, mất mạng không gửi bản cũ đè bản mới, lỗi lặp tự giãn; 💾 Sao lưu có Nhật ký đồng bộ (50 lượt gần nhất)", "hsoKBHop('sl')"],
   ["🔄 Văn bản, ghi chú, scan, hồ sơ, biểu mẫu và cài đặt cũng đồng bộ theo thứ tự (nhật ký thay đổi): 2 máy ghi cùng lúc không còn mất mục, kể cả khi máy kia đã đóng app", "dhSL('sl')"],
@@ -1069,11 +1072,11 @@ var CO_GI_MOI = {ban:'3.629', ds:[
   ["⚙ Việc tự làm khi máy rảnh nhẹ hơn: 10C tự đồng bộ chỉ quét lại sau 30 phút khi không còn file mới; tự chốt ma trận / lưu Excel lỗi thì giãn 30 phút, lỗi 3 lần thì dừng và báo; tab ẩn thì không chạy", "dhSL('mtp')"],
   ["📄 10C tự đồng bộ: báo đúng khi chưa bật quyền chỉ đọc Drive (⋯ Nạp & KT › 🔄 Bật tự quét hộp đến) — file giao ban không do app tạo nên cần quyền này", "dhSL('mtp')"],
   ["⚙ Chuẩn bị nâng thư viện đọc Excel (T1) + máy đỡ khựng khi chốt ma trận (T5)", "slDoiTab('nkt')"],
-  ["📄 10C tự đồng bộ: khi nối Drive và máy rảnh, app tự lấy bản sao biên bản 10C từ thư mục giao ban (Mau 10C moi / cu — mẫu theo thư mục, chỉ đọc, không dời / sửa file gốc), xong báo ở thanh trạng thái; bảng tổ mặc định chỉ tổ trong DS 10C giao ban (nút Toàn PGD)", "dhSL('mtp')"],
-  ["📄 Ma trận PDF › 10C: nạp bản sao biên bản 10C từng tổ (nhận tổ theo mã tổ trong tên file, tên lưu có tên điểm GD đầy đủ, chọn mẫu cũ / mới); bảng tổ + đối chiếu với DS 10C giao ban; Tra cứu KH mở bản lưu ở app", "dhSL('mtp')"],
-  ["🧱 Kho tối ưu: ghi rõ kho 3 ngăn (Số liệu gốc · Ma trận PDF · Ma trận chốt tháng) và luật dùng; mở ma trận chốt chỉ phần cần (nhẹ máy hơn), trên máy chỉ giữ 1 bản chốt trước", "slDoiTab('nkt')"],
-  ["🧱 Dọn kiến trúc: tab Tổ, thanh trạng thái, Sổ tổ viên, Đo tốc độ đọc bộ số liệu đã dựng qua cửa KHO (không đổi giao diện, không đổi số)", "slDoiTab('nkt')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📄 10C tự đồng bộ: khi nối Drive và máy rảnh, app tự lấy bản sao biên bản 10C từ thư mục giao ban (Mau 10C moi / cu — mẫu theo thư mục, chỉ đọc, không dời / sửa file gốc), xong báo ở thanh trạng thái; bảng tổ mặc định chỉ tổ trong DS 10C giao ban (nút Toàn PGD)", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.630 · Máy chạy bản cũ mở app khi có mạng → phủ màn hình bắt cập nhật; bấm Cập nhật → vào bản mới",
+    "3.630 · 💾 Sao lưu › Tắt cho mọi máy trên máy tính → iPhone mở lại thấy đã tắt; bật lại tương tự",
+    "3.630 · Ma trận PDF › 10C: không còn ô Năm; lọc Xã / Điểm GD / Hội; bấm tiêu đề cột sắp",
     "3.629 · Mở app vài lần qua các bản cập nhật → app vẫn mở được khi mất mạng; bộ nhớ trình duyệt không tăng dần",
     "3.628 · 💾 Sao lưu: thấy mục 🔄 Nhật ký đồng bộ theo thứ tự, có lượt Nhận về / Gửi đi",
     "3.628 · 2 máy cùng mở tab Số liệu đến lúc tự chốt ma trận → Drive › _Hệ thống › ma_tran chỉ 1 file MT_<tháng>",
@@ -1090,10 +1093,7 @@ var CO_GI_MOI = {ban:'3.629', ds:[
     "3.619 · Bảng tổ: chip Tổ trong DS giao ban / Toàn PGD; 🔄 Lấy ngay",
     "3.618 · Ma trận PDF › 10C › 📥 Nạp nhiều file: chọn vài PDF 10C (tên đúng quy tắc) — xem trước ghi tên chuẩn có tên điểm đầy đủ, chọn Mẫu mới / cũ; file ChuaRoTo báo không nạp",
     "3.618 · Bảng tổ dưới hàng DS 10C: ô Mới / Cũ bấm xem PDF; dòng đối chiếu khớp / app thiếu / giao ban thiếu",
-    "3.618 · Tra cứu KH › bảng tổ › cột 10C mới: tổ có bản app → mở bản app",
-    "3.617 · ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11: file như cũ (4 sheet), ra nhanh hơn chút",
-    "3.616 · Tab Tổ › Thử lại: dựng lại bình thường",
-    "3.616 · Thanh trạng thái lúc rảnh vẫn ghi ⚡ Số liệu sẵn dùng …"],
+    "3.618 · Tra cứu KH › bảng tổ › cột 10C mới: tổ có bản app → mở bản app"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.630 — 06/12/2026 — Bắt buộc cập nhật bản mới · công tắc đồng bộ chung · 10C lọc / sắp, bỏ năm (TK 2)
+- **Nguồn:** anh 06/12 thử máy thật: "xem lại ý này, phải không phụ thuộc vào máy" (công tắc) · "thêm chức năng kiểm tra bản mới nhất phải up lên mới cho chạy, thêm bộ lọc đơn giản Xã, điểm GD, Hội" · "các cột có thể sắp theo A-Z" · "10C thì không cần có năm" + ảnh Ma trận PDF 10C (Năm "0365").
+- **js/92 BMN:** máy chủ có bản mới hơn → **phủ cả màn hình**, chỉ nút ⟳ Cập nhật ngay (bỏ "Để sau"); mất mạng / không hỏi được → dùng bình thường. t402 ④⑤ đổi theo (anh duyệt bỏ Để sau).
+- **js/36b DBN:** công tắc **chung** `D.cauHinh.dbnTat` (đi đường file cài đặt kiểu cũ — máy đang bật hay tắt đều nhận; ghi rõ false khi bật lại) + công tắc **riêng máy** giữ để cứu 1 máy; 💾 Sao lưu 2 nút. js/36: `dbnTat` không vào nhật ký cài đặt, không bị lọc.
+- **js/99i:** `MTP.ngay` chỉ nhận ngày thật — khóa 10C `<mã tổ>_moi` trước bị đọc thành năm "0365"; 10C ẩn ô Năm, chip = số bản 10C. **js/99ib:** bảng 10C từng tổ: lọc Xã / Điểm GD (theo xã) / Hội, bấm tiêu đề cột sắp ▲▼ trong từng nhóm điểm, ✕ Bỏ lọc / sắp (trong phiên).
+- **Phép thử:** t445 (mới, 7 — 2 máy giả công tắc chung, 10C không năm, lọc, sắp); t402 sửa ④⑤.
+- **Ghi nhận (chưa sửa — cần máy thật):** ảnh anh: 10C cũ 0 tổ. Drive giao ban `Mau 10C cu` có file đúng tên; mã lấy cũ đã có phép thử (t434) → khả năng máy có quyền chỉ đọc chưa lấy tới lượt (5 file / lượt rảnh, mới trước cũ sau). Anh bấm 🔄 Lấy ngay trên máy đã bật quyền chỉ đọc; vẫn 0 thì báo.
+
 ## 3.629 — 06/12/2026 — Sửa TĐ1: bộ đệm chạy không mạng phình theo bản (TK 2)
 - **Nguồn:** TK 1 thẩm định 05/12 (`docs/THAM_DINH_0512.md` TĐ1, đo thật 173 → 345 → 517 mục / 5 → 15 MB sau 3 bản) → anh 05/12 "chỉ sửa lỗi" (TĐ1 giao TK 2).
 - **dt-sw.js:** cất 1 tệp bản máy tính vào kho `tuhoso-may` → xóa các bản `?v=` khác của chính tệp đó trước (1 bản / tệp); lúc kích hoạt bộ đệm mới → dọn mục `?v=` khác bản đang chạy (dọn phần đã phình ở máy anh). Mất mạng vẫn mở được như cũ.

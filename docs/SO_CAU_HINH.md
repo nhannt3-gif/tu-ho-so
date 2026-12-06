@@ -3,7 +3,7 @@
 > Mỗi khóa: **chủ** = file khai đầu tiên theo thứ tự nạp · số chỗ dùng · các file dùng · mô tả (ghi ở `tests/cau_hinh.json`). Luật: `docs/QUY_CHUAN_KIEN_TRUC.md` mục 13 (08/11/2026).
 > Khóa động (`D.cauHinh[k]`) không quét được. Khóa có trong sổ mà code không còn dùng → cột "dùng" = 0 (xem có bỏ được không — dữ liệu cũ vẫn phải đọc được).
 
-**184 khóa** trong code · 186 khóa trong sổ.
+**185 khóa** trong code · 187 khóa trong sổ.
 
 | Khóa | Chủ | Dùng | File | Mô tả |
 |---|---|---|---|---|
@@ -42,6 +42,7 @@
 | `db5p` | 12c-scan-camera-drive.js | 1 | 12c-scan-camera-drive.js |  |
 | `dbGhi` | 82-dia-ban-so-lieu.js | 3 | 82-dia-ban-so-lieu.js |  |
 | `dbMoApp` | 06c-drive.js | 1 | 06c-drive.js | 3.46: mở app → đẩy bản còn chờ |
+| `dbnTat` | 36b-dong-bo-nhat-ky.js | 3 | 36b-dong-bo-nhat-ky.js | 3.630 công tắc chung đồng bộ theo thứ tự (js/36b DBN): true = tắt cho mọi máy; đi đường file cài đặt kiểu cũ (không vào nhật ký) |
 | `dbRoiApp` | 12c-scan-camera-drive.js | 1 | 12c-scan-camera-drive.js |  |
 | `dbSauLuu` | 12b-scan-dien-thoai.js | 3 | 12b-scan-dien-thoai.js · 41-scan-sap-xep.js · 44-quet-cccd-form.js | 3.46: lưu tạm xong đưa lên Drive liền (có mạng) |
 | `demDung` | 06-hop-thoai.js | 3 | 06-hop-thoai.js |  |

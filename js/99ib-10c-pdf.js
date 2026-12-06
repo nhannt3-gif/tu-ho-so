@@ -66,8 +66,24 @@ var P10C = (function(){
   M.doiChieu = function(nh){ var r = {khop:0, appThieu:0, gbThieu:0, coDS:typeof M10C!=='undefined' && M10C.co()};
     nh.forEach(function(g){ if(g.ngoai) return; g.to.forEach(function(t){ var a = M.cua(t.ma, 'moi').length>0, b = M.gb(t.ma); if(b===null) return; if(a && b) r.khop++; else if(b && !a) r.appThieu++; else if(a && !b) r.gbThieu++; }); });
     return r; };
+  /* 3.630 (anh 06/12 "thêm bộ lọc đơn giản Xã, điểm GD, Hội" · "các cột có thể sắp theo A-Z"): lọc + sắp trong phiên (không lưu cài đặt) */
+  M.LOC = {xa:'', diem:'', hoi:''}; M.SX = {cot:'', giam:0};
+  M.chon = function(ten, k, ds){ return '<label class="mtp-phu">'+ten+' <select data-lenh="p10c.loc" data-su="change" data-a1="'+k+'"><option value="">Tất cả</option>'+
+    ds.map(function(v){ return '<option'+(v===M.LOC[k] ? ' selected' : '')+'>'+coChuHTML(v)+'</option>'; }).join('')+'</select></label> '; };
+  M.locNhom = function(nh){ var L = M.LOC, cot = M.SX.cot, dau = M.SX.giam ? -1 : 1;
+    var khoa = function(t){ if(cot==='moi') return M.cua(t.ma, 'moi').length; if(cot==='cu') return M.cua(t.ma, 'cu').length; if(cot==='gb'){ var b = M.gb(t.ma); return b===null ? -1 : b ? 1 : 0; } return String(t[cot] || ''); };
+    return nh.filter(function(g){ return (!L.xa || g.xa===L.xa) && (!L.diem || g.diem===L.diem) && (!(L.xa || L.diem) || !g.ngoai); }).map(function(g){
+      var to = g.to.filter(function(t){ return !L.hoi || t.hoi===L.hoi; });
+      if(cot) to = to.slice().sort(function(a, b){ var x = khoa(a), y = khoa(b); return dau*(typeof x==='number' ? x-y : x.localeCompare(y, 'vi', {numeric:true})); });
+      return {xa:g.xa, diem:g.diem, ngoai:g.ngoai, to:to}; }).filter(function(g){ return g.to.length; }); };
+  M.thSx = function(cot, chu, lop){ var dang = M.SX.cot===cot; return '<th'+(lop ? ' class="'+lop+'"' : '')+' data-lenh="p10c.sx" data-a1="'+cot+'" style="cursor:pointer" title="Bấm để sắp A→Z / Z→A">'+chu+(dang ? (M.SX.giam ? ' ▼' : ' ▲') : ' <small class="mtp-phu">⇅</small>')+'</th>'; };
   M.bang = function(){ if(typeof M10C!=='undefined' && M10C.co() && !M10C.ds && !M.bang.dang){ M.bang.dang = 1; M10C.nap().then(function(){ M.bang.dang = 0; MTP.veLai(); }, function(){ M.bang.dang = 0; }); }
-    var nh = M.nhom(), dc = M.doiChieu(nh), tong = 0, moi = 0, cu = 0;
+    var nh0 = M.nhom(), nh = M.locNhom(nh0), dc = M.doiChieu(nh), tong = 0, moi = 0, cu = 0;
+    var dsXa = [], dsDiem = [], dsHoi = []; nh0.forEach(function(g){ if(g.ngoai) return; if(dsXa.indexOf(g.xa)<0) dsXa.push(g.xa); if((!M.LOC.xa || g.xa===M.LOC.xa) && g.diem && dsDiem.indexOf(g.diem)<0) dsDiem.push(g.diem);
+      g.to.forEach(function(t){ if(t.hoi && dsHoi.indexOf(t.hoi)<0) dsHoi.push(t.hoi); }); });
+    var so = function(a){ return a.sort(function(x, y){ return x.localeCompare(y, 'vi'); }); };
+    var loc = '<div class="mtp-thanh">'+M.chon('Xã', 'xa', so(dsXa))+M.chon('Điểm GD', 'diem', so(dsDiem))+M.chon('Hội', 'hoi', so(dsHoi))+
+      ((M.LOC.xa || M.LOC.diem || M.LOC.hoi || M.SX.cot) ? GD.nut({chu:'✕ Bỏ lọc / sắp', lenh:'p10c.boLoc'}) : '')+'</div>';
     var body = nh.map(function(g){ return '<tr class="mtp-xa"><td class="mtp-diem" colspan="7">'+coChuHTML(g.xa)+(g.diem ? ' › '+coChuHTML(g.diem) : '')+' <small>('+g.to.length+' tổ)</small></td></tr>'+
       g.to.map(function(t){ var b = M.gb(t.ma), m = M.cua(t.ma, 'moi').length, c = M.cua(t.ma, 'cu').length; tong++; if(m) moi++; if(c) cu++;
         return '<tr data-ma="'+coChuHTML(t.ma)+'"><td class="mtp-diem">'+coChuHTML(t.ten)+'</td><td>'+coChuHTML(t.ma)+'</td><td>'+coChuHTML(t.ap)+'</td><td>'+coChuHTML(t.hoi)+'</td><td>'+M.o(t.ma, 'moi')+'</td><td>'+M.o(t.ma, 'cu')+'</td>'+
@@ -75,9 +91,9 @@ var P10C = (function(){
     var dcChu = dc.coDS ? 'Đối chiếu 10C mới với DS giao ban'+(typeof M10C!=='undefined' && M10C.ngay() ? ' (cập nhật '+coChuHTML(M10C.ngay())+')' : '')+': <b>'+dc.khop+'</b> tổ khớp · <b class="'+(dc.appThieu ? 'do' : '')+'">'+dc.appThieu+'</b> app thiếu · <b>'+dc.gbThieu+'</b> giao ban thiếu'
       : 'Chưa nạp DS 10C giao ban — chưa đối chiếu được (nạp file Excel DS kiểm tra 10C ở 📥 Nạp nhiều file)';
     return '<div class="mtp-trang-tit" style="margin-top:12px">📄 Biên bản 10C từng tổ <small>— bản sao lưu ở app · '+moi+'/'+tong+' tổ có 10C mới · '+cu+' tổ có 10C cũ</small></div>'+
-      '<div class="mtp-chu" style="margin:0 0 6px">'+dcChu+'</div>'+
+      '<div class="mtp-chu" style="margin:0 0 6px">'+dcChu+'</div>'+loc+
       '<div class="mtp-thanh">'+(typeof M10C!=='undefined' && M10C.co() ? GD.chip('Tổ trong DS giao ban', M.ch().xem!=='tat', 'p10c.xem', {a1:'ds'}, 'Chỉ tổ có trong DS kiểm tra 10C của giao ban (địa bàn anh phụ trách)')+GD.chip('Toàn PGD', M.ch().xem==='tat', 'p10c.xem', {a1:'tat'}, 'Mọi tổ trong Mẫu 31 mới nhất') : '')+'<span class="mtp-phu">'+M.dongTM()+'</span></div>'+
-      (nh.length ? '<div class="cuon mtp-khung"><table class="mtp-bang p10c-bang"><thead><tr><th class="mtp-diem">Tổ trưởng</th><th>Mã tổ</th><th>Ấp</th><th>Hội</th><th>10C mới</th><th>10C cũ</th><th>DS giao ban</th></tr></thead><tbody>'+body+'</tbody></table></div>'
+      (nh.length ? '<div class="cuon mtp-khung"><table class="mtp-bang p10c-bang"><thead><tr>'+M.thSx('ten', 'Tổ trưởng', 'mtp-diem')+M.thSx('ma', 'Mã tổ')+M.thSx('ap', 'Ấp')+M.thSx('hoi', 'Hội')+M.thSx('moi', '10C mới')+M.thSx('cu', '10C cũ')+M.thSx('gb', 'DS giao ban')+'</tr></thead><tbody>'+body+'</tbody></table></div>'
         : '<div class="rong">Chưa có danh sách tổ (Mẫu 31) — nạp Mẫu 31 ở Nạp &amp; KT.</div>')+
       '<div class="mtp-chu"><span class="nh nh-luc">Mới</span> có bản (bấm xem PDF) · số 2 = bản thứ 2 · DS giao ban: <span class="nh nh-cam">Đã scan</span> giao ban có mà app chưa có. Nạp: 📥 Nạp nhiều file — tên 10C_&lt;Điểm&gt;_&lt;Ấp&gt;_&lt;Hội&gt;_&lt;Mã tổ&gt;-&lt;Tổ trưởng&gt;[_2].pdf (chưa rõ tổ không nạp); lưu Tủ hồ sơ/Ma trận PDF/10C/Mau 10C moi | cu/ (tên điểm đầy đủ). Thư mục 10C gốc bên giao ban giữ nguyên.</div>'; };
   M.tt = function(e){ var t = e.tong || {}; return 'Tổ <b>'+coChuHTML(t.tt || '')+'</b> (mã '+coChuHTML(t.ma || '')+') · '+coChuHTML(t.diem || '')+(t.xa ? ' · '+coChuHTML(t.xa) : '')+' · <b>Mẫu '+(t.mau==='cu' ? 'cũ' : 'mới')+'</b>'+((t.so||1)>1 ? ' · bản '+t.so : ''); };
@@ -129,7 +145,10 @@ var P10C = (function(){
       : 'Nối Drive để app tự lấy 10C từ thư mục giao ban.'; };
   if(typeof gdDangKy==='function') gdDangKy('p10c', {mau:function(el){ M.doiMau(el); }, chonTM:function(el){ M.chonTM(gdA(el, 1)); },
     dongBo:function(){ bao('Đang lấy 10C từ thư mục giao ban…', 3); M.dongBo(true).then(function(n){ if(n===0) bao('Không có biên bản 10C mới ở thư mục giao ban.', 4); if(n===-1) baoLoi('Chưa nối Drive.'); if(n===-2) baoLoi('Cần bật quyền chỉ đọc Drive: ⋯ Nạp & KT › 🔄 Bật tự quét hộp đến.'); MTP.veLai(); }); },
-    xem:function(el){ M.ch().xem = gdA(el, 1); luu(); MTP.veLai(); }});
+    xem:function(el){ M.ch().xem = gdA(el, 1); luu(); MTP.veLai(); },
+    loc:function(el){ var k = gdA(el, 1); M.LOC[k] = el.value; if(k==='xa') M.LOC.diem = ''; MTP.veLai(); },   /* 3.630 */
+    sx:function(el){ var c = gdA(el, 1); if(M.SX.cot===c) M.SX.giam = M.SX.giam ? 0 : 1; else { M.SX.cot = c; M.SX.giam = 0; } MTP.veLai(); },
+    boLoc:function(){ M.LOC = {xa:'', diem:'', hoi:''}; M.SX = {cot:'', giam:0}; MTP.veLai(); }});
   return M;
 
 })();
