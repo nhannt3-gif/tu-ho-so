@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.629 — 06/12/2026 — Sửa TĐ1: bộ đệm chạy không mạng phình theo bản (TK 2)
+- **Nguồn:** TK 1 thẩm định 05/12 (`docs/THAM_DINH_0512.md` TĐ1, đo thật 173 → 345 → 517 mục / 5 → 15 MB sau 3 bản) → anh 05/12 "chỉ sửa lỗi" (TĐ1 giao TK 2).
+- **dt-sw.js:** cất 1 tệp bản máy tính vào kho `tuhoso-may` → xóa các bản `?v=` khác của chính tệp đó trước (1 bản / tệp); lúc kích hoạt bộ đệm mới → dọn mục `?v=` khác bản đang chạy (dọn phần đã phình ở máy anh). Mất mạng vẫn mở được như cũ.
+- **Phép thử:** t444 (mới, 3 — máy chủ tạm đổi số bản 3 lần: 174 → 174 mục; mã cũ 174 → 520). t341, t195 đạt.
+
 ## 3.628 — 06/12/2026 — Đồng bộ 2 máy: Đ4 Đ5 Đ6 Đ7 + nhật ký đồng bộ (TK 2)
 - **Đ4 js/99k `MTT.day`:** đọc `ma_tran_so.json` trên Drive trước — tháng máy khác đã chốt cùng dấu nguồn → dùng bản đó (cách (b)); `MT_<tháng>` tìm theo tên để ghi đè; tháng chỉ Drive có → nhận vào sổ máy này; đọc sổ lỗi → dừng lượt.
 - **Đ5:** tìm theo tên (`timFileTrong`, `thuMucCon`, `KPDF.timSo`, `kdDanhSach`) → `orderBy=createdTime`, mọi máy chọn **bản tạo sớm nhất**.
