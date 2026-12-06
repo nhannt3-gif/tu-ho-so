@@ -29,7 +29,7 @@
 }
 },
 "hoiquy2": {
-"ban": "3.631",
+"ban": "3.632",
 "ngay": "2026-12-06",
 "kq": "✓ [iPhone] không lỗi đỏ trong Console",
 "dau": {
@@ -54,7 +54,7 @@
 "js/36b-dong-bo-nhat-ky.js": "863d3ac8b6fe",
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
-"tests/hoiquy2.js": "c46c1b8b20c5",
+"tests/hoiquy2.js": "502aff2e3055",
 "tests/tv.js": "7ec41f0a7bfa"
 }
 },
@@ -9466,7 +9466,7 @@
 }
 },
 "t402": {
-"ban": "3.630",
+"ban": "3.632",
 "ngay": "2026-12-06",
 "kq": "✓ t402 đạt hết",
 "dau": {
@@ -9487,8 +9487,8 @@
 "js/36b-dong-bo-nhat-ky.js": "863d3ac8b6fe",
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
-"js/92-ban-moi.js": "93f9cae16b2d",
-"tests/t402.js": "073241800483",
+"js/92-ban-moi.js": "e3da1d8fc404",
+"tests/t402.js": "8c92bd6c2581",
 "tests/tv.js": "7ec41f0a7bfa"
 }
 },
