@@ -32,6 +32,12 @@ const xem = (p, k)=>p.evaluate(k=>String(D.cauHinh[k]), k);
  await Dm.evaluate(async()=>{ D.cauHinh.tagGiaA = 'D giờ chậm'; luu(); await dongBoCauHinh('tu'); });
  const vs = []; for(const p of [A, C, Dm]){ await db(p); vs.push(await xem(p, 'tagGiaA')); }
  ok('máy chậm 10 phút sửa sau → bản của nó thắng trên cả 3 máy', vs.every(v=>v==='D giờ chậm'), vs.join(' | '));
+ /* 2 máy sửa KHÁC Ô của cùng 1 dòng (cài đặt gộp sâu 3 tầng như chGop) → giữ cả hai */
+ await A.evaluate(async()=>{ D.cauHinh.ktHoiKB = {'X9|11':{ct:'Giả CT'}}; luu(); await dongBoCauHinh('tu'); }); await db(C); await db(Dm);
+ await C.evaluate(async()=>{ ktHoiKBSua('X9|11', 'hd', '01/HĐ giả'); await dongBoCauHinh('tu'); });
+ await Dm.evaluate(async()=>{ ktHoiKBSua('X9|11', 'nk', '2025 – 2030'); await dongBoCauHinh('tu'); });
+ const o3 = []; for(const p of [A, C, Dm]){ await db(p); o3.push(await p.evaluate(()=>JSON.stringify(D.cauHinh.ktHoiKB['X9|11']))); }
+ ok('2 máy sửa khác ô cùng dòng khai báo → cả 3 máy có đủ 2 ô', o3.every(x=>/01\/HĐ giả/.test(x) && /2025/.test(x) && /Giả CT/.test(x)), o3.join(' | '));
  /* Lấy từ Drive vẫn chạy */
  const lay = await C.evaluate(async()=>{ D.cauHinh.tagGiaB = 'C tạm'; const r = await dongBoCauHinh('lay'); return String(D.cauHinh.tagGiaB)+'|'+(r && r.loi || ''); });
  ok('"Lấy từ Drive" vẫn lấy bản Drive (không lỗi)', /^B1\|$/.test(lay), lay);

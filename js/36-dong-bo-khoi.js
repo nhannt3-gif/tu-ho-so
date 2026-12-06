@@ -215,12 +215,29 @@ function chKhoiDongBo(cheDo){
 }
 /* ---------- 3.627: đồng bộ nhật ký thay đổi (js/36b DBN) — sổ 'ch': mỗi khóa cài đặt (không gồm khóa riêng từng máy CH_RIENG) = 1 mục ---------- */
 function chDbnBat(){ return typeof DBN!=='undefined' && DBN.bat() && kdBat(); }
+/* 3.628 (t188): cài đặt gộp SÂU tới 3 tầng (chGop) → mỗi ô tới tầng 3 = 1 mục nhật ký (khóa␟con␟ô), không coi cả khóa là 1 mục (2 máy sửa khác ô cùng dòng phải giữ cả hai) */
+var CH_DBN_TACH = '\u001f';
+function chDbnLaDT(v){ return !!v && typeof v==='object' && !Array.isArray(v); }
+function chDbnPhang(c, duong, v, tang){ if(chDbnLaDT(v) && tang<3 && Object.keys(v).length){ Object.keys(v).forEach(function(k){ if(v[k]!==undefined) chDbnPhang(c, duong+CH_DBN_TACH+k, v[k], tang+1); }); return; } c[duong] = v; }
+function chDbnChup(){ var c = {}; chKhoa().forEach(function(k){ chDbnPhang(c, k, D.cauHinh[k], 1); }); return c; }
+function chDbnLay(o, ps){ for(var i=0;i<ps.length;i++){ if(!chDbnLaDT(o) || !(ps[i] in o)) return undefined; o = o[ps[i]]; } return o; }
+function chDbnDat(goc, ps, v){ var o = goc; for(var i=0;i<ps.length-1;i++){ if(!chDbnLaDT(o[ps[i]])){ if(v===null) return goc; o[ps[i]] = {}; } o = o[ps[i]]; }
+  var cuoi = ps[ps.length-1]; if(v===null){ delete o[cuoi];
+    for(var n=ps.length-1;n>0;n--){ var cha = chDbnLay(goc, ps.slice(0, n)); if(chDbnLaDT(cha) && !Object.keys(cha).length){ var ong = n>1 ? chDbnLay(goc, ps.slice(0, n-1)) : goc; delete ong[ps[n-1]]; } else break; } }   /* bỏ nhánh rỗng do xóa */
+  else o[cuoi] = v; return goc; }
 function chDbnDangKy(){ if(typeof DBN==='undefined' || DBN.SO.ch) return;
-  DBN.dangKy('ch', {chup:function(){ var o = {}; chKhoa().forEach(function(k){ o[k] = D.cauHinh[k]; }); return o; },
-    ap:function(k, v){ if(chRieng(k)) return; if(v===null) delete D.cauHinh[k]; else D.cauHinh[k] = v; chDanhDauKhoa([k]); }}); }   /* nhận qua nhật ký = đã đồng bộ (khối khỏi đẩy lại) */
-/* khóa đã theo nhật ký (có tem) → bỏ khỏi gộp kiểu cũ; anh bấm "Lấy từ Drive" (lay) thì vẫn lấy hết như cũ (máy này đổi → nhật ký đẩy đi) */
-function chDbnLoc(lay, cheDo){ if(cheDo==='lay' || !chDbnBat() || !DBN.TT.ch || !DBN.TT.ch.goc) return lay; var r = {};
-  Object.keys(lay).forEach(function(k){ if(!DBN.laTem('ch', k)) r[k] = lay[k]; }); return r; }
+  DBN.dangKy('ch', {chup:chDbnChup,
+    ap:function(duong, v){ var ps = duong.split(CH_DBN_TACH), k = ps[0]; if(chRieng(k)) return;
+      if(ps.length===1){ if(v===null) delete D.cauHinh[k]; else D.cauHinh[k] = v; }
+      else { var g = {}; g[k] = chDbnLaDT(D.cauHinh[k]) ? D.cauHinh[k] : {}; chDbnDat(g, ps, v); if(g[k]===undefined) delete D.cauHinh[k]; else D.cauHinh[k] = g[k]; }
+      chDanhDauKhoa([k]); }}); }   /* nhận qua nhật ký = đã đồng bộ (khối khỏi đẩy lại) */
+/* ô đã theo nhật ký (có tem) → trong bản Drive gộp kiểu cũ, ô đó lấy GIÁ TRỊ MÁY NÀY (gộp cũ không đổi được ô đó, ô khác gộp như cũ); "Lấy từ Drive" thì lấy hết như cũ */
+function chDbnLoc(lay, cheDo){ if(cheDo==='lay' || !chDbnBat() || !DBN.TT.ch || !DBN.TT.ch.goc) return lay; var r = JSON.parse(JSON.stringify(lay)), tem = DBN.TT.ch.tem;
+  Object.keys(tem).forEach(function(duong){ var ps = duong.split(CH_DBN_TACH), k = ps[0]; if(!(k in r)) return;
+    if(ps.length===1){ delete r[k]; return; }
+    var g = {}; g[k] = chDbnLaDT(r[k]) ? r[k] : {}; var v = chDbnLay(D.cauHinh, ps); chDbnDat(g, ps, v===undefined ? null : v);
+    if(g[k]===undefined || (chDbnLaDT(g[k]) && !Object.keys(g[k]).length && !chDbnLaDT(D.cauHinh[k]))) delete r[k]; else r[k] = g[k]; });
+  return r; }
 function chDbn(idCD){ if(!chDbnBat() || !idCD) return Promise.resolve(0); chDbnDangKy();
   return DBN.nap('ch').then(function(){ return DBN.TT.ch.goc ? null : DBN.khoiDau('ch', DBN.SO.ch.chup()); })
     .then(function(){ return DBN.dong('ch', idCD); }).then(function(x){ if(x) DBN.don('ch', idCD); return x && x.keo || 0; })

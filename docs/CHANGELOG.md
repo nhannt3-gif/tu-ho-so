@@ -9,7 +9,7 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 - **Đ5:** tìm theo tên (`timFileTrong`, `thuMucCon`, `KPDF.timSo`, `kdDanhSach`) → `orderBy=createdTime`, mọi máy chọn **bản tạo sớm nhất**.
 - **Đ6 (thu hẹp so với đề xuất):** lệnh **ghi đè sổ chung** (`ghiJSONLenDrive` có file cũ, sổ KPDF / MTT — cờ `khongCho`) không xếp hàng chờ khi mất mạng → báo lỗi, lượt sau làm lại; tạo file mới (scan, file thay đổi) vẫn xếp hàng như cũ.
 - **Đ7 js/36b:** lỗi lặp → giãn 0 / 30 s / 1 / 2 … tối đa 30 phút. **Nhật ký đồng bộ** 50 lượt (localStorage `tuhoso_dbn_nk`) ở 💾 Sao lưu + nút Tắt / Bật.
-- **Sửa trong lúc làm (phép cũ t136 bắt được):** trạng thái nhật ký **gắn với thư mục Drive** (`DBN.ganTM`) — đổi thư mục (cài đặt trống chạy với thư mục khác, sự cố 09/10) → khởi đầu lại, không đè bản tốt. Cài đặt: nhật ký chạy trước khối / cauhinh.json, khóa nhận qua nhật ký đánh dấu đã đồng bộ (t117). Khối: bỏ `td_*` khỏi danh sách file khối.
+- **Sửa trong lúc làm (phép cũ t136 bắt được):** trạng thái nhật ký **gắn với thư mục Drive** (`DBN.ganTM`) — đổi thư mục (cài đặt trống chạy với thư mục khác, sự cố 09/10) → khởi đầu lại, không đè bản tốt. Cài đặt: nhật ký chạy trước khối / cauhinh.json, khóa nhận qua nhật ký đánh dấu đã đồng bộ (t117). Khối: bỏ `td_*` khỏi danh sách file khối. **Cài đặt gộp sâu (t188 hồi quy đủ bắt được):** mục nhật ký cài đặt = từng ô tới tầng 3 (`khóa␟con␟ô`, như `chGop`), không phải cả khóa — 2 máy sửa khác ô cùng dòng khai báo giữ cả hai; gộp kiểu cũ giữ giá trị máy này ở ô đã có tem.
 - **Phép thử:** t443 (mới, 8). 31 phép đồng bộ / Drive đạt (t103–t258, t404, t431–t443, …).
 
 ## 3.627 — 06/12/2026 — DBN cho khối danh sách + cài đặt (TK 2)
