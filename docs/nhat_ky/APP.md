@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 08:20 — TK 2 · PHIÊN (gộp 3.628 + TĐ1 3.629)
+- Đã làm: gộp 3.625–3.628 (#698, hồi quy đủ 323/323 sau khi sửa cài đặt gộp sâu — t188); **3.629** TĐ1 bộ đệm không phình (t444).
+- Đang dở: —
+- Bước tiếp: T1 SheetJS (phiên mới, môi trường `tu-ho-so`) → K3 → T3.
+- Chờ ai: TK 1 kiểm đồng bộ (Drive giả 3 máy); anh thử máy thật 3.625–3.629.
+- Lưu ý / bẫy: cài đặt gộp SÂU 3 tầng — nhật ký cài đặt phải theo ô (`khóa␟con␟ô`), không theo cả khóa.
+
 ### 06/12/2026 07:15 — TK 2 · PHIÊN (3.625–3.628 đồng bộ 2 máy)
 - Đã làm: DBN `js/36b` (nhật ký thay đổi theo giờ Drive) cho sổ số liệu (3.625), Ma trận PDF (3.626), khối + cài đặt (3.627), Đ4 Đ5 Đ6 Đ7 + nhật ký đồng bộ (3.628); t439–t443.
 - Đang dở: hồi quy đủ 3.628 → gộp (anh "code và gộp").
