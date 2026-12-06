@@ -62,13 +62,14 @@ var DBN = (function(){
   M.lui = function(iso, phut){ var d = new Date(iso); return isNaN(d) ? '' : new Date(d.getTime()-phut*60000).toISOString(); };
   /* KÉO: áp lần lượt mọi file thay đổi mới (theo giờ Drive) */
   M.keo = function(ten, idTM){ var t = M.TT[ten], n = 0;
-    return M.ds(ten, idTM, t.moc ? M.lui(t.moc, M.LE) : '').then(function(fs){ var cho = M.choDay(ten);
-      return fs.reduce(function(p, f){ return p.then(function(){ if(t.da[f.id]) return;
+    return M.ds(ten, idTM, t.moc ? M.lui(t.moc, M.LE) : '').then(function(fs){ var cho = M.choDay(ten), moi = fs.filter(function(f){ return !t.da[f.id]; }), daK = 0, ma = 'dbn_'+ten;
+      if(moi.length && typeof TIEN!=='undefined') TIEN.bat(ma, 'Nhận thay đổi · '+(M.TEN_SO[ten] || ten), moi.length);   /* 3.634 tiến độ */
+      return fs.reduce(function(p, f){ return p.then(function(){ if(t.da[f.id]) return; if(typeof TIEN!=='undefined') TIEN.toi(ma, ++daK);
         return goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(j){
           if(!j || !j.muc) throw new Error('File thay đổi hỏng: '+f.name);
           var tem = M.tem(f); Object.keys(j.muc).forEach(function(k){ n += M.ap1(ten, k, j.muc[k], tem, cho); });
           t.da[f.id] = f.createdTime; if(String(f.createdTime) > t.moc) t.moc = String(f.createdTime); }); }); }, Promise.resolve());
-    }).then(function(){ var lui = M.lui(t.moc, 24*60); Object.keys(t.da).forEach(function(id){ if(t.da[id] < lui) delete t.da[id]; }); return M.luu(ten); })
+    }).then(function(){ if(typeof TIEN!=='undefined') TIEN.xong('dbn_'+ten); var lui = M.lui(t.moc, 24*60); Object.keys(t.da).forEach(function(id){ if(t.da[id] < lui) delete t.da[id]; }); return M.luu(ten); })
       .then(function(){ return n; }); };
   /* ĐẨY: ghi 1 file thay đổi mới; Drive trả createdTime → tem các mục */
   M.dang = function(v){ return !!(v && typeof v==='object' && v.__cho); };
@@ -96,7 +97,7 @@ var DBN = (function(){
     var L = M.LOI[ten]; if(L && Date.now()<L.sau) return Promise.reject(new Error('Nhật ký '+ten+' đang giãn sau lỗi (thử lại sau '+Math.ceil((L.sau-Date.now())/1000)+' giây)'));
     var truoc = M.CHAY[ten] || Promise.resolve(), p = truoc.catch(function(){}).then(function(){ return M.dong1(ten, idTM); })   /* 1 lượt / sổ một lúc (tránh đẩy trùng) */
       .then(function(x){ delete M.LOI[ten]; if(x && (x.keo || x.day)) M.ghiNK(ten, x.keo, x.day, ''); return x; },
-        function(e){ var l = M.LOI[ten] = {lan:((M.LOI[ten] || {}).lan || 0)+1}; l.sau = Date.now()+M.gian(l.lan); M.ghiNK(ten, 0, 0, String(e && e.message || e)); throw e; });
+        function(e){ if(typeof TIEN!=='undefined') TIEN.xong('dbn_'+ten, e); var l = M.LOI[ten] = {lan:((M.LOI[ten] || {}).lan || 0)+1}; l.sau = Date.now()+M.gian(l.lan); M.ghiNK(ten, 0, 0, String(e && e.message || e)); throw e; });
     M.CHAY[ten] = p.then(function(){ return null; }, function(){ return null; }); return p; };
   /* nhật ký đồng bộ (50 dòng gần nhất, chỉ trong máy) — xem ở 💾 Sao lưu khi "2 máy lệch" */
   M.nk = function(){ try{ var a = JSON.parse(localStorage.getItem('tuhoso_dbn_nk') || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } };

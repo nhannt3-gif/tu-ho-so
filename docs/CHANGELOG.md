@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.634 — 06/12/2026 — Thanh tiến độ cho việc chạy ngầm (TK 2)
+- **Nguồn:** anh 06/12 "khi chạy ngầm hay gì cũng có thanh chạy để biết chạy tới đâu" → "code và gộp".
+- **Gói mới `js/36c-tien-do.js` (TIEN):** `bat / toi / them / xong / boc`; hiện ở ô trạng thái sẵn có (js/23 `ttVe` / `ttDen`): "🔄 <việc> n/tổng · %" + thanh (chưa biết tổng → thanh chạy qua lại), nhiều việc "(+n việc)", đèn vàng; bấm ô → hộp Tin gần đây có mục **Đang chạy** (mỗi việc 1 dòng + thanh); việc < 0,7 giây không hiện; xong → "✓ Xong …", lỗi → tin đỏ. Việc bấm tay (batChay) vẫn ưu tiên. Điện thoại (js/66): ô trạng thái hiện cả khi có việc ngầm.
+- **Gắn vào việc ngầm:** lấy 10C giao ban (P10C) · đẩy PDF Ma trận (KPDF) · đẩy / nhận số liệu (slDay, slTaiTuDrive) · đẩy / nhận danh sách khối (kdDay, kdKeoVe) · nhận thay đổi nhật ký từng sổ (DBN) · đồng bộ cài đặt · tự chốt ma trận tháng + lưu Excel (MTT) · gửi hàng chờ Drive khi có mạng lại.
+- **Phép thử:** t446 (mới, 6 — chữ / % / thanh, nhiều việc, Đang chạy, xong / lỗi, việc nhanh không hiện, việc ngầm thật với Drive giả, điện thoại 390 px).
+
 ## 3.633 — 06/12/2026 — Sửa thanh bên kẹt "Đang tải…" (TK 2)
 - **Nguồn:** anh 06/12 (ảnh): "thấy có chữ đang tải nhưng không thấy chạy gì".
 - **Nguyên nhân:** thanh bên (js/23) chép chữ ô `#donvi` lúc vẽ; vẽ trước khi `capNhatDau` (js/20) điền tên đơn vị → giữ "Đang tải…" đến lần vẽ sau (không phải app treo). Tái hiện được trên mã cũ (mở app trống).

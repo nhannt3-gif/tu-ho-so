@@ -70,7 +70,8 @@ var KPDF = (function(){
     return M.dongDang = M.nap().then(function(){ return dbn ? DBN.nap('kp') : null; }).then(function(){ return baoDamDuong(M.thuMuc()); }).then(function(id){ idTM = id; return dbn ? DBN.ganTM('kp', idTM) : null; }).then(function(){ return M.timSo(idTM); }).then(function(f){ so = f;
       return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(r){ if(!r || !r.muc) loiSo = true; else { gocDr = r; M.gop(dbn ? DBN.locGoc('kp', r, M.DBN_BO, M.dbnChuan) : r); } }).catch(function(){ loiSo = true; }) : null; })   /* 3.622 (TK 1 rà mã): đọc sổ Drive lỗi → KHÔNG ghi đè sổ Drive lượt này */
       .then(M.chuyen)
-      .then(function(){ var cho = M.ds(function(e){ return e.choDay; }); return cho.reduce(function(p, e){ return p.then(function(){ return M.day1(e).catch(function(){}); }); }, Promise.resolve()); })
+      .then(function(){ var cho = M.ds(function(e){ return e.choDay; }), da = 0; if(cho.length && typeof TIEN!=='undefined' && 1) TIEN.bat('kpdf', 'Đẩy PDF Ma trận lên Drive', cho.length);   /* 3.634 tiến độ */
+        return cho.reduce(function(p, e){ return p.then(function(){ return M.day1(e).catch(function(){}).then(function(){ da++; if(typeof TIEN!=='undefined' && 1) TIEN.toi('kpdf', da); }); }); }, Promise.resolve()).then(function(){ if(typeof TIEN!=='undefined' && 1) TIEN.xong('kpdf'); }); })
       .then(function(){ if(!dbn || loiSo) return;   /* 3.626: kéo nhật ký xong mới đẩy phần mình; lỗi → không ghi sổ gốc */
         return DBN.khoiDau('kp', DBN.chupTu(gocDr, M.DBN_BO, M.dbnChuan, 1)).then(function(){ return DBN.dong('kp', idTM); }).catch(function(e){ console.warn('Nhật ký Ma trận PDF chưa đồng bộ được', e); loiSo = true; }); })
       .then(function(){ M.S.luc = new Date().toISOString(); return M.luu(); })

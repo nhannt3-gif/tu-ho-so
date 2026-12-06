@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 12:00 — TK 2 · PHIÊN (3.633–3.634)
+- Đã làm: gộp 3.632, 3.633 (thanh bên kẹt "Đang tải…"); 3.634 TIEN `js/36c` thanh tiến độ việc chạy ngầm (gắn 10C, KPDF, số liệu, khối, DBN, cài đặt, MTT, hàng chờ); t446.
+- Lưu ý / bẫy: ô trạng thái vẽ lại 0,5 s khi có việc — phép thử đọc chữ phải chờ ≥ 1,3 s; điện thoại (js/66) chỉ hiện ô trạng thái khi có việc / tin.
+
 ### 06/12/2026 10:15 — TK 2 · PHIÊN (3.632)
 - Đã làm: gộp 3.631 (#701); 3.632 mở trang tự cập nhật bản mới nhất (BMN.kiemMo, tối đa 2 lần / bản rồi phủ màn hình có nút).
 - Lưu ý / bẫy: t427, t402 kiểm giao diện Ma trận PDF / dải bản — đổi giao diện thì sửa theo; ghi mốc hồi quy phải đọc tong.txt trước khi viết lời commit.
