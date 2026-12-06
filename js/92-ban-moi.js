@@ -21,13 +21,17 @@ var BMN = (function(){
     return M.hoi;
   };
   M.cu = function(){ return !!M.moi && M.so(M.moi, APP_BAN) > 0; };   /* máy này đang chạy bản cũ hơn máy chủ */
+  /* 3.630 (anh 06/12 "kiểm tra bản mới nhất, phải cập nhật mới cho chạy"): máy chủ có bản mới hơn → PHỦ MÀN HÌNH, chỉ có nút ⟳ Cập nhật ngay (bỏ "Để sau")
+     — 2 máy luôn cùng bản (đồng bộ theo thứ tự, file đối chiếu cùng cách tính). Mất mạng / không hỏi được máy chủ → vẫn dùng bình thường. */
   M.ve = function(){
     var e = document.getElementById('dai-ban');
-    var bo = ''; try{ bo = sessionStorage.getItem('tuhoso_ban_bo') || ''; }catch(er){}
-    if(!M.cu() || bo===M.moi){ if(e) e.remove(); return; }
-    if(!e){ e = document.createElement('div'); e.id = 'dai-ban'; e.setAttribute('role', 'status'); document.body.insertBefore(e, document.body.firstChild); }
-    e.innerHTML = '<span>⚠ Máy này đang chạy <b>bản '+APP_BAN+'</b> — đã có <b>bản '+M.moi+'</b>.</span>'+
-      '<button type="button" class="nut-chinh" data-lenh="bmn.capNhat">⟳ Cập nhật ngay</button><button type="button" data-lenh="bmn.deSau">Để sau</button>';
+    if(!M.cu()){ if(e) e.remove(); return; }
+    if(!e){ e = document.createElement('div'); e.id = 'dai-ban'; e.setAttribute('role', 'alertdialog'); e.setAttribute('aria-modal', 'true'); document.body.insertBefore(e, document.body.firstChild); }
+    e.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);padding:16px';
+    e.innerHTML = '<div style="background:var(--nen,#fff);color:var(--chu,#111);max-width:460px;padding:20px;border-radius:12px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4)">'+
+      '<div style="font-size:1.15em;font-weight:600;margin-bottom:8px">⟳ Cần cập nhật app</div>'+
+      '<p>Máy này đang chạy <b>bản '+APP_BAN+'</b> — đã có <b>bản '+M.moi+'</b>.<br>Cập nhật để 2 máy cùng bản rồi mới dùng tiếp (dữ liệu trong máy giữ nguyên).</p>'+
+      '<button type="button" class="nut-chinh" data-lenh="bmn.capNhat">⟳ Cập nhật ngay</button></div>';
   };
   /* tải lại bỏ đệm: làm mới trang gốc trong đệm trình duyệt + bộ đệm không mạng rồi nạp lại (các tệp js/css đi theo ?v= mới) */
   M.capNhat = function(){
@@ -36,11 +40,11 @@ var BMN = (function(){
     var sw = (navigator.serviceWorker && navigator.serviceWorker.getRegistration) ? navigator.serviceWorker.getRegistration().then(function(r){ return r && r.update(); }).catch(function(){}) : Promise.resolve();
     Promise.all([fetch('./', {cache:'reload'}).catch(function(){}), fetch('index.html', {cache:'reload'}).catch(function(){}), sw]).then(xong, xong);
   };
-  M.deSau = function(){ try{ sessionStorage.setItem('tuhoso_ban_bo', M.moi); }catch(er){} M.ve(); };
+  M.deSau = function(){ M.ve(); };   /* 3.630: bỏ "Để sau" (giữ tên lệnh cho máy còn nút cũ) */
   /* chặn xuất khi máy chạy bản cũ — goi() chạy khi bản mới nhất / không kiểm được */
   M.chan = function(viec, goi){
     return M.kiem().then(function(){
-      if(M.cu()){ try{ sessionStorage.removeItem('tuhoso_ban_bo'); }catch(er){} M.ve();
+      if(M.cu()){ M.ve();
         return bao('Chưa '+viec+': máy này đang chạy bản '+APP_BAN+', đã có bản '+M.moi+'. Bấm ⟳ Cập nhật ngay (dải trên cùng) rồi làm lại — hai bên phải so cùng cách tính.', 10); }
       goi();
     });

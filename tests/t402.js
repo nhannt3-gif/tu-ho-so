@@ -1,6 +1,6 @@
 // t402 (3.545 A4, anh 15/11 "code A4" — docs/DANH_GIA_CHUYEN_GIA_1511.md): biết máy đang chạy bản nào + nhắc cập nhật.
 //   Chạy app qua http (máy chủ tĩnh tại chỗ); giả máy chủ trả js/02-nen.js?kiem_ban=1 với bản MỚI hơn / BẰNG / lỗi mạng.
-//   Ý: so số bản theo đoạn · dải nhắc hiện đúng bản · Để sau ẩn trong phiên · 📤 File đối chiếu bị chặn khi bản cũ, chạy như cũ khi bằng / mất mạng · file:// không hỏi.
+//   Ý: so số bản theo đoạn · dải nhắc hiện đúng bản · 3.630 phủ màn hình bắt buộc cập nhật (bỏ Để sau) · 📤 File đối chiếu bị chặn khi bản cũ, chạy như cũ khi bằng / mất mạng · file:// không hỏi.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const fs=require('fs'), path=require('path'), http=require('http'), G=path.resolve(__dirname,'..');
 const LOAI = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css', '.json':'application/json', '.wasm':'application/wasm', '.png':'image/png', '.svg':'image/svg+xml'};
@@ -29,13 +29,13 @@ const LOAI = {'.html':'text/html', '.js':'application/javascript', '.css':'text/
  /* ③ chặn xuất */
  r = await p.evaluate(async()=>{ BAO.length = 0; await slDCXuat('2026-08'); return BAO.join(' | '); });
  ok('📤 File đối chiếu khi máy chạy bản cũ → không xuất, báo cập nhật (QT so cùng cách tính)', /Chưa lập file đối chiếu: máy này đang chạy bản/.test(r) && !/chưa có Mẫu 31/.test(r), r);
- /* ④ Để sau → ẩn trong phiên; lần kiểm sau cùng bản vẫn ẩn */
- await p.click('#dai-ban [data-lenh="bmn.deSau"]'); await p.waitForTimeout(200);
- r = await p.evaluate(async()=>{ const a = !!document.getElementById('dai-ban'); await BMN.kiem(); return {a, b:!!document.getElementById('dai-ban')}; });
- ok('Để sau → dải ẩn, kiểm lại cùng bản vẫn ẩn trong phiên', !r.a && !r.b, JSON.stringify(r));
- /* ⑤ bấm xuất khi đã Để sau → vẫn chặn, dải hiện lại */
+ /* ④ 3.630 (anh 06/12 "phải cập nhật mới cho chạy"): phủ cả màn hình, không có "Để sau", kiểm lại vẫn phủ */
+ r = await p.evaluate(async()=>{ await BMN.kiem(); const e = document.getElementById('dai-ban'), q = e ? e.getBoundingClientRect() : {}, cs = e ? getComputedStyle(e) : {};
+   const giua = document.elementFromPoint(innerWidth/2, innerHeight-5); return {co:!!e, deSau:!!document.querySelector('#dai-ban [data-lenh="bmn.deSau"]'), phu:cs.position==='fixed' && q.width>=innerWidth-1 && q.height>=innerHeight-1, che:!!(giua && e && e.contains(giua))}; });
+ ok('bản cũ → PHỦ cả màn hình, chặn bấm phía sau, không có nút Để sau', r.co && !r.deSau && r.phu && r.che, JSON.stringify(r));
+ /* ⑤ bấm xuất khi bản cũ → vẫn chặn, phủ vẫn hiện */
  r = await p.evaluate(async()=>{ BAO.length = 0; await slDCXuat('2026-08'); return {bao:BAO.join(' | '), dai:!!document.getElementById('dai-ban')}; });
- ok('đã Để sau mà bấm xuất → vẫn chặn, dải hiện lại', /máy này đang chạy bản/.test(r.bao) && r.dai, JSON.stringify(r));
+ ok('bản cũ mà bấm xuất → vẫn chặn, phủ vẫn hiện', /máy này đang chạy bản/.test(r.bao) && r.dai, JSON.stringify(r));
  /* ⑥ máy chủ bằng bản → không dải, xuất chạy như cũ */
  ban = cur;
  r = await p.evaluate(async()=>{ BAO.length = 0; await slDCXuat('2026-08'); await new Promise(x=>setTimeout(x,300)); return {bao:BAO.join(' | '), dai:!!document.getElementById('dai-ban')}; });

@@ -12,6 +12,21 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 09:20 — TK 2 · PHIÊN (3.630, anh thử máy thật)
+- Đã làm: 3.630 — bắt buộc cập nhật bản mới (phủ màn hình) · công tắc đồng bộ chung `dbnTat` (đề xuất bàn giao 09:00 → anh "code và gộp") · 10C bỏ năm (lỗi "0365") + lọc Xã / Điểm GD / Hội + sắp cột; t445, t402 sửa.
+- Đang dở: —
+- Bước tiếp: chờ anh báo lỗi máy thật · 10C cũ 0 tổ (anh bấm 🔄 Lấy ngay trên máy có quyền chỉ đọc) · T1 (phiên mới).
+- Chờ ai: anh.
+- Lưu ý / bẫy: khóa cài đặt bật lại phải ghi rõ false (xóa khóa thì gộp kiểu cũ không lan) · `MTP.ngay` chỉ nhận ngày thật.
+
+### 06/12/2026 09:00 — TK 2 · BÀN GIAO (main = 3.629, anh đang thử máy thật)
+- Đã làm (04–06/12, 3.610 → 3.629, đều đã gộp): ma trận số liệu chốt tháng + Excel (3.610–3.617) · 10C theo tổ + tự đồng bộ từ thư mục giao ban (3.618–3.620) · TK 105 (Mẫu 31 gốc, số TK từ Mẫu 18, thiếu → Sao kê 105) + ấp tổ theo Mẫu 31 (3.620) · sửa theo rà mã TK 1 (3.621–3.623) · **đồng bộ 2 máy theo nhật ký thay đổi DBN `js/36b`** cho số liệu / Ma trận PDF / danh sách / cài đặt + Đ4–Đ7 + nhật ký đồng bộ ở 💾 Sao lưu (3.624–3.628) · TĐ1 bộ đệm không phình (3.629). Hồi quy đủ 323/323 (3.628), theo đổi 29/29 (3.629).
+- Đang dở: — (chưa có code dở).
+- **Đề xuất chờ anh duyệt (anh 06/12 "xem lại ý này, phải không phụ thuộc vào máy"):** công tắc đồng bộ theo thứ tự hiện lưu riêng từng máy (`localStorage tuhoso_dbn`) → tắt phải bấm trên cả máy tính lẫn iPhone. Đề xuất: công tắc thành **cài đặt chung đồng bộ** (`D.cauHinh.dbnTat`) — bấm 1 máy, máy kia tự theo (đi cả 2 đường: nhật ký + file cài đặt kiểu cũ, nên máy đang bật hay đang tắt đều nhận); giữ công tắc riêng máy để cứu 1 máy hỏng. Chờ anh "code".
+- Bước tiếp (sau khi anh thử máy thật): sửa lỗi anh báo trước · T1 SheetJS 0.20.3 (phiên mới trên môi trường `tu-ho-so` — phiên cũ bị chặn cdn.sheetjs.com) → K3 → T3.
+- Chờ ai: **anh** thử máy thật 3.620–3.629 (danh sách `docs/BAN_GIAO_VIEC_CON_LAI.md`: 2 máy lưu gần cùng lúc → đủ; 💾 Sao lưu › Nhật ký đồng bộ không lỗi lặp; TK 105 4 mục; 10C mới 34 tổ / 37 bản, cũ 13) · **TK 1** kiểm đồng bộ trên Drive giả 3 máy (`DONG_BO_CHUAN_0512.md` mục 7; `dongbo_2may.js` KB2 vẫn ✗ có chủ đích — kiểm theo t441).
+- Lưu ý / bẫy: DBN khóa mục — sl `b|ô x|ô k| g|`, kp `m|ô x|ô`, kd `<ngăn>|id` + `xh|id` (bọc gopTuRemote), ch theo **ô tới tầng 3** `khóa␟con␟ô` (cài đặt gộp sâu — t188) · trạng thái DBN gắn thư mục (`ganTM`, t136) · file `td_*` nằm chung thư mục khối / caidat / so_lieu → danh sách khối và dọn rác phải bỏ qua · lệnh ghi đè sổ chung không xếp hàng khi mất mạng (`khongCho`) · bộ đệm SW 1 bản / tệp · kiểm gộp: dòng "Cú pháp OK" + "trong mốc"; đặt số phép thử: fetch main trước (đã dùng tới t444).
+
 ### 06/12/2026 08:20 — TK 2 · PHIÊN (gộp 3.628 + TĐ1 3.629)
 - Đã làm: gộp 3.625–3.628 (#698, hồi quy đủ 323/323 sau khi sửa cài đặt gộp sâu — t188); **3.629** TĐ1 bộ đệm không phình (t444).
 - Đang dở: —

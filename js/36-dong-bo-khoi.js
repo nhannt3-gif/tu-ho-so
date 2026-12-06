@@ -219,7 +219,7 @@ function chDbnBat(){ return typeof DBN!=='undefined' && DBN.bat() && kdBat(); }
 var CH_DBN_TACH = '\u001f';
 function chDbnLaDT(v){ return !!v && typeof v==='object' && !Array.isArray(v); }
 function chDbnPhang(c, duong, v, tang){ if(chDbnLaDT(v) && tang<3 && Object.keys(v).length){ Object.keys(v).forEach(function(k){ if(v[k]!==undefined) chDbnPhang(c, duong+CH_DBN_TACH+k, v[k], tang+1); }); return; } c[duong] = v; }
-function chDbnChup(){ var c = {}; chKhoa().forEach(function(k){ chDbnPhang(c, k, D.cauHinh[k], 1); }); return c; }
+function chDbnChup(){ var c = {}; chKhoa().forEach(function(k){ if(k!=='dbnTat') chDbnPhang(c, k, D.cauHinh[k], 1); }); return c; }   /* 3.630: công tắc chung dbnTat luôn đi đường kiểu cũ */
 function chDbnLay(o, ps){ for(var i=0;i<ps.length;i++){ if(!chDbnLaDT(o) || !(ps[i] in o)) return undefined; o = o[ps[i]]; } return o; }
 function chDbnDat(goc, ps, v){ var o = goc; for(var i=0;i<ps.length-1;i++){ if(!chDbnLaDT(o[ps[i]])){ if(v===null) return goc; o[ps[i]] = {}; } o = o[ps[i]]; }
   var cuoi = ps[ps.length-1]; if(v===null){ delete o[cuoi];
@@ -233,7 +233,7 @@ function chDbnDangKy(){ if(typeof DBN==='undefined' || DBN.SO.ch) return;
       chDanhDauKhoa([k]); }}); }   /* nhận qua nhật ký = đã đồng bộ (khối khỏi đẩy lại) */
 /* ô đã theo nhật ký (có tem) → trong bản Drive gộp kiểu cũ, ô đó lấy GIÁ TRỊ MÁY NÀY (gộp cũ không đổi được ô đó, ô khác gộp như cũ); "Lấy từ Drive" thì lấy hết như cũ */
 function chDbnLoc(lay, cheDo){ if(cheDo==='lay' || !chDbnBat() || !DBN.TT.ch || !DBN.TT.ch.goc) return lay; var r = JSON.parse(JSON.stringify(lay)), tem = DBN.TT.ch.tem;
-  Object.keys(tem).forEach(function(duong){ var ps = duong.split(CH_DBN_TACH), k = ps[0]; if(!(k in r)) return;
+  Object.keys(tem).forEach(function(duong){ var ps = duong.split(CH_DBN_TACH), k = ps[0]; if(!(k in r) || k==='dbnTat') return;
     if(ps.length===1){ delete r[k]; return; }
     var g = {}; g[k] = chDbnLaDT(r[k]) ? r[k] : {}; var v = chDbnLay(D.cauHinh, ps); chDbnDat(g, ps, v===undefined ? null : v);
     if(g[k]===undefined || (chDbnLaDT(g[k]) && !Object.keys(g[k]).length && !chDbnLaDT(D.cauHinh[k]))) delete r[k]; else r[k] = g[k]; });

@@ -224,6 +224,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.630)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Máy còn bản cũ mở app (có mạng) | Phủ màn hình, bấm Cập nhật vào bản mới | |
+| 2 | 💾 Sao lưu › Tắt cho mọi máy (máy tính) → mở iPhone | iPhone cũng tắt; bật lại tương tự | |
+| 3 | Ma trận PDF › 10C: lọc Xã / Điểm / Hội, bấm tiêu đề cột | Lọc đúng, sắp ▲▼ | |
+| 4 | Máy có quyền chỉ đọc: 10C › 🔄 Lấy ngay | 10C cũ ~13 tổ | |
+
+**Ghi chú kỹ thuật 3.630:** DBN.rieng / chung / doiChung; lệnh dbn.doiChung; P10C.LOC / SX / locNhom / thSx; lệnh p10c.loc / sx / boLoc.
+
 ### Danh sách thử trên máy thật (3.629)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

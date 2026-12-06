@@ -36,7 +36,8 @@ var MTP = (function(){
   M.x = GD.nut({chu:'✕', lenh:'hop.dong', lop:'mtp-x', tit:'Đóng (Esc)'});   /* 3.586: nút / chip / nhãn dùng thành phần chung (GD.nut, GD.chip, .nh 7 màu — QUY_CHUAN mục 14; anh 01/12 "đồng bộ các chức năng có thể dùng chung") */   /* 3.586 (anh 01/12 "chưa có nút thoát, đóng") */
   M.loai = function(){ return M.LOAI.find(function(L){ return L.k===M.lk; }) || M.LOAI[0]; };
   M.loaiCua = function(e){ return M.LOAI.find(function(L){ return L.la(e); }) || null; };
-  M.ngay = function(e){ var n = String(e.ngay || e.ky || '').slice(0, 10); return n.length===7 ? tdnCuoiKy(n) : n; };
+  M.ngay = function(e){ var n = String(e.ngay || e.ky || '').slice(0, 10); if(!/^\d{4}-\d{2}(-\d{2})?$/.test(n)) return '';   /* 3.630: khóa 10C <mã tổ>_moi không phải ngày (trước ra năm "0365") */
+    return n.length===7 ? tdnCuoiKy(n) : n; };
   /* ---------- 1. số liệu ma trận ---------- */
   M.ds = function(L){ L = L || M.loai(); return KQPDF.dsBang().filter(function(e){ return e && L.la(e) && M.ngay(e).length===10; }); };
   M.namCo = function(){ var n = {}; M.ds().forEach(function(e){ n[M.ngay(e).slice(0, 4)] = 1; }); var ds = Object.keys(n).sort(); if(!ds.length) ds = [String(new Date().getFullYear())]; return ds; };
@@ -78,10 +79,10 @@ var MTP = (function(){
     var tong = '<tr class="mtp-tong"><td class="mtp-diem" colspan="2">Số file</td>'; for(var t = 1; t <= 12; t++) tong += '<td class="'+lop(t).trim()+'">'+(dem[t] || '')+'</td>'; tong += '</tr>';
     var chonNam = M.namCo(); if(chonNam.indexOf(nam)<0) chonNam.push(nam);
     return '<div class="mtp-trang-tit">🗂 Ma trận PDF <small>— '+coChuHTML(L.dai)+'</small></div>'+   /* 3.605: tab của Tủ tài liệu — bỏ nút ✕ */
-      GD.hang(M.LOAI.map(function(x){ var c = M.ds(x).filter(function(e){ return M.ngay(e).slice(0, 4)===String(nam); }).length+(x.k==='10c' && typeof P10C!=='undefined' ? P10C.dem() : 0);   /* 3.586 (anh 01/12 "mỗi mẫu như KQGD hay CLT làm 1 nút chip") */
+      GD.hang(M.LOAI.map(function(x){ var c = x.k==='10c' && typeof P10C!=='undefined' ? P10C.dem() : M.ds(x).filter(function(e){ return M.ngay(e).slice(0, 4)===String(nam); }).length;   /* 3.630: chip 10C = số bản 10C (không theo năm) */   /* 3.586 (anh 01/12 "mỗi mẫu như KQGD hay CLT làm 1 nút chip") */
           return GD.chip(x.ten+' <small>'+c+'</small>', x.k===L.k, 'mtp.loai', {a1:x.k}, x.dai); }).concat([
-        '<label class="mtp-phu">Năm <select data-lenh="mtp.nam" data-su="change">'+chonNam.map(function(y){ return '<option'+(y===nam ? ' selected' : '')+'>'+y+'</option>'; }).join('')+'</select></label>',
-        GD.nut({chu:'📥 Nạp nhiều file', lenh:'mtp.chon', chinh:1}), GD.nut({chu:'☁ Lấy từ hộp đến', lenh:'mtp.hopDen', tit:'Chọn file trên Drive (thư mục hộp đến) — app chỉ tải về đọc, không dời / xóa file gốc'}),   /* 3.592 */ '<span class="mtp-phu">'+n+' file '+L.ten+' năm '+nam+'</span>']))+
+        L.k==='10c' ? '' : '<label class="mtp-phu">Năm <select data-lenh="mtp.nam" data-su="change">'+chonNam.map(function(y){ return '<option'+(y===nam ? ' selected' : '')+'>'+y+'</option>'; }).join('')+'</select></label>',   /* 3.630 (anh 06/12 "10C thì không cần có năm") */
+        GD.nut({chu:'📥 Nạp nhiều file', lenh:'mtp.chon', chinh:1}), GD.nut({chu:'☁ Lấy từ hộp đến', lenh:'mtp.hopDen', tit:'Chọn file trên Drive (thư mục hộp đến) — app chỉ tải về đọc, không dời / xóa file gốc'}),   /* 3.592 */ '<span class="mtp-phu">'+(L.k==='10c' ? (typeof P10C!=='undefined' ? P10C.dem()+' bản 10C' : '') : n+' file '+L.ten+' năm '+nam)+'</span>']))+
       (L.k!=='10c' && typeof SOPDF!=='undefined' ? '<div class="mtp-thanh">'+GD.chip('🗂 Ma trận', M.xem!=='bang', 'mtp.xem', {a1:'mt'}, 'Ô theo tháng — bấm ô xem PDF')+GD.chip('📋 Bảng số liệu', M.xem==='bang', 'mtp.xem', {a1:'bang'}, 'Mọi dòng số liệu đọc từ file — theo dõi qua các phiên / tháng, xuất Excel')+'</div>' : '')+   /* 3.610 */
       (M.xem==='bang' && L.k!=='10c' && typeof SOPDF!=='undefined' ? M.bangHTML(L, nam) :
       (H.length ? '<div class="cuon mtp-khung"><table class="mtp-bang"><thead><tr><th class="mtp-diem">'+L.cot+'</th><th class="mtp-gd">'+(L.k==='kqgd' ? 'Ngày GD' : '')+'</th>'+th+'</tr></thead><tbody>'+body+tong+'</tbody></table></div>'

@@ -11,8 +11,14 @@
    ============================================================ */
 var DBN = (function(){
   var M = {SO:{}, TT:{}, GIU:30, LE:15};   /* GIU: ngày giữ file thay đổi đã gộp vào sổ gốc · LE: phút lùi mốc khi liệt kê (Drive hiện file chậm) */
-  M.bat = function(){ try{ return localStorage.getItem('tuhoso_dbn')!=='tat'; } catch(e){ return true; } };
-  M.doi = function(){ try{ if(M.bat()) localStorage.setItem('tuhoso_dbn', 'tat'); else localStorage.removeItem('tuhoso_dbn'); } catch(e){} return M.bat(); };
+  /* 3.630 (anh 06/12 "phải không phụ thuộc vào máy"): công tắc CHUNG = cài đặt đồng bộ D.cauHinh.dbnTat (bấm 1 máy, máy kia tự theo — luôn đi đường file cài đặt kiểu cũ,
+     nên máy đang bật hay đang tắt đều nhận); công tắc RIÊNG máy (localStorage) chỉ để cứu 1 máy hỏng */
+  M.rieng = function(){ try{ return localStorage.getItem('tuhoso_dbn')==='tat'; } catch(e){ return false; } };
+  M.chung = function(){ return !!(typeof D!=='undefined' && D.cauHinh && D.cauHinh.dbnTat); };
+  M.bat = function(){ return !M.rieng() && !M.chung(); };
+  M.doi = function(){ try{ if(M.rieng()) localStorage.removeItem('tuhoso_dbn'); else localStorage.setItem('tuhoso_dbn', 'tat'); } catch(e){} return M.bat(); };
+  M.doiChung = function(){ D.cauHinh.dbnTat = !M.chung(); if(typeof luu==='function') luu();   /* ghi rõ false khi bật lại (xóa khóa thì gộp kiểu cũ không lan) */
+    if(typeof dongBoCauHinh==='function' && typeof DR!=='undefined' && DR.sanSang) dongBoCauHinh('tu'); return !M.chung(); };
   M.dangKy = function(ten, cfg){ M.SO[ten] = cfg; };
   /* chuỗi ổn định (khóa sắp xếp) → so 2 máy không lệch vì thứ tự khóa */
   M.on = function(v){ if(v===null || v===undefined) return 'null'; if(typeof v!=='object') return JSON.stringify(v);
@@ -98,10 +104,11 @@ var DBN = (function(){
   M.TEN_SO = {sl:'Số liệu', kp:'Ma trận PDF', kd:'Danh sách', ch:'Cài đặt'};
   M.nkHTML = function(){ var a = M.nk();
     return '<div class="hso-kb-nhom"><b>🔄 Nhật ký đồng bộ theo thứ tự</b> <small>(3.625–3.628: mỗi lần lưu ghi thêm file thay đổi nhỏ; bản Drive xác nhận sau thắng)</small>'+
-      '<div class="sl-phu">'+(M.bat() ? 'Đang bật' : 'Đã tắt trên máy này — muốn về hẳn cách cũ phải tắt trên mọi máy')+(a.length ? ' · '+a.length+' lượt gần nhất' : ' · chưa có lượt nào')+'</div>'+
+      '<div class="sl-phu">'+(M.bat() ? 'Đang bật' : M.chung() ? 'Đã tắt cho MỌI máy (về cách cũ)' : 'Đã tắt RIÊNG máy này')+(a.length ? ' · '+a.length+' lượt gần nhất' : ' · chưa có lượt nào')+'</div>'+
       (a.length ? '<div class="cuon"><table class="bc-bang"><thead><tr><th>Lúc</th><th>Sổ</th><th>Nhận về</th><th>Gửi đi</th><th>Lỗi</th></tr></thead><tbody>'+a.slice(0, 20).map(function(x){
         return '<tr><td>'+String(x.l).slice(5, 16).replace('T', ' ')+'</td><td>'+(M.TEN_SO[x.s] || x.s)+'</td><td class="s">'+x.k+'</td><td class="s">'+x.d+'</td><td>'+(typeof coChuHTML==='function' ? coChuHTML(x.e) : '')+'</td></tr>'; }).join('')+'</tbody></table></div>' : '')+
-      '<div class="hang-nut"><button class="nho" data-lenh="dbn.doi">'+(M.bat() ? 'Tắt trên máy này' : 'Bật trên máy này')+'</button></div></div>'; };
+      '<div class="hang-nut"><button class="nho" data-lenh="dbn.doiChung" title="Bấm ở 1 máy — các máy khác tự theo ở lần đồng bộ cài đặt sau">'+(M.chung() ? 'Bật lại cho mọi máy' : 'Tắt cho mọi máy (về cách cũ)')+'</button>'+
+        '<button class="nho" data-lenh="dbn.doi" title="Chỉ dùng khi 1 máy bị lỗi riêng">'+(M.rieng() ? 'Bật lại máy này' : 'Chỉ tắt máy này')+'</button></div></div>'; };
   M.dong1 = function(ten, idTM){
     return M.ganTM(ten, idTM).then(function(){ return M.khoiDau(ten); }).then(function(){ return M.keo(ten, idTM); })
       .then(function(n){ return M.day(ten, idTM).then(function(m){ return {keo:n, day:m}; }); }); };
@@ -126,4 +133,6 @@ var DBN = (function(){
 /* Sổ dùng DBN tự đăng ký ở gói sở hữu sổ (vd sổ số liệu: js/22 slDbnDangKy) — gói này không đọc biến kho. */
 /* giao diện: thêm vào 💾 Sao lưu (cắm rút — bỏ file này là mất mục, không ảnh hưởng chỗ khác) */
 if(typeof kbSaoLuuHTML==='function'){ var DBN_SL = kbSaoLuuHTML; kbSaoLuuHTML = function(){ return DBN.nkHTML()+DBN_SL.apply(this, arguments); }; }
-if(typeof gdDangKy==='function' && typeof gdLenh==='function') gdDangKy('dbn', gdLenh({ doi:function(){ var b = DBN.doi(); bao(b ? 'Đã bật đồng bộ theo thứ tự trên máy này.' : 'Đã tắt đồng bộ theo thứ tự trên máy này (nhớ tắt trên mọi máy).', 4); try{ hsoKBHop('sl'); } catch(e){} } }));
+if(typeof gdDangKy==='function' && typeof gdLenh==='function') gdDangKy('dbn', gdLenh({
+  doi:function(){ DBN.doi(); bao(DBN.rieng() ? 'Đã tắt riêng máy này (máy khác vẫn chạy).' : 'Đã bật lại máy này.', 4); try{ hsoKBHop('sl'); } catch(e){} },
+  doiChung:function(){ var b = DBN.doiChung(); bao(b ? 'Đã bật lại đồng bộ theo thứ tự cho mọi máy.' : 'Đã tắt đồng bộ theo thứ tự cho MỌI máy — máy khác tự theo ở lần đồng bộ cài đặt sau.', 5); try{ hsoKBHop('sl'); } catch(e){} } }));
