@@ -1057,7 +1057,11 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.624', ds:[
+var CO_GI_MOI = {ban:'3.628', ds:[
+  ["🛡 Đồng bộ 2 máy hoàn tất: ma trận chốt không còn 2 file trùng, file trùng tên mọi máy chọn cùng 1 bản, mất mạng không gửi bản cũ đè bản mới, lỗi lặp tự giãn; 💾 Sao lưu có Nhật ký đồng bộ (50 lượt gần nhất)", "hsoKBHop('sl')"],
+  ["🔄 Văn bản, ghi chú, scan, hồ sơ, biểu mẫu và cài đặt cũng đồng bộ theo thứ tự (nhật ký thay đổi): 2 máy ghi cùng lúc không còn mất mục, kể cả khi máy kia đã đóng app", "dhSL('sl')"],
+  ["🔄 Ma trận PDF (KQGD, CLT02, 10C) đồng bộ theo thứ tự như sổ số liệu: mỗi lần lưu ghi thêm file thay đổi nhỏ, bản Drive xác nhận sau thắng", "dhSL('mtp')"],
+  ["🔄 Đồng bộ 2 máy theo thứ tự: sổ số liệu mỗi lần lưu ghi thêm 1 file thay đổi nhỏ (không ghi đè), máy nào Drive xác nhận sau thì thắng, máy mở sau kéo đủ rồi mới đẩy — điện thoại sai giờ cũng không lệch", "dhSL('sl')"],
   ["🛡 Đồng bộ 2 máy an toàn hơn: mạng chập chờn lúc đẩy sổ số liệu không còn làm mất bảng máy kia vừa nạp — lượt sau tự đẩy lại", "dhSL('sl')"],
   ["⚡ Ghép tổ KQGD (PDF phiên) nhanh hơn ~10 lần: bảng số liệu KQGD và báo cáo Đối chiếu KQGD ↔ Mẫu 31 mở nhanh hơn, nhất là trên điện thoại — kết quả ghép giữ y như cũ", "dhSL('mtp')"],
   ["🛡 Ma trận PDF đồng bộ an toàn hơn: mạng chập chờn không làm mất mục của máy khác trên Drive; file vừa lưu lúc đang đồng bộ được đẩy ngay lượt sau; bảng số liệu KQGD / CLT02 chỉ đọc file của năm đang xem (nhẹ hơn)", "dhSL('mtp')"],
@@ -1068,12 +1072,14 @@ var CO_GI_MOI = {ban:'3.624', ds:[
   ["📄 Ma trận PDF › 10C: nạp bản sao biên bản 10C từng tổ (nhận tổ theo mã tổ trong tên file, tên lưu có tên điểm GD đầy đủ, chọn mẫu cũ / mới); bảng tổ + đối chiếu với DS 10C giao ban; Tra cứu KH mở bản lưu ở app", "dhSL('mtp')"],
   ["🧱 Kho tối ưu: ghi rõ kho 3 ngăn (Số liệu gốc · Ma trận PDF · Ma trận chốt tháng) và luật dùng; mở ma trận chốt chỉ phần cần (nhẹ máy hơn), trên máy chỉ giữ 1 bản chốt trước", "slDoiTab('nkt')"],
   ["🧱 Dọn kiến trúc: tab Tổ, thanh trạng thái, Sổ tổ viên, Đo tốc độ đọc bộ số liệu đã dựng qua cửa KHO (không đổi giao diện, không đổi số)", "slDoiTab('nkt')"],
-  ["🧱 Ma trận số liệu đúng quy tắc kho: đọc mọi số qua KHO, file Excel đổi tên theo quy tắc kho Số liệu MA_TRAN_<ngày cuối tháng>.xlsx (vd MA_TRAN_2026-11-30.xlsx); 🧹 Tìm file rác không báo nhầm file đối chiếu DOI_CHIEU_MON_APP", "slDoiTab('nkt')"],
-  ["📊 Excel ma trận số liệu tháng: Số liệu/<tháng>/MA_TRAN_<tháng>.xlsx — 4 sheet Thông tin · Món · Tổ · Điểm KQGD; app tự lưu lên Drive khi máy rảnh, ⋯ › Tải & xuất có nút 📊 Tải Excel ma trận", "slDoiTab('nkt')"],
-  ["🔒 Ma trận số liệu tự chốt hết — không còn nút / dấu 🔒: máy rảnh (≥ 60 giây không thao tác) tự chốt cả tháng cũ đủ điều kiện, chốt xong báo ở thanh trạng thái", "slDoiTab('nkt')"],
-  ["📋 Nạp & KT báo tháng đủ / thiếu: tiêu đề cột chốt tháng ghi \"đủ ✓\" hoặc \"thiếu n\" (rê chuột thấy tên file thiếu); mở tab báo 1 lần \"còn thiếu … — anh bổ sung\"", "slDoiTab('nkt')"],
-  ["🔒 Ma trận số liệu chốt tháng (b1): mỗi tháng 1 bản 3 bảng món · tổ · điểm (Mẫu 31 + trường bổ sung + tổ viên + CLT02 + KQGD), dấu nguồn + tổng kiểm; tự chốt khi tháng có Mẫu 31 chốt tháng + Kiểm tra Đạt, nạp / thay file → tự chốt lại; Nạp & KT: tiêu đề cột 🔒 / ⟳, ⋯ › 🔒 Chốt lại ma trận", "slDoiTab('nkt')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🧱 Ma trận số liệu đúng quy tắc kho: đọc mọi số qua KHO, file Excel đổi tên theo quy tắc kho Số liệu MA_TRAN_<ngày cuối tháng>.xlsx (vd MA_TRAN_2026-11-30.xlsx); 🧹 Tìm file rác không báo nhầm file đối chiếu DOI_CHIEU_MON_APP", "slDoiTab('nkt')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.628 · 💾 Sao lưu: thấy mục 🔄 Nhật ký đồng bộ theo thứ tự, có lượt Nhận về / Gửi đi",
+    "3.628 · 2 máy cùng mở tab Số liệu đến lúc tự chốt ma trận → Drive › _Hệ thống › ma_tran chỉ 1 file MT_<tháng>",
+    "3.627 · Máy tính thêm ghi chú, iPhone thêm ghi chú khác gần cùng lúc rồi đóng app → mở máy thứ 3 / mở lại thấy đủ cả 2",
+    "3.627 · Đổi 1 cài đặt trên iPhone → máy tính mở lại thấy đổi",
+    "3.626 · Máy tính và iPhone cùng lưu PDF KQGD / CLT02 / 10C → 2 máy thấy đủ, không mất dòng của máy kia",
+    "3.625 · Máy tính và iPhone cùng nạp / xóa bảng số liệu (kể cả lúc mạng yếu) → mở lại 2 máy thấy giống nhau, bản lưu sau cùng thắng",
     "3.624 · Máy A nạp 1 bảng, máy B nạp bảng khác (có lúc mạng yếu) → mở máy thứ 3 / mở lại thấy đủ 2 bảng",
     "3.623 · Ma trận PDF › KQGD › 📋 Bảng số liệu và báo cáo Đối chiếu KQGD ↔ Mẫu 31: mở nhanh hơn, mã tổ từng dòng như cũ",
     "3.622 · Ma trận PDF › KQGD › 📋 Bảng số liệu: đổi tháng / năm nhanh như cũ hoặc nhanh hơn, số không đổi",
@@ -1087,13 +1093,7 @@ var CO_GI_MOI = {ban:'3.624', ds:[
     "3.617 · ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11: file như cũ (4 sheet), ra nhanh hơn chút",
     "3.616 · Tab Tổ › Thử lại: dựng lại bình thường",
     "3.616 · Thanh trạng thái lúc rảnh vẫn ghi ⚡ Số liệu sẵn dùng …",
-    "3.615 · ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11 → tên MA_TRAN_2026-11-30.xlsx",
-    "3.615 · 🧹 Tìm file rác: không liệt kê DOI_CHIEU_MON_APP_… và MA_TRAN_2026-11-30.xlsx; nếu có MA_TRAN_2026-11.xlsx (tên cũ 3.614) thì liệt kê để anh tích xóa",
-    "3.614 · ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11: mở file thấy 4 sheet, sheet Món cộng cột Dư nợ khớp ô Mẫu 31",
-    "3.614 · Để máy rảnh vài phút → Drive Số liệu/2026-11/ có MA_TRAN_2026-11.xlsx; 🧹 Tìm file rác không liệt kê file này",
-    "3.613 · Nạp & KT: tiêu đề cột tháng ghi đủ ✓ / thiếu n; rê chuột thấy tên file thiếu",
-    "3.613 · Để máy rảnh 1–2 phút → thanh trạng thái báo đã chốt ma trận tháng cũ",
-    "3.612 · Nạp & KT: cột chốt tháng mới nhất (đã Đạt) sau vài giây có 🔒; rê chuột thấy lúc chốt + dư nợ · món · KH · tổ; ⋯ › Nâng cao › 🔒 Chốt lại ma trận"],
+    "3.615 · ⋯ › Tải & xuất › 📊 Tải Excel ma trận T11 → tên MA_TRAN_2026-11-30.xlsx"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

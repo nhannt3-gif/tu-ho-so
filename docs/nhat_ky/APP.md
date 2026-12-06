@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 07:15 — TK 2 · PHIÊN (3.625–3.628 đồng bộ 2 máy)
+- Đã làm: DBN `js/36b` (nhật ký thay đổi theo giờ Drive) cho sổ số liệu (3.625), Ma trận PDF (3.626), khối + cài đặt (3.627), Đ4 Đ5 Đ6 Đ7 + nhật ký đồng bộ (3.628); t439–t443.
+- Đang dở: hồi quy đủ 3.628 → gộp (anh "code và gộp").
+- Bước tiếp: T1 SheetJS (phiên trên môi trường `tu-ho-so`) → K3 → T3.
+- Chờ ai: TK 1 kiểm Drive giả 3 máy; anh thử máy thật 3.625–3.628 (💾 Sao lưu › Nhật ký đồng bộ).
+- Lưu ý / bẫy: trạng thái DBN gắn thư mục (`ganTM`) — t136 bắt lỗi khi chưa gắn; file `td_*` nằm chung thư mục khối / caidat → `kdDanhSach` phải bỏ; công tắc phải tắt trên mọi máy.
+
 ### 06/12/2026 01:40 — TK 2 · PHIÊN (3.624)
 - Đã làm: gộp 3.623 (#695); **3.624** Đ1 đồng bộ 2 máy (slDayMeta không ghi đè khi tải lỗi; t438).
 - Đang dở: hồi quy đủ 3.624 (đụng lưu / đồng bộ).

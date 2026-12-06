@@ -221,7 +221,7 @@ function goiChiMuc(){
 function timFileTrong(ten, idTM){
   var q = "name='"+ten.replace(/'/g,"\\'")+"' and trashed=false and '"+idTM+"' in parents";
   return goiDrive('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+
-    '&fields=files(id,modifiedTime)&pageSize=1').then(function(kq){
+    '&fields=files(id,modifiedTime)&orderBy=createdTime&pageSize=1').then(function(kq){   /* 3.628 (Đ5): trùng tên → mọi máy cùng chọn bản tạo sớm nhất */
     return (kq.files && kq.files[0]) || null;
   });
 }
@@ -236,7 +236,7 @@ function ghiJSONLenDrive(ten, idTM, obj, fileCu){
   var u = fileCu
     ? 'https://www.googleapis.com/upload/drive/v3/files/'+fileCu.id+'?uploadType=multipart&fields=id,modifiedTime'
     : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime';
-  return goiDrive(u, {method: fileCu?'PATCH':'POST',
+  return goiDrive(u, {method: fileCu?'PATCH':'POST', khongCho:!!fileCu,   /* 3.628 (Đ6): ghi đè sổ chung → không xếp hàng chờ */
     headers:{'Content-Type':'multipart/related; boundary='+bien}, body:body});
 }
 /* đẩy chỉ mục hiện tại của máy này lên Drive, giữ 7 bản dự phòng theo ngày */

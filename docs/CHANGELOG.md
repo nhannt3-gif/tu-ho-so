@@ -4,6 +4,32 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.628 — 06/12/2026 — Đồng bộ 2 máy: Đ4 Đ5 Đ6 Đ7 + nhật ký đồng bộ (TK 2)
+- **Đ4 js/99k `MTT.day`:** đọc `ma_tran_so.json` trên Drive trước — tháng máy khác đã chốt cùng dấu nguồn → dùng bản đó (cách (b)); `MT_<tháng>` tìm theo tên để ghi đè; tháng chỉ Drive có → nhận vào sổ máy này; đọc sổ lỗi → dừng lượt.
+- **Đ5:** tìm theo tên (`timFileTrong`, `thuMucCon`, `KPDF.timSo`, `kdDanhSach`) → `orderBy=createdTime`, mọi máy chọn **bản tạo sớm nhất**.
+- **Đ6 (thu hẹp so với đề xuất):** lệnh **ghi đè sổ chung** (`ghiJSONLenDrive` có file cũ, sổ KPDF / MTT — cờ `khongCho`) không xếp hàng chờ khi mất mạng → báo lỗi, lượt sau làm lại; tạo file mới (scan, file thay đổi) vẫn xếp hàng như cũ.
+- **Đ7 js/36b:** lỗi lặp → giãn 0 / 30 s / 1 / 2 … tối đa 30 phút. **Nhật ký đồng bộ** 50 lượt (localStorage `tuhoso_dbn_nk`) ở 💾 Sao lưu + nút Tắt / Bật.
+- **Sửa trong lúc làm (phép cũ t136 bắt được):** trạng thái nhật ký **gắn với thư mục Drive** (`DBN.ganTM`) — đổi thư mục (cài đặt trống chạy với thư mục khác, sự cố 09/10) → khởi đầu lại, không đè bản tốt. Cài đặt: nhật ký chạy trước khối / cauhinh.json, khóa nhận qua nhật ký đánh dấu đã đồng bộ (t117). Khối: bỏ `td_*` khỏi danh sách file khối. **Cài đặt gộp sâu (t188 hồi quy đủ bắt được):** mục nhật ký cài đặt = từng ô tới tầng 3 (`khóa␟con␟ô`, như `chGop`), không phải cả khóa — 2 máy sửa khác ô cùng dòng khai báo giữ cả hai; gộp kiểu cũ giữ giá trị máy này ở ô đã có tem.
+- **Phép thử:** t443 (mới, 8). 31 phép đồng bộ / Drive đạt (t103–t258, t404, t431–t443, …).
+
+## 3.627 — 06/12/2026 — DBN cho khối danh sách + cài đặt (TK 2)
+- **js/36 khối (`kd`):** mục `<ngăn>|<id>` (vanBan, ghiChu, scan, kyAnh, duLieu, boHS, bieuMau, rac = thùng rác), `xh|<id>` = xóa hẳn (bỏ ảnh scan / chữ ký như gopTuRemote). Sửa tại chỗ (HS.ds cùng mảng D.scan). Bọc `gopTuRemote`: mục có tem bỏ khỏi gộp kiểu cũ — áp cho cả file khối lẫn chimuc.json máy cũ. `kdDbn` chạy sau mỗi lần đẩy / kéo khối. **Đ3 (KB2) hết:** 2 máy ghi chen, máy B đóng app → máy mới vẫn đủ.
+- **js/36 cài đặt (`ch`):** mỗi khóa (trừ CH_RIENG) = 1 mục; khóa có tem bỏ khỏi gộp kiểu cũ trừ khi anh bấm "Lấy từ Drive"; `chDbn` chạy cuối `chKhoiDongBo`.
+- **js/36b DBN:** 1 lượt / sổ một lúc; **chặn xóa hàng loạt** (> 20 mục và > nửa sổ → không đẩy, báo lỗi, như "chặn ghi trống").
+- **Giới hạn (ghi rõ):** công tắc `tuhoso_dbn = tat` phải tắt trên **mọi máy** mới về hẳn đường cũ (máy còn bật bỏ qua bản file khối của mục đã theo nhật ký).
+- **Phép thử:** t441 (mới, 7 — khối), t442 (mới, 6 — cài đặt); tắt DBN thì ghi chen trượt. t103–t258, t404, t438–t440 đạt.
+
+## 3.626 — 06/12/2026 — DBN cho sổ Ma trận PDF (TK 2)
+- **js/99ia KPDF:** bộ nối DBN sổ `kp` (`m|ô` = 1 file PDF đã đọc bỏ choDay/cuId; `x|ô` = dấu xóa; PDF chưa đẩy = giữ chỗ). `dongBo`: đọc sổ gốc → mục có tem theo tem, còn lại gộp kiểu cũ → chuyển / đẩy PDF → `DBN.dong('kp')` (kéo xong mới đẩy; lỗi → không ghi sổ gốc) → ghi sổ gốc + `dbn.tem`.
+- **js/36b DBN:** khuôn chung `chupTu` / `locGoc` (sổ số liệu js/22 dùng lại).
+- **Phép thử:** t440 (mới, 7 — 5 máy giả; tắt DBN thì lệch giờ trượt). t436, t418, t430, t432–t434, t439 đạt.
+
+## 3.625 — 06/12/2026 — Đồng bộ nhật ký thay đổi (DBN) — sổ số liệu (TK 2)
+- **Nguồn:** anh 05/12 "máy nào ghi trước và được xác nhận thì máy mở sau đó phải đồng bộ tuần tự theo thứ tự thời gian" + "góp lên toàn bộ cho TK 2 làm 1 lần" (`docs/DONG_BO_CHUAN_0512.md` mục 5–6) → anh 06/12 "code và gộp" (mặc định: vẫn lưu trong máy khi chưa đồng bộ xong; MTT cách (b)).
+- **Gói mới `js/36b-dong-bo-nhat-ky.js` (DBN, 1 không gian tên):** ghi = thêm file `td_<sổ>_<giờ>_<máy>_<ngẫu nhiên>.json` (chỉ mục vừa đổi) · tem mục = giờ tạo Drive cấp + id file → bản Drive xác nhận sau thắng (không theo giờ máy) · `DBN.dong` = kéo xong mới đẩy · sổ gốc giữ định dạng cũ + `dbn.tem` · lần đầu bật: chỉ mục trùng sổ gốc coi là đã đồng bộ, chụp sao lưu sổ trong máy (`dbn_sl_truoc`) · dọn file thay đổi > 30 ngày (1 lần / ngày) · cắm rút `localStorage tuhoso_dbn = tat`.
+- **js/22:** bộ nối sổ số liệu `slDbnDangKy / slDbnChup / slDbnGoc` (gói DBN không đọc biến kho); `slDayMeta` / `slTaiTuDrive` gọi DBN (mục có tem theo tem, còn lại gộp kiểu cũ). **js/22k** dọn rác Số liệu giữ `td_*`. **tests/fakedrive.js:** + createdTime, `name contains`, `createdTime >/<`, `orderBy=createdTime`.
+- **Phép thử:** t439 (mới, 9 — 5 máy giả: ghi chen, máy chậm 10 phút ghi sau thắng, máy mới, xóa lan, liệt kê lỗi, cắm rút; tắt DBN thì ghi chen + lệch giờ trượt). t438, dongbo_2may KB1, t103–t223 đồng bộ đạt.
+
 ## 3.624 — 06/12/2026 — Đồng bộ 2 máy đợt 1: sổ số liệu không ghi đè khi tải lỗi (Đ1) (TK 2)
 - **Nguồn:** TK 1 rà đồng bộ 2 máy 05/12 (`docs/DONG_BO_CHUAN_0512.md` Đ1, chứng minh `tests/dongbo_2may.js` KB1) → anh duyệt "đợt 1 ngay" + 06/12 "làm tiếp".
 - **js/22 `slDayMeta`:** tải `meta.json` trên Drive lỗi (trước: `.catch(function(){})` nuốt lỗi rồi vẫn ghi đè sổ Drive bằng sổ máy này → mất bảng / dấu xóa máy khác) → **không ghi lượt đó**, đánh dấu `SLM.choDayMeta` (giữ qua lần mở app, không lên Drive); `slTaiTuDrive` thấy dấu → hẹn đẩy lại; ghi được thì bỏ dấu.

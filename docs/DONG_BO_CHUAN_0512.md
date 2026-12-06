@@ -118,3 +118,21 @@ Mô hình hiện tại không đáp ứng đủ yêu cầu này, vì 3 lẽ:
 - **Rủi ro (TK 1 lưu ý):** việc này đụng toàn bộ phần lưu / đồng bộ.
   - TK 2 nên giữ đường cũ chạy song song theo kiểu cắm-rút: có công tắc trong máy, như `tuhoso_dbk` của 3.225, để tắt mô hình mới, quay về đường cũ mà không mất dữ liệu.
   - Phải chụp sao lưu trước lần chuyển đầu tiên.
+
+## 7. TK 2 đã làm (3.624–3.628, 06/12 — anh "code và gộp")
+
+| Bản | Việc | Phép thử |
+|---|---|---|
+| 3.624 | Đ1 `slDayMeta` tải sổ lỗi → không ghi đè, dấu `choDayMeta` | t438 (KB1) |
+| 3.625 | Gói `js/36b` **DBN** (nhật ký thay đổi: `td_<sổ>_…json`, tem = giờ Drive tạo + id, kéo xong mới đẩy, sổ gốc + `dbn.tem`, cắm rút `tuhoso_dbn`) — sổ số liệu | t439 |
+| 3.626 | DBN cho sổ Ma trận PDF (Đ2 đã ở 3.622) | t440 |
+| 3.627 | DBN cho khối danh sách (bọc `gopTuRemote` — lọc cả chimuc.json máy cũ) + cài đặt; chặn xóa hàng loạt | t441 (KB2 theo máy thứ 3), t442 |
+| 3.628 | Đ4 MTT đọc Drive trước (b) · Đ5 `orderBy=createdTime` chọn bản sớm nhất · Đ6 thu hẹp: chỉ lệnh ghi đè sổ chung không xếp hàng · Đ7 giãn · nhật ký đồng bộ 💾 Sao lưu · trạng thái gắn thư mục (`ganTM`) | t443 |
+
+**Khác đề xuất / lưu ý cho TK 1 kiểm:**
+- `tests/dongbo_2may.js` **KB2 vẫn ✗ có chủ đích**: phép đó đọc thẳng file khối `lich__ds.json` — mô hình mới không sửa việc ghi đè file khối mà đưa nội dung đúng qua nhật ký; kiểm theo cách anh thấy là **t441 KB2** (máy B đóng app → máy mới vẫn đủ). Chưa đổi tên `dongbo_2may.js` (để TK 1 quyết).
+- Đ5: chưa gộp + bỏ bản trùng vào Thùng rác (chỉ thống nhất chọn bản sớm nhất) — đủ để không chia đôi dữ liệu; dọn bản trùng làm sau nếu cần.
+- Đ6: không đổi hàng chờ của lệnh tạo file mới (scan lúc mất mạng vẫn gửi khi có mạng lại).
+- Công tắc `tuhoso_dbn = tat` phải tắt trên **mọi máy** mới về hẳn đường cũ.
+- Máy chưa cập nhật app: vẫn đọc sổ gốc; sửa ở máy cũ với mục đã theo nhật ký sẽ không sang máy mới (máy tự cập nhật qua SW nên chỉ là khoảng ngắn).
+
