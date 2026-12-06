@@ -1,6 +1,6 @@
 // t402 (3.545 A4, anh 15/11 "code A4" — docs/DANH_GIA_CHUYEN_GIA_1511.md): biết máy đang chạy bản nào + nhắc cập nhật.
 //   Chạy app qua http (máy chủ tĩnh tại chỗ); giả máy chủ trả js/02-nen.js?kiem_ban=1 với bản MỚI hơn / BẰNG / lỗi mạng.
-//   Ý: so số bản theo đoạn · dải nhắc hiện đúng bản · 3.630 phủ màn hình bắt buộc cập nhật (bỏ Để sau) · 📤 File đối chiếu bị chặn khi bản cũ, chạy như cũ khi bằng / mất mạng · file:// không hỏi.
+//   Ý: so số bản theo đoạn · dải nhắc hiện đúng bản · 3.630 phủ màn hình bắt buộc cập nhật (bỏ Để sau) · 3.632 mở trang tự cập nhật · 📤 File đối chiếu bị chặn khi bản cũ, chạy như cũ khi bằng / mất mạng · file:// không hỏi.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const fs=require('fs'), path=require('path'), http=require('http'), G=path.resolve(__dirname,'..');
 const LOAI = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css', '.json':'application/json', '.wasm':'application/wasm', '.png':'image/png', '.svg':'image/svg+xml'};
@@ -49,9 +49,13 @@ const LOAI = {'.html':'text/html', '.js':'application/javascript', '.css':'text/
  const nav = p.waitForNavigation({timeout:8000}).then(()=>true, ()=>false); await p.click('#dai-ban [data-lenh="bmn.capNhat"]');
  ok('⟳ Cập nhật ngay → tải lại trang', await nav);
  await ctx.close();
- /* ⑨ tự hỏi sau 5 giây khi mở */
- const {p:p2, ctx:c2} = await mo(()=>tang(cur)); await p2.waitForTimeout(5500);
- ok('mở app → sau 5 giây tự hỏi, có bản mới thì hiện dải', await p2.evaluate(()=>!!document.getElementById('dai-ban'))); await c2.close();
+ /* ⑨ 3.632 (anh 06/12 "khi mở trang sẽ kiểm tra và tự cập nhật"): mở app → kiểm ngay, có bản mới → TỰ tải lại (không bấm); máy chủ vẫn báo mới hơn (trình duyệt giữ bản cũ) → tối đa 2 lần rồi phủ màn hình có nút */
+ let tai = 0; const ctx2 = await b.newContext({viewport:{width:1366, height:800}, serviceWorkers:'block'}); const p2 = await ctx2.newPage(); p2.on('pageerror', e=>loi.push(e.message));
+ p2.on('load', ()=>tai++); await p2.route(/accounts\.google|apis\.google/, r=>r.abort());
+ await p2.route(/kiem_ban=1/, r=>r.fulfill({status:200, contentType:'application/javascript', body:"var APP_BAN = '"+tang(cur)+"', APP_LUC = 'x';"}));
+ await require('./tv.js')(p2); await p2.goto(URL0); await p2.waitForTimeout(9000);
+ const r9 = await p2.evaluate(()=>({dai:!!document.getElementById('dai-ban'), nut:!!document.querySelector('#dai-ban [data-lenh="bmn.capNhat"]'), chu:(document.getElementById('dai-ban')||{}).textContent||''}));
+ ok('mở app có bản mới → tự tải lại (không bấm), tối đa 2 lần; vẫn cũ → phủ màn hình có nút + lời dặn', tai===3 && r9.dai && r9.nut && /Tự cập nhật 2 lần chưa được/.test(r9.chu), JSON.stringify({tai, ...r9, chu:r9.chu.slice(0, 120)})); await ctx2.close();
  /* ⑩ file:// không hỏi */
  let hoi = 0; const {p:p3, ctx:c3} = await mo(()=>{ hoi++; return tang(cur); }, 'file://'+G+'/index.html'); await p3.waitForTimeout(5500);
  const r3 = await p3.evaluate(async()=>{ const x = await BMN.kiem(); return {x, dai:!!document.getElementById('dai-ban')}; });

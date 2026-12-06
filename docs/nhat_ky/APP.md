@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 06/12/2026 10:15 — TK 2 · PHIÊN (3.632)
+- Đã làm: gộp 3.631 (#701); 3.632 mở trang tự cập nhật bản mới nhất (BMN.kiemMo, tối đa 2 lần / bản rồi phủ màn hình có nút).
+- Lưu ý / bẫy: t427, t402 kiểm giao diện Ma trận PDF / dải bản — đổi giao diện thì sửa theo; ghi mốc hồi quy phải đọc tong.txt trước khi viết lời commit.
+
 ### 06/12/2026 09:45 — TK 2 · PHIÊN (3.631, anh thử máy thật)
 - Đã làm: gộp 3.630 (#700, hồi quy 325/325); 3.631 Ma trận PDF đầu khung xem 1 hàng + 10C bỏ bảng theo tháng (anh "tốn chỗ chiều dọc", "bỏ phần theo tháng").
 - Đang dở: — · Chờ ai: anh (thử tiếp, báo lỗi).

@@ -40,7 +40,18 @@ var BMN = (function(){
     var sw = (navigator.serviceWorker && navigator.serviceWorker.getRegistration) ? navigator.serviceWorker.getRegistration().then(function(r){ return r && r.update(); }).catch(function(){}) : Promise.resolve();
     Promise.all([fetch('./', {cache:'reload'}).catch(function(){}), fetch('index.html', {cache:'reload'}).catch(function(){}), sw]).then(xong, xong);
   };
-  M.deSau = function(){ M.ve(); };   /* 3.630: bỏ "Để sau" (giữ tên lệnh cho máy còn nút cũ) */
+  M.deSau = function(){ M.ve(); };
+  /* 3.632 (anh 06/12 "khi mở trang sẽ kiểm tra và tự cập nhật bản mới nhất"): mở trang / quay lại app ≥ 10 phút → có bản mới thì TỰ tải lại lên bản mới (không phải bấm).
+     Chống lặp: mỗi bản tự thử tối đa 2 lần (sessionStorage) — trình duyệt vẫn giữ bản cũ thì hiện phủ màn hình có nút như 3.630. Đang dùng giữa chừng (lượt 30 phút) không tự tải lại (tránh mất ô đang gõ). */
+  M.TU_LAN = 2;
+  M.tuCapNhat = function(){ if(!M.cu()) { try{ sessionStorage.removeItem('tuhoso_ban_tu'); }catch(er){} return false; }
+    var x = {}; try{ x = JSON.parse(sessionStorage.getItem('tuhoso_ban_tu') || '{}') || {}; }catch(er){ x = {}; }
+    if(x.ban!==M.moi) x = {ban:M.moi, lan:0};
+    if(x.lan>=M.TU_LAN){ M.ve(); var e = document.getElementById('dai-ban'), p = e && e.querySelector('p'); if(p) p.innerHTML += '<br><small>Tự cập nhật '+x.lan+' lần chưa được (trình duyệt còn giữ bản cũ) — bấm nút dưới; vẫn không được thì đóng hẳn trình duyệt rồi mở lại.</small>'; return false; }
+    x.lan++; try{ sessionStorage.setItem('tuhoso_ban_tu', JSON.stringify(x)); }catch(er){}
+    M.ve(); var e2 = document.getElementById('dai-ban'); if(e2){ var b = e2.querySelector('button'); if(b) b.remove(); var t = e2.querySelector('div > div'); if(t) t.textContent = '⟳ Đang tự cập nhật lên bản '+M.moi+'…'; }
+    M.capNhat(); return true; };
+  M.kiemMo = function(){ return M.kiem().then(function(){ return M.tuCapNhat(); }); };   /* 3.630: bỏ "Để sau" (giữ tên lệnh cho máy còn nút cũ) */
   /* chặn xuất khi máy chạy bản cũ — goi() chạy khi bản mới nhất / không kiểm được */
   M.chan = function(viec, goi){
     return M.kiem().then(function(){
@@ -51,8 +62,8 @@ var BMN = (function(){
   };
   /* lịch hỏi */
   if(coMang()){
-    window.addEventListener('load', function(){ setTimeout(M.kiem, 5000); setInterval(function(){ if(document.visibilityState!=='hidden') M.kiem(); }, 30*60000); });
-    document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible' && Date.now()-M.luc > 10*60000) M.kiem(); });
+    window.addEventListener('load', function(){ setTimeout(M.kiemMo, 300); setInterval(function(){ if(document.visibilityState!=='hidden') M.kiem(); }, 30*60000); });   /* 3.632: mở trang → kiểm ngay + tự cập nhật */
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible' && Date.now()-M.luc > 10*60000){ var hop = document.getElementById('hop-in'); if(hop && hop.offsetParent) M.kiem(); else M.kiemMo(); } });   /* quay lại app: đang mở hộp thoại thì chỉ phủ màn hình, không tự tải lại */
   }
   /* lệnh + bọc 📤 File đối chiếu (gọi theo tên lúc bấm nên bọc được) */
   if(typeof gdDangKy==='function') gdDangKy('bmn', {capNhat:function(){ M.capNhat(); }, deSau:function(){ M.deSau(); }});

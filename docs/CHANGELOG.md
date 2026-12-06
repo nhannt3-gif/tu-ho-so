@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.632 — 06/12/2026 — Mở trang tự cập nhật bản mới nhất (TK 2)
+- **Nguồn:** anh 06/12 "phát triển thêm chức năng kiểm tra bản mới nhất" · "khi mở trang sẽ kiểm tra và tự cập nhật bản mới nhất".
+- **js/92 BMN:** mở trang → kiểm ngay (trước chờ 5 giây) → có bản mới thì **tự tải lại** (không bấm); quay lại app sau ≥ 10 phút cũng tự (trừ khi đang mở hộp thoại — chỉ phủ màn hình). Chống lặp: mỗi bản tự thử tối đa 2 lần (sessionStorage `tuhoso_ban_tu`), vẫn cũ → phủ màn hình có nút + lời dặn đóng hẳn trình duyệt. Đang dùng (lượt 30 phút) không tự tải lại — phủ màn hình bắt cập nhật như 3.630 (tránh mất ô đang gõ).
+- **Phép thử:** t402 ⑨ đổi: mở app có bản mới → tự tải lại 2 lần rồi phủ màn hình (máy chủ giả luôn báo mới hơn); t341, t444, t195 đạt.
+
 ## 3.631 — 06/12/2026 — Ma trận PDF: đầu khung xem gọn 1 hàng · 10C bỏ bảng theo tháng (TK 2)
 - **Nguồn:** anh 06/12 thử máy thật: "tốn chỗ chiều dọc quá, tối ưu chỗ này" (ảnh khung xem 10C) · "bỏ phần theo tháng" (ảnh tab 10C).
 - **js/99i `MTP.moFile`:** tiêu đề + 2 dòng thông tin + hàng nút → **1 hàng** `.mtp-dau` (nút · 📄 tên + thông tin 1 dòng, dài thì cắt, rê chuột xem đủ kể cả tên máy xuất · ✕); PDF cao `calc(94vh - 70px)` (trước 70vh). Điện thoại: tên xuống dòng dưới nút.
