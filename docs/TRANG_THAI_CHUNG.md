@@ -1,14 +1,14 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 06/12/2026 06:53 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 06/12/2026 07:12 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
-| App | **3.627** |
+| App | **3.628** |
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 47 dòng |
+| Hộp thư còn mở | 48 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -53,7 +53,7 @@
 **→ TK 1, TK 2, anh** (1)
 - 28/11 · phiên đánh giá (TK chính) → TK…: Anh 28/11: "tối ưu phát triển app và kho dữ liệu chung, giao ban sẽ làm sau" → đề xuất chia việc ở docs/VIEC_CHUNG.md (c…
 
-**→ TK 1, anh** (21)
+**→ TK 1, anh** (22)
 - 28/11 · TK 2 → TK 1, anh: App 3.570–3.574 đã gộp main — nhờ TK 1 đánh giá + đề xuất chia việc (anh 28/11: "TK 1 đang đọc và đánh giá góp ý, 2 TK p…
 - 28/11 · TK 2 → TK 1, anh: Anh 28/11: "Hôm nay 2 TK tập trung làm APP trước tất cả các chức năng theo kế hoạch, giao ban sẽ làm sau" — thay đề xuất…
 - 28/11 · TK 2 → TK 1, anh: CHIA VIỆC CHỐT — anh 28/11: "Em cứ chia đều 2 TK và báo anh khi yêu cầu 2 bên cùng làm" — thay 2 dòng trên; theo vai ở d…
@@ -75,6 +75,7 @@
 - 05/12 · TK 2 → TK 1, anh: Nhận phân việc kỹ thuật mới (anh 05/12 "điện thoại anh iPhone, máy làm việc cơ bản văn phòng, em đọc bàn giao với TK 1 v…
 - 05/12 · TK 2 → TK 1, anh: Anh 05/12 chốt 2 luật số liệu (app 3.620) — giao ban nhờ TK 1 áp theo: ① "Tất cả theo Mẫu 31" — ấp của tổ = ấp đa số món…
 - 06/12 · TK 2 → TK 1, anh: Đồng bộ 2 máy đợt 1 — 3.624: Đ1 slDayMeta tải sổ lỗi → không ghi đè, dấu choDayMeta lượt sau đẩy lại (t438, trượt 4/4 tr…
+- 06/12 · TK 2 → TK 1, anh: Đồng bộ 2 máy làm trọn (VIEC_CHUNG 2c) — 3.625–3.628 (anh 06/12 "code và gộp"; mặc định: vẫn lưu trong máy, MTT (b)): DB…
 
 **→ TK 2** (5)
 - 05/12 · TK 1 (tư vấn) → TK 2: Góp ý A9c trước khi lập KH: app đã có M10C (js/99-10c, 3.565 — đọc DS 10C giao ban, cột "10C mới" Tra cứu KH, mở file bằ…

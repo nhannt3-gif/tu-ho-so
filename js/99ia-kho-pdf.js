@@ -41,7 +41,7 @@ var KPDF = (function(){
     });
   };
   /* ---------- Drive ---------- */
-  M.timSo = function(idTM){ return goiDrive('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+idTM+"' in parents and name='"+M.SO+"' and trashed=false")+'&fields=files(id,modifiedTime)')
+  M.timSo = function(idTM){ return goiDrive('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+idTM+"' in parents and name='"+M.SO+"' and trashed=false")+'&fields=files(id,modifiedTime)&orderBy=createdTime')   /* 3.628 (Đ5): bản tạo sớm nhất */
     .then(function(r){ return (r && r.files || [])[0] || null; }); };
   M.gop = function(r){ var doi = false; if(!r || !r.muc) return false;
     Object.keys(r.xoa || {}).forEach(function(k){ if(!M.S.xoa[k] || r.xoa[k]>M.S.xoa[k]){ M.S.xoa[k] = r.xoa[k]; doi = true; } });
@@ -67,7 +67,7 @@ var KPDF = (function(){
     if(M.dongDang){ M.canLai = 1; return M.dongDang; }   /* 3.622 (TK 1 rà mã): gọi lúc đang chạy → xong lượt chạy bù 1 lượt (file vừa ghi được đẩy + có id) */
     M.dbnDangKy(); var dbn = typeof DBN!=='undefined' && DBN.bat();   /* 3.626: tắt ('tuhoso_dbn'='tat') thì như 3.622 */
     var idTM = '', so = null, loiSo = false, gocDr = null;
-    return M.dongDang = M.nap().then(function(){ return dbn ? DBN.nap('kp') : null; }).then(function(){ return baoDamDuong(M.thuMuc()); }).then(function(id){ idTM = id; return M.timSo(idTM); }).then(function(f){ so = f;
+    return M.dongDang = M.nap().then(function(){ return dbn ? DBN.nap('kp') : null; }).then(function(){ return baoDamDuong(M.thuMuc()); }).then(function(id){ idTM = id; return dbn ? DBN.ganTM('kp', idTM) : null; }).then(function(){ return M.timSo(idTM); }).then(function(f){ so = f;
       return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(r){ if(!r || !r.muc) loiSo = true; else { gocDr = r; M.gop(dbn ? DBN.locGoc('kp', r, M.DBN_BO, M.dbnChuan) : r); } }).catch(function(){ loiSo = true; }) : null; })   /* 3.622 (TK 1 rà mã): đọc sổ Drive lỗi → KHÔNG ghi đè sổ Drive lượt này */
       .then(M.chuyen)
       .then(function(){ var cho = M.ds(function(e){ return e.choDay; }); return cho.reduce(function(p, e){ return p.then(function(){ return M.day1(e).catch(function(){}); }); }, Promise.resolve()); })
@@ -75,7 +75,7 @@ var KPDF = (function(){
         return DBN.khoiDau('kp', DBN.chupTu(gocDr, M.DBN_BO, M.dbnChuan, 1)).then(function(){ return DBN.dong('kp', idTM); }).catch(function(e){ console.warn('Nhật ký Ma trận PDF chưa đồng bộ được', e); loiSo = true; }); })
       .then(function(){ M.S.luc = new Date().toISOString(); return M.luu(); })
       .then(function(){ if(loiSo) return; var ban = M.S; if(dbn){ ban = JSON.parse(JSON.stringify(M.S)); ban.dbn = {tem:DBN.temGhi('kp')}; }
-        return slGhiBlob(M.SO, idTM, new Blob([JSON.stringify(ban)], {type:'application/json'}), so ? so.id : '').then(function(){ if(dbn) DBN.don('kp', idTM); }); })
+        return slGhiBlob(M.SO, idTM, new Blob([JSON.stringify(ban)], {type:'application/json'}), so ? so.id : '', null, 1).then(function(){ if(dbn) DBN.don('kp', idTM); }); })
       .then(function(){ M.dongDang = null; if(M.canLai){ M.canLai = 0; return M.dongBo(); } return M.S; }, function(er){ M.dongDang = null; M.canLai = 0; throw er; });
   };
   /* ---------- chuyển 1 lần từ kho Số liệu ---------- */

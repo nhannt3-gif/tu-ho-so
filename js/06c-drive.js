@@ -126,7 +126,10 @@ function xepHangCho(duong, tuyChon){
   });
 }
 function goiDrive(duong, tuyChon){
-  if(!DR.online) return xepHangCho(duong, tuyChon);
+  /* 3.628 (Đ6 — DONG_BO_CHUAN_0512): lệnh GHI ĐÈ sổ chung (tuyChon.khongCho) không xếp hàng chờ — bản cũ gửi muộn có thể đè bản mới máy khác vừa ghi;
+     báo lỗi để lượt đồng bộ sau làm lại từ đầu. Lệnh tạo file mới / đọc vẫn xếp hàng như cũ (không mất việc đang làm). */
+  var khongCho = !!(tuyChon && tuyChon.khongCho);
+  if(!DR.online) return khongCho ? Promise.reject(new Error('Mất mạng — lượt đồng bộ sau sẽ ghi lại')) : xepHangCho(duong, tuyChon);
   return canToken().then(function(co){
     if(!co) throw new Error('Chưa nối Drive');
     var t = tuyChon||{};
@@ -140,7 +143,7 @@ function goiDrive(duong, tuyChon){
   }).catch(function(e){
     /* mất mạng giữa chừng, hoặc phiên hết mà nối lại im lặng cũng không được:
        xếp vào hàng chờ, không mất việc đang làm — chạy lại khi nối lại / có mạng */
-    if(!DR.online || !DR.sanSang) return xepHangCho(duong, tuyChon);
+    if(!DR.online || !DR.sanSang){ if(khongCho) throw e; return xepHangCho(duong, tuyChon); }
     throw e;
   });
 }
@@ -150,7 +153,7 @@ function thuMucCon(ten, cha){
   var q = "name='"+ten.replace(/'/g,"\\'")+"' and mimeType='application/vnd.google-apps.folder'"+
           " and trashed=false and '"+(cha||'root')+"' in parents";
   return goiDrive('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+
-                  '&fields=files(id,name)&pageSize=1')
+                  '&fields=files(id,name)&orderBy=createdTime&pageSize=1')   /* 3.628 (Đ5): trùng tên → mọi máy cùng chọn bản tạo sớm nhất */
   .then(function(kq){
     if(kq.files && kq.files.length) return kq.files[0].id;
     return goiDrive('https://www.googleapis.com/drive/v3/files?fields=id', {

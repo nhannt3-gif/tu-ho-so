@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.628 — 06/12/2026 — Đồng bộ 2 máy: Đ4 Đ5 Đ6 Đ7 + nhật ký đồng bộ (TK 2)
+- **Đ4 js/99k `MTT.day`:** đọc `ma_tran_so.json` trên Drive trước — tháng máy khác đã chốt cùng dấu nguồn → dùng bản đó (cách (b)); `MT_<tháng>` tìm theo tên để ghi đè; tháng chỉ Drive có → nhận vào sổ máy này; đọc sổ lỗi → dừng lượt.
+- **Đ5:** tìm theo tên (`timFileTrong`, `thuMucCon`, `KPDF.timSo`, `kdDanhSach`) → `orderBy=createdTime`, mọi máy chọn **bản tạo sớm nhất**.
+- **Đ6 (thu hẹp so với đề xuất):** lệnh **ghi đè sổ chung** (`ghiJSONLenDrive` có file cũ, sổ KPDF / MTT — cờ `khongCho`) không xếp hàng chờ khi mất mạng → báo lỗi, lượt sau làm lại; tạo file mới (scan, file thay đổi) vẫn xếp hàng như cũ.
+- **Đ7 js/36b:** lỗi lặp → giãn 0 / 30 s / 1 / 2 … tối đa 30 phút. **Nhật ký đồng bộ** 50 lượt (localStorage `tuhoso_dbn_nk`) ở 💾 Sao lưu + nút Tắt / Bật.
+- **Sửa trong lúc làm (phép cũ t136 bắt được):** trạng thái nhật ký **gắn với thư mục Drive** (`DBN.ganTM`) — đổi thư mục (cài đặt trống chạy với thư mục khác, sự cố 09/10) → khởi đầu lại, không đè bản tốt. Cài đặt: nhật ký chạy trước khối / cauhinh.json, khóa nhận qua nhật ký đánh dấu đã đồng bộ (t117). Khối: bỏ `td_*` khỏi danh sách file khối.
+- **Phép thử:** t443 (mới, 8). 31 phép đồng bộ / Drive đạt (t103–t258, t404, t431–t443, …).
+
 ## 3.627 — 06/12/2026 — DBN cho khối danh sách + cài đặt (TK 2)
 - **js/36 khối (`kd`):** mục `<ngăn>|<id>` (vanBan, ghiChu, scan, kyAnh, duLieu, boHS, bieuMau, rac = thùng rác), `xh|<id>` = xóa hẳn (bỏ ảnh scan / chữ ký như gopTuRemote). Sửa tại chỗ (HS.ds cùng mảng D.scan). Bọc `gopTuRemote`: mục có tem bỏ khỏi gộp kiểu cũ — áp cho cả file khối lẫn chimuc.json máy cũ. `kdDbn` chạy sau mỗi lần đẩy / kéo khối. **Đ3 (KB2) hết:** 2 máy ghi chen, máy B đóng app → máy mới vẫn đủ.
 - **js/36 cài đặt (`ch`):** mỗi khóa (trừ CH_RIENG) = 1 mục; khóa có tem bỏ khỏi gộp kiểu cũ trừ khi anh bấm "Lấy từ Drive"; `chDbn` chạy cuối `chKhoiDongBo`.

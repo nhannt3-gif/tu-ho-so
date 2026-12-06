@@ -57,10 +57,20 @@ var MTT = (function(){
       .then(function(){ var s = M.SO[thang] || {}; M.SO[thang] = {luc:obj.luc, dau:obj.dau, tong:obj.tong, n:{mon:obj.mon.n, to:obj.to.n, diem:obj.diem.n}, ban:APP_BAN, ms:Date.now()-t0, id:s.id || '', truoc:s.luc || ''}; return luuFile('mtt_so', M.SO); })
       .then(function(){ M.dangChot = null; setTimeout(function(){ M.day(thang).catch(function(){}); }, 50); return M.SO[thang]; }, function(er){ M.dangChot = null; throw er; });
   };
+  /* 3.628 (Đ4 — DONG_BO_CHUAN_0512, cách (b) anh để mặc định): đọc sổ ma_tran_so.json trên Drive TRƯỚC — tháng máy khác đã chốt cùng dấu nguồn → dùng bản đó, không tải lên lại;
+     file MT_<tháng> tìm theo tên để ghi đè (không tạo bản thứ 2); tháng chỉ Drive có → nhận vào sổ máy này (mở bản Drive khi cần). Đọc sổ lỗi → dừng lượt, không ghi đè. */
   M.day = function(thang){ if(!coTheNoiDrive() || !DR.sanSang || typeof slGZ!=='function') return Promise.resolve();
-    var idTM = ''; return baoDamDuong(M.thuMuc()).then(function(id){ idTM = id; return docFile('mtt_'+thang); }).then(function(obj){ if(!obj) return; return slGZ(JSON.stringify(obj)).then(function(z){
-        return slGhiBlob(M.TEN+thang+z.duoi, idTM, z.blob, (M.SO[thang] || {}).id || ''); }).then(function(r){ if(r && r.id && M.SO[thang]) M.SO[thang].id = r.id; }); })
-      .then(function(){ return slGhiBlob(M.SO_TEN, idTM, new Blob([JSON.stringify(M.SO)], {type:'application/json'}), M.SO._id || ''); }).then(function(r){ if(r && r.id) M.SO._id = r.id; return luuFile('mtt_so', M.SO); }); };
+    var idTM = '', soF = null, soDr = null;
+    return baoDamDuong(M.thuMuc()).then(function(id){ idTM = id; return timFileTrong(M.SO_TEN, idTM); }).then(function(f){ soF = f; if(!f) return;
+        return goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(j){ if(!j || typeof j!=='object') throw new Error('Sổ ma trận trên Drive hỏng'); soDr = j; }); })
+      .then(function(){ Object.keys(soDr || {}).forEach(function(k){ if(/^\d{4}-\d{2}$/.test(k) && !M.SO[k] && soDr[k] && soDr[k].id) M.SO[k] = soDr[k]; });
+        var s = M.SO[thang], d = soDr && soDr[thang];
+        if(s && d && d.id && d.dau && d.dau===s.dau){ s.id = d.id; return; }   /* máy khác đã chốt cùng nguồn → bỏ qua */
+        return docFile('mtt_'+thang).then(function(obj){ if(!obj) return; return slGZ(JSON.stringify(obj)).then(function(z){ var ten = M.TEN+thang+z.duoi, idCu = (s || {}).id || (d && d.id) || '';
+          return (idCu ? Promise.resolve(idCu) : timFileTrong(ten, idTM).then(function(f){ return f ? f.id : ''; })).then(function(cu){ return slGhiBlob(ten, idTM, z.blob, cu, null, 1); }); })
+          .then(function(r){ if(r && r.id && M.SO[thang]) M.SO[thang].id = r.id; }); }); })
+      .then(function(){ var id = soF ? soF.id : (M.SO._id || ''); return slGhiBlob(M.SO_TEN, idTM, new Blob([JSON.stringify(M.SO)], {type:'application/json'}), id, null, 1); })
+      .then(function(r){ if(r && r.id) M.SO._id = r.id; return luuFile('mtt_so', M.SO); }); };
   /* ---------- đọc (cửa KHO.maTran) ---------- */
   /* 3.617 A13 (anh 05/12 "code vấn đề kho em tối ưu"): opt (tùy chọn, không có = đủ như cũ) — {bang:['mon','to','diem'] chỉ mở bảng cần, cot:{mon:[trường]} chỉ giải nén cột cần}; bảng không mở → [] */
   M.mo = function(b, cot){ if(!b) return []; if(!cot) return slMoBang(b); var c = {}; cot.forEach(function(f){ if(b.cot[f]) c[f] = b.cot[f]; }); return slMoBang({n:b.n, cot:c}); };

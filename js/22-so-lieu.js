@@ -798,14 +798,14 @@ var SL_MA = {hstd:'MAU31', dsto:'TOTRUONG', dnct:'DNCT', tt:'TTTT', khd:'KHD14',
 function slMaTen(loai){ return SL_MA[loai] || String(loai||'').toUpperCase(); }
 function slNgaySo(e){ var k = String(e.ky||''); if(k.length>7) return k; return (e.ngay && slThang(e.ngay)===k) ? e.ngay : (k ? tdnCuoiKy(k) : ''); }
 function slTenGoc(e){ var d = (e.tenFile||'').match(/\.[a-z0-9]+$/i); return slMaTen(e.loai)+'_'+slNgaySo(e)+(d ? d[0].toLowerCase() : '.xlsx'); }
-function slGhiBlob(ten, idTM, blob, cuId, them){
+function slGhiBlob(ten, idTM, blob, cuId, them, khongCho){   /* 3.628: khongCho = ghi đè sổ chung (Đ6) */
   var bien = '----tuhoso'+Date.now();
   var meta = cuId ? {} : {name:ten, parents:[idTM]};
   Object.keys(them||{}).forEach(function(f){ meta[f] = them[f]; });
   var body = new Blob(['--'+bien+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+bien+'\r\nContent-Type: '+(blob.type||'application/octet-stream')+'\r\n\r\n', blob, '\r\n--'+bien+'--']);
   return goiDrive(cuId ? 'https://www.googleapis.com/upload/drive/v3/files/'+cuId+'?uploadType=multipart&fields=id'
                        : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',
-    {method:cuId ? 'PATCH' : 'POST', headers:{'Content-Type':'multipart/related; boundary='+bien}, body:body});
+    {method:cuId ? 'PATCH' : 'POST', khongCho:!!(khongCho && cuId), headers:{'Content-Type':'multipart/related; boundary='+bien}, body:body});
 }
 function slDay(){
   if(!coTheNoiDrive() || SL_DANG_DAY) return Promise.resolve();
@@ -860,7 +860,7 @@ function slGopMeta(r){
 }
 function slDayMeta(){
   slDbnDangKy(); var dbn = typeof DBN!=='undefined' && DBN.bat();   /* 3.625: đồng bộ nhật ký thay đổi (js/36b) — tắt ('tuhoso_dbn'='tat') thì như 3.624 */
-  return (dbn ? DBN.nap('sl') : Promise.resolve()).then(function(){ return baoDamDuong(slThuMuc()); }).then(function(idTM){
+  return (dbn ? DBN.nap('sl') : Promise.resolve()).then(function(){ return baoDamDuong(slThuMuc()); }).then(function(idTM){ return dbn ? DBN.ganTM('sl', idTM).then(function(){ return idTM; }) : idTM; }).then(function(idTM){
     return timFileTrong('meta.json', idTM).then(function(cu){
       /* 3.624 (Đ1 — DONG_BO_CHUAN_0512): tải sổ Drive lỗi → KHÔNG ghi đè (mất bảng / dấu xóa máy khác); đánh dấu choDayMeta, lượt sau làm lại */
       var loi = false, gocDr = null, truoc = cu ? goiDrive('https://www.googleapis.com/drive/v3/files/'+cu.id+'?alt=media').then(function(r){ if(!r || !r.slm) loi = true; else { gocDr = r.slm; slGopMeta(dbn ? slDbnGoc(r.slm) : r.slm); } }).catch(function(){ loi = true; }) : Promise.resolve();
@@ -872,7 +872,7 @@ function slDayMeta(){
       }).then(function(ok){ if(!ok) return;
         var ban = JSON.parse(JSON.stringify(SLM)); delete ban.choDayMeta; Object.keys(ban.bang).forEach(function(k){ delete ban.bang[k].canTai; });
         if(dbn) ban.dbn = {tem:DBN.temGhi('sl')};
-        return ghiJSONLenDrive('meta.json', idTM, {xuatLuc:new Date().toISOString(), may:maMayCua(), slm:ban}, cu).then(function(x){ delete SLM.choDayMeta; if(dbn) DBN.don('sl', idTM); return x; });
+        return ghiJSONLenDrive('meta.json', idTM, {xuatLuc:new Date().toISOString(), may:maMayCua(), slm:ban}, cu).then(function(x){ delete SLM.choDayMeta; if(dbn) DBN.don('sl', idTM); return x; }, function(e){ SLM.choDayMeta = true; throw e; });
       });
     });
   });
@@ -899,7 +899,7 @@ function slDbnGoc(r){ return DBN.locGoc('sl', r, SL_DBN_BO, slDbnChuan); }
 function slTaiTuDrive(){
   if(!coTheNoiDrive()) return Promise.resolve(0);
   slDbnDangKy(); var dbn = typeof DBN!=='undefined' && DBN.bat();   /* 3.625: sổ gốc → mục có tem theo tem; rồi áp nhật ký thay đổi theo giờ Drive */
-  return (dbn ? DBN.nap('sl') : Promise.resolve()).then(function(){ return baoDamDuong(slThuMuc()); }).then(function(idTM){
+  return (dbn ? DBN.nap('sl') : Promise.resolve()).then(function(){ return baoDamDuong(slThuMuc()); }).then(function(idTM){ return dbn ? DBN.ganTM('sl', idTM).then(function(){ return idTM; }) : idTM; }).then(function(idTM){
     return timFileTrong('meta.json', idTM).then(function(f){
       if(!f) return 0;
       return goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(r){
