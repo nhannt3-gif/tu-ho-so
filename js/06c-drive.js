@@ -91,7 +91,7 @@ function noiDrive(imLang){
             if(kq && kq.access_token){
               DR.token = kq.access_token;
               DR.hetHan = Date.now() + (kq.expires_in||3500)*1000;
-              DR.sanSang = true; DR.trangThai = 'Đã nối'; DR.lyDo = ''; DR.quyenCu = false; drCatQuyen();
+              DR.sanSang = true; DR.trangThai = 'Đã nối'; DR.lyDo = ''; DR.quyenCu = false; DR.choQuyen = false; drCatQuyen();
               DR.dongBoLuc = hai(nay().getHours())+':'+hai(nay().getMinutes());
               luu(); capNhatChip(); ok(true);
             }else loi(new Error('Không nhận được quyền'));
@@ -115,12 +115,32 @@ function noiDrive(imLang){
   });
 }
 
+/* 3.637 (anh 08/12 "dạo này anh thấy Drive hay hỏi đăng nhập lại" → "em cứ tối ưu cách tốt nhất"): quyền Google ~1 giờ; xin lại phải mở cửa sổ Google — trình duyệt chỉ cho
+   khi anh VỪA BẤM. Trước: việc chạy ngầm (tự chốt, 10C, nhật ký, quét mỗi phút) đụng lúc quyền hết → tự mở cửa sổ (bị chặn → chip 🟡, hoặc bật lên bất ngờ).
+   Nay: ① việc ngầm KHÔNG mở cửa sổ Google — hoãn vào hàng chờ (DR.choQuyen), chip báo "bấm bất kỳ đâu"; ② cú bấm / phím kế tiếp của anh (quyền còn < 5 phút
+   hoặc đã hết) xin lại ngầm trong cú bấm đó → cửa sổ tự đóng; ③ có quyền → hàng chờ tự chạy tiếp. Trình duyệt không có navigator.userActivation → như cũ. */
+function drVuaBam(){ if(Date.now()-(DR.bamLuc || 0) > 2000) return false; try { return !navigator.userActivation || !!navigator.userActivation.isActive; } catch(e){ return true; } }   /* anh bấm thật trong 2 giây (mốc app tự ghi) */
 function canToken(){
   if(DR.sanSang && Date.now() < DR.hetHan-60000) return Promise.resolve(true);
+  if(!drVuaBam()){ if(DR.token) DR.choQuyen = true; capNhatChip(); return Promise.resolve(false); }   /* việc ngầm: không bao giờ tự mở cửa sổ Google */
   return noiDrive(true);
 }
+DR.BAM_GIA = 5*60000; DR.bamThu = 0;
+function drBamGiaHan(){
+  DR.bamLuc = Date.now();
+  if(DR.dangNoi || !DR.online || typeof coTheNoiDrive!=='function' || !coTheNoiDrive()) return;
+  var tung = !!DR.token; if(!tung) try { tung = !!localStorage.getItem(DR_TK); } catch(e){}   /* đã từng nối trên máy này (quyền cất trong máy, kể cả đã hết hạn) */
+  if(!tung) return;   /* chưa từng nối → không tự hỏi */
+  if(!(DR.choQuyen || !DR.sanSang || Date.now() > DR.hetHan-DR.BAM_GIA)) return;
+  if(Date.now()-DR.bamThu < 30000) return; DR.bamThu = Date.now();
+  noiDrive(true).then(function(ok){ if(ok){ DR.choQuyen = false; capNhatChip(); if(DR.hangCho.length) chayHangCho(); } });
+}
+if(typeof document!=='undefined'){ document.addEventListener('pointerdown', drBamGiaHan, true); document.addEventListener('keydown', drBamGiaHan, true); }
 
 function xepHangCho(duong, tuyChon){
+  var doc = !tuyChon || !tuyChon.method || tuyChon.method==='GET';   /* 3.637: lệnh ĐỌC trùng (việc ngầm hỏi lại mỗi phút) → dùng chung 1 chỗ trong hàng chờ */
+  var cu = doc ? DR.hangCho.find(function(x){ return x.duong===duong && (!x.tuyChon || !x.tuyChon.method || x.tuyChon.method==='GET'); }) : null;
+  if(cu) return new Promise(function(ok, loi){ var a = cu.giaiQuyet, b = cu.tuChoi; cu.giaiQuyet = function(r){ a(r); ok(r); }; cu.tuChoi = function(e){ b(e); loi(e); }; });
   return new Promise(function(ok, loi){
     DR.hangCho.push({duong:duong, tuyChon:tuyChon, giaiQuyet:ok, tuChoi:loi});
     capNhatChip();
@@ -133,7 +153,7 @@ function goiDrive(duong, tuyChon){
   var khongCho = !!(tuyChon && tuyChon.khongCho);
   if(!DR.online) return khongCho ? Promise.reject(new Error('Mất mạng — lượt đồng bộ sau sẽ ghi lại')) : xepHangCho(duong, tuyChon);
   return canToken().then(function(co){
-    if(!co) throw new Error('Chưa nối Drive');
+    if(!co) throw new Error(DR.choQuyen ? 'Chờ cấp lại quyền Drive' : 'Chưa nối Drive');
     var t = tuyChon||{};
     t.headers = t.headers||{};
     t.headers['Authorization'] = 'Bearer '+DR.token;
@@ -145,7 +165,7 @@ function goiDrive(duong, tuyChon){
   }).catch(function(e){
     /* mất mạng giữa chừng, hoặc phiên hết mà nối lại im lặng cũng không được:
        xếp vào hàng chờ, không mất việc đang làm — chạy lại khi nối lại / có mạng */
-    if(!DR.online || !DR.sanSang){ if(khongCho) throw e; return xepHangCho(duong, tuyChon); }
+    if(!DR.online || !DR.sanSang || DR.choQuyen){ if(khongCho) throw e; return xepHangCho(duong, tuyChon); }   /* 3.637: chờ cấp lại quyền → hoãn, có quyền tự chạy */
     throw e;
   });
 }
@@ -396,6 +416,7 @@ function capNhatChip(){
   var cho = 'xanh';
   if(!DR.online){ e.textContent = '🔴 Mất mạng'+(ngan ? '' : ' · lưu tạm trong máy')+so; e.className = 'chip do'; cho = 'do'; }
   else if(DR.dangNoi){ e.textContent = '🟡 Đang nối'+(ngan ? '…' : ' Drive…')+so; e.className = 'chip vang'; cho = 'vang'; }
+  else if(DR.choQuyen){ e.textContent = '🟡 Drive '+(ngan ? 'chờ bấm' : 'chờ cấp lại quyền — bấm bất kỳ đâu')+so+(ngan ? '' : dangGui); e.className = 'chip vang'; cho = 'vang'; }   /* 3.637 */
   else if(DR.sanSang){ e.textContent = '🟢 Drive'+(ngan ? '' : DR.dongBoLuc ? ' · '+DR.dongBoLuc : ' · đã nối')+so+(ngan ? '' : dangGui); e.className = 'chip luc'+(nLoi ? ' co-loi' : ''); cho = nLoi ? 'do' : 'xanh'; }
   else if(coTheNoiDrive()){ e.textContent = (ngan ? '🟡 Nối Drive' : '🟡 Bấm để nối Drive')+so; e.className = 'chip vang'; cho = 'vang'; }
   else { e.textContent = '⚪ Chưa cài Drive'; e.className = 'chip'; cho = 'xam'; }

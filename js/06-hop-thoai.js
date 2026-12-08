@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.636', ds:[
+var CO_GI_MOI = {ban:'3.637', ds:[
+  ["🔑 Drive bớt hỏi đăng nhập: việc chạy ngầm không còn tự mở cửa sổ Google; quyền sắp hết thì cú bấm kế tiếp của anh tự xin lại (cửa sổ chớp rồi đóng), việc hoãn tự chạy tiếp", "doiNgan(0)"],
   ["🔒 Bộ đọc Excel nâng lên SheetJS 0.20.3 (vá 2 lỗ hổng bảo mật của bản cũ), chép sẵn trong app — đọc số liệu y như cũ", "dhSL('nap')"],
   ["🪶 Đồng bộ nhẹ hơn: lượt kiểm mỗi phút hỏi \"sổ thay đổi\" của Drive trước — không máy nào sửa gì thì bỏ qua (đỡ pin / mạng iPhone); mở app / quay lại app vẫn quét đủ", "hsoKBHop('sl')"],
   ["🔄 Việc chạy ngầm có thanh tiến độ: ô trạng thái (góc dưới thanh bên / thanh đáy điện thoại) hiện \"🔄 <việc> 3/12 · 25%\"; bấm vào xem mọi việc đang chạy", "ttDs()"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.636', ds:[
   ["🛡 Đồng bộ 2 máy hoàn tất: ma trận chốt không còn 2 file trùng, file trùng tên mọi máy chọn cùng 1 bản, mất mạng không gửi bản cũ đè bản mới, lỗi lặp tự giãn; 💾 Sao lưu có Nhật ký đồng bộ (50 lượt gần nhất)", "hsoKBHop('sl')"],
   ["🔄 Văn bản, ghi chú, scan, hồ sơ, biểu mẫu và cài đặt cũng đồng bộ theo thứ tự (nhật ký thay đổi): 2 máy ghi cùng lúc không còn mất mục, kể cả khi máy kia đã đóng app", "dhSL('sl')"],
   ["🔄 Ma trận PDF (KQGD, CLT02, 10C) đồng bộ theo thứ tự như sổ số liệu: mỗi lần lưu ghi thêm file thay đổi nhỏ, bản Drive xác nhận sau thắng", "dhSL('mtp')"],
-  ["🔄 Đồng bộ 2 máy theo thứ tự: sổ số liệu mỗi lần lưu ghi thêm 1 file thay đổi nhỏ (không ghi đè), máy nào Drive xác nhận sau thì thắng, máy mở sau kéo đủ rồi mới đẩy — điện thoại sai giờ cũng không lệch", "dhSL('sl')"],
-  ["🛡 Đồng bộ 2 máy an toàn hơn: mạng chập chờn lúc đẩy sổ số liệu không còn làm mất bảng máy kia vừa nạp — lượt sau tự đẩy lại", "dhSL('sl')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🔄 Đồng bộ 2 máy theo thứ tự: sổ số liệu mỗi lần lưu ghi thêm 1 file thay đổi nhỏ (không ghi đè), máy nào Drive xác nhận sau thì thắng, máy mở sau kéo đủ rồi mới đẩy — điện thoại sai giờ cũng không lệch", "dhSL('sl')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.637 · Để app mở > 1 giờ (máy tính) rồi bấm bình thường → không bị hỏi đăng nhập / không phải bấm Nối Drive; đồng bộ chạy tiếp",
     "3.636 · Nạp lại 1 bộ file Excel quen thuộc (Mẫu 31, Mẫu 18, sao kê…) → số dòng / số liệu như trước",
     "3.636 · Xuất 1 báo cáo Excel → mở được bằng Excel",
     "3.635 · Để app mở yên 5–10 phút → đồng bộ vẫn nhận ghi chú / văn bản máy kia vừa thêm (chậm nhất ~1 phút)",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.636', ds:[
     "3.627 · Máy tính thêm ghi chú, iPhone thêm ghi chú khác gần cùng lúc rồi đóng app → mở máy thứ 3 / mở lại thấy đủ cả 2",
     "3.627 · Đổi 1 cài đặt trên iPhone → máy tính mở lại thấy đổi",
     "3.626 · Máy tính và iPhone cùng lưu PDF KQGD / CLT02 / 10C → 2 máy thấy đủ, không mất dòng của máy kia",
-    "3.625 · Máy tính và iPhone cùng nạp / xóa bảng số liệu (kể cả lúc mạng yếu) → mở lại 2 máy thấy giống nhau, bản lưu sau cùng thắng",
-    "3.624 · Máy A nạp 1 bảng, máy B nạp bảng khác (có lúc mạng yếu) → mở máy thứ 3 / mở lại thấy đủ 2 bảng"],
+    "3.625 · Máy tính và iPhone cùng nạp / xóa bảng số liệu (kể cả lúc mạng yếu) → mở lại 2 máy thấy giống nhau, bản lưu sau cùng thắng"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

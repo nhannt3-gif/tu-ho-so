@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.637 — 08/12/2026 — Xin lại quyền Drive theo cú bấm, việc ngầm không mở cửa sổ Google (TK 2)
+- **Nguồn:** anh 08/12 "dạo này anh thấy Drive hay hỏi đăng nhập lại" → "iPhone chưa dùng, tối ưu bản web trước, em cứ tối ưu cách tốt nhất".
+- **Nguyên nhân (đọc mã):** quyền Google ~1 giờ; xin lại phải mở cửa sổ Google — trình duyệt chỉ cho khi người dùng vừa bấm. Từ 3.613 có thêm nhiều việc chạy ngầm (tự chốt ma trận, 10C, nhật ký, quét mỗi phút) → thường chính việc ngầm đụng lúc quyền hết → tự mở cửa sổ (bị chặn → chip 🟡 bấm để nối, hoặc bật lên bất ngờ).
+- **js/06c:** `canToken` — không phải anh vừa bấm (mốc `DR.bamLuc` ≤ 2 giây, kèm `navigator.userActivation`) → **không mở cửa sổ Google**: đánh dấu `DR.choQuyen`, lệnh vào hàng chờ (lệnh ghi đè sổ chung vẫn báo lỗi để lượt sau làm lại); `drBamGiaHan` (bấm chuột / phím, chặn lặp 30 giây): đã từng nối trên máy và quyền còn < 5 phút / đã hết / đang chờ → xin lại ngầm ngay trong cú bấm → hàng chờ tự chạy. Hàng chờ gộp lệnh ĐỌC trùng địa chỉ. Chip "🟡 Drive chờ cấp lại quyền — bấm bất kỳ đâu". Giữ "lần bấm đầu sau khi mở app thì nối" (3.48) và nút Nối Drive.
+- **Giới hạn:** app web không có máy chủ riêng thì Google không cho giữ quyền > 1 giờ — vẫn phải xin lại, nay gắn vào cú bấm nên gần như không thấy.
+- **Phép thử:** t449 (mới, 6 — Google giả); 33 phép có Drive đạt.
+
 ## 3.636 — 08/12/2026 — T1: SheetJS 0.20.3 chép trong repo (TK 2)
 - **Nguồn:** `KY_THUAT_MOI_0512.md` mục 4 (anh 05/12 "chép file vào repo") → anh 08/12 mở host `cdn.sheetjs.com` cho môi trường phiên ("đã mở").
 - **Thư viện:** `js/thu_vien/xlsx-0.20.3.full.min.js` (tải từ cdn.sheetjs.com, `version="0.20.3"`) + `LICENSE-sheetjs-0.20.3.txt` (Apache-2.0). Thay 0.18.5 (jsDelivr npm — còn CVE-2023-30533, CVE-2024-22363). Dấu SHA-384 trong `TV_DAU`.

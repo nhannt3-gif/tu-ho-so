@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 08/12/2026 11:40 — TK 2 · PHIÊN (3.637)
+- Đã làm: gộp 3.635–3.636 (#705, hồi quy đủ 328/328); 3.637 xin lại quyền Drive theo cú bấm (anh "Drive hay hỏi đăng nhập lại", ưu tiên bản web máy tính); t449.
+- Lưu ý / bẫy: Playwright page.evaluate luôn có userActivation → app dùng mốc DR.bamLuc (bấm thật); "lần bấm đầu nối Drive" 3.48 (js/12c DB_BAM_DAU) vẫn giữ. Anh 08/12: iPhone chưa dùng — tối ưu bản web máy tính trước.
+
 ### 08/12/2026 10:45 — TK 2 · PHIÊN (3.636 T1)
 - Đã làm: anh mở host cdn.sheetjs.com cho môi trường Default (phiên này) → **T1 xong**: SheetJS 0.20.3 trong `js/thu_vien/`, bộ nạp cất theo số bản, so 26 file mẫu 0 khác; t448.
 - Đang dở: hồi quy 3.635 + hồi quy đủ 3.636 (thư viện chung). PR #705 gồm 3.635 + 3.636, chờ anh "gộp".
