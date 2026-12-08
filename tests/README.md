@@ -307,6 +307,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t447.js` | 3.635 T3 DDOI: sổ thay đổi Drive — bỏ qua khi không đổi, quét khi máy kia sửa, quá 10 phút / lỗi / tắt / mất mạng quét đủ. |
 | `node tests/t448.js` | 3.636 T1 SheetJS 0.20.3 trong repo: nạp, máy cũ tự nâng, mất mạng dùng bản cũ, sai dấu không nạp, luồng phụ + xuất / đọc lại. |
 | `node tests/t449.js` | 3.637 xin lại quyền Drive theo cú bấm: việc ngầm không mở cửa sổ Google, hoãn + tự chạy sau khi có quyền, quyền sắp hết bấm thì xin trước, gộp lệnh đọc trùng. |
+| `node tests/t450.js` | 3.638 HNAM theo dõi 1 hộ cả năm: tính nhiều tháng (vào / ra 105, suy luận trả bằng gì, dư nợ, từng món), khớp báo cáo 1 tháng, hộp / in / Excel. |
 
 
 

@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.638 — 08/12/2026 — Theo dõi 1 hộ vay cả năm (TK 2)
+- **Nguồn:** anh 08/12 (ảnh báo cáo Sao kê TK 105): "theo dõi của 1 hộ vay trong năm, số tiền CK vào và số tiền CK trả lãi qua từng tháng" · "cũng cần xem diễn biến dư nợ qua các tháng" · "đầu có ghi ngày vay" · "code và gộp — mục tiêu: diễn biến dư nợ theo tháng, TK 105 vào ra, CK trả gốc hay trả lãi, thu lãi từ tiền mặt hay từ TK 105".
+- **Gói mới `js/99l-ho-nam.js` (HNAM):** hộp 3 bảng — ① TK 105: số dư đầu / cuối tháng, khách chuyển vào, ra khỏi 105 (ngoài trả nợ), lãi phải thu, trả lãi, trả gốc, **trả bằng (suy luận)**: 🏦 trích từ số dư 105 · 🏦 KH chuyển vào rồi trích (hoặc 💵 tiền mặt) · 💵? tiền mặt (105 trống) · 🟠 thu lãi < phải thu; ② dư nợ cuối tháng · trong hạn · quá hạn · khoanh · giải ngân trong tháng · thu nợ gốc · tăng / giảm; ③ từng món (chương trình, KU, **ngày vay**, hạn trả, mức vay, dư nợ T1–T12). Đầu hộp: tên, mã KH, tổ, TK 105, món vay kèm ngày vay. Chọn năm; In (khuôn chung) · Excel 3 sheet. Tháng chưa nạp Mẫu 31 → "chưa có số liệu".
+- **Nguồn số:** ma trận chốt từng tháng (③ — lưu vết, QUY_CHUAN 15 L1) qua cửa mới `MTT.lichSu(năm, mã KH)` trong js/99k (chỉ mở cột cần; tháng có Mẫu 31 chưa chốt → chốt trước, có thanh tiến độ); tháng 12 năm trước = số dư đầu tháng 1. Khách chuyển vào = (số dư cuối − đầu) + trả lãi + trả gốc (như báo cáo Sao kê TK 105). Mẫu 31 không ghi trả bằng gì → **suy luận**, ghi rõ chân bảng.
+- **Mở:** thẻ khách Tra cứu (js/22f) nút 📈 Theo dõi cả năm · báo cáo Sao kê TK 105 (js/72) bấm Mã KH (khung xem báo cáo — dấu `data-hnam`, không thêm onclick).
+- **Phép thử:** t450 (mới, 8 — tính trên dữ liệu giả nhiều tháng; khớp báo cáo 1 tháng trên bộ gianho31; hộp / in / Excel).
+
 ## 3.637 — 08/12/2026 — Xin lại quyền Drive theo cú bấm, việc ngầm không mở cửa sổ Google (TK 2)
 - **Nguồn:** anh 08/12 "dạo này anh thấy Drive hay hỏi đăng nhập lại" → "iPhone chưa dùng, tối ưu bản web trước, em cứ tối ưu cách tốt nhất".
 - **Nguyên nhân (đọc mã):** quyền Google ~1 giờ; xin lại phải mở cửa sổ Google — trình duyệt chỉ cho khi người dùng vừa bấm. Từ 3.613 có thêm nhiều việc chạy ngầm (tự chốt ma trận, 10C, nhật ký, quét mỗi phút) → thường chính việc ngầm đụng lúc quyền hết → tự mở cửa sổ (bị chặn → chip 🟡 bấm để nối, hoặc bật lên bất ngờ).

@@ -71,6 +71,19 @@ var MTT = (function(){
           .then(function(r){ if(r && r.id && M.SO[thang]) M.SO[thang].id = r.id; }); }); })
       .then(function(){ var id = soF ? soF.id : (M.SO._id || ''); return slGhiBlob(M.SO_TEN, idTM, new Blob([JSON.stringify(M.SO)], {type:'application/json'}), id, null, 1); })
       .then(function(r){ if(r && r.id) M.SO._id = r.id; return luuFile('mtt_so', M.SO); }); };
+  /* ---------- 3.638 (anh 08/12 "theo dõi 1 hộ vay trong năm: diễn biến dư nợ, TK 105 vào ra, CK trả gốc / lãi, tiền mặt hay 105"): LƯU VẾT 1 KHÁCH QUA CÁC THÁNG ----------
+     QUY_CHUAN 15 L1: ③ dùng cho lưu vết — đọc ở trong gói này. Tháng có Mẫu 31 mà chưa chốt → chốt trước (thanh tiến độ). Chỉ mở cột cần.
+     → Promise([{thang, co, mon:[dòng món của khách]}]) cho tháng 12 năm trước + 12 tháng của năm (tháng 12 năm trước = số dư đầu tháng 1). */
+  M.COT_KH = ['kh', 'ku', 'ten', 'to', 'ct', 'dn', 'th', 'qh', 'kn', 'tnTH', 'tnQH', 'tnK', 'c_thu_lai_th_thang', 'c_thu_lai_qh_thang', 'c_lai_dt_trong_thang', 'nv', 'dhg', 'mucVay', 'gnT', 'ngdg', 'mc_t105'];
+  M.lichSu = function(nam, kh){ nam = String(nam); kh = String(kh || '');
+    var ds = [String(+nam-1)+'-12'].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function(i){ return nam+'-'+(i<10 ? '0' : '')+i; })), da = 0, tien = typeof TIEN!=='undefined';
+    if(tien) TIEN.bat('hnam', 'Đọc số liệu cả năm '+nam, ds.length);
+    return M.napSo().then(function(){ return ds.reduce(function(p, th){ return p.then(function(kq){
+        var chot = M.trangThai(th)==='chot' || !M.coTheChot(th) ? Promise.resolve() : M.chot(th).catch(function(){});
+        return chot.then(function(){ return M.doc(th, {bang:['mon'], cot:{mon:M.COT_KH}}); }).then(function(o){
+          if(tien) TIEN.toi('hnam', ++da);
+          kq.push({thang:th, co:!!o, mon:o ? o.mon.filter(function(r){ return String(r.kh)===kh; }) : []}); return kq; }); }); }, Promise.resolve([])); })
+      .then(function(kq){ if(tien) TIEN.xong('hnam'); return kq; }, function(e){ if(tien) TIEN.xong('hnam', e); throw e; }); };
   /* ---------- đọc (cửa KHO.maTran) ---------- */
   /* 3.617 A13 (anh 05/12 "code vấn đề kho em tối ưu"): opt (tùy chọn, không có = đủ như cũ) — {bang:['mon','to','diem'] chỉ mở bảng cần, cot:{mon:[trường]} chỉ giải nén cột cần}; bảng không mở → [] */
   M.mo = function(b, cot){ if(!b) return []; if(!cot) return slMoBang(b); var c = {}; cot.forEach(function(f){ if(b.cot[f]) c[f] = b.cot[f]; }); return slMoBang({n:b.n, cot:c}); };
