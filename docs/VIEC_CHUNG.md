@@ -57,7 +57,7 @@
 | **A11** | **Mở app hết đơ** (chỉ dựng sẵn kỳ đang dùng + tháng trước; B: lưu bộ đã dựng) | TK 2 | — | **✓ 3.598** (anh 04/12 "code và gộp"; bước B lưu bộ đã dựng: chưa) |
 | — | ~~C1 giao việc tự chấm~~: anh 28/11 *"Để bên giao ban"*, **hoãn ở app** | — | Giao ban mở lại | hoãn |
 | **A12–A16** | Đề xuất sau đánh giá 05/12 (bản đồ kho vào QUY_CHUAN 15 · giảm bộ nhớ ma trận chốt · nhịp 1–2 bản / ngày · tạm dừng tính năng mới · dọn hộp thư tuần) — `DANH_GIA_0512.md` mục 6 | TK 2 | anh duyệt | **A12 + A13 ✓ 3.617** (anh 05/12 "code vấn đề kho em tối ưu"); A15 không cần (anh: thử máy thật khi dùng tới); A14, A16 theo nhịp |
-| **T1–T8** | Kỹ thuật mới (`KY_THUAT_MOI_0512.md` mục 4–5) | TK 2 (T1, T3, T5) · TK 1 (T2) | anh | T2 ✓ (t435) · **T1 chờ anh duyệt + mở host cdn.sheetjs.com** · T3 sau T1 · T5 dần · T4 / T6 / T8 bỏ · T7 khi cần |
+| **T1–T8** | Kỹ thuật mới (`KY_THUAT_MOI_0512.md` mục 4–5) | TK 2 (T1, T3, T5) · TK 1 (T2) | anh | T2 ✓ (t435) · **T1 ✓ 3.636 (08/12)** · T3 ✓ 3.635 · T5 dần · T4 / T6 / T8 bỏ · T7 khi cần |
 | **V1** | Anh thử máy thật: danh sách gộp 15 mục ở `DANH_GIA_0512.md` mục 5 (gồm Kiểm mốc, lãi suất A/B/C, khớp điểm KQGD, quyền đọc Drive tự quét, lưu iPhone) | anh | — | **đổi 05/12** — anh: "việc thử máy thật anh sẽ sắp xếp dùng tới, còn anh chưa thử tạm coi là ổn, nếu có sai anh sẽ báo khi dùng tới chức năng đó" → không chặn bản mới chờ thử; mục chưa thử = tạm ổn, lỗi anh báo khi dùng → TK 2 sửa trước việc mới |
 
 ## 2b. KẾ HOẠCH PHÂN CÔNG TỪ 06/12 (anh 05/12 "bàn giao và lên KH phân công làm") — app 3.619
@@ -70,7 +70,7 @@
 | 2c | **Đồng bộ Drive 2 máy — làm 1 lần TOÀN BỘ** (anh 05/12 "góp lên toàn bộ cho TK 2 làm 1 lần" — `DONG_BO_CHUAN_0512.md` mục 5–6): sổ gốc + nhật ký thay đổi, thứ tự theo giờ Drive xác nhận, máy mở sau đồng bộ xong mới đẩy — áp cho số liệu · Ma trận PDF · khối · cài đặt; + Đ1 Đ2 Đ4 Đ5 Đ6 Đ7 + nhật ký đồng bộ; có công tắc quay về đường cũ | **TK 2** | TK 1: `tests/dongbo_2may.js` + 4 kịch bản thêm + Drive giả 3 máy + hồi quy đủ | mặc định: vẫn lưu trong máy khi chưa đồng bộ xong · MTT (b) — anh đổi được | **✓ TK 2 xong 3.625–3.628 (06/12, anh "code và gộp")** — chờ TK 1 kiểm Drive giả 3 máy + anh thử máy thật; mặc định: vẫn lưu trong máy khi chưa đồng bộ xong · MTT (b) 
 | 3 | **T1** nâng SheetJS 0.20.3, chép vào repo (`KY_THUAT_MOI_0512.md` mục 4: **sửa `slSuaRef` cho `dense` mới**) | **TK 2** (KH ngắn → anh duyệt) | TK 1: số dòng từng bảng trước / sau, hồi quy đủ | máy TK 1 bị chặn `cdn.sheetjs.com` — nếu máy TK 2 cũng chặn, anh cho phép host này 1 lần |
 | 4 | **K3** gói số liệu kỳ (có KQGD + CLT02) | TK 2 | TK 1 (đọc thử từ phía giao ban) | đang mở |
-| 5 | **T3** Drive Changes cho tự quét / đồng bộ | TK 2 | TK 1 | sau T1 |
+| 5 | **T3** Drive Changes cho tự quét / đồng bộ | TK 2 | TK 1 | **✓ 3.635 (08/12, anh "code tiếp") — lượt quét mỗi phút của đồng bộ; tự quét hộp đến (js/99h) chưa dùng** |
 | 6 | **T5** chia nhỏ việc dài (`scheduler.yield`) | TK 2 | — | làm dần khi sửa tới khối |
 | 7 | **Đánh giá định kỳ** mỗi 3–4 bản: đo tốc độ / bộ nhớ (**có ép dọn rác**), soát luật kho L1–L3, ghi `DANH_GIA_<ngày>.md` | **TK 1** | — | — |
 | 8 | Giao ban: K9 tổ viên tất nợ · K10 ngày hết khoanh · K11 KQGD / CLT02 từ kho · K12 điểm theo Mẫu 31 | **TK 1** | — | khi anh mở lại phần giao ban |

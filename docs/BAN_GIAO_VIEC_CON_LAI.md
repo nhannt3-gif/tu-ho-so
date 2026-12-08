@@ -224,6 +224,21 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.636)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Nạp lại bộ file Excel quen thuộc | Số dòng / số liệu như cũ | |
+| 2 | Xuất 1 báo cáo Excel | Mở được | |
+
+**Ghi chú kỹ thuật 3.636:** THU_VIEN xlsx {url:'js/thu_vien/xlsx-0.20.3.full.min.js', khoa:'xlsx@0.20.3'}; tvKhoa / tvUrl / tvMa (js/01).
+
+### Danh sách thử trên máy thật (3.635)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 2 máy mở app; máy kia thêm ghi chú | Máy này thấy trong ~1 phút | |
+
+**Ghi chú kỹ thuật 3.635:** DDOI.coDoi / GIAN 10 phút / localStorage tuhoso_ddoi_tok.
+
 ### Danh sách thử trên máy thật (3.634)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

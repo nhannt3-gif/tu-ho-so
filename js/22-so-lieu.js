@@ -149,7 +149,7 @@ function slDocSheet(ab){
     });
   };
   if(typeof Worker==='undefined' || typeof tvDoc!=='function') return trucTiep();
-  return tvDoc('xlsx').then(function(src){
+  return (typeof tvMa==='function' ? tvMa('xlsx') : tvDoc('xlsx')).then(function(src){   /* 3.636 T1: bản theo số bản (xlsx@0.20.3) */
     if(!src) throw new Error('khong-co-ma');
     return new Promise(function(ok, loi){
       var url = slWorkerURL(src), w;   /* K1 (28/11): mã worker dựng 1 lần, dùng lại cho mọi file */
