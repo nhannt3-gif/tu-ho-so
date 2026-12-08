@@ -45,6 +45,11 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    const inH = HNAM.inHTML(), A = HNAM.aoa(HNAM.X); dongHop();
    return {bang, thieu:/chưa có số liệu/.test(h.textContent), tit:/Theo dõi hộ vay cả năm/.test(h.textContent), in:/THEO DÕI HỘ VAY NĂM/.test(inH) && /<\/body>/.test(inH), xl:[A.tk105.length, A.duNo.length, A.mon[0].length]}; }, r2.kh);
  ok('③ hộp 3 bảng (TK 105 · dư nợ · từng món), tháng chưa nạp ghi "chưa có số liệu"; In khuôn chung; Excel 3 sheet (13 + 13 dòng)', r3.bang===3 && r3.thieu && r3.tit && r3.in && r3.xl[0]===14 && r3.xl[1]===13 && r3.xl[2]===17, JSON.stringify(r3));
+ /* ④ báo cáo Sao kê TK 105 trong khung xem: gạch chân ô Mã KH, bấm → mở (mã báo cáo không đổi — t276) */
+ const r4 = await p.evaluate(async()=>{ let mo = ''; const g = HNAM.mo; HNAM.mo = kh=>{ mo = kh; };
+   const f = document.createElement('iframe'); document.body.appendChild(f); await new Promise(z=>{ f.onload = z; f.srcdoc = '<h2>SAO KÊ BIẾN ĐỘNG TK 105 — KHÁCH CHUYỂN VÀO</h2><table><tbody><tr><td>1</td><td>4800000099</td><td>Giả</td></tr></tbody></table>'; });
+   await new Promise(z=>setTimeout(z, 50)); const td = f.contentDocument.querySelector('td[data-hnam]'); if(td) td.click(); HNAM.mo = g; f.remove(); return {gach:!!td && td.style.textDecoration==='underline', mo}; });
+ ok('④ báo cáo Sao kê TK 105 (khung xem): ô Mã KH gạch chân, bấm → mở theo dõi cả năm', r4.gach && r4.mo==='4800000099', JSON.stringify(r4));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t450 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();

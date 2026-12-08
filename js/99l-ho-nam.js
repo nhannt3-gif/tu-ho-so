@@ -90,8 +90,10 @@ var HNAM = (function(){
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(A.tk105), 'TK 105'); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(A.duNo), 'Du no'); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(A.mon), 'Tung mon');
     taiXuongBlob(new Blob([XLSX.write(wb, {type:'array', bookType:'xlsx'})], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'THEO_DOI_HO_VAY_'+M.kh+'_'+M.nam+'.xlsx'); }); };
   if(typeof gdDangKy==='function') gdDangKy('hnam', {mo:function(el){ M.mo(gdA(el, 1)); }, nam:function(el){ M.mo(M.kh, el.value); }, 'in':function(){ M.in(); }, excel:function(){ M.excel(); }});
-  /* báo cáo trong khung xem (iframe): bấm ô có dấu data-hnam → mở (không thêm onclick) */
-  if(typeof document!=='undefined') document.addEventListener('load', function(e){ var f = e.target; if(!f || f.tagName!=='IFRAME') return;
-    try { var d = f.contentDocument; if(d && !d.__hnam){ d.__hnam = 1; d.addEventListener('click', function(ev){ var a = ev.target && ev.target.closest && ev.target.closest('[data-hnam]'); if(a){ ev.preventDefault(); M.mo(a.getAttribute('data-hnam')); } }); } } catch(x){} }, true);
+  /* báo cáo Sao kê TK 105 trong khung xem (iframe): KHÔNG đổi mã báo cáo (t276 bản chụp) — khung nạp xong thì gạch chân ô Mã KH (cột 2, 10 số) + bấm → mở (không thêm onclick) */
+  M.ganKhung = function(d){ if(!d || !d.body || d.__hnam || !/BIẾN ĐỘNG TK 105/.test(d.body.textContent || '')) return 0; d.__hnam = 1; var n = 0;
+    [].forEach.call(d.querySelectorAll('table tbody tr'), function(tr){ var td = tr.cells && tr.cells[1]; if(td && /^\d{10}$/.test((td.textContent || '').trim())){ td.setAttribute('data-hnam', td.textContent.trim()); td.style.cursor = 'pointer'; td.style.textDecoration = 'underline'; td.title = 'Theo dõi cả năm'; n++; } });
+    d.addEventListener('click', function(ev){ var a = ev.target && ev.target.closest && ev.target.closest('[data-hnam]'); if(a){ ev.preventDefault(); M.mo(a.getAttribute('data-hnam')); } }); return n; };
+  if(typeof document!=='undefined') document.addEventListener('load', function(e){ var f = e.target; if(!f || f.tagName!=='IFRAME') return; try { M.ganKhung(f.contentDocument); } catch(x){} }, true);
   return M;
 })();
