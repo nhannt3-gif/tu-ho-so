@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.635 — 08/12/2026 — T3: sổ thay đổi Drive cho lượt quét mỗi phút (TK 2)
+- **Nguồn:** `KY_THUAT_MOI_0512.md` T3 → anh 08/12 "code tiếp".
+- **Gói mới `js/36d-drive-doi.js` (DDOI):** `changes.getStartPageToken` + `changes.list` từ mã lần trước — lượt quét mỗi phút (js/12c) chỉ chạy `taiChiMucTuDrive` khi Drive có file đổi; không đổi → bỏ lượt liệt kê, vẫn `kdDay` (đẩy phần máy này). Quyền drive.file → sổ chỉ gồm file của app. An toàn: chưa có mã / lỗi sổ (bỏ mã) / mất mạng / quá 10 phút từ lần quét đủ → quét đủ như cũ; mở app, quay lại app, bấm tay không qua cửa này. Cắm rút `localStorage tuhoso_ddoi = tat`. Sổ gồm cả thay đổi của chính máy mình → sau khi tự ghi có thể quét thêm 1 lượt.
+- **tests/fakedrive.js:** + sổ thay đổi (`changes/startPageToken`, `changes`).
+- **Phép thử:** t447 (mới, 3); 21 phép dùng Drive giả đạt.
+
 ## 3.634 — 06/12/2026 — Thanh tiến độ cho việc chạy ngầm (TK 2)
 - **Nguồn:** anh 06/12 "khi chạy ngầm hay gì cũng có thanh chạy để biết chạy tới đâu" → "code và gộp".
 - **Gói mới `js/36c-tien-do.js` (TIEN):** `bat / toi / them / xong / boc`; hiện ở ô trạng thái sẵn có (js/23 `ttVe` / `ttDen`): "🔄 <việc> n/tổng · %" + thanh (chưa biết tổng → thanh chạy qua lại), nhiều việc "(+n việc)", đèn vàng; bấm ô → hộp Tin gần đây có mục **Đang chạy** (mỗi việc 1 dòng + thanh); việc < 0,7 giây không hiện; xong → "✓ Xong …", lỗi → tin đỏ. Việc bấm tay (batChay) vẫn ưu tiên. Điện thoại (js/66): ô trạng thái hiện cả khi có việc ngầm.

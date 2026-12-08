@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.634', ds:[
+var CO_GI_MOI = {ban:'3.635', ds:[
+  ["🪶 Đồng bộ nhẹ hơn: lượt kiểm mỗi phút hỏi \"sổ thay đổi\" của Drive trước — không máy nào sửa gì thì bỏ qua (đỡ pin / mạng iPhone); mở app / quay lại app vẫn quét đủ", "hsoKBHop('sl')"],
   ["🔄 Việc chạy ngầm có thanh tiến độ: ô trạng thái (góc dưới thanh bên / thanh đáy điện thoại) hiện \"🔄 <việc> 3/12 · 25%\"; bấm vào xem mọi việc đang chạy", "ttDs()"],
   ["🩹 Thanh bên không còn kẹt chữ \"Đang tải…\" dưới tên app (hiện đúng tên đơn vị · số mục)", "doiNgan(0)"],
   ["⟳ Mở trang là tự kiểm và TỰ cập nhật lên bản mới nhất (không phải bấm); quay lại app sau ≥ 10 phút cũng vậy", "dhSL('sl')"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.634', ds:[
   ["🔄 Ma trận PDF (KQGD, CLT02, 10C) đồng bộ theo thứ tự như sổ số liệu: mỗi lần lưu ghi thêm file thay đổi nhỏ, bản Drive xác nhận sau thắng", "dhSL('mtp')"],
   ["🔄 Đồng bộ 2 máy theo thứ tự: sổ số liệu mỗi lần lưu ghi thêm 1 file thay đổi nhỏ (không ghi đè), máy nào Drive xác nhận sau thì thắng, máy mở sau kéo đủ rồi mới đẩy — điện thoại sai giờ cũng không lệch", "dhSL('sl')"],
   ["🛡 Đồng bộ 2 máy an toàn hơn: mạng chập chờn lúc đẩy sổ số liệu không còn làm mất bảng máy kia vừa nạp — lượt sau tự đẩy lại", "dhSL('sl')"],
-  ["⚡ Ghép tổ KQGD (PDF phiên) nhanh hơn ~10 lần: bảng số liệu KQGD và báo cáo Đối chiếu KQGD ↔ Mẫu 31 mở nhanh hơn, nhất là trên điện thoại — kết quả ghép giữ y như cũ", "dhSL('mtp')"],
-  ["🛡 Ma trận PDF đồng bộ an toàn hơn: mạng chập chờn không làm mất mục của máy khác trên Drive; file vừa lưu lúc đang đồng bộ được đẩy ngay lượt sau; bảng số liệu KQGD / CLT02 chỉ đọc file của năm đang xem (nhẹ hơn)", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["⚡ Ghép tổ KQGD (PDF phiên) nhanh hơn ~10 lần: bảng số liệu KQGD và báo cáo Đối chiếu KQGD ↔ Mẫu 31 mở nhanh hơn, nhất là trên điện thoại — kết quả ghép giữ y như cũ", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.635 · Để app mở yên 5–10 phút → đồng bộ vẫn nhận ghi chú / văn bản máy kia vừa thêm (chậm nhất ~1 phút)",
     "3.634 · Lấy 10C / đồng bộ / tự chốt ma trận khi máy rảnh → ô trạng thái hiện tên việc + số đã làm / tổng + %, xong báo ✓",
     "3.634 · Điện thoại: thanh tiến độ hiện trên thanh đáy",
     "3.633 · Mở app → dưới chữ Tủ hồ sơ hiện \"PGD NHCSXH Gò Dầu · … mục\", không còn \"Đang tải…\"",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.634', ds:[
     "3.625 · Máy tính và iPhone cùng nạp / xóa bảng số liệu (kể cả lúc mạng yếu) → mở lại 2 máy thấy giống nhau, bản lưu sau cùng thắng",
     "3.624 · Máy A nạp 1 bảng, máy B nạp bảng khác (có lúc mạng yếu) → mở máy thứ 3 / mở lại thấy đủ 2 bảng",
     "3.623 · Ma trận PDF › KQGD › 📋 Bảng số liệu và báo cáo Đối chiếu KQGD ↔ Mẫu 31: mở nhanh hơn, mã tổ từng dòng như cũ",
-    "3.622 · Ma trận PDF › KQGD › 📋 Bảng số liệu: đổi tháng / năm nhanh như cũ hoặc nhanh hơn, số không đổi",
-    "3.621 · Để app rảnh lâu — thanh trạng thái không báo lặp lại; mạng chập chờn không làm máy chậm"],
+    "3.622 · Ma trận PDF › KQGD › 📋 Bảng số liệu: đổi tháng / năm nhanh như cũ hoặc nhanh hơn, số không đổi"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

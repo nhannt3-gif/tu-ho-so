@@ -327,7 +327,10 @@ document.addEventListener('visibilitychange', function(){
 window.addEventListener('online', function(){ if(DR.sanSang) setTimeout(function(){ dongBoScan(false); }, 2000); });
 setInterval(function(){ if(D.cauHinh && D.cauHinh.db5p===true && DR.sanSang && !document.hidden){ dayChiMucLenDrive(); dongBoScan(false); } }, 5*60000);
 /* 3.48: mỗi 1 phút khi app đang mở — hỏi Drive danh sách có đổi không (rất nhẹ), đổi thì lấy về: điện thoại quét xong ~1 phút máy tính thấy */
-setInterval(function(){ if(DR.sanSang && !document.hidden && !CM_DANG_KEO) taiChiMucTuDrive(true); }, 60000);
+setInterval(function(){ if(!(DR.sanSang && !document.hidden && !CM_DANG_KEO)) return;
+  if(typeof DDOI==='undefined') return taiChiMucTuDrive(true);
+  DDOI.coDoi().then(function(co){ if(co) taiChiMucTuDrive(true); else if(typeof kdDay==='function') kdDay(); });   /* 3.635 T3: Drive không có gì đổi → bỏ lượt liệt kê, vẫn đẩy phần máy này */
+}, 60000);
 
 /* ==========================================================
    3.46 (mục K): ĐỌC CHỮ PDF ẢNH (OCR) — chỉ khi anh bấm, chỉ hiện nút khi mục còn thiếu thông tin.

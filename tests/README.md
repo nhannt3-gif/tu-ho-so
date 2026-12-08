@@ -304,6 +304,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t444.js` | 3.629 TĐ1: bộ đệm tuhoso-may không phình qua 3 bản (máy chủ tạm đổi ?v=), mất mạng vẫn mở. |
 | `node tests/t445.js` | 3.630 công tắc đồng bộ chung (2 máy giả), 10C không năm, lọc Xã / Điểm / Hội, sắp cột; 3.631 đầu khung xem 1 hàng, 10C bỏ bảng tháng. |
 | `node tests/t446.js` | 3.634 TIEN tiến độ việc chạy ngầm: chữ / % / thanh, nhiều việc, Đang chạy, xong / lỗi, việc nhanh không hiện, việc ngầm thật (Drive giả), điện thoại. |
+| `node tests/t447.js` | 3.635 T3 DDOI: sổ thay đổi Drive — bỏ qua khi không đổi, quét khi máy kia sửa, quá 10 phút / lỗi / tắt / mất mạng quét đủ. |
 
 
 
