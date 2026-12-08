@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 08/12/2026 17:25 — TK 2 · PHIÊN (3.638)
+- Đã làm: gộp 3.637 (#706); 3.638 HNAM `js/99l` theo dõi 1 hộ vay cả năm (dư nợ, TK 105 vào / ra, trả lãi / gốc, trả bằng gì — suy luận) + `MTT.lichSu` (js/99k); t450.
+- Lưu ý / bẫy: Mẫu 31 có Ngày vay `nv` (không phải `ngdg` = ngày giao dịch gần nhất); Mẫu 31 KHÔNG ghi trả bằng tiền mặt hay 105 → chỉ suy luận; báo cáo trong iframe → link dùng data-hnam + nghe load iframe; KHO.datKy nhận bộ kỳ (không phải chuỗi).
+
 ### 08/12/2026 11:40 — TK 2 · PHIÊN (3.637)
 - Đã làm: gộp 3.635–3.636 (#705, hồi quy đủ 328/328); 3.637 xin lại quyền Drive theo cú bấm (anh "Drive hay hỏi đăng nhập lại", ưu tiên bản web máy tính); t449.
 - Lưu ý / bẫy: Playwright page.evaluate luôn có userActivation → app dùng mốc DR.bamLuc (bấm thật); "lần bấm đầu nối Drive" 3.48 (js/12c DB_BAM_DAU) vẫn giữ. Anh 08/12: iPhone chưa dùng — tối ưu bản web máy tính trước.

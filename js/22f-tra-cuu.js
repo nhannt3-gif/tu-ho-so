@@ -275,6 +275,7 @@ function slTheKH(ma){
     (TC_KHOI_PHU && typeof nkKhoiHTML==='function' ? nkKhoiHTML('kh', ma, 6) : '')+   /* 3.348: 📜 đã lập / in */
     (TC_KHOI_PHU && typeof dtgKhoiHTML==='function' ? dtgKhoiHTML('kh', ma) : '')+   /* 3.359: 📅 dòng thời gian */
     '<div class="hang-nut tc-nut"><button class="nho" data-lenh="tc.chepKH" data-kh="'+coChuHTML(ma)+'">📋 Chép cả khối</button>'+(c.to ? '<button class="nho" data-lenh="tc.moTo" data-to="'+coChuHTML(c.to)+'">👥 Mở tổ</button>' : '')+
+    (typeof HNAM!=='undefined' ? '<button class="nho" data-lenh="hnam.mo" data-a1="'+coChuHTML(ma)+'" title="Diễn biến dư nợ, TK 105 vào / ra, trả lãi / gốc từng tháng trong năm">📈 Theo dõi cả năm</button>' : '')+   /* 3.638 */
     (hai ? '' : '<button class="nho chinh" data-lenh="hop.dong">Đóng (Esc)</button>')+'</div>';
   if(hai) document.getElementById('tc-ct').innerHTML = '<div class="tc-the tc-khung">'+h+'</div>';   /* 3.333: khung cố định (CSS .tc-khung) */
   else moHop('<div class="tc-the tc-khung">'+h+'</div>', true);
