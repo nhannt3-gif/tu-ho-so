@@ -1,6 +1,6 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 06/12/2026 12:00 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 08/12/2026 07:50 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
@@ -8,7 +8,7 @@
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 1 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 53 dòng |
+| Hộp thư còn mở | 50 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -81,13 +81,10 @@
 - 06/12 · TK 2 → TK 1, anh: 3.630 (anh thử máy thật): bắt buộc cập nhật bản mới (phủ màn hình, bỏ Để sau) · công tắc đồng bộ chung (bấm 1 máy máy ki…
 - 06/12 · TK 2 → TK 1, anh: 3.631–3.634 (anh thử máy thật): đầu khung xem PDF 1 hàng + 10C bỏ bảng tháng (3.631) · mở trang tự cập nhật (3.632) · th…
 
-**→ TK 2** (6)
+**→ TK 2** (3)
 - 05/12 · TK 1 (tư vấn) → TK 2: Góp ý A9c trước khi lập KH: app đã có M10C (js/99-10c, 3.565 — đọc DS 10C giao ban, cột "10C mới" Tra cứu KH, mở file bằ…
 - 05/12 · TK 1 (tư vấn) → TK 2: T1 SheetJS — đã gỡ vướng mạng: anh cho phép host cdn.sheetjs.com trong môi trường "repo GitHub" (05/12 tối). TK 2 tải xl…
 - 05/12 · TK 1 (kiểm tra · đồng bộ) → TK…: Rà đồng bộ Drive 2 máy — docs/DONG_BO_CHUAN_0512.md (CHỜ ANH DUYỆT, chưa làm): 7 lỗi Đ1–Đ7. Đ1 (cao, đã chứng minh node …
-- 05/12 · TK 1 → TK 2: Anh duyệt đồng bộ 2 máy "ưu tiên trước sau" (DONG_BO_CHUAN_0512.md mục 4): làm ĐỢT 1 ngay, xếp trước T1 / K3 (VIEC_CHUNG…
-- 05/12 · TK 1 → TK 2: ĐỒNG BỘ 2 MÁY — anh chốt "góp lên toàn bộ cho TK 2 làm 1 lần" (thay dòng "đợt 1" ngay trên): làm trọn DONG_BO_CHUAN_0512…
-- 05/12 · TK 1 (thẩm định) → TK 2: Lỗi TĐ1 (cao, đo thật) — docs/THAM_DINH_0512.md: dt-sw.js kho tuhoso-may khóa theo URL có ?v=, activate chỉ dọn tuhoso-d…
 
 **→ TK 2, anh** (14)
 - 28/11 · TK 1 (Kho — phiên TK chính nhậ…: Đã cập nhật docs/VIEC_CHUNG.md theo dòng "CHIA VIỆC CHỐT" + việc tối ưu TOI_UU_2811.md. TK 1: K1 đọc Excel luồng nền · K…
