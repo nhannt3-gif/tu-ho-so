@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.636 — 08/12/2026 — T1: SheetJS 0.20.3 chép trong repo (TK 2)
+- **Nguồn:** `KY_THUAT_MOI_0512.md` mục 4 (anh 05/12 "chép file vào repo") → anh 08/12 mở host `cdn.sheetjs.com` cho môi trường phiên ("đã mở").
+- **Thư viện:** `js/thu_vien/xlsx-0.20.3.full.min.js` (tải từ cdn.sheetjs.com, `version="0.20.3"`) + `LICENSE-sheetjs-0.20.3.txt` (Apache-2.0). Thay 0.18.5 (jsDelivr npm — còn CVE-2023-30533, CVE-2024-22363). Dấu SHA-384 trong `TV_DAU`.
+- **js/01 bộ nạp:** khóa cất máy theo số bản (`tv.khoa` = `xlsx@0.20.3`) — máy cũ đã cất 0.18.5 tự tải bản mới; chưa tải được (mất mạng ngay sau cập nhật) → tạm dùng bản cũ đã cất; `tvMa(ten)` cho luồng phụ; URL tương đối đọc qua `TV_GOC` (phép thử). **js/22** luồng phụ đọc Excel dùng `tvMa('xlsx')`. `slSuaRef` đã đọc `ws['!data']` từ 3.620.
+- **So số liệu:** đọc 26 file mẫu (tests/gia, gia31, gianho, gianho31) bằng 0.18.5 và 0.20.3 → **0 file khác** (loại, kỳ, số dòng, nội dung từng dòng); thời gian 17,1 → 18,4 s (dao động lần chạy).
+- **Phép thử:** t448 (mới, 5 — nạp bản mới, máy cũ tự nâng, mất mạng dùng bản cũ, sai dấu không nạp, luồng phụ + xuất / đọc lại); tests/tv.js chuyển `TV_GOC` về file repo. QUY_CHUAN mục 10 cập nhật danh mục.
+
 ## 3.635 — 08/12/2026 — T3: sổ thay đổi Drive cho lượt quét mỗi phút (TK 2)
 - **Nguồn:** `KY_THUAT_MOI_0512.md` T3 → anh 08/12 "code tiếp".
 - **Gói mới `js/36d-drive-doi.js` (DDOI):** `changes.getStartPageToken` + `changes.list` từ mã lần trước — lượt quét mỗi phút (js/12c) chỉ chạy `taiChiMucTuDrive` khi Drive có file đổi; không đổi → bỏ lượt liệt kê, vẫn `kdDay` (đẩy phần máy này). Quyền drive.file → sổ chỉ gồm file của app. An toàn: chưa có mã / lỗi sổ (bỏ mã) / mất mạng / quá 10 phút từ lần quét đủ → quét đủ như cũ; mở app, quay lại app, bấm tay không qua cửa này. Cắm rút `localStorage tuhoso_ddoi = tat`. Sổ gồm cả thay đổi của chính máy mình → sau khi tự ghi có thể quét thêm 1 lượt.

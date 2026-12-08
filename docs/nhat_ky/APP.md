@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 08/12/2026 10:45 — TK 2 · PHIÊN (3.636 T1)
+- Đã làm: anh mở host cdn.sheetjs.com cho môi trường Default (phiên này) → **T1 xong**: SheetJS 0.20.3 trong `js/thu_vien/`, bộ nạp cất theo số bản, so 26 file mẫu 0 khác; t448.
+- Đang dở: hồi quy 3.635 + hồi quy đủ 3.636 (thư viện chung). PR #705 gồm 3.635 + 3.636, chờ anh "gộp".
+- Lưu ý / bẫy: nâng thư viện sau này → đổi `khoa` (số bản) để máy cũ tải bản mới; trang file:// không fetch được file:// → phép thử dùng TV_GOC (tests/tv.js).
+
 ### 08/12/2026 10:30 — TK 2 · PHIÊN (3.635 T3)
 - Đã làm: gộp 3.634; 3.635 T3 DDOI `js/36d` (sổ thay đổi Drive làm cửa chặn lượt quét mỗi phút); t447; fakedrive có sổ thay đổi.
 - Bước tiếp: T1 — phiên này vẫn 403 cdn.sheetjs.com, không chuyển môi trường được → phiên mới trên môi trường `tu-ho-so`, hoặc anh đưa file SheetJS 0.20.3 lên Drive.
