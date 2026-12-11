@@ -78,18 +78,30 @@ var MTT = (function(){
   M.lichSu = function(nam, kh){ nam = String(nam); kh = String(kh || '');
     var ds = [String(+nam-1)+'-12'].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function(i){ return nam+'-'+(i<10 ? '0' : '')+i; })), da = 0, tien = typeof TIEN!=='undefined';
     if(tien) TIEN.bat('hnam', 'Đọc số liệu cả năm '+nam, ds.length);
-    return M.napSo().then(function(){ return ds.reduce(function(p, th){ return p.then(function(kq){
-        var chot = M.trangThai(th)==='chot' || !M.coTheChot(th) ? Promise.resolve() : M.chot(th).catch(function(){});
+    return M.napSo().then(M.dongSo).then(function(){ return ds.reduce(function(p, th){ return p.then(function(kq){
+        var loi = '', chot = M.trangThai(th)==='chot' || !M.coTheChot(th) ? Promise.resolve() : M.chot(th).catch(function(e){ loi = 'chốt lỗi: '+(e && e.message || e); });
         return chot.then(function(){ return M.doc(th, {bang:['mon'], cot:{mon:M.COT_KH}}); }).then(function(o){
           if(tien) TIEN.toi('hnam', ++da);
-          kq.push({thang:th, co:!!o, mon:o ? o.mon.filter(function(r){ return String(r.kh)===kh; }) : []}); return kq; }); }); }, Promise.resolve([])); })
+          kq.push({thang:th, co:!!o, ly:o ? '' : M.lyDo(th, loi), mon:o ? o.mon.filter(function(r){ return String(r.kh)===kh; }) : []}); return kq; }); }); }, Promise.resolve([])); })
       .then(function(kq){ if(tien) TIEN.xong('hnam'); return kq; }, function(e){ if(tien) TIEN.xong('hnam', e); throw e; }); };
+  /* 3.640 (anh 11/12 "chưa ra số liệu" — chỉ ra T11 dù Drive có MT_2026-09/10): sổ máy này có thể thiếu tháng máy khác đã chốt / thiếu mã file Drive
+     → trước khi đọc lưu vết, nhận mã file từ sổ ma_tran_so.json trên Drive (chỉ thêm, không ghi đè dấu nguồn máy này). Lỗi / chưa nối Drive → bỏ qua. */
+  M.dongSo = function(){ if(typeof coTheNoiDrive!=='function' || !coTheNoiDrive() || typeof DR==='undefined' || !DR.sanSang) return Promise.resolve();
+    return baoDamDuong(M.thuMuc()).then(function(id){ return timFileTrong(M.SO_TEN, id); }).then(function(f){ return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media') : null; })
+      .then(function(j){ if(!j || typeof j!=='object') return; Object.keys(j).forEach(function(k){ var d = j[k]; if(!/^\d{4}-\d{2}$/.test(k) || !d || !d.id) return;
+        if(!M.SO[k]) M.SO[k] = d; else if(!M.SO[k].id) M.SO[k].id = d.id; }); }).catch(function(e){ console.warn('MTT dongSo', e); }); };
+  /* lý do tháng không có số liệu — hiện cho anh biết cần làm gì */
+  M.loiDoc = {};
+  M.lyDo = function(th, loi){ if(loi) return loi; if(M.loiDoc[th]) return 'không tải được bản chốt trên Drive ('+M.loiDoc[th]+')';
+    if(typeof KHO==='undefined' || !KHO.bang('hstd', th)) return 'chưa nạp Mẫu 31 chốt tháng này';
+    if(!M.coTheChot(th)) return 'có Mẫu 31 nhưng Kiểm tra kỳ chưa Đạt — chưa chốt ma trận';
+    return 'chưa chốt ma trận tháng này'; };
   /* ---------- đọc (cửa KHO.maTran) ---------- */
   /* 3.617 A13 (anh 05/12 "code vấn đề kho em tối ưu"): opt (tùy chọn, không có = đủ như cũ) — {bang:['mon','to','diem'] chỉ mở bảng cần, cot:{mon:[trường]} chỉ giải nén cột cần}; bảng không mở → [] */
   M.mo = function(b, cot){ if(!b) return []; if(!cot) return slMoBang(b); var c = {}; cot.forEach(function(f){ if(b.cot[f]) c[f] = b.cot[f]; }); return slMoBang({n:b.n, cot:c}); };
   M.doc = function(thang, opt){ opt = opt || {}; var co = function(k){ return !opt.bang || opt.bang.indexOf(k)>=0; }, cot = opt.cot || {}; return M.napSo().then(function(){ return docFile('mtt_'+thang); }).then(function(obj){
       if(obj) return obj; var s = M.SO[thang]; if(!s || !s.id || !coTheNoiDrive()) return null;
-      return slTaiBlob(s.id).then(slMoGZ).then(function(chu){ var o = JSON.parse(chu); return luuFile('mtt_'+thang, o).then(function(){ return o; }); }).catch(function(){ return null; }); })
+      delete M.loiDoc[thang]; return slTaiBlob(s.id).then(slMoGZ).then(function(chu){ var o = typeof chu==='string' ? JSON.parse(chu) : chu;   /* 3.640: slMoGZ đã trả đối tượng — trước đây JSON.parse lần 2 → luôn lỗi, máy khác không mở được bản chốt Drive */ return luuFile('mtt_'+thang, o).then(function(){ return o; }); }).catch(function(e){ M.loiDoc[thang] = String(e && e.message || e); console.warn('MTT doc', thang, e); return null; }); })
     .then(function(obj){ if(!obj) return null; return {thang:obj.thang, luc:obj.luc, ban:obj.ban, tong:obj.tong, nguon:obj.nguon, dau:obj.dau, mon:co('mon') ? M.mo(obj.mon, cot.mon) : [], to:co('to') ? M.mo(obj.to, cot.to) : [], diem:co('diem') ? M.mo(obj.diem, cot.diem) : []}; }); };
   /* ---------- tự chốt ngầm (từng tháng 1, khi rảnh) ---------- */
   /* 3.613 (anh 04/12 "cái gì làm tự động thì nên làm và chỉ báo, không cần anh bấm chốt"): tự chốt mọi tháng Đạt —

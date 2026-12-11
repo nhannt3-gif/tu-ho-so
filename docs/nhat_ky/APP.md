@@ -12,6 +12,16 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.640
+- Đã làm: anh báo "chưa ra số liệu" ở Theo dõi hộ vay cả năm → sửa MTT.doc parse JSON 2 lần (bản chốt Drive không bao giờ mở được) + nhận mã file từ sổ Drive + ghi lý do tháng thiếu.
+- Chờ ai: anh thử máy thật; T1–T8/2026 chưa chốt ma trận (Kiểm tra kỳ chưa Đạt) — nếu anh cần các tháng đó, hỏi anh có cho chốt lưu vết khi chưa Đạt không.
+- Lưu ý / bẫy: `slMoGZ` trả ĐỐI TƯỢNG (đã JSON.parse), không phải chữ.
+
+### 11/12/2026 — TK 2 · PHIÊN (3.639)
+- Đã làm: đọc bàn giao + hộp thư (TK 1 không góp ý mới; đánh ✓ 5 dòng gửi TK 2 đã xong); gộp 3.638 (#707); **3.639** sửa nút 🏷 Tên ấp cũ đè ô lọc khi mở Gia Lộc (anh báo kèm ảnh).
+- Chờ ai: anh chọn việc tiếp (đề xuất: đọc sao kê giao dịch chi tiết TK 105 — cần file mẫu; hoặc tạm dừng thêm chức năng để dùng thử).
+- Lưu ý / bẫy: gói gắn thêm nút vào khung lọc phải chèn trước `.pv-dau-nut` (dải tiêu đề), không chèn vào `.pv-hang1` (hàng ô chọn).
+
 ### 08/12/2026 17:25 — TK 2 · PHIÊN (3.638)
 - Đã làm: gộp 3.637 (#706); 3.638 HNAM `js/99l` theo dõi 1 hộ vay cả năm (dư nợ, TK 105 vào / ra, trả lãi / gốc, trả bằng gì — suy luận) + `MTT.lichSu` (js/99k); t450.
 - Lưu ý / bẫy: Mẫu 31 có Ngày vay `nv` (không phải `ngdg` = ngày giao dịch gần nhất); Mẫu 31 KHÔNG ghi trả bằng tiền mặt hay 105 → chỉ suy luận; báo cáo trong iframe → link dùng data-hnam + nghe load iframe; KHO.datKy nhận bộ kỳ (không phải chuỗi).

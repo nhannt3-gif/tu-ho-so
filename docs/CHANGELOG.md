@@ -4,6 +4,19 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.640 — 11/12/2026 — Sửa Theo dõi hộ vay cả năm chỉ ra 1 tháng (TK 2)
+- **Nguồn:** anh 11/12 (ảnh, khách vay 22/01/2025): "chưa ra số liệu" — chỉ T11 có số, T1–T10 "chưa có số liệu" dù Drive đã có MT_2026-09 / MT_2026-10.
+- **Nguyên nhân (2 lỗi js/99k):** ① `MTT.doc` tải bản chốt trên Drive: `slMoGZ` đã trả đối tượng mà còn `JSON.parse` lần 2 → luôn lỗi, nuốt lỗi trả null (lỗi có từ 3.612 — máy không tự chốt tháng đó thì không mở được bản Drive). ② Sổ ma trận máy này chỉ nhận tháng / mã file Drive khi chính máy chốt + đẩy → tháng máy khác chốt có thể không có mã file.
+- **Sửa:** ① nhận cả đối tượng lẫn chữ. ② `MTT.dongSo` — trước khi đọc lưu vết, nhận mã file từ sổ `ma_tran_so.json` trên Drive (chỉ thêm, không ghi đè dấu nguồn máy này). ③ `MTT.lyDo` — tháng thiếu ghi lý do: chưa nạp Mẫu 31 chốt tháng / có Mẫu 31 nhưng Kiểm tra kỳ chưa Đạt / không tải được bản chốt (lỗi) / chốt lỗi.
+- **Số liệu thật (đọc sổ Drive, không đưa vào repo):** ma trận đã chốt T9, T10, T11/2026; T1–T8 chưa chốt → sau bản này vẫn ghi lý do (cần Kiểm tra kỳ Đạt mới tự chốt).
+- **Phép thử:** t450 ⑤ (máy mất bản chốt + sổ thiếu tháng → nhận từ sổ Drive, tải về có số; tháng tải lỗi / chưa nạp ghi lý do) — trên mã cũ trượt đúng lỗi JSON.
+
+## 3.639 — 11/12/2026 — Sửa nút "Tên ấp cũ" đè ô lọc khi mở Gia Lộc (TK 2)
+- **Nguồn:** anh 11/12 (ảnh Số liệu › Sao kê): "giao diện bị như vậy khi mở Gia Lộc".
+- **Nguyên nhân:** js/83 (3.407) chèn nút 🏷 Tên ấp cũ vào cuối hàng ô chọn (`.pv-hang1`) — hàng ô chọn đã đổi bố cục ở các bản sau → nút đè lên ô chọn ấp, nút ↺ và nút ghim; hàng ô chọn bị đẩy xuống 2 dòng. Tái hiện được trên bộ giả gianho31 (xã 540034).
+- **Sửa (js/83, css/app.css):** chữ Gia Lộc + nút 🏷 Tên ấp cũ cùng nằm trên dải tiêu đề LỌC ĐỊA BÀN (trước nút Tìm tổ / Chip); danh sách ấp cũ khi bật vẫn hiện dưới khung. Khung lọc còn 1 hàng ô chọn (cao 113 → 87 px trên bộ giả).
+- **Phép thử:** t327 ý ① đổi theo vị trí mới + kiểm nút không đè ô / nút nào (mã cũ: đè `pv-ap`, `pv-x`, `pv-gh` → trượt; mã mới đạt 12/12).
+
 ## 3.638 — 08/12/2026 — Theo dõi 1 hộ vay cả năm (TK 2)
 - **Nguồn:** anh 08/12 (ảnh báo cáo Sao kê TK 105): "theo dõi của 1 hộ vay trong năm, số tiền CK vào và số tiền CK trả lãi qua từng tháng" · "cũng cần xem diễn biến dư nợ qua các tháng" · "đầu có ghi ngày vay" · "code và gộp — mục tiêu: diễn biến dư nợ theo tháng, TK 105 vào ra, CK trả gốc hay trả lãi, thu lãi từ tiền mặt hay từ TK 105".
 - **Gói mới `js/99l-ho-nam.js` (HNAM):** hộp 3 bảng — ① TK 105: số dư đầu / cuối tháng, khách chuyển vào, ra khỏi 105 (ngoài trả nợ), lãi phải thu, trả lãi, trả gốc, **trả bằng (suy luận)**: 🏦 trích từ số dư 105 · 🏦 KH chuyển vào rồi trích (hoặc 💵 tiền mặt) · 💵? tiền mặt (105 trống) · 🟠 thu lãi < phải thu; ② dư nợ cuối tháng · trong hạn · quá hạn · khoanh · giải ngân trong tháng · thu nợ gốc · tăng / giảm; ③ từng món (chương trình, KU, **ngày vay**, hạn trả, mức vay, dư nợ T1–T12). Đầu hộp: tên, mã KH, tổ, TK 105, món vay kèm ngày vay. Chọn năm; In (khuôn chung) · Excel 3 sheet. Tháng chưa nạp Mẫu 31 → "chưa có số liệu".
