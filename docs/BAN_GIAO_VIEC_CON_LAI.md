@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.645)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Gõ tên tổ ở ô Tổ (trên ô Gõ việc), Enter, rồi ghi 2 việc | 2 dòng 📍✓ cùng tổ | |
+| 2 | Bấm 📍 dòng cũ → chọn Xã › Hội › gõ tổ | Lọc đúng, bấm tổ lưu | |
+
+**Ghi chú kỹ thuật 3.645:** GCDB.G (chọn ghi mới, trong phiên) / C (hộp); GCDB.hang dùng chung; KM = kỳ Mẫu 31 mới nhất; bọc dongGoThem / dongThem.
+
 ### Danh sách thử trên máy thật (3.644)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

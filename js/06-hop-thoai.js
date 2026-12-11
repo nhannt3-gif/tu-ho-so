@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.644', ds:[
+var CO_GI_MOI = {ban:'3.645', ds:[
+  ["📍 TO-DO LIST: dòng chọn Xã › Điểm GD › Hội › Tổ ngay trên ô Gõ việc — chọn tổ rồi gõ, các dòng ghi đều gắn tổ; hộp 📍 chỉnh dòng dùng chung dòng chọn này", "doiNgan(0)"],
   ["📍 TO-DO LIST: bấm nhãn / 📍＋ để chọn tay Xã › Điểm GD › Tổ cho từng dòng (📍✓); mã KH và chữ \"Tổ …\" chỉ 2 tổ khác nhau → 📍 ? để anh chọn", "doiNgan(0)"],
   ["🩹 TO-DO LIST: nhãn 📍 Xã › Tổ / nút ⇅ chạy được ngay ở Hôm nay (tự dựng số liệu tổ khi máy rảnh); nhận cả tên tổ trưởng ngắn (\"Tổ Hồng Nhung\") nếu đúng 1 tổ", "doiNgan(0)"],
   ["📍 TO-DO LIST: mỗi dòng hiện nhãn Xã › Tổ (nhận ra từ mã KH, mã tổ hoặc \"Tổ <tên tổ trưởng>\"); nút ⇅ Sắp theo địa bàn — chỉ dời dòng chắc chắn, ↶ hoàn tác", "doiNgan(0)"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.644', ds:[
   ["🔄 Việc chạy ngầm có thanh tiến độ: ô trạng thái (góc dưới thanh bên / thanh đáy điện thoại) hiện \"🔄 <việc> 3/12 · 25%\"; bấm vào xem mọi việc đang chạy", "ttDs()"],
   ["🩹 Thanh bên không còn kẹt chữ \"Đang tải…\" dưới tên app (hiện đúng tên đơn vị · số mục)", "doiNgan(0)"],
   ["⟳ Mở trang là tự kiểm và TỰ cập nhật lên bản mới nhất (không phải bấm); quay lại app sau ≥ 10 phút cũng vậy", "dhSL('sl')"],
-  ["📄 Xem PDF ở Ma trận PDF: đầu khung gom 1 hàng (nút · tên · ✕), PDF hiện cao hơn; tab 10C bỏ bảng theo tháng, chỉ còn bảng tổ", "dhSL('mtp')"],
-  ["⟳ Có bản mới thì PHẢI cập nhật mới dùng tiếp (phủ màn hình, 1 nút Cập nhật) — 2 máy luôn cùng bản", "dhSL('sl')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📄 Xem PDF ở Ma trận PDF: đầu khung gom 1 hàng (nút · tên · ✕), PDF hiện cao hơn; tab 10C bỏ bảng theo tháng, chỉ còn bảng tổ", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.645 · Hôm nay › TO-DO: ô 'Tổ: gõ tên / mã…' trên ô Gõ việc → gõ tên tổ trưởng → ↓ / Enter chọn → gõ việc Enter → dòng có 📍✓; ghi tiếp vẫn gắn tổ; ✕ bỏ chọn",
     "3.644 · TO-DO: bấm 📍＋ ở dòng chưa có nhãn → chọn xã / gõ tên tổ trưởng → bấm tổ → dòng hiện 📍✓ Xã › Tổ; ⇅ sắp theo tổ đã chọn; bấm lại → ↺ Để app tự nhận",
     "3.643 · Mở app (Hôm nay) chờ vài giây → các dòng TO-DO có 📍 Xã › Tổ; dòng 'Tổ Hồng Nhung …' (tên ngắn) có nhãn nếu chỉ 1 tổ; bấm ⇅ Sắp theo địa bàn",
     "3.642 · Hôm nay › TO-DO LIST: dòng có mã KH / \"Tổ <tên tổ trưởng>\" hiện 📍 Xã › Tổ; bấm ⇅ Sắp theo địa bàn → gom theo Xã › Điểm GD › Tổ, dòng chưa rõ xuống cuối; ↶ về như cũ",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.644', ds:[
     "3.632 · Mở app khi đã có bản mới → app tự tải lại lên bản mới (thấy \"Đang tự cập nhật…\" chớp qua)",
     "3.631 · Ma trận PDF › bấm 1 bản 10C / KQGD: đầu khung 1 hàng, PDF chiếm gần hết màn hình",
     "3.631 · Ma trận PDF › 10C: không còn bảng T1–T12",
-    "3.630 · Máy chạy bản cũ mở app khi có mạng → phủ màn hình bắt cập nhật; bấm Cập nhật → vào bản mới",
-    "3.630 · 💾 Sao lưu › Tắt cho mọi máy trên máy tính → iPhone mở lại thấy đã tắt; bật lại tương tự"],
+    "3.630 · Máy chạy bản cũ mở app khi có mạng → phủ màn hình bắt cập nhật; bấm Cập nhật → vào bản mới"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.645 — 11/12/2026 — TO-DO: dòng chọn Xã › Điểm GD › Hội › Tổ (TK 2)
+- **Nguồn:** anh 11/12 (ảnh dòng lọc bảng 10C): "nên để 1 dòng lọc chung thêm 1 ô tổ … em bố trí cách ghi và chọn cho nhanh" → "ý anh là lấy phần lọc này làm cho ghi chú … em nghĩ cách tối ưu thuận tiện khi làm".
+- **Sửa (js/04b5, js/04b3, css):** ① **Ghi mới:** trên ô "Gõ việc…" có dòng 📍 [Xã] › [Điểm GD] › [Hội] › [Tổ: gõ tên / mã…] — gõ → gợi ý (tên tổ trưởng / mã tổ / ấp, không dấu, trong phạm vi đã chọn), ↑↓ Enter hoặc bấm chọn → chip ✓ Tổ (Xã / Điểm / Hội tự điền), con trỏ về ô Gõ việc; mọi dòng ghi từ ô này gắn tổ (📍✓), tổ giữ lại để ghi tiếp; ✕ bỏ chọn. ② **Hộp 📍 chỉnh dòng:** dùng chung dòng chọn này (thêm Hội), Enter chọn tổ đầu. ③ Danh sách tổ theo **Mẫu 31 mới nhất**. ④ Hôm nay vẽ trước khi danh mục số liệu nạp xong → thử dựng kỳ lại sau 15 giây.
+- **Không đổi:** bảng 10C; nhãn 📍, ⇅, tự nhận; dữ liệu cũ. Bọc `dongGoThem` / `dongThem` (js/04b2) — cách ghi cũ y nguyên khi không chọn tổ.
+- **Phép thử:** t451 ⑦ (2 ý).
+
 ## 3.644 — 11/12/2026 — TO-DO: chọn tay Xã › Tổ từng dòng (TK 2)
 - **Nguồn:** anh 11/12 (ảnh: 6/9 dòng có nhãn, 3 dòng không, 2 dòng mã KH ra tổ khác tổ anh ghi): "mỗi dòng nên có chỗ thêm chỉnh xã, tổ" → kế hoạch → "code và gộp".
 - **Sửa (js/04b5, js/04b3, css):** bấm nhãn 📍 (hoặc 📍＋ ở dòng chưa nhận ra) → hộp chọn Xã › Điểm GD (ô chọn như Lọc địa bàn) + ô tìm tên tổ trưởng / mã tổ → bấm tổ: lưu `dbTo` vào dòng (chữ không đổi, đồng bộ như ghi chú), nhãn 📍✓ màu xanh; ↺ Để app tự nhận; ↶ hoàn tác. Tổ chọn tay thắng mọi cách dò; ⇅ coi là chắc.

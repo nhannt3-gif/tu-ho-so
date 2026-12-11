@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.645
+- Đã làm: gộp 3.644 (#712); 3.645 TO-DO dòng chọn Xã › Điểm GD › Hội › Tổ trên ô Gõ việc (gắn tổ cho dòng ghi mới) + hộp 📍 dùng chung; tổ theo Mẫu 31 mới nhất.
+- Chờ ai: anh nhắn "gộp" 3.645; ảnh "Đang chạy" khi giật lag.
+- Lưu ý / bẫy: Hôm nay vẽ lúc mở app trước khi danh mục số liệu nạp → kyChungDs rỗng; GCDB.choKy thử lại sau 15 giây.
+
 ### 11/12/2026 — TK 2 · 3.644
 - Đã làm: gộp 3.643 (#711); 3.644 TO-DO chọn tay Xã › Tổ từng dòng (dbTo), mã KH ↔ chữ "Tổ" lệch → "?".
 - Chờ ai: anh báo "giật lag như hz thấp" — chờ ảnh danh sách "Đang chạy" ở thanh trạng thái để biết việc ngầm nào.
