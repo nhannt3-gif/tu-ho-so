@@ -31,7 +31,7 @@
 }
 },
 "hoiquy2": {
-"ban": "3.640",
+"ban": "3.641",
 "ngay": "2026-12-11",
 "kq": "✓ [iPhone] không lỗi đỏ trong Console",
 "dau": {
@@ -58,7 +58,7 @@
 "js/36d-drive-doi.js": "74934fa35958",
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
-"tests/hoiquy2.js": "f89f50c63558",
+"tests/hoiquy2.js": "6fb1b9d9da6b",
 "tests/tv.js": "c3c66a54ff6d"
 }
 },
@@ -11042,7 +11042,7 @@
 }
 },
 "t431": {
-"ban": "3.640",
+"ban": "3.641",
 "ngay": "2026-12-11",
 "kq": "✓ t431 đạt hết",
 "dau": {
@@ -11071,7 +11071,7 @@
 "js/73-kho-chuan.js": "8e0c13f7f303",
 "js/99ia-kho-pdf.js": "ad6bddeb5ea9",
 "js/99j-so-pdf.js": "7a9f16caaa64",
-"js/99k-ma-tran-thang.js": "32f29d2fe0f0",
+"js/99k-ma-tran-thang.js": "e4d006d09902",
 "tests/t431.js": "71573a2e4910",
 "tests/taogia.py": "1158f2034dc7",
 "tests/tv.js": "c3c66a54ff6d"
@@ -11460,7 +11460,7 @@
 }
 },
 "t443": {
-"ban": "3.640",
+"ban": "3.641",
 "ngay": "2026-12-11",
 "kq": "✓ t443 đạt hết",
 "dau": {
@@ -11483,7 +11483,7 @@
 "js/36d-drive-doi.js": "74934fa35958",
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
-"js/99k-ma-tran-thang.js": "32f29d2fe0f0",
+"js/99k-ma-tran-thang.js": "e4d006d09902",
 "tests/fakedrive.js": "02bba6f1261d",
 "tests/t443.js": "c82bc0e71351",
 "tests/tv.js": "c3c66a54ff6d"
@@ -11676,7 +11676,7 @@
 }
 },
 "t450": {
-"ban": "3.640",
+"ban": "3.641",
 "ngay": "2026-12-11",
 "kq": "✓ t450 đạt hết",
 "dau": {
@@ -11694,6 +11694,7 @@
 "js/22-so-lieu.js": "cad6787ae02a",
 "js/22g-to.js": "f90bac42896a",
 "js/22ga-pham-vi.js": "f4b3a20f7b45",
+"js/22k-nap-kt.js": "eface036659d",
 "js/23-dieu-huong.js": "50153a26bfb1",
 "js/29-kho.js": "de8cb62baec9",
 "js/34-luu-ngan.js": "f89bc1a098e1",
@@ -11704,9 +11705,9 @@
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
 "js/73-kho-chuan.js": "8e0c13f7f303",
-"js/99k-ma-tran-thang.js": "32f29d2fe0f0",
+"js/99k-ma-tran-thang.js": "e4d006d09902",
 "js/99l-ho-nam.js": "bb8ad93fbc1f",
-"tests/t450.js": "59882e36cd2e",
+"tests/t450.js": "8064fa3805f2",
 "tests/taogia.py": "1158f2034dc7",
 "tests/tv.js": "c3c66a54ff6d"
 }
