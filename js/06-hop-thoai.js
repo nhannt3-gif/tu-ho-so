@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.641', ds:[
+var CO_GI_MOI = {ban:'3.642', ds:[
+  ["📍 TO-DO LIST: mỗi dòng hiện nhãn Xã › Tổ (nhận ra từ mã KH, mã tổ hoặc \"Tổ <tên tổ trưởng>\"); nút ⇅ Sắp theo địa bàn — chỉ dời dòng chắc chắn, ↶ hoàn tác", "doiNgan(0)"],
   ["📈 Theo dõi hộ vay cả năm: tháng cũ chưa Kiểm tra kỳ → app tự kiểm, Đạt thì tự chốt rồi lấy số; chưa Đạt ghi rõ thiếu file gì", "dhSL('sk')"],
   ["🩹 Theo dõi hộ vay cả năm: máy này mở được bản chốt các tháng trên Drive (trước chỉ ra tháng chốt tại máy); tháng thiếu ghi rõ lý do", "dhSL('sk')"],
   ["🩹 Lọc địa bàn khi mở Gia Lộc: nút 🏷 Tên ấp cũ không còn đè lên ô chọn ấp / nút ↺ — nằm trên dải tiêu đề, khung lọc gọn 1 hàng", "dhSL('sk')"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.641', ds:[
   ["📄 Xem PDF ở Ma trận PDF: đầu khung gom 1 hàng (nút · tên · ✕), PDF hiện cao hơn; tab 10C bỏ bảng theo tháng, chỉ còn bảng tổ", "dhSL('mtp')"],
   ["⟳ Có bản mới thì PHẢI cập nhật mới dùng tiếp (phủ màn hình, 1 nút Cập nhật) — 2 máy luôn cùng bản", "dhSL('sl')"],
   ["🔄 Công tắc đồng bộ theo thứ tự thành CHUNG: bấm 1 máy, máy kia tự theo (💾 Sao lưu)", "hsoKBHop('sl')"],
-  ["📄 10C: bỏ ô Năm (trước hiện nhầm \"0365\"); bảng 10C từng tổ có lọc Xã / Điểm GD / Hội + bấm tiêu đề cột để sắp A→Z / Z→A", "dhSL('mtp')"],
-  ["🧹 Bộ đệm chạy không mạng không còn phình theo mỗi bản cập nhật (trước mỗi bản thêm ~5 MB, có thể làm trình duyệt xóa dữ liệu app khi đầy) — nay chỉ giữ 1 bản", "hsoKBHop('sl')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📄 10C: bỏ ô Năm (trước hiện nhầm \"0365\"); bảng 10C từng tổ có lọc Xã / Điểm GD / Hội + bấm tiêu đề cột để sắp A→Z / Z→A", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.642 · Hôm nay › TO-DO LIST: dòng có mã KH / \"Tổ <tên tổ trưởng>\" hiện 📍 Xã › Tổ; bấm ⇅ Sắp theo địa bàn → gom theo Xã › Điểm GD › Tổ, dòng chưa rõ xuống cuối; ↶ về như cũ",
     "3.641 · Mở 📈 Theo dõi hộ vay cả năm 1 khách (lần đầu chờ 1–3 phút, xem thanh tiến độ 'Kiểm tra kỳ T… / Chốt T…') → tháng Đạt có số; tháng chưa Đạt ghi 'thiếu file …'; Nạp & KT các tháng đó hiện ✓ / thiếu",
     "3.640 · Mở 📈 Theo dõi hộ vay cả năm của 1 khách → tháng 9, 10 (đã chốt trên Drive) có số liệu; tháng 1–8 ghi lý do (chưa nạp Mẫu 31 / Kiểm tra kỳ chưa Đạt)",
     "3.639 · Số liệu › Sao kê (hoặc Tra cứu) › lọc Phường Gia Lộc → khung Lọc địa bàn không còn chữ đè; nút 🏷 Tên ấp cũ ở dải tiêu đề, bấm vẫn hiện danh sách",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.641', ds:[
     "3.630 · Máy chạy bản cũ mở app khi có mạng → phủ màn hình bắt cập nhật; bấm Cập nhật → vào bản mới",
     "3.630 · 💾 Sao lưu › Tắt cho mọi máy trên máy tính → iPhone mở lại thấy đã tắt; bật lại tương tự",
     "3.630 · Ma trận PDF › 10C: không còn ô Năm; lọc Xã / Điểm GD / Hội; bấm tiêu đề cột sắp",
-    "3.629 · Mở app vài lần qua các bản cập nhật → app vẫn mở được khi mất mạng; bộ nhớ trình duyệt không tăng dần",
-    "3.628 · 💾 Sao lưu: thấy mục 🔄 Nhật ký đồng bộ theo thứ tự, có lượt Nhận về / Gửi đi"],
+    "3.629 · Mở app vài lần qua các bản cập nhật → app vẫn mở được khi mất mạng; bộ nhớ trình duyệt không tăng dần"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.642 — 11/12/2026 — Ghi chú TO-DO: nhãn Xã › Tổ + nút Sắp theo địa bàn (TK 2)
+- **Nguồn:** anh 11/12 (ảnh TO-DO LIST): "ghi chú tự động gom và sắp xếp theo xã, điểm GD, tổ" → "bật dòng xã, tổ là đủ; lúc ghi anh ghi nhanh, rảnh ghi cụ thể lại và sắp xếp; app hỗ trợ nút sắp xếp tự động nếu chắc chắn" → "code và gộp".
+- **Gói mới js/04b5-ghi-chu-dia-ban.js (GCDB):** dò tổ của 1 dòng — ① mã KH 10 số (danh bạ khách) → ② mã tổ 7 số → ③ "Tổ <tên tổ trưởng>" khớp đúng 1 tổ (bỏ dấu, hoa thường). Trùng tên tổ trưởng → "📍 ?" (rê chuột xem lý do), không có gì → không nhãn.
+- **Nhãn** "📍 Xã › Tổ …" cạnh giờ mỗi dòng (rê chuột: Xã › Điểm GD › Tổ (mã)). **Nút ⇅ Sắp theo địa bàn** (≥ 2 dòng): dời dòng chắc chắn theo Xã (xã quản lý trước) › Điểm GD › Tổ, trong tổ giữ thứ tự; dòng chưa rõ xuống cuối giữ thứ tự; chỉ đổi thứ tự (`thuTu`), chữ không đổi; ↶ hoàn tác.
+- **Không đổi:** Note màu, tick / 📎 / 🕘 / ↑↓, dữ liệu cũ. Cắm rút: bỏ dòng <script> 04b5.
+- **Phép thử:** t451 (5 ý, bộ giả gianho31).
+
 ## 3.641 — 11/12/2026 — Theo dõi hộ vay cả năm: tự Kiểm tra kỳ tháng cũ (TK 2)
 - **Nguồn:** anh 11/12 (về T1–T8 trống vì chưa Đạt): "em nên tự chạy, nếu có thể" → kế hoạch → "code và gộp".
 - **Nguyên nhân:** tự kiểm ngầm (3.156) chỉ kiểm tháng vừa đổi số liệu / tháng đang xem → tháng cũ nạp xong không mở lại thì chưa từng Kiểm tra kỳ → không Đạt → không chốt ma trận.

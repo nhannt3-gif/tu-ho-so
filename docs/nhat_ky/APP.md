@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.642
+- Đã làm: gộp 3.641 (#709); 3.642 gói mới js/04b5 GCDB — TO-DO LIST nhãn 📍 Xã › Tổ (mã KH / mã tổ / "Tổ <tên tổ trưởng>") + nút ⇅ Sắp theo địa bàn (chỉ dòng chắc chắn, ↶ hoàn tác).
+- Chờ ai: anh thử máy thật (dòng ghi tắt tên tổ trưởng không đủ họ tên → không nhận; cần ≥ 2 chữ).
+- Lưu ý / bẫy: GCDB.ten là bộ nhớ đệm tên tổ theo kỳ — đổi tên tổ trong bộ nhớ (phép thử) phải đặt GCDB.ten = null.
+
 ### 11/12/2026 — TK 2 · 3.641
 - Đã làm: gộp 3.639–3.640 (#708); 3.641 Theo dõi hộ vay cả năm tự Kiểm tra kỳ tháng cũ chưa kiểm rồi chốt; chưa Đạt ghi rõ thiếu file.
 - Chờ ai: anh thử máy thật (T1–T8/2026: tháng nào Đạt sẽ có số; tháng thiếu file cần nạp bổ sung).
