@@ -79,8 +79,9 @@ var MTT = (function(){
     var ds = [String(+nam-1)+'-12'].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function(i){ return nam+'-'+(i<10 ? '0' : '')+i; })), da = 0, tien = typeof TIEN!=='undefined';
     if(tien) TIEN.bat('hnam', 'Đọc số liệu cả năm '+nam, ds.length);
     return M.napSo().then(M.dongSo).then(function(){ return ds.reduce(function(p, th){ return p.then(function(kq){
-        var loi = '', chot = M.trangThai(th)==='chot' || !M.coTheChot(th) ? Promise.resolve() : M.chot(th).catch(function(e){ loi = 'chốt lỗi: '+(e && e.message || e); });
-        return chot.then(function(){ return M.doc(th, {bang:['mon'], cot:{mon:M.COT_KH}}); }).then(function(o){
+        var loi = '', ten = function(t){ if(tien && TIEN.DS && TIEN.DS.hnam){ TIEN.DS.hnam.ten = t; TIEN.ve(); } };
+        var chot = M.kiemKy(th, ten).then(function(){ if(M.trangThai(th)==='chot' || !M.coTheChot(th)) return; ten('Chốt ma trận '+kyVN(th)+' (năm '+nam+')'); return M.chot(th).catch(function(e){ loi = 'chốt lỗi: '+(e && e.message || e); }); });
+        return chot.then(function(){ ten('Đọc số liệu cả năm '+nam); return M.doc(th, {bang:['mon'], cot:{mon:M.COT_KH}}); }).then(function(o){
           if(tien) TIEN.toi('hnam', ++da);
           kq.push({thang:th, co:!!o, ly:o ? '' : M.lyDo(th, loi), mon:o ? o.mon.filter(function(r){ return String(r.kh)===kh; }) : []}); return kq; }); }); }, Promise.resolve([])); })
       .then(function(kq){ if(tien) TIEN.xong('hnam'); return kq; }, function(e){ if(tien) TIEN.xong('hnam', e); throw e; }); };
@@ -90,11 +91,19 @@ var MTT = (function(){
     return baoDamDuong(M.thuMuc()).then(function(id){ return timFileTrong(M.SO_TEN, id); }).then(function(f){ return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media') : null; })
       .then(function(j){ if(!j || typeof j!=='object') return; Object.keys(j).forEach(function(k){ var d = j[k]; if(!/^\d{4}-\d{2}$/.test(k) || !d || !d.id) return;
         if(!M.SO[k]) M.SO[k] = d; else if(!M.SO[k].id) M.SO[k].id = d.id; }); }).catch(function(e){ console.warn('MTT dongSo', e); }); };
+  /* 3.641 (anh 11/12 "em nên tự chạy, nếu có thể" → "code và gộp"): tháng có Mẫu 31 chốt tháng mà chưa Kiểm tra kỳ (hoặc kết quả cũ) → tự chạy Kiểm tra kỳ
+     (đúng hàm tab Nạp & KT, chế độ ngầm) trước khi xét chốt — tháng cũ nạp xong không mở lại thì app chưa từng kiểm. Luật Đạt / chốt không đổi. */
+  M.kiemKy = function(th, ten){ if(typeof slKiemTra!=='function' || typeof slDanhGia!=='function' || typeof KHO==='undefined' || !KHO.bang('hstd', th)) return Promise.resolve();
+    var g; try{ g = slDanhGia(th); }catch(e){ return Promise.resolve(); } if(g.daKiem) return Promise.resolve();
+    if(ten) ten('Kiểm tra kỳ '+kyVN(th));
+    return Promise.resolve().then(function(){ return slKiemTra(th, true); }).catch(function(e){ console.warn('MTT kiemKy', th, e); }); };
   /* lý do tháng không có số liệu — hiện cho anh biết cần làm gì */
   M.loiDoc = {};
   M.lyDo = function(th, loi){ if(loi) return loi; if(M.loiDoc[th]) return 'không tải được bản chốt trên Drive ('+M.loiDoc[th]+')';
     if(typeof KHO==='undefined' || !KHO.bang('hstd', th)) return 'chưa nạp Mẫu 31 chốt tháng này';
-    if(!M.coTheChot(th)) return 'có Mẫu 31 nhưng Kiểm tra kỳ chưa Đạt — chưa chốt ma trận';
+    if(!M.coTheChot(th)){ var g = null; try{ g = typeof slDanhGia==='function' ? slDanhGia(th) : null; }catch(e){}   /* 3.641: nói rõ vì sao chưa Đạt */
+      var v = g ? [g.thieu.length ? 'thiếu file '+g.thieu.join(', ') : '', g.ky.length ? 'sai ngày số liệu: '+g.ky.join(', ') : '', g.ct.length ? g.ct.join(', ') : '', !g.daKiem ? 'chưa kiểm được' : ''].filter(Boolean).join(' · ') : '';
+      return 'Kiểm tra kỳ chưa Đạt'+(v ? ': '+v : '')+' — chưa chốt ma trận'; }
     return 'chưa chốt ma trận tháng này'; };
   /* ---------- đọc (cửa KHO.maTran) ---------- */
   /* 3.617 A13 (anh 05/12 "code vấn đề kho em tối ưu"): opt (tùy chọn, không có = đủ như cũ) — {bang:['mon','to','diem'] chỉ mở bảng cần, cot:{mon:[trường]} chỉ giải nén cột cần}; bảng không mở → [] */

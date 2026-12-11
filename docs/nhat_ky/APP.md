@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.641
+- Đã làm: gộp 3.639–3.640 (#708); 3.641 Theo dõi hộ vay cả năm tự Kiểm tra kỳ tháng cũ chưa kiểm rồi chốt; chưa Đạt ghi rõ thiếu file.
+- Chờ ai: anh thử máy thật (T1–T8/2026: tháng nào Đạt sẽ có số; tháng thiếu file cần nạp bổ sung).
+- Lưu ý / bẫy: tự kiểm ngầm cũ (slTuKiem) chỉ kiểm tháng vừa đổi / đang xem — tháng cũ không ai mở thì SLM.kt trống.
+
 ### 11/12/2026 — TK 2 · 3.640
 - Đã làm: anh báo "chưa ra số liệu" ở Theo dõi hộ vay cả năm → sửa MTT.doc parse JSON 2 lần (bản chốt Drive không bao giờ mở được) + nhận mã file từ sổ Drive + ghi lý do tháng thiếu.
 - Chờ ai: anh thử máy thật; T1–T8/2026 chưa chốt ma trận (Kiểm tra kỳ chưa Đạt) — nếu anh cần các tháng đó, hỏi anh có cho chốt lưu vết khi chưa Đạt không.

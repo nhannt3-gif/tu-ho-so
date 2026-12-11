@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.641 — 11/12/2026 — Theo dõi hộ vay cả năm: tự Kiểm tra kỳ tháng cũ (TK 2)
+- **Nguồn:** anh 11/12 (về T1–T8 trống vì chưa Đạt): "em nên tự chạy, nếu có thể" → kế hoạch → "code và gộp".
+- **Nguyên nhân:** tự kiểm ngầm (3.156) chỉ kiểm tháng vừa đổi số liệu / tháng đang xem → tháng cũ nạp xong không mở lại thì chưa từng Kiểm tra kỳ → không Đạt → không chốt ma trận.
+- **Sửa (js/99k):** `MTT.kiemKy` — trong `MTT.lichSu`, tháng có Mẫu 31 chốt tháng mà chưa kiểm / kết quả cũ → chạy `slKiemTra(tháng, ngầm)` (đúng hàm Nạp & KT) trước khi xét chốt; thanh tiến độ ghi Kiểm tra kỳ / Chốt tháng đang làm. `MTT.lyDo` chưa Đạt ghi rõ: thiếu file …, sai ngày số liệu …, file 0 dòng. Luật Đạt / chốt, báo cáo khác, tự kiểm cũ: không đổi.
+- **Phép thử:** t450 ⑥ (tự kiểm 1 lần, lần sau không kiểm lại, lý do chưa Đạt).
+
 ## 3.640 — 11/12/2026 — Sửa Theo dõi hộ vay cả năm chỉ ra 1 tháng (TK 2)
 - **Nguồn:** anh 11/12 (ảnh, khách vay 22/01/2025): "chưa ra số liệu" — chỉ T11 có số, T1–T10 "chưa có số liệu" dù Drive đã có MT_2026-09 / MT_2026-10.
 - **Nguyên nhân (2 lỗi js/99k):** ① `MTT.doc` tải bản chốt trên Drive: `slMoGZ` đã trả đối tượng mà còn `JSON.parse` lần 2 → luôn lỗi, nuốt lỗi trả null (lỗi có từ 3.612 — máy không tự chốt tháng đó thì không mở được bản Drive). ② Sổ ma trận máy này chỉ nhận tháng / mã file Drive khi chính máy chốt + đẩy → tháng máy khác chốt có thể không có mã file.
