@@ -38,10 +38,10 @@ function datKieuCam(v){
 }
 function moCamera(o){
   if(!coCamera()) return baoLoi('Trình duyệt này không mở được camera trong app — dùng chụp bằng camera máy.');
-  if(!HS.mo) return moHoSo();
+  if(!HS.mo && !o.cb) return moHoSo();   /* 3.647: o.cb (chụp cho ghi chú) — không cần mở hồ sơ */
   dongHop();
   CAM = {on:true, muc:o.muc, che:o.muc==='scan' ? (SC.che==='the'?'the':'tailieu') : (o.muc==='cccd'?'the':'ky'),
-    tuDong:o.tuDong!==undefined ? o.tuDong : camTuDong(), anh:[], quad:null, yen:0, sanSang:true, tr:0, xam:null, dong:0};
+    tuDong:o.cb ? false : (o.tuDong!==undefined ? o.tuDong : camTuDong()), anh:[], quad:null, yen:0, sanSang:true, tr:0, xam:null, dong:0, cb:o.cb || null};
   var e = document.createElement('div'); e.id = 'cam';
   e.innerHTML = '<div class="cam-tren"><button data-lenh="f12c.dongCam">✕</button>'+
       '<span id="cam-tieu"></span><select id="cam-chon" data-lenh="f12c.doiCamMay" data-su="change" style="display:none"></select></div>'+
@@ -57,13 +57,14 @@ function moCamera(o){
 }
 function veThanhCam(){
   var t = document.getElementById('cam-tieu'); if(!t) return;
-  t.textContent = {scan:(CAM.che==='the'?'Quét thẻ':'Quét tài liệu'), ky:'Chụp chữ ký', cccd:'Chụp CCCD mặt trước'}[CAM.muc]+
+  t.textContent = ({scan:(CAM.che==='the'?'Quét thẻ':'Quét tài liệu'), ky:'Chụp chữ ký', cccd:'Chụp CCCD mặt trước', ghichu:'Chụp ảnh kèm ghi chú'}[CAM.muc] || 'Chụp ảnh')+
     (CAM.anh.length ? ' · '+CAM.anh.length+' ảnh' : '');
   var k = document.getElementById('cam-kieu');
-  if(k) k.innerHTML = '<button class="'+(CAM.tuDong?'bat':'')+'" onclick="CAM.tuDong=true;D.cauHinh.camTuDong=true;luu();veThanhCam()">⚡ Tự động</button>'+
+  if(k && CAM.cb) k.innerHTML = '';   /* 3.647: ảnh ghi chú — chụp tay, không tự chụp */
+  else if(k) k.innerHTML = '<button class="'+(CAM.tuDong?'bat':'')+'" onclick="CAM.tuDong=true;D.cauHinh.camTuDong=true;luu();veThanhCam()">⚡ Tự động</button>'+
     '<button class="'+(!CAM.tuDong?'bat':'')+'" data-lenh="f12c.doiThuCongCam">✋ Thủ công</button>'+
     (CAM.tuDong ? '<button data-lenh="f12c.doiGiuCam" title="Giữ yên bao lâu thì tự chụp — bấm để đổi: Nhanh 0,5s · Vừa 0,8s · Chắc 1,2s">⏱ '+nhanGiuCam()+'</button>' : '');
-  var x = document.getElementById('cam-xong'); if(x) x.style.visibility = (CAM.muc==='scan' && CAM.anh.length) ? 'visible' : 'hidden';
+  var x = document.getElementById('cam-xong'); if(x) x.style.visibility = ((CAM.muc==='scan' || CAM.cb) && CAM.anh.length) ? 'visible' : 'hidden';
   goiCam();
 }
 /* iPhone: Thủ công = camera gốc của máy (anh chốt); máy bàn: vẫn ở màn webcam, bấm nút chụp */
@@ -81,7 +82,8 @@ function goiCam(txt){
   var g = document.getElementById('cam-goi'); if(!g) return;
   if(txt){ g.textContent = txt; return; }
   var n = CAM.anh.length;
-  g.textContent = !CAM.tuDong ? 'Bấm nút tròn để chụp'+(laDT()?'':' (hoặc phím cách)')
+  g.textContent = CAM.cb ? 'Bấm nút tròn'+(laDT()?'':' / phím cách')+' để chụp — chụp được nhiều tấm, xong bấm Xong'+(n ? ' ('+n+' ảnh)' : '')
+    : !CAM.tuDong ? 'Bấm nút tròn để chụp'+(laDT()?'':' (hoặc phím cách)')
     : CAM.muc==='ky' ? 'Giữ yên máy trên chữ ký — tự chụp'
     : CAM.che==='the' ? (CAM.muc==='cccd' ? 'Đưa mặt trước CCCD vào khung — tự chụp khi thấy khung xanh'
                          : (n%2===0 ? 'Người '+(n/2+1)+': mặt trước — giữ yên khi khung xanh' : 'Lật mặt sau'))
@@ -113,10 +115,11 @@ function batCam(id){
     }).catch(function(){});
     clearTimeout(CAM.hen); vongCam();
   }).catch(function(e){
-    dongCam();
+    var ghiChu = !!CAM.cb; dongCam();
+    if(ghiChu && typeof NK_CAM_CU!=='undefined') NK_CAM_CU = true;   /* 3.647: ảnh ghi chú — lần bấm sau dùng chọn ảnh / camera của máy */
     var ly = /NotAllowed|Permission/i.test(e&&e.name||'') ? 'Chưa cho phép dùng camera — bấm biểu tượng camera trên thanh địa chỉ để cho phép.'
       : /NotFound|Overconstrained/i.test(e&&e.name||'') ? 'Không thấy camera nào.' : ('Không mở được camera: '+(e&&e.message||e));
-    baoLoi(ly+' Tạm dùng chọn ảnh có sẵn.');
+    baoLoi(ly+(ghiChu ? ' Bấm 📷 lần nữa để chọn ảnh có sẵn.' : ' Tạm dùng chọn ảnh có sẵn.'));
   });
 }
 function doiCamMay(id){ D.cauHinh.camId = id; luu(); batCam(id); }
@@ -195,7 +198,7 @@ function chupCam(tuDong){
   canvasRaBlob(c, 0.92).then(function(b){
     CAM.dangChup = false;
     var f = new File([b], 'cam_'+Date.now()+'.jpg', {type:'image/jpeg'});
-    if(CAM.muc!=='scan'){ var m = CAM.muc; dongCam(); return nhanKA(m==='ky'?'ky':'anh', f); }
+    if(CAM.muc!=='scan' && !CAM.cb){ var m = CAM.muc; dongCam(); return nhanKA(m==='ky'?'ky':'anh', f); }
     CAM.anh.push(f);
     var n = document.getElementById('cam-nho');
     if(n){ var u = URL.createObjectURL(b); n.innerHTML = '<img src="'+u+'"><b>'+CAM.anh.length+'</b>'; thuHoiSau(CAM.nhoU, 0); CAM.nhoU = u; }   /* 3.239: chụp liền nhiều tấm — trả ảnh nhỏ cũ */
@@ -204,7 +207,8 @@ function chupCam(tuDong){
   });
 }
 function xongCam(){
-  var anh = CAM.anh.slice(); dongCam();
+  var anh = CAM.anh.slice(), cb = CAM.cb; dongCam();
+  if(cb){ if(anh.length) cb(anh); return; }   /* 3.647: ảnh ghi chú → trả về nơi gọi */
   if(anh.length) nhanVaoScan(anh, 'camera');
 }
 function dongCam(){

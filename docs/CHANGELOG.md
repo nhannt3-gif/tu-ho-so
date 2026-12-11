@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.647 — 11/12/2026 — TO-DO dạng bảng ẩn + chụp ảnh kèm bằng khung camera của app (TK 2)
+- **Nguồn:** anh 11/12: "nếu được các dòng sắp xếp theo như 1 bảng ẩn, có thể sắp xếp khi nhấp vào" · "nếu chưa có xã tổ của dòng coi như trống" · "chỗ thêm file kèm sau này nên nối với camera để chụp ảnh và lưu kèm" → kế hoạch → "code và gộp".
+- **Bảng ẩn (js/04b5, js/04b3, css):** dòng tiêu đề mảnh ☐ · Xã · Tổ · Nội dung · Giờ; mỗi dòng có cột Xã, Tổ (app tự nhận / chọn tay ✓; chưa rõ → trống, rê chuột thấy 📍＋; "?" khi lệch). Bấm tiêu đề: ▲ → ▼ → về thứ tự ghi (+ chữ "↺ thứ tự ghi"). Sắp Xã: xã quản lý trước › tổ › giờ ghi. Dòng trống luôn cuối, giữ thứ tự ghi. **Chỉ cách xem** — thứ tự lưu không đổi (⇅ Sắp theo địa bàn vẫn để đổi hẳn); nhớ ở `D.cauHinh.nkSx`; đang sắp thì ẩn ↑↓. Điện thoại: ẩn cột Xã / Giờ. Bỏ nhãn chip 📍 cạnh giờ (thay bằng 2 cột).
+- **Camera (js/12c, js/04b2):** `moCamera({muc:'ghichu', cb})` — chế độ mới của khung camera Scan: không cần mở hồ sơ, chụp tay (không tự chụp), nhiều tấm, Xong → trả ảnh về. `nkChonFile(chụp)` (📎 › 📷 Chụp ảnh và nút 📷 cạnh ô Gõ việc) dùng khung này khi trình duyệt có camera; bị chặn quyền / không có camera → báo, lần bấm sau chọn ảnh như cũ (`NK_CAM_CU`). Dòng "📷 Ảnh …" tạo từ nút 📷 gắn tổ đang chọn ở dòng chọn.
+- **Phép thử:** t451 ⑨ (2 ý), ⑩ (camera giả); các ý cũ đọc cột Xã · Tổ.
+
 ## 3.646 — 11/12/2026 — TO-DO tự nhận theo CCCD / KU / tên hộ + sửa dựng kỳ rỗng lúc mở app (TK 2)
 - **Nguồn:** anh 11/12: "trong ghi chú anh luôn ghi tên tổ hoặc mã tổ nếu có hoặc vài thông tin về hộ như mã KH, CCCD → làm chức năng tự lọc" → kế hoạch → "code và gộp".
 - **Tự nhận thêm (js/04b5):** CCCD 12 số / CMND 9 số → khách → tổ; số khế ước 12–16 số → món → tổ; tên hộ sau chữ "hộ" (thử 5 → 2 chữ; đúng 1 khách, hoặc khách trong tổ ghi kèm). Thứ tự: chọn tay → mã KH / CCCD / KU → mã tổ → tên tổ trưởng → tên hộ; 2 nguồn chỉ 2 tổ khác → "📍 ?" kèm lý do. Rê nhãn: "theo mã KH … / CCCD …1234 / số KU …123456 / hộ …". Đang gõ ô Gõ việc (chưa chọn tổ) → "📍 sẽ gắn: Tổ … (theo …)". Chỉ đọc danh bạ khách (chỉ mục dựng 1 lần / bản danh bạ).

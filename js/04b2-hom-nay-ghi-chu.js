@@ -355,6 +355,9 @@ function nkLuuFile(m, file, chup){
 }
 /* mở camera (chup) hoặc hộp chọn file — phải gọi ngay trong lần bấm */
 function nkChonFile(chup, cb){
+  /* 3.647 (anh 11/12 "chỗ thêm file kèm nên nối với camera để chụp ảnh và lưu kèm"): có camera trong trình duyệt → khung camera của app (chụp nhiều tấm, Xong → lưu kèm);
+     không có / bị chặn quyền → chọn file như cũ (điện thoại: camera của máy) */
+  if(chup && typeof coCamera==='function' && coCamera() && typeof moCamera==='function' && !NK_CAM_CU){ moCamera({muc:'ghichu', cb:cb}); return; }
   var i = document.createElement('input'); i.type = 'file';
   if(chup){ i.accept = 'image/*'; i.capture = 'environment'; } else i.multiple = true;
   i.onchange = function(){ var ds = Array.prototype.slice.call(i.files||[]); if(ds.length) cb(ds); };
@@ -380,6 +383,7 @@ function nkThemVao(id, ds, chup){
   return lam();
 }
 /* 📷 một chạm: chụp xong tự tạo dòng "📷 Ảnh 14:32" (chế độ Note màu: một mẩu) của ngày đang chọn */
+var NK_CAM_CU = false;   /* 3.647: true = luôn dùng chọn file (phép thử / máy không cho camera) */
 function nkChupNhanh(){
   nkChonFile(true, function(ds){ nkTaoDongAnh(ds, true); });
 }

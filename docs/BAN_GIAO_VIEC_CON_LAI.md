@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.647)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Bấm tiêu đề Tổ 3 lần | ▲ → ▼ → thứ tự ghi; dòng trống cuối | |
+| 2 | 📎 › 📷 Chụp ảnh trên máy tính có webcam | Khung camera, chụp, Xong → ảnh kèm dòng | |
+
+**Ghi chú kỹ thuật 3.647:** GCDB.oCot / dauBang / sapXem / doiSx; CAM.cb (js/12c) — xongCam trả ảnh cho cb; NK_CAM_CU (js/04b2).
+
 ### Danh sách thử trên máy thật (3.646)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
