@@ -50,6 +50,16 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    const f = document.createElement('iframe'); document.body.appendChild(f); await new Promise(z=>{ f.onload = z; f.srcdoc = '<h2>SAO KÊ BIẾN ĐỘNG TK 105 — KHÁCH CHUYỂN VÀO</h2><table><tbody><tr><td>1</td><td>4800000099</td><td>Giả</td></tr></tbody></table>'; });
    await new Promise(z=>setTimeout(z, 50)); const td = f.contentDocument.querySelector('td[data-hnam]'); if(td) td.click(); HNAM.mo = g; f.remove(); return {gach:!!td && td.style.textDecoration==='underline', mo}; });
  ok('④ báo cáo Sao kê TK 105 (khung xem): ô Mã KH gạch chân, bấm → mở theo dõi cả năm', r4.gach && r4.mo==='4800000099', JSON.stringify(r4));
+ /* ⑤ 3.640 (anh 11/12 "chưa ra số liệu"): máy này mất bản chốt + sổ thiếu tháng → nhận mã file từ sổ Drive, tải về; tháng thiếu ghi rõ lý do */
+ const r5 = await p.evaluate(async(a)=>{ const th = a.th, kh = a.kh, nam = th.slice(0, 4), obj = await docFile('mtt_'+th), z = await slGZ(JSON.stringify(obj));
+   await xoaFile('mtt_'+th); delete MTT.SO[th]; MTT.coTheChot = ()=>false; const t0 = nam+'-01';
+   window.coTheNoiDrive = ()=>true; DR.sanSang = true; window.baoDamDuong = ()=>Promise.resolve('tm'); window.timFileTrong = ()=>Promise.resolve({id:'so'});
+   window.goiDrive = ()=>Promise.resolve({[th]:{id:'fid', dau:'khac'}, [t0]:{id:'hong', dau:'x'}, _id:'so'});
+   window.slTaiBlob = id=>id==='fid' ? Promise.resolve(z.blob) : Promise.reject(new Error('HTTP 404'));
+   const ls = await MTT.lichSu(nam, kh), X = HNAM.tinh(ls), t = X.thang.find(x=>x.thang===th), t1 = X.thang.find(x=>x.thang===t0), khac = X.thang.find(x=>!x.co && x.thang!==t0);
+   await HNAM.mo(kh); await new Promise(z=>setTimeout(z, 300)); const txt = document.getElementById('hop-in').textContent; dongHop();
+   return {lyTh:t && t.ly, co:t && t.co, dn:t && t.dn, lyHong:t1 && t1.ly, lyKhac:khac && khac.ly, hien:/không tải được bản chốt/.test(txt) && /chưa nạp Mẫu 31 chốt tháng này/.test(txt)}; }, r2);
+ ok('⑤ máy mất bản chốt, sổ thiếu tháng → nhận mã file từ sổ Drive, tải về có số liệu; tháng tải lỗi / chưa nạp ghi rõ lý do trong bảng', r5.co && r5.dn===r2.dn[0] && /không tải được bản chốt.*404/.test(r5.lyHong) && /chưa nạp Mẫu 31/.test(r5.lyKhac) && r5.hien, JSON.stringify(r5));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t450 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();

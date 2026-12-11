@@ -17,7 +17,7 @@ var HNAM = (function(){
   M.CT = function(r){ return typeof ctNgan==='function' ? ctNgan(r.ct, r) : String(r.ct || ''); };
   /* tính từ [{thang, co, mon}] (13 phần tử: T12 năm trước + 12 tháng) — hàm thuần (phép thử gọi thẳng) */
   M.tinh = function(ds){
-    var thang = ds.map(function(x){ var t = {thang:x.thang, co:!!x.co, coMon:x.mon.length>0, dn:0, th:0, qh:0, kn:0, gn:0, thuGoc:0, thuLai:0, laiDT:0, t105:null};
+    var thang = ds.map(function(x){ var t = {thang:x.thang, co:!!x.co, ly:x.ly || '', coMon:x.mon.length>0, dn:0, th:0, qh:0, kn:0, gn:0, thuGoc:0, thuLai:0, laiDT:0, t105:null};
       x.mon.forEach(function(r){ t.dn += so(r.dn); t.th += so(r.th); t.qh += so(r.qh); t.kn += so(r.kn); t.gn += so(r.gnT); t.thuGoc += so(r.tnTH)+so(r.tnQH)+so(r.tnK);
         t.thuLai += so(r.c_thu_lai_th_thang)+so(r.c_thu_lai_qh_thang); t.laiDT += so(r.c_lai_dt_trong_thang); if(r.mc_t105!==undefined && r.mc_t105!=='') t.t105 = Math.max(t.t105 || 0, so(r.mc_t105)); });
       if(x.co && t.t105===null) t.t105 = 0;   /* tháng có số liệu, khách không có số dư 105 → 0 */
@@ -40,11 +40,11 @@ var HNAM = (function(){
   M.TH = function(t){ return 'T'+(+String(t.thang).slice(5, 7)); };
   M.ttKH = function(){ var h = typeof KHO!=='undefined' && KHO.hoVayKH ? KHO.hoVayKH(M.kh) : null; return h && h.tk && h.tk.ds ? h.tk.ds.join(', ') : ''; };
   /* ---------- 3 bảng ---------- */
-  M.bang105 = function(X){ var tr = X.thang.map(function(t){ if(!t.co) return '<tr class="hn-thieu"><td>'+M.TH(t)+'</td><td colspan="8">chưa có số liệu (chưa nạp Mẫu 31 tháng này)</td></tr>';
+  M.bang105 = function(X){ var tr = X.thang.map(function(t){ if(!t.co) return '<tr class="hn-thieu"><td>'+M.TH(t)+'</td><td colspan="8">chưa có số liệu ('+coChuHTML(t.ly || 'chưa nạp Mẫu 31 tháng này')+')</td></tr>';
       return '<tr><td>'+M.TH(t)+'</td><td class="s">'+tien(t.dau)+'</td><td class="s">'+tien(t.vao)+'</td><td class="s">'+tien(t.ra || '')+'</td><td class="s">'+tien(t.laiDT)+'</td><td class="s'+(t.thieu ? ' do' : '')+'">'+tien(t.thuLai)+'</td><td class="s">'+tien(t.thuGoc)+'</td><td class="s">'+tien(t.t105)+'</td><td class="gc">'+coChuHTML([t.nguon, t.thieu ? '🟠 thu lãi < phải thu' : ''].filter(Boolean).join(' · '))+'</td></tr>'; }).join('');
     return '<table class="bc-bang hn-bang"><thead><tr><th>Tháng</th><th>Số dư 105 đầu tháng</th><th>Khách chuyển vào 105</th><th>Ra khỏi 105 (ngoài trả nợ)</th><th>Lãi phải thu</th><th>Trả lãi</th><th>Trả gốc</th><th>Số dư 105 cuối tháng</th><th>Trả bằng (suy luận)</th></tr></thead><tbody>'+tr+
       '<tr class="nhom"><td>Cả năm</td><td></td><td class="s">'+tien(X.tong.vao)+'</td><td class="s">'+tien(X.tong.ra || '')+'</td><td class="s">'+tien(X.tong.laiDT)+'</td><td class="s">'+tien(X.tong.thuLai)+'</td><td class="s">'+tien(X.tong.thuGoc)+'</td><td></td><td></td></tr></tbody></table>'; };
-  M.bangDN = function(X){ var tr = X.thang.map(function(t){ if(!t.co) return '<tr class="hn-thieu"><td>'+M.TH(t)+'</td><td colspan="7">chưa có số liệu</td></tr>';
+  M.bangDN = function(X){ var tr = X.thang.map(function(t){ if(!t.co) return '<tr class="hn-thieu"><td>'+M.TH(t)+'</td><td colspan="7">chưa có số liệu'+(t.ly ? ' ('+coChuHTML(t.ly)+')' : '')+'</td></tr>';
       return '<tr'+(t.qh>0 || t.kn>0 ? ' class="nb"' : '')+'><td>'+M.TH(t)+'</td><td class="s"><b>'+tien(t.dn)+'</b></td><td class="s">'+tien(t.th)+'</td><td class="s'+(t.qh>0 ? ' do' : '')+'">'+tien(t.qh)+'</td><td class="s'+(t.kn>0 ? ' do' : '')+'">'+tien(t.kn)+'</td><td class="s">'+tien(t.gn || '')+'</td><td class="s">'+tien(t.thuGoc || '')+'</td><td class="s">'+(t.tangDN===null ? '' : (t.tangDN>0 ? '+' : '')+tien(t.tangDN))+'</td></tr>'; }).join('');
     return '<table class="bc-bang hn-bang"><thead><tr><th>Tháng</th><th>Dư nợ cuối tháng</th><th>Trong hạn</th><th>Quá hạn</th><th>Khoanh</th><th>Giải ngân trong tháng</th><th>Thu nợ gốc</th><th>Tăng / giảm so tháng trước</th></tr></thead><tbody>'+tr+
       '<tr class="nhom"><td>Cả năm</td><td></td><td></td><td></td><td></td><td class="s">'+tien(X.tong.gn || '')+'</td><td class="s">'+tien(X.tong.thuGoc || '')+'</td><td></td></tr></tbody></table>'; };

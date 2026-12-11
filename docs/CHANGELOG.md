@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.640 — 11/12/2026 — Sửa Theo dõi hộ vay cả năm chỉ ra 1 tháng (TK 2)
+- **Nguồn:** anh 11/12 (ảnh, khách vay 22/01/2025): "chưa ra số liệu" — chỉ T11 có số, T1–T10 "chưa có số liệu" dù Drive đã có MT_2026-09 / MT_2026-10.
+- **Nguyên nhân (2 lỗi js/99k):** ① `MTT.doc` tải bản chốt trên Drive: `slMoGZ` đã trả đối tượng mà còn `JSON.parse` lần 2 → luôn lỗi, nuốt lỗi trả null (lỗi có từ 3.612 — máy không tự chốt tháng đó thì không mở được bản Drive). ② Sổ ma trận máy này chỉ nhận tháng / mã file Drive khi chính máy chốt + đẩy → tháng máy khác chốt có thể không có mã file.
+- **Sửa:** ① nhận cả đối tượng lẫn chữ. ② `MTT.dongSo` — trước khi đọc lưu vết, nhận mã file từ sổ `ma_tran_so.json` trên Drive (chỉ thêm, không ghi đè dấu nguồn máy này). ③ `MTT.lyDo` — tháng thiếu ghi lý do: chưa nạp Mẫu 31 chốt tháng / có Mẫu 31 nhưng Kiểm tra kỳ chưa Đạt / không tải được bản chốt (lỗi) / chốt lỗi.
+- **Số liệu thật (đọc sổ Drive, không đưa vào repo):** ma trận đã chốt T9, T10, T11/2026; T1–T8 chưa chốt → sau bản này vẫn ghi lý do (cần Kiểm tra kỳ Đạt mới tự chốt).
+- **Phép thử:** t450 ⑤ (máy mất bản chốt + sổ thiếu tháng → nhận từ sổ Drive, tải về có số; tháng tải lỗi / chưa nạp ghi lý do) — trên mã cũ trượt đúng lỗi JSON.
+
 ## 3.639 — 11/12/2026 — Sửa nút "Tên ấp cũ" đè ô lọc khi mở Gia Lộc (TK 2)
 - **Nguồn:** anh 11/12 (ảnh Số liệu › Sao kê): "giao diện bị như vậy khi mở Gia Lộc".
 - **Nguyên nhân:** js/83 (3.407) chèn nút 🏷 Tên ấp cũ vào cuối hàng ô chọn (`.pv-hang1`) — hàng ô chọn đã đổi bố cục ở các bản sau → nút đè lên ô chọn ấp, nút ↺ và nút ghim; hàng ô chọn bị đẩy xuống 2 dòng. Tái hiện được trên bộ giả gianho31 (xã 540034).

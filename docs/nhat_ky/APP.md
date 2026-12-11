@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.640
+- Đã làm: anh báo "chưa ra số liệu" ở Theo dõi hộ vay cả năm → sửa MTT.doc parse JSON 2 lần (bản chốt Drive không bao giờ mở được) + nhận mã file từ sổ Drive + ghi lý do tháng thiếu.
+- Chờ ai: anh thử máy thật; T1–T8/2026 chưa chốt ma trận (Kiểm tra kỳ chưa Đạt) — nếu anh cần các tháng đó, hỏi anh có cho chốt lưu vết khi chưa Đạt không.
+- Lưu ý / bẫy: `slMoGZ` trả ĐỐI TƯỢNG (đã JSON.parse), không phải chữ.
+
 ### 11/12/2026 — TK 2 · PHIÊN (3.639)
 - Đã làm: đọc bàn giao + hộp thư (TK 1 không góp ý mới; đánh ✓ 5 dòng gửi TK 2 đã xong); gộp 3.638 (#707); **3.639** sửa nút 🏷 Tên ấp cũ đè ô lọc khi mở Gia Lộc (anh báo kèm ảnh).
 - Chờ ai: anh chọn việc tiếp (đề xuất: đọc sao kê giao dịch chi tiết TK 105 — cần file mẫu; hoặc tạm dừng thêm chức năng để dùng thử).
