@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.638', ds:[
+var CO_GI_MOI = {ban:'3.639', ds:[
+  ["🩹 Lọc địa bàn khi mở Gia Lộc: nút 🏷 Tên ấp cũ không còn đè lên ô chọn ấp / nút ↺ — nằm trên dải tiêu đề, khung lọc gọn 1 hàng", "dhSL('sk')"],
   ["📈 Theo dõi 1 hộ vay cả năm: diễn biến dư nợ từng tháng, TK 105 vào / ra, trả lãi / trả gốc, trả bằng 105 hay tiền mặt (suy luận) — mở từ thẻ khách hoặc bấm Mã KH ở báo cáo Sao kê TK 105", "dhSL('tc')"],
   ["🔑 Drive bớt hỏi đăng nhập: việc chạy ngầm không còn tự mở cửa sổ Google; quyền sắp hết thì cú bấm kế tiếp của anh tự xin lại (cửa sổ chớp rồi đóng), việc hoãn tự chạy tiếp", "doiNgan(0)"],
   ["🔒 Bộ đọc Excel nâng lên SheetJS 0.20.3 (vá 2 lỗ hổng bảo mật của bản cũ), chép sẵn trong app — đọc số liệu y như cũ", "dhSL('nap')"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.638', ds:[
   ["📄 10C: bỏ ô Năm (trước hiện nhầm \"0365\"); bảng 10C từng tổ có lọc Xã / Điểm GD / Hội + bấm tiêu đề cột để sắp A→Z / Z→A", "dhSL('mtp')"],
   ["🧹 Bộ đệm chạy không mạng không còn phình theo mỗi bản cập nhật (trước mỗi bản thêm ~5 MB, có thể làm trình duyệt xóa dữ liệu app khi đầy) — nay chỉ giữ 1 bản", "hsoKBHop('sl')"],
   ["🛡 Đồng bộ 2 máy hoàn tất: ma trận chốt không còn 2 file trùng, file trùng tên mọi máy chọn cùng 1 bản, mất mạng không gửi bản cũ đè bản mới, lỗi lặp tự giãn; 💾 Sao lưu có Nhật ký đồng bộ (50 lượt gần nhất)", "hsoKBHop('sl')"],
-  ["🔄 Văn bản, ghi chú, scan, hồ sơ, biểu mẫu và cài đặt cũng đồng bộ theo thứ tự (nhật ký thay đổi): 2 máy ghi cùng lúc không còn mất mục, kể cả khi máy kia đã đóng app", "dhSL('sl')"],
-  ["🔄 Ma trận PDF (KQGD, CLT02, 10C) đồng bộ theo thứ tự như sổ số liệu: mỗi lần lưu ghi thêm file thay đổi nhỏ, bản Drive xác nhận sau thắng", "dhSL('mtp')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🔄 Văn bản, ghi chú, scan, hồ sơ, biểu mẫu và cài đặt cũng đồng bộ theo thứ tự (nhật ký thay đổi): 2 máy ghi cùng lúc không còn mất mục, kể cả khi máy kia đã đóng app", "dhSL('sl')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.639 · Số liệu › Sao kê (hoặc Tra cứu) › lọc Phường Gia Lộc → khung Lọc địa bàn không còn chữ đè; nút 🏷 Tên ấp cũ ở dải tiêu đề, bấm vẫn hiện danh sách",
     "3.638 · Tra cứu khách › 📈 Theo dõi cả năm → 3 bảng (TK 105 · dư nợ · từng món), đầu có ngày vay; In / Excel",
     "3.638 · Báo cáo Sao kê biến động TK 105 › bấm Mã KH → mở theo dõi cả năm",
     "3.637 · Để app mở > 1 giờ (máy tính) rồi bấm bình thường → không bị hỏi đăng nhập / không phải bấm Nối Drive; đồng bộ chạy tiếp",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.638', ds:[
     "3.629 · Mở app vài lần qua các bản cập nhật → app vẫn mở được khi mất mạng; bộ nhớ trình duyệt không tăng dần",
     "3.628 · 💾 Sao lưu: thấy mục 🔄 Nhật ký đồng bộ theo thứ tự, có lượt Nhận về / Gửi đi",
     "3.628 · 2 máy cùng mở tab Số liệu đến lúc tự chốt ma trận → Drive › _Hệ thống › ma_tran chỉ 1 file MT_<tháng>",
-    "3.627 · Máy tính thêm ghi chú, iPhone thêm ghi chú khác gần cùng lúc rồi đóng app → mở máy thứ 3 / mở lại thấy đủ cả 2",
-    "3.627 · Đổi 1 cài đặt trên iPhone → máy tính mở lại thấy đổi"],
+    "3.627 · Máy tính thêm ghi chú, iPhone thêm ghi chú khác gần cùng lúc rồi đóng app → mở máy thứ 3 / mở lại thấy đủ cả 2"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

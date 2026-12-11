@@ -4027,7 +4027,7 @@ details.kt-kh-ls{border:1px solid var(--vien);border-radius:8px;padding:4px 8px;
 .dbsl-gc{margin:2px 0 4px 18px;padding:3px 6px;background:var(--vang-nen);border-left:3px solid var(--vang);font-size:.92em}.dbsl-gc-nut{margin-left:4px}
 /* 3.407: ghi chú ấp / KP cũ (js/83) */
 .pv-apcu{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0;max-width:100%;flex:1 1 0;font-size:calc(11.5px*var(--co));color:var(--chu-phu)}.pv-apcu-gl{display:block;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 50 auto;margin:0 0 0 auto;background:var(--the);padding:0 6px;line-height:20px;border-radius:6px;pointer-events:auto}   /* 3.416.1: cuối hàng 1 cây lọc, chữ dài cắt …, rê chuột đủ */
-.pv-apcu-dong{margin-top:2px}.pv-apcu-nut{flex-shrink:0;padding:0 6px;min-height:20px;font-size:inherit}.pv-apcu-nut.bat{background:var(--vang-nen)}
+.pv-apcu-dong{margin-top:2px}.pv-apcu.pv-apcu-dau{flex:none}   /* 3.639: nút Tên ấp cũ trên dải tiêu đề */.pv-apcu-nut{flex-shrink:0;padding:0 6px;min-height:20px;font-size:inherit}.pv-apcu-nut.bat{background:var(--vang-nen)}
 .pv-apcu-ds{flex-basis:100%;width:100%;font-size:calc(11.5px*var(--co));margin:3px 0 0;padding:3px 6px;border-left:3px solid var(--vang);background:var(--vang-nen);color:var(--chu)}.pv-apcu-ds>div{overflow-wrap:anywhere}.db-apcu{color:var(--chu-phu);font-style:italic}
 /* 3.408: khách nhiều TK 105 (Tra cứu) */
 .tc-tk-nhieu>div{white-space:nowrap}.tc-tk-nhieu small{display:block;margin-top:2px}
