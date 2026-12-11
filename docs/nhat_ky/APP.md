@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.643
+- Đã làm: gộp 3.642 (#710); anh báo nhãn / nút Sắp không chạy → 3.643 GCDB tự dựng kỳ chung khi rảnh ở Hôm nay + tên tổ trưởng ngắn.
+- Chờ ai: anh báo "chạy giật lag" — chưa rõ ở đâu (hỏi anh: Hôm nay / Theo dõi hộ vay / lúc mở app).
+- Lưu ý / bẫy: Hôm nay mở đầu KHÔNG có TO_K — gói dùng KHO.to phải tự KHO.nap(kyChungLay()) + toGanNeuTrong.
+
 ### 11/12/2026 — TK 2 · 3.642
 - Đã làm: gộp 3.641 (#709); 3.642 gói mới js/04b5 GCDB — TO-DO LIST nhãn 📍 Xã › Tổ (mã KH / mã tổ / "Tổ <tên tổ trưởng>") + nút ⇅ Sắp theo địa bàn (chỉ dòng chắc chắn, ↶ hoàn tác).
 - Chờ ai: anh thử máy thật (dòng ghi tắt tên tổ trưởng không đủ họ tên → không nhận; cần ≥ 2 chữ).

@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.643 — 11/12/2026 — Sửa nhãn Xã › Tổ / nút Sắp không chạy ở Hôm nay (TK 2)
+- **Nguồn:** anh 11/12 (ảnh TO-DO 9 dòng, không nhãn nào): "anh thấy chưa chạy được sắp xếp".
+- **Nguyên nhân:** trang Hôm nay mở đầu chưa dựng kỳ (TO_K chỉ dựng khi vào tab Tổ / Sao kê / Địa bàn…) → GCDB không có danh sách tổ → không nhãn, nút ⇅ báo chưa có số liệu. Phép thử 3.642 dựng kỳ sẵn nên không lộ.
+- **Sửa (js/04b5):** `GCDB.choKy` — chưa có kỳ thì dựng kỳ chung 1 lần khi máy rảnh (requestIdleCallback, như Địa bàn / Scan: KHO.nap + toGanNeuTrong), xong vẽ lại Hôm nay (đang gõ thì để lần vẽ sau); bấm ⇅ khi chưa có kỳ → dựng rồi sắp. Mã KH: danh bạ khách chưa nạp → tra món Mẫu 31 kỳ dựng. **Tên ngắn** (2–3 chữ cuối tên tổ trưởng, vd "Tổ Hồng Nhung") — đủ họ tên ưu tiên, tên ngắn chỉ chắc khi đúng 1 tổ.
+- **Phép thử:** t451 ④ (Hôm nay chưa dựng kỳ + danh bạ trống), ⑤ (tên ngắn).
+
 ## 3.642 — 11/12/2026 — Ghi chú TO-DO: nhãn Xã › Tổ + nút Sắp theo địa bàn (TK 2)
 - **Nguồn:** anh 11/12 (ảnh TO-DO LIST): "ghi chú tự động gom và sắp xếp theo xã, điểm GD, tổ" → "bật dòng xã, tổ là đủ; lúc ghi anh ghi nhanh, rảnh ghi cụ thể lại và sắp xếp; app hỗ trợ nút sắp xếp tự động nếu chắc chắn" → "code và gộp".
 - **Gói mới js/04b5-ghi-chu-dia-ban.js (GCDB):** dò tổ của 1 dòng — ① mã KH 10 số (danh bạ khách) → ② mã tổ 7 số → ③ "Tổ <tên tổ trưởng>" khớp đúng 1 tổ (bỏ dấu, hoa thường). Trùng tên tổ trưởng → "📍 ?" (rê chuột xem lý do), không có gì → không nhãn.
