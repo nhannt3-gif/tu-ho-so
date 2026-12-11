@@ -1,0 +1,47 @@
+// t451 (3.642 — anh 11/12 "ghi chú tự gom và sắp theo xã, điểm GD, tổ" → "bật dòng xã, tổ là đủ … nút sắp xếp tự động nếu chắc chắn"): GCDB (js/04b5) trên bộ GIẢ gianho31.
+//   ① dò tổ: mã KH 10 số · mã tổ 7 số · "Tổ <tên tổ trưởng>" (bỏ dấu, hoa thường) · trùng tên → không chắc · không thấy → null
+//   ② nhãn "📍 Xã › Tổ" trên dòng TO-DO, "📍 ?" khi trùng tên; nút ⇅ chỉ hiện khi ≥ 2 dòng
+//   ③ ⇅ Sắp theo địa bàn: dòng chắc chắn theo Xã › Điểm GD › Tổ (trong tổ giữ thứ tự), dòng chưa rõ xuống cuối giữ thứ tự; chữ không đổi; ↶ hoàn tác về thứ tự cũ
+const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
+const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
+const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' — '+c:''));
+(async()=>{ const b=await chromium.launch(); const loi=[]; const p = await (await b.newContext({viewport:{width:1366, height:800}})).newPage(); p.on('pageerror', e=>loi.push(e.message));
+ await p.route(/accounts\.google|apis\.google/, r=>r.abort()); await require('./tv.js')(p); await p.goto('file://'+G+'/index.html'); await p.waitForTimeout(1500);
+ const dir = path.join(__dirname,'gianho31'); const files = fs.readdirSync(dir).map(n=>({n, b:fs.readFileSync(path.join(dir,n)).toString('base64')}));
+ const r1 = await p.evaluate(async(files)=>{ await xongTV; try{dongHop()}catch(e){} window.SL_KHONG_TU_KIEM = 1;
+   for(const f of files){ const s=atob(f.b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); const kq = await slDocFile(new File([u], f.n)); if(!kq.loi && kq.ky) try{ await slGhi(kq); }catch(e){} }
+   const e31 = KHO.dsBang('hstd').filter(e=>String(e.ky).length===7).sort((a, c)=>a.ky<c.ky ? 1 : -1)[0]; const K = await KHO.nap(String(e31.ky)); KHO.datKy(K);
+   const tos = KHO.maTo().map(m=>KHO.to(m)).filter(t=>t && !toLaTT(t) && t.ten && t.xa && slChuan(t.ten).split(' ').length>=2);
+   const dem = {}; tos.forEach(t=>{ const n = slChuan(t.ten); dem[n] = (dem[n] || 0)+1; }); const don = tos.filter(t=>dem[slChuan(t.ten)]===1);
+   const xa = {}; don.forEach(t=>{ (xa[t.xa] = xa[t.xa] || []).push(t); }); const dsXa = Object.keys(xa);
+   const tA = xa[dsXa[0]][0], tB = (xa[dsXa[1]] || xa[dsXa[0]])[dsXa[1] ? 0 : 1];
+   const dk = KHO.dsKhach(), khB = Object.keys(dk).find(k=>dk[k].to===tB.ma), tC = don.find(t=>t.ma!==tA.ma && t.ma!==tB.ma);
+   const khongDau = 'to '+boDau(tA.ten).toUpperCase()+' ho X can bo sung so';
+   /* trùng tên giả: đổi tên tổ trưởng 1 tổ khác thành tên tA (chỉ trong bộ nhớ) */
+   const tD = don.find(t=>![tA.ma, tB.ma, tC.ma].includes(t.ma)), tenD = tD.ten; tD.ten = tA.ten; GCDB.ten = null;
+   const trung = GCDB.do('Tổ '+tA.ten+' hộ Y'); tD.ten = tenD; GCDB.ten = null;
+   const a = GCDB.do('Tổ '+tA.ten+', hộ Nguyễn Văn Z thiếu sổ'), bb = GCDB.do('hộ Lê Văn Q '+khB+' làm lại Mẫu 03'), c = GCDB.do('kiểm tra tổ mã '+tC.ma+' ngày 15'), d = GCDB.do(khongDau), e = GCDB.do('đi họp giao ban chiều');
+   return {tA:{ma:tA.ma, xa:tA.xa, tenXa:tA.tenXa, diem:tA.tenDiem, ten:tA.ten}, tB:{ma:tB.ma, xa:tB.xa, tenXa:tB.tenXa, ten:tB.ten}, tC:{ma:tC.ma, ten:tC.ten, xa:tC.xa}, khB,
+     a:a && [a.chac, a.ma, a.theo], b:bb && [bb.chac, bb.ma, bb.theo], c:c && [c.chac, c.ma, c.theo], d:d && [d.chac, d.ma], e, trung:trung && [trung.chac, /trùng tên/.test(trung.ly || '')]}; }, files);
+ ok('① dò tổ: "Tổ <tên tổ trưởng>" · mã KH 10 số · mã tổ 7 số · tên viết không dấu / hoa · chữ không có tổ → null', r1.a && r1.a.join()==='true,'+r1.tA.ma+',ten' && r1.b && r1.b.join()==='true,'+r1.tB.ma+',kh' && r1.c && r1.c.join()==='true,'+r1.tC.ma+',to' && r1.d && r1.d.join()==='true,'+r1.tA.ma && r1.e===null, JSON.stringify(r1));
+ ok('① trùng tên tổ trưởng (2 tổ) → không chắc, ghi lý do', r1.trung && r1.trung.join()==='false,true', JSON.stringify(r1.trung));
+ /* ② ③ trên TO-DO LIST thật */
+ const r2 = await p.evaluate(async(x)=>{ const iso = ngayISO(nay()); ntDatChe('don'); dsDong(iso).forEach(m=>{ m.ngay = '1999-01-01'; });
+   const chu = ['đi họp giao ban chiều', 'Tổ '+x.tB.ten+' hộ A kiểm 10C', 'hộ B '+x.khB+' làm lại Mẫu 03', 'Tổ '+x.tA.ten+' hộ C thiếu sổ', 'gọi điện xã', 'Tổ '+x.tA.ten+' hộ D thẻ lưu'];
+   chu.forEach(c=>dongThem(iso, c)); veLich(); await new Promise(z=>setTimeout(z, 200));
+   const nhan = Array.from(document.querySelectorAll('.dong-o')).map(o=>{ const n = o.querySelector('.dong-db'); return n ? n.textContent : ''; });
+   const nut = document.querySelector('[data-lenh="gcdb.sap"]'); const cu = dsDong(iso).map(m=>m.nd); nut.click(); await new Promise(z=>setTimeout(z, 200));
+   const moi = dsDong(iso).map(m=>m.nd), dom = Array.from(document.querySelectorAll('.dong-o textarea')).map(t=>t.value);
+   hoanTac(); await new Promise(z=>setTimeout(z, 100)); const sauHT = dsDong(iso).map(m=>m.nd);
+   return {nhan, coNut:!!nut, cu, moi, dom, sauHT, xaQL:(D.cauHinh.xaQuanLy || [])}; }, r1);
+ const ngXa = s=>String(s || '').replace(/^(xã|phường|thị trấn)\s+/i, '');
+ ok('② nhãn "📍 Xã › Tổ" trên dòng nhận ra được, dòng không có tổ thì không nhãn; nút ⇅ hiện', r2.coNut && r2.nhan[0]==='' && r2.nhan[1]==='📍 '+ngXa(r1.tB.tenXa)+' › Tổ '+r1.tB.ten && r2.nhan[3]==='📍 '+ngXa(r1.tA.tenXa)+' › Tổ '+r1.tA.ten && r2.nhan[4]==='' && r2.nhan[2]===r2.nhan[1], JSON.stringify(r2.nhan));
+ const nhomA = ['Tổ '+r1.tA.ten+' hộ C thiếu sổ', 'Tổ '+r1.tA.ten+' hộ D thẻ lưu'], nhomB = ['Tổ '+r1.tB.ten+' hộ A kiểm 10C', 'hộ B '+r1.khB+' làm lại Mẫu 03'], cuoi = ['đi họp giao ban chiều', 'gọi điện xã'];
+ const ql = r2.xaQL, kx = t=>{ const i = ql.indexOf(t.tenXa); return [i<0 ? 999 : i, t.tenXa]; }, A1 = kx(r1.tA), B1 = kx(r1.tB);
+ const AtruocB = A1[0]!==B1[0] ? A1[0]<B1[0] : (A1[1]===B1[1] ? r1.tA.diem<=r1.tB.diem || r1.tA.ten.localeCompare(r1.tB.ten, 'vi')<0 : A1[1].localeCompare(B1[1], 'vi')<0);
+ const mong = (AtruocB ? nhomA.concat(nhomB) : nhomB.concat(nhomA)).concat(cuoi);
+ ok('③ ⇅ sắp: dòng chắc chắn theo Xã › Điểm GD › Tổ (trong tổ giữ thứ tự), 2 dòng chưa rõ xuống cuối giữ thứ tự; màn hình vẽ lại đúng', r2.moi.join('|')===mong.join('|') && r2.dom.join('|')===mong.join('|'), JSON.stringify({moi:r2.moi, mong}));
+ ok('③ ↶ hoàn tác → về đúng thứ tự cũ; chữ từng dòng không đổi', r2.sauHT.join('|')===r2.cu.join('|') && r2.moi.slice().sort().join('|')===r2.cu.slice().sort().join('|'), JSON.stringify(r2.sauHT));
+ o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
+ const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t451 đạt hết');
+ await b.close(); process.exit(sai ? 1 : 0); })();

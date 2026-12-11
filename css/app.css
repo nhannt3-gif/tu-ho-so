@@ -542,6 +542,7 @@
     font:inherit;font-size:calc(13px*var(--co));line-height:1.5;color:#3A2E14;padding:1px 0}
   .dong-o.xong .dong-chu{text-decoration:line-through;color:#8A7A52}
   .dong-gio{flex:0 0 auto;font-size:calc(10.5px*var(--co));color:#9A8458;margin-top:2px}
+  .dong-db{flex:0 1 auto;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(10.5px*var(--co));color:#6b5a2e;background:rgba(154,132,88,.14);border-radius:8px;padding:0 6px;margin-top:2px}.dong-db-hoi{color:#b54708}   /* 3.642 */
   
   .nt-phong{margin-left:6px}
   .nt-phong .nt-che{padding:3px 8px;font-size:calc(13px*var(--co));line-height:1}

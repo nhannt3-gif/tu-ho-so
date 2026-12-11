@@ -390,6 +390,7 @@ function veNhatKy(){
       return '<button class="nt-che'+(phongHienTai()===k?' bat':'')+'" data-lenh="f04b3.datPhongSo" data-a1="'+k+'" '+
         'title="'+coChuHTML(PHONG_SO[k].ten+' — '+PHONG_SO[k].mota)+'" style="font-family:'+PHONG_SO[k].css+'">A</button>';
     }).join('')+'<button class="nt-che mui" data-lenh="f04b3.moDsPhong" title="Xem đủ 8 kiểu chữ">▾</button></span>'+
+    (che==='don' && dd0.length>1 && typeof GCDB!=='undefined' ? GCDB.nut(c) : '')+   /* 3.642: ⇅ Sắp theo địa bàn */
     (che==='don'?'<span class="nk-luu" id="nk-luu">'+(chung&&chung.suaLuc?'đã lưu '+chung.suaLuc.slice(11,16):'')+'</span>':'')+'</div>';
   if(ghim.length) h += '<div class="nt-ghim-hang"><div class="nt-ghim-nhan">📌 Ghim</div><div class="nt-luoi">'+
     ghim.map(function(m){ return ntOHTML(m, true); }).join('')+'</div></div>';
@@ -405,6 +406,7 @@ function veNhatKy(){
           '<span class="dong-tick" data-lenh="f04b3.dongXong" data-a1="'+m.id+'" title="'+(m.xong?'Bỏ đánh dấu xong':'Đánh dấu xong')+'">'+(m.xong?'✓':'')+'</span>'+
           '<textarea rows="1" class="dong-chu" data-lenh="f04b3.ntGo" data-su="input" data-a1="'+m.id+'" onfocus="dongCaoTuDong(this)" '+
             'onblur="ntRoiO(\''+m.id+'\');this.style.height=\'\'" onkeydown="dongPhim(event,\''+m.id+'\',\''+c+'\')">'+coChuHTML(m.nd||'')+'</textarea>'+
+          (typeof GCDB!=='undefined' ? GCDB.nhan(m.nd) : '')+   /* 3.642: 📍 Xã › Tổ (js/04b5) */
           '<span class="dong-gio">'+(m.xong ? 'xong '+m.xong.slice(11,16) : (m.taoLuc||'').slice(11,16))+'</span>'+
           '<span class="dong-thaotac">'+
             '<button title="Gắn ảnh / file" data-lenh="f04b3.nkMenuDinh" data-a1="'+m.id+'">📎</button>'+
