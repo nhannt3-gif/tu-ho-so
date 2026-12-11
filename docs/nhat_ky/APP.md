@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.647
+- Đã làm: gộp 3.645–3.646 (#713); 3.647 TO-DO bảng ẩn (cột Xã · Tổ, bấm tiêu đề sắp — chỉ cách xem, nkSx) + 📷 chụp ảnh kèm bằng khung camera của app (moCamera muc 'ghichu', CAM.cb).
+- Chờ ai: anh thử máy thật (webcam máy tính); ảnh "Đang chạy" khi giật lag.
+- Lưu ý / bẫy: khóa cài đặt mới phải ghi tests/cau_hinh.json (python3 tools/so_cau_hinh.py --them) — kiem.py chặn "khóa cấu hình chưa ghi sổ".
+
 ### 11/12/2026 — TK 2 · 3.646
 - Đã làm: 3.646 TO-DO tự nhận CCCD / KU / tên hộ + xem trước khi gõ; sửa GCDB dựng kỳ rỗng lúc mở app (đầu độc bộ đệm TO_KS — t241 bắt được).
 - Chờ ai: anh thử máy thật; ảnh "Đang chạy" khi giật lag.

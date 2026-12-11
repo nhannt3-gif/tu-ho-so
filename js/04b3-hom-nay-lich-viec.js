@@ -400,19 +400,21 @@ function veNhatKy(){
     var hq = dongChuaXongHomQua(c);
     if(hq.length) h += '<div class="nk-nhac"><span>↪ Hôm qua còn <b>'+hq.length+'</b> việc chưa xong</span>'+
       '<button class="nho" data-lenh="f04b3.dongChuyenHomQua" data-a1="'+c+'" title="Chuyển các việc chưa xong hôm qua sang hôm nay">→ Hôm nay</button></div>';
-    h += '<div class="dong-ds">'+(dd.length ? dd.map(function(m){
+    var bang = typeof GCDB!=='undefined', sx = bang && GCDB.dangSx();   /* 3.647: bảng ẩn — cột Xã · Tổ, bấm tiêu đề để sắp (chỉ cách xem) */
+    if(bang && dd.length) h += GCDB.dauBang();
+    h += '<div class="dong-ds'+(bang ? ' dong-bang' : '')+'">'+(dd.length ? (bang ? GCDB.sapXem(dd) : dd).map(function(m){
         var chon = DONG_CHON.indexOf(m.id)>=0;
         return '<div class="dong-o nt-'+(m.mau||'trang')+(m.xong?' xong':'')+(chon?' dang-chon':'')+'">'+
           '<span class="dong-tick" data-lenh="f04b3.dongXong" data-a1="'+m.id+'" title="'+(m.xong?'Bỏ đánh dấu xong':'Đánh dấu xong')+'">'+(m.xong?'✓':'')+'</span>'+
+          (bang ? GCDB.oCot(m) : '')+
           '<textarea rows="1" class="dong-chu" data-lenh="f04b3.ntGo" data-su="input" data-a1="'+m.id+'" onfocus="dongCaoTuDong(this)" '+
             'onblur="ntRoiO(\''+m.id+'\');this.style.height=\'\'" onkeydown="dongPhim(event,\''+m.id+'\',\''+c+'\')">'+coChuHTML(m.nd||'')+'</textarea>'+
-          (typeof GCDB!=='undefined' ? GCDB.nhan(m) : '')+   /* 3.642: 📍 Xã › Tổ (js/04b5) */
           '<span class="dong-gio">'+(m.xong ? 'xong '+m.xong.slice(11,16) : (m.taoLuc||'').slice(11,16))+'</span>'+
           '<span class="dong-thaotac">'+
             '<button title="Gắn ảnh / file" data-lenh="f04b3.nkMenuDinh" data-a1="'+m.id+'">📎</button>'+
             '<button title="Đưa lên SCHEDULE" data-lenh="f04b3.dongLenLich" data-a1="'+m.id+'">🕘</button>'+
-            '<button title="Lên trên" data-lenh="f04b3.dongChuyen" data-a1="'+m.id+'" data-a2="-1">↑</button>'+
-            '<button title="Xuống dưới" data-lenh="f04b3.dongChuyen" data-a1="'+m.id+'" data-a2="1">↓</button>'+
+            (sx ? '' : '<button title="Lên trên" data-lenh="f04b3.dongChuyen" data-a1="'+m.id+'" data-a2="-1">↑</button>'+
+            '<button title="Xuống dưới" data-lenh="f04b3.dongChuyen" data-a1="'+m.id+'" data-a2="1">↓</button>')+   /* 3.647: đang sắp theo cột → ẩn ↑↓ */
             '<button class="xau" title="Xóa dòng (lấy lại được bằng ↶)" data-lenh="f04b3.dongXoa" data-a1="'+m.id+'">✕</button>'+
           '</span>'+
           '<span class="dong-chon'+(chon?' bat':'')+'" data-lenh="f04b3.dongChon" data-a1="'+m.id+'" title="Chọn để xóa nhiều dòng">'+(chon?'✓':'')+'</span>'+
