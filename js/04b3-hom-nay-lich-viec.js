@@ -406,7 +406,7 @@ function veNhatKy(){
           '<span class="dong-tick" data-lenh="f04b3.dongXong" data-a1="'+m.id+'" title="'+(m.xong?'Bỏ đánh dấu xong':'Đánh dấu xong')+'">'+(m.xong?'✓':'')+'</span>'+
           '<textarea rows="1" class="dong-chu" data-lenh="f04b3.ntGo" data-su="input" data-a1="'+m.id+'" onfocus="dongCaoTuDong(this)" '+
             'onblur="ntRoiO(\''+m.id+'\');this.style.height=\'\'" onkeydown="dongPhim(event,\''+m.id+'\',\''+c+'\')">'+coChuHTML(m.nd||'')+'</textarea>'+
-          (typeof GCDB!=='undefined' ? GCDB.nhan(m.nd) : '')+   /* 3.642: 📍 Xã › Tổ (js/04b5) */
+          (typeof GCDB!=='undefined' ? GCDB.nhan(m) : '')+   /* 3.642: 📍 Xã › Tổ (js/04b5) */
           '<span class="dong-gio">'+(m.xong ? 'xong '+m.xong.slice(11,16) : (m.taoLuc||'').slice(11,16))+'</span>'+
           '<span class="dong-thaotac">'+
             '<button title="Gắn ảnh / file" data-lenh="f04b3.nkMenuDinh" data-a1="'+m.id+'">📎</button>'+
