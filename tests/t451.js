@@ -42,6 +42,18 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  const mong = (AtruocB ? nhomA.concat(nhomB) : nhomB.concat(nhomA)).concat(cuoi);
  ok('③ ⇅ sắp: dòng chắc chắn theo Xã › Điểm GD › Tổ (trong tổ giữ thứ tự), 2 dòng chưa rõ xuống cuối giữ thứ tự; màn hình vẽ lại đúng', r2.moi.join('|')===mong.join('|') && r2.dom.join('|')===mong.join('|'), JSON.stringify({moi:r2.moi, mong}));
  ok('③ ↶ hoàn tác → về đúng thứ tự cũ; chữ từng dòng không đổi', r2.sauHT.join('|')===r2.cu.join('|') && r2.moi.slice().sort().join('|')===r2.cu.slice().sort().join('|'), JSON.stringify(r2.sauHT));
+ /* ④ 3.643 (anh 11/12 "chưa chạy được sắp xếp"): mở Hôm nay khi CHƯA dựng kỳ (TO_K trống) + danh bạ khách chưa nạp → tự dựng kỳ chung rồi vẽ lại có nhãn; mã KH tra qua món Mẫu 31 */
+ const r4 = await p.evaluate(async(x)=>{ const iso = ngayISO(nay()), K0 = KHO.kyDung(); D.cauHinh.kyChung = K0.thang || D.cauHinh.kyChung; KHO.datKy(null); GCDB.daThu = false; GCDB.ten = null;
+   const dk0 = KHO.dsKhach; KHO.dsKhach = ()=>({}); veLich(); const truoc = document.querySelectorAll('.dong-db').length;
+   await (GCDB.dangNap || Promise.resolve()); await new Promise(z=>setTimeout(z, 300));
+   const sau = Array.from(document.querySelectorAll('.dong-o')).map(o=>{ const n = o.querySelector('.dong-db'); return n ? n.textContent : ''; }); const coKy = KHO.coKy(); KHO.dsKhach = dk0;
+   return {truoc, sau, coKy, kh:sau.find(t=>t && t===sau[1]) ? 1 : 0}; }, r1);
+ ok('④ Hôm nay chưa dựng kỳ → tự dựng kỳ chung, vẽ lại có nhãn; danh bạ khách trống thì mã KH tra qua món Mẫu 31', r4.coKy && r4.truoc===0 && r4.sau.filter(Boolean).length>=4 && r4.sau.some(t=>t==='📍 '+ngXa(r1.tB.tenXa)+' › Tổ '+r1.tB.ten), JSON.stringify(r4));
+ /* ⑤ 3.643: tên ngắn (2 chữ cuối tên tổ trưởng) — khớp đúng 1 tổ thì chắc; đủ họ tên ưu tiên */
+ const r5 = await p.evaluate((x)=>{ GCDB.ten = null; const w = slChuan(x.tA.ten).split(' '), ngan = x.tA.ten.split(/\s+/).slice(-2).join(' ');
+   const tos = KHO.maTo().map(m=>KHO.to(m)).filter(t=>t && !toLaTT(t) && t.ten), dung = tos.filter(t=>(' '+slChuan(t.ten)).endsWith(' '+slChuan(ngan))).length;
+   const r = GCDB.do('Tổ '+ngan+' hộ Z thiếu sổ'); return {ngan, dung, r:r && [r.chac, r.ma]}; }, r1);
+ ok('⑤ "Tổ <2 chữ cuối tên tổ trưởng>": đúng 1 tổ → chắc; nhiều tổ → không chắc', r5.dung===1 ? (r5.r && r5.r.join()==='true,'+r1.tA.ma) : (r5.r && r5.r[0]===false), JSON.stringify(r5));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t451 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();
