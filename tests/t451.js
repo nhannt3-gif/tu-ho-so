@@ -74,6 +74,39 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  ok('⑥ mã KH thuộc tổ khác chữ "Tổ <tên>" → "📍 ?" (lý do); dòng không nhận ra → "📍＋"', r6.lech && r6.lech.join()==='true,true'.replace('true,', 'false,') && r6.nhan0[0]==='📍＋' && r6.nhan0[1]==='📍 ?', JSON.stringify({lech:r6.lech, nhan0:r6.nhan0}));
  ok('⑥ bấm nhãn → hộp chọn Xã › Tổ; chọn tổ → lưu dbTo, nhãn 📍✓; tìm theo tên tổ trưởng; tổ chọn tay thắng cả dòng lệch; ⇅ coi là chắc', r6.coNut && r6.dbTo===r1.tC.ma && r6.nhan1.indexOf('📍✓')===0 && r6.timThay && r6.r2 && r6.r2.join()==='true,'+r1.tB.ma+',tay' && r6.sap.join()==='3,0', JSON.stringify(r6));
  ok('⑥ ↺ Để app tự nhận → bỏ dbTo, về 📍＋; ↶ hoàn tác lấy lại tổ chọn tay', r6.sauBo==='' && r6.nhan2==='📍＋' && r6.sauHT===r1.tC.ma, JSON.stringify({sauBo:r6.sauBo, nhan2:r6.nhan2, sauHT:r6.sauHT}));
+ /* ⑦ 3.645 (anh 11/12 "lấy phần lọc này làm cho ghi chú … cách tối ưu thuận tiện"): dòng chọn Xã › Điểm GD › Hội › Tổ trên ô "Gõ việc…" — gõ tên tổ → gợi ý, ↓/Enter chọn;
+    ghi liên tiếp các dòng đều gắn tổ (📍✓), tổ giữ lại; ✕ bỏ → dòng sau để app tự nhận; chọn Xã → Điểm GD / Hội lọc theo */
+ const r7 = await p.evaluate(async(x)=>{ const iso = ngayISO(nay()); dsDong(iso).forEach(m=>{ m.ngay = '1999-01-03'; }); veLich(); await new Promise(z=>setTimeout(z, 150));
+   const hang = document.getElementById('gcdb-ghi'), coHang = !!hang && !!hang.querySelector('select.pv-xa') && !!hang.querySelector('select.pv-hoi');
+   const tim = hang.querySelector('.gcdb-tim'); tim.focus(); tim.value = x.tC.ten.split(' ').slice(-2).join(' '); tim.dispatchEvent(new Event('input', {bubbles:true}));
+   const goi = Array.from(document.querySelectorAll('#gcdb-goi .gcdb-goi-o')).map(o=>o.getAttribute('data-a2')); const vt = goi.indexOf(x.tC.ma);
+   for(let i=0;i<vt;i++) tim.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowDown', bubbles:true}));
+   tim.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', bubbles:true})); await new Promise(z=>setTimeout(z, 50));
+   const chip = (document.querySelector('#gcdb-ghi .gcdb-chon') || {}).textContent || '', o = document.getElementById('nk-dong-moi'), ph = o.placeholder, focus = document.activeElement===o;
+   o.value = 'kiểm 10C hộ A'; dongGoThem(o, iso, {key:'Enter'}); const o2 = document.getElementById('nk-dong-moi'); o2.value = 'nhắc trả lãi hộ B'; dongGoThem(o2, iso, {key:'Enter'});
+   const ds1 = dsDong(iso).map(m=>m.dbTo || ''); const nhan = Array.from(document.querySelectorAll('.dong-o .dong-db')).map(n=>n.textContent);
+   document.querySelector('#gcdb-ghi [data-lenh="gcdb.bo"]').click(); const o3 = document.getElementById('nk-dong-moi'); o3.value = 'gọi xã'; dongGoThem(o3, iso, {key:'Enter'});
+   const ds2 = dsDong(iso).map(m=>m.dbTo || '');
+   const xaO = document.querySelector('#gcdb-ghi select.pv-xa'); xaO.value = x.tB.xa; xaO.dispatchEvent(new Event('change', {bubbles:true}));
+   const diemDs = Array.from(document.querySelectorAll('#gcdb-ghi select.pv-diem option')).map(z=>z.value).filter(Boolean), diemDung = diemDs.every(d=>GCDB.dsToMoi().some(t=>t.khoaDiem===d && t.xa===x.tB.xa));
+   return {coHang, vt, chip, ph, focus, ds1, nhan, ds2, diemDs:diemDs.length, diemDung}; }, r1);
+ ok('⑦ dòng chọn trên ô Gõ việc: gõ tên tổ → gợi ý, ↓ / Enter chọn → chip ✓ Tổ, con trỏ về ô Gõ việc', r7.coHang && r7.vt>=0 && r7.chip.indexOf('Tổ '+r1.tC.ten)>=0 && /Gõ việc cho Tổ/.test(r7.ph) && r7.focus, JSON.stringify(r7));
+ ok('⑦ ghi liên tiếp 2 dòng đều gắn tổ (📍✓); ✕ bỏ chọn → dòng sau không gắn; chọn Xã → Điểm GD chỉ của xã đó', r7.ds1.join()===[r1.tC.ma, r1.tC.ma].join() && r7.nhan.every(t=>t.indexOf('📍✓')===0) && r7.ds2.join()===[r1.tC.ma, r1.tC.ma, ''].join() && r7.diemDs>0 && r7.diemDung, JSON.stringify(r7));
+ /* ⑧ 3.646 (anh 11/12 "anh luôn ghi tên tổ / mã tổ / mã KH, CCCD … làm chức năng tự lọc"): CCCD 12 số · số KU · tên hộ sau chữ "hộ" (đúng 1 khách / trong tổ ghi kèm) · lệch → ?; xem trước khi gõ */
+ const r8 = await p.evaluate(async(x)=>{ GCDB.IDX = null; const dk = KHO.dsKhach(), I = GCDB.chiMuc();
+   const ma1 = Object.keys(dk).find(m=>dk[m].to && String(dk[m].cccd || '').replace(/\D/g, '').length===12), c1 = dk[ma1];
+   const ma2 = Object.keys(dk).find(m=>dk[m].to && (dk[m].ku || []).length), c2 = dk[ma2];
+   const tenDon = Object.keys(I.ten).find(t=>I.ten[t].length===1 && dk[I.ten[t][0]].to), ma3 = tenDon ? I.ten[tenDon][0] : '', c3 = dk[ma3] || {};
+   const a = GCDB.do('hộ ông Z, CCCD '+c1.cccd+' bổ sung hồ sơ'), b = GCDB.do('món KU '+c2.ku[0]+' đến hạn'), c = GCDB.do('hộ '+c3.ten+' thiếu thẻ lưu');
+   const toKhac = GCDB.dsToMoi().find(t=>t.ma!==c3.to && slChuan(t.ten).split(' ').length>=2 && GCDB.dsToMoi().filter(z=>slChuan(z.ten)===slChuan(t.ten)).length===1);
+   const d = GCDB.do('Tổ '+toKhac.ten+' hộ '+c3.ten+' thiếu sổ');
+   /* xem trước */
+   const iso = ngayISO(nay()); GCDB.G = {xa:'', diem:'', hoi:'', ma:'', q:'', i:0}; veLich(); await new Promise(z=>setTimeout(z, 100));
+   const o = document.getElementById('nk-dong-moi'); o.value = 'hộ '+c3.ten+' hẹn ký'; o.dispatchEvent(new Event('input', {bubbles:true})); await new Promise(z=>setTimeout(z, 300));
+   const xem = (document.getElementById('gcdb-xem') || {}).textContent || '';
+   return {a:a && [a.chac, a.ma===c1.to, a.goc], b:b && [b.chac, b.ma===c2.to, b.goc], c:c && [c.chac, c.ma===c3.to, c.goc], d:d && [d.chac, /thuộc/.test(d.ly || '')], xem, ten:!!tenDon, mot:I.cc[String(c1.cccd).replace(/\D/g, '')]===ma1}; }, r1);
+ ok('⑧ tự nhận theo CCCD 12 số · số KU · tên hộ (đúng 1 khách); nhãn ghi "theo …"', r8.mot && r8.a && r8.a[0] && r8.a[1] && /^CCCD …\d{4}$/.test(r8.a[2]) && r8.b && r8.b[0] && r8.b[1] && /^số KU/.test(r8.b[2]) && r8.ten && r8.c && r8.c[0] && r8.c[1] && /^hộ /.test(r8.c[2]), JSON.stringify(r8));
+ ok('⑧ tên hộ thuộc tổ khác tổ ghi chữ → "?"; đang gõ dòng mới → xem trước "📍 sẽ gắn: Tổ … (theo hộ …)"', r8.d && r8.d.join()==='false,true' && /^📍 sẽ gắn: Tổ .+\(theo hộ .+\)$/.test(r8.xem), JSON.stringify({d:r8.d, xem:r8.xem}));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t451 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();

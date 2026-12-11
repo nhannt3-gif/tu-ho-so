@@ -438,6 +438,7 @@ function veNhatKy(){
       : '<div class="lc-rong">Chưa có mẩu nào cho ngày này — bấm một màu ở trên để thêm</div>')+'</div>';
   }
   h += '</div>';   /* đóng .nk-than */
+  if(che==='don' && typeof GCDB!=='undefined') h += GCDB.oGhi();   /* 3.645: 📍 Xã › Điểm GD › Hội › Tổ cho dòng ghi mới */
   if(che==='don') h += '<div class="o-go"><button class="og-cam" data-lenh="f04b3.nkChupNhanh" title="Chụp ảnh — tự lưu thành một dòng của ngày này">📷</button>'+
     '<input id="nk-dong-moi" placeholder="Gõ việc rồi bấm Enter…" onkeydown="dongGoThem(this,\''+c+'\',event)">'+
     '<button class="og-them" data-lenh="f04b3.themDong" data-a1="'+c+'">Thêm</button></div>';

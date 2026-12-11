@@ -191,6 +191,6 @@
 | `vtLoai` | 19-danh-muc.js | 2 | 19-danh-muc.js |  |
 | `xaHien` | 04c-van-ban-thang.js | 8 | 04c-van-ban-thang.js · 20-khoi-dong.js | ma trận hiện lại theo địa bàn quản lý mới |
 | `xaMo` | 04c-van-ban-thang.js | 5 | 04c-van-ban-thang.js |  |
-| `xaQuanLy` | 04b5-ghi-chu-dia-ban.js | 8 | 04b5-ghi-chu-dia-ban.js · 04c-van-ban-thang.js · 06a-dong-bo-cai-dat.js · 57-cay.js | giữ thứ tự như cây địa bàn |
+| `xaQuanLy` | 04b5-ghi-chu-dia-ban.js | 10 | 04b5-ghi-chu-dia-ban.js · 04c-van-ban-thang.js · 06a-dong-bo-cai-dat.js · 57-cay.js | giữ thứ tự như cây địa bàn |
 | `xemChe` | 05-them-file.js | 3 | 05-them-file.js | 3.157: chế độ xem lần trước |
 | `xqlDaAp` | 20-khoi-dong.js | 2 | 20-khoi-dong.js |  |
