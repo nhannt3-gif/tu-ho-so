@@ -60,6 +60,13 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    await HNAM.mo(kh); await new Promise(z=>setTimeout(z, 300)); const txt = document.getElementById('hop-in').textContent; dongHop();
    return {lyTh:t && t.ly, co:t && t.co, dn:t && t.dn, lyHong:t1 && t1.ly, lyKhac:khac && khac.ly, hien:/không tải được bản chốt/.test(txt) && /chưa nạp Mẫu 31 chốt tháng này/.test(txt)}; }, r2);
  ok('⑤ máy mất bản chốt, sổ thiếu tháng → nhận mã file từ sổ Drive, tải về có số liệu; tháng tải lỗi / chưa nạp ghi rõ lý do trong bảng', r5.co && r5.dn===r2.dn[0] && /không tải được bản chốt.*404/.test(r5.lyHong) && /chưa nạp Mẫu 31/.test(r5.lyKhac) && r5.hien, JSON.stringify(r5));
+ /* ⑥ 3.641 (anh 11/12 "em nên tự chạy"): tháng có Mẫu 31 chưa Kiểm tra kỳ → tự chạy Kiểm tra (hàm Nạp & KT, chế độ ngầm) trước khi xét chốt; đã kiểm thì không kiểm lại; chưa Đạt ghi lý do */
+ const r6 = await p.evaluate(async(a)=>{ const th = a.th, nam = th.slice(0, 4), goi = [], g0 = slKiemTra; window.slKiemTra = (k, im)=>{ goi.push(k+':'+im); return g0(k, im); };
+   delete SLM.kt[th]; const truoc = !!slDanhGia(th).daKiem; await MTT.lichSu(nam, a.kh); const sau = !!slDanhGia(th).daKiem, lan1 = goi.slice();
+   await MTT.lichSu(nam, a.kh); const lan2 = goi.length - lan1.length; window.slKiemTra = g0;
+   const cu = MTT.coTheChot; MTT.coTheChot = ()=>false; const ly = MTT.lyDo(th, ''); MTT.coTheChot = cu;
+   return {truoc, sau, lan1, lan2, ly}; }, r2);
+ ok('⑥ tháng có Mẫu 31 chưa kiểm → tự Kiểm tra kỳ (ngầm) rồi mới xét chốt; lần sau không kiểm lại; tháng chưa Đạt ghi "Kiểm tra kỳ chưa Đạt: …"', !r6.truoc && r6.sau && r6.lan1.join()===r2.th+':true' && r6.lan2===0 && /^Kiểm tra kỳ chưa Đạt: .+ — chưa chốt ma trận$/.test(r6.ly), JSON.stringify(r6));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t450 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();
