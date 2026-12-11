@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.646
+- Đã làm: 3.646 TO-DO tự nhận CCCD / KU / tên hộ + xem trước khi gõ; sửa GCDB dựng kỳ rỗng lúc mở app (đầu độc bộ đệm TO_KS — t241 bắt được).
+- Chờ ai: anh thử máy thật; ảnh "Đang chạy" khi giật lag.
+- Lưu ý / bẫy: KHO.nap(kỳ) khi SLM chưa nạp → dựng kỳ rỗng và CACHE trong TO_KS — gói ngoài khối số liệu gọi KHO.nap phải chờ KHO.soBang() > 0.
+
 ### 11/12/2026 — TK 2 · 3.645
 - Đã làm: gộp 3.644 (#712); 3.645 TO-DO dòng chọn Xã › Điểm GD › Hội › Tổ trên ô Gõ việc (gắn tổ cho dòng ghi mới) + hộp 📍 dùng chung; tổ theo Mẫu 31 mới nhất.
 - Chờ ai: anh nhắn "gộp" 3.645; ảnh "Đang chạy" khi giật lag.

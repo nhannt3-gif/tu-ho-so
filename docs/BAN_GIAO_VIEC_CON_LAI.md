@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.646)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Gõ dòng có CCCD / số KU / 'hộ <tên>' | Xem trước '📍 sẽ gắn: Tổ …' trước Enter | |
+| 2 | Mở app → vào tab Tổ ngay | Có đủ tổ (không trống) | |
+
+**Ghi chú kỹ thuật 3.646:** GCDB.chiMuc (cc / ku / ten), doHS, doHo, xem; choKy chờ KHO.soBang() > 0.
+
 ### Danh sách thử trên máy thật (3.645)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

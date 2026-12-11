@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.646 — 11/12/2026 — TO-DO tự nhận theo CCCD / KU / tên hộ + sửa dựng kỳ rỗng lúc mở app (TK 2)
+- **Nguồn:** anh 11/12: "trong ghi chú anh luôn ghi tên tổ hoặc mã tổ nếu có hoặc vài thông tin về hộ như mã KH, CCCD → làm chức năng tự lọc" → kế hoạch → "code và gộp".
+- **Tự nhận thêm (js/04b5):** CCCD 12 số / CMND 9 số → khách → tổ; số khế ước 12–16 số → món → tổ; tên hộ sau chữ "hộ" (thử 5 → 2 chữ; đúng 1 khách, hoặc khách trong tổ ghi kèm). Thứ tự: chọn tay → mã KH / CCCD / KU → mã tổ → tên tổ trưởng → tên hộ; 2 nguồn chỉ 2 tổ khác → "📍 ?" kèm lý do. Rê nhãn: "theo mã KH … / CCCD …1234 / số KU …123456 / hộ …". Đang gõ ô Gõ việc (chưa chọn tổ) → "📍 sẽ gắn: Tổ … (theo …)". Chỉ đọc danh bạ khách (chỉ mục dựng 1 lần / bản danh bạ).
+- **Sửa lỗi (phát hiện qua t241 khi hồi quy 3.645):** Hôm nay vẽ lúc mở app trước khi danh mục số liệu nạp xong → GCDB gọi KHO.nap → dựng kỳ RỖNG và giữ trong bộ đệm kỳ (TO_KS) → tab Tổ có thể dùng kỳ rỗng tới khi đổi kỳ / tải lại. Nay chỉ dựng khi `KHO.soBang()` > 0, chưa có thì thử lại sau 15 giây; kỳ chung đổi trong lúc dựng thì không gán. (Rủi ro này có từ 3.643 khi trang Hôm nay có dòng ghi chú.)
+- **Phép thử:** t451 ⑧ (2 ý); t241 đạt lại.
+
 ## 3.645 — 11/12/2026 — TO-DO: dòng chọn Xã › Điểm GD › Hội › Tổ (TK 2)
 - **Nguồn:** anh 11/12 (ảnh dòng lọc bảng 10C): "nên để 1 dòng lọc chung thêm 1 ô tổ … em bố trí cách ghi và chọn cho nhanh" → "ý anh là lấy phần lọc này làm cho ghi chú … em nghĩ cách tối ưu thuận tiện khi làm".
 - **Sửa (js/04b5, js/04b3, css):** ① **Ghi mới:** trên ô "Gõ việc…" có dòng 📍 [Xã] › [Điểm GD] › [Hội] › [Tổ: gõ tên / mã…] — gõ → gợi ý (tên tổ trưởng / mã tổ / ấp, không dấu, trong phạm vi đã chọn), ↑↓ Enter hoặc bấm chọn → chip ✓ Tổ (Xã / Điểm / Hội tự điền), con trỏ về ô Gõ việc; mọi dòng ghi từ ô này gắn tổ (📍✓), tổ giữ lại để ghi tiếp; ✕ bỏ chọn. ② **Hộp 📍 chỉnh dòng:** dùng chung dòng chọn này (thêm Hội), Enter chọn tổ đầu. ③ Danh sách tổ theo **Mẫu 31 mới nhất**. ④ Hôm nay vẽ trước khi danh mục số liệu nạp xong → thử dựng kỳ lại sau 15 giây.
