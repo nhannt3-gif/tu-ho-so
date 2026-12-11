@@ -31,7 +31,7 @@
 }
 },
 "hoiquy2": {
-"ban": "3.639",
+"ban": "3.640",
 "ngay": "2026-12-11",
 "kq": "✓ [iPhone] không lỗi đỏ trong Console",
 "dau": {
@@ -58,7 +58,7 @@
 "js/36d-drive-doi.js": "74934fa35958",
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
-"tests/hoiquy2.js": "e1ea0ba19d8a",
+"tests/hoiquy2.js": "f89f50c63558",
 "tests/tv.js": "c3c66a54ff6d"
 }
 },
@@ -11042,8 +11042,8 @@
 }
 },
 "t431": {
-"ban": "3.638",
-"ngay": "2026-12-08",
+"ban": "3.640",
+"ngay": "2026-12-11",
 "kq": "✓ t431 đạt hết",
 "dau": {
 "index.html": "6a8fdefe9c75",
@@ -11071,7 +11071,7 @@
 "js/73-kho-chuan.js": "8e0c13f7f303",
 "js/99ia-kho-pdf.js": "ad6bddeb5ea9",
 "js/99j-so-pdf.js": "7a9f16caaa64",
-"js/99k-ma-tran-thang.js": "19a24654a0cc",
+"js/99k-ma-tran-thang.js": "32f29d2fe0f0",
 "tests/t431.js": "71573a2e4910",
 "tests/taogia.py": "1158f2034dc7",
 "tests/tv.js": "c3c66a54ff6d"
@@ -11460,8 +11460,8 @@
 }
 },
 "t443": {
-"ban": "3.638",
-"ngay": "2026-12-08",
+"ban": "3.640",
+"ngay": "2026-12-11",
 "kq": "✓ t443 đạt hết",
 "dau": {
 "index.html": "6a8fdefe9c75",
@@ -11483,7 +11483,7 @@
 "js/36d-drive-doi.js": "74934fa35958",
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
-"js/99k-ma-tran-thang.js": "19a24654a0cc",
+"js/99k-ma-tran-thang.js": "32f29d2fe0f0",
 "tests/fakedrive.js": "02bba6f1261d",
 "tests/t443.js": "c82bc0e71351",
 "tests/tv.js": "c3c66a54ff6d"
@@ -11676,8 +11676,8 @@
 }
 },
 "t450": {
-"ban": "3.638",
-"ngay": "2026-12-08",
+"ban": "3.640",
+"ngay": "2026-12-11",
 "kq": "✓ t450 đạt hết",
 "dau": {
 "index.html": "6a8fdefe9c75",
@@ -11686,6 +11686,7 @@
 "js/04-giao-dien.js": "9e14a7455042",
 "js/06-hop-thoai.js": "f9d2dbc77bff",
 "js/06a-dong-bo-cai-dat.js": "f45f340002f9",
+"js/06c-drive.js": "19a24913a4be",
 "js/11-khung-tab.js": "75d66f9a1deb",
 "js/13-xu-ly-anh.js": "f6eaad70d3e9",
 "js/17-dong-bo-cai-dat.js": "2428b663686f",
@@ -11703,9 +11704,9 @@
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
 "js/73-kho-chuan.js": "8e0c13f7f303",
-"js/99k-ma-tran-thang.js": "19a24654a0cc",
-"js/99l-ho-nam.js": "f83a0794ae4c",
-"tests/t450.js": "296043c76daf",
+"js/99k-ma-tran-thang.js": "32f29d2fe0f0",
+"js/99l-ho-nam.js": "bb8ad93fbc1f",
+"tests/t450.js": "59882e36cd2e",
 "tests/taogia.py": "1158f2034dc7",
 "tests/tv.js": "c3c66a54ff6d"
 }
