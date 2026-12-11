@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.647', ds:[
+var CO_GI_MOI = {ban:'3.648', ds:[
+  ["⚡ Bớt giật khi app chạy ngầm: dựng số liệu tháng và Kiểm tra kỳ chia nhỏ, nhường máy cho màn hình (đoạn đứng máy dài nhất 1 giây → 0,23 giây trên bộ giả cỡ thật)", "doiNgan(0)"],
   ["📋 TO-DO dạng bảng ẩn: cột ☐ · Xã · Tổ · Nội dung · Giờ — bấm tiêu đề để sắp ▲ ▼ (chỉ cách xem, dòng chưa rõ xã / tổ để trống, xếp cuối)", "doiNgan(0)"],
   ["📷 Chụp ảnh kèm ghi chú: 📎 › 📷 Chụp ảnh / nút 📷 mở khung camera ngay trong app (cả webcam máy tính), chụp nhiều tấm → Xong → lưu kèm dòng", "doiNgan(0)"],
   ["📍 TO-DO tự nhận thêm theo CCCD, số khế ước (KU), tên hộ sau chữ \"hộ\"; đang gõ dòng mới hiện trước \"📍 sẽ gắn: Tổ … (theo …)\"", "doiNgan(0)"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.647', ds:[
   ["📈 Theo dõi 1 hộ vay cả năm: diễn biến dư nợ từng tháng, TK 105 vào / ra, trả lãi / trả gốc, trả bằng 105 hay tiền mặt (suy luận) — mở từ thẻ khách hoặc bấm Mã KH ở báo cáo Sao kê TK 105", "dhSL('tc')"],
   ["🔑 Drive bớt hỏi đăng nhập: việc chạy ngầm không còn tự mở cửa sổ Google; quyền sắp hết thì cú bấm kế tiếp của anh tự xin lại (cửa sổ chớp rồi đóng), việc hoãn tự chạy tiếp", "doiNgan(0)"],
   ["🔒 Bộ đọc Excel nâng lên SheetJS 0.20.3 (vá 2 lỗ hổng bảo mật của bản cũ), chép sẵn trong app — đọc số liệu y như cũ", "dhSL('nap')"],
-  ["🪶 Đồng bộ nhẹ hơn: lượt kiểm mỗi phút hỏi \"sổ thay đổi\" của Drive trước — không máy nào sửa gì thì bỏ qua (đỡ pin / mạng iPhone); mở app / quay lại app vẫn quét đủ", "hsoKBHop('sl')"],
-  ["🔄 Việc chạy ngầm có thanh tiến độ: ô trạng thái (góc dưới thanh bên / thanh đáy điện thoại) hiện \"🔄 <việc> 3/12 · 25%\"; bấm vào xem mọi việc đang chạy", "ttDs()"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🪶 Đồng bộ nhẹ hơn: lượt kiểm mỗi phút hỏi \"sổ thay đổi\" của Drive trước — không máy nào sửa gì thì bỏ qua (đỡ pin / mạng iPhone); mở app / quay lại app vẫn quét đủ", "hsoKBHop('sl')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.648 · Mở app / đổi kỳ / nạp file → trong lúc app dựng số liệu, kiểm tra kỳ: cuộn, gõ ghi chú vẫn mượt hơn trước",
     "3.647 · TO-DO: bấm tiêu đề Xã / Tổ / Giờ → sắp ▲, bấm lần 2 ▼, lần 3 về thứ tự ghi; dòng chưa có tổ nằm cuối",
     "3.647 · 📎 trên 1 dòng › 📷 Chụp ảnh → khung camera (máy tính: webcam) → chụp 2 tấm → Xong → dòng có 2 ảnh",
     "3.646 · Gõ dòng mới có CCCD / số KU / 'hộ <tên>' → trước khi Enter thấy '📍 sẽ gắn: Tổ … (theo …)'; Enter → nhãn 📍, rê chuột ghi 'theo CCCD …1234'",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.647', ds:[
     "3.635 · Để app mở yên 5–10 phút → đồng bộ vẫn nhận ghi chú / văn bản máy kia vừa thêm (chậm nhất ~1 phút)",
     "3.634 · Lấy 10C / đồng bộ / tự chốt ma trận khi máy rảnh → ô trạng thái hiện tên việc + số đã làm / tổng + %, xong báo ✓",
     "3.634 · Điện thoại: thanh tiến độ hiện trên thanh đáy",
-    "3.633 · Mở app → dưới chữ Tủ hồ sơ hiện \"PGD NHCSXH Gò Dầu · … mục\", không còn \"Đang tải…\"",
-    "3.632 · Mở app khi đã có bản mới → app tự tải lại lên bản mới (thấy \"Đang tự cập nhật…\" chớp qua)"],
+    "3.633 · Mở app → dưới chữ Tủ hồ sơ hiện \"PGD NHCSXH Gò Dầu · … mục\", không còn \"Đang tải…\""],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

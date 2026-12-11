@@ -141,10 +141,10 @@ function twToTu(hs, toInfo){
    số KH dư nợ = khách có dư nợ > 0; tiền gửi = số dư 105 lấy 1 lần mỗi khách (kể cả dòng lặp) */
 function twTinh31(rows, lap, khoa){
   var R = {}, lay = function(k){ return R[k] = R[k] || {dn:0, th:0, qh:0, kn:0, gnT:0, cvT:0, cvN:0, tnT:0, tnN:0, xoaT:0, xoaN:0, lt:0, khDn:0, tg:0, mon:0, _kh:{}, _tg:{}}; };
-  var tg = function(o){ var k = khoa(o); if(k===null || k===undefined || !o.kh) return; var x = lay(k), g = o.t105||0; if(g > (x._tg[o.kh]||0)) x._tg[o.kh] = g; };
+  var tgK = function(o, k){ if(k===null || k===undefined || !o.kh) return; var x = lay(k), g = o.t105||0; if(g > (x._tg[o.kh]||0)) x._tg[o.kh] = g; }, tg = function(o){ tgK(o, khoa(o)); };
   (rows||[]).forEach(function(o){
     var k = khoa(o); if(k===null || k===undefined) return;
-    tg(o); if(!o.ku) return;
+    tgK(o, k); if(!o.ku) return;   /* 3.648: khoa(o) 1 lần / dòng (trước gọi 2 lần) */
     var x = lay(k); x.mon++;
     x.dn += o.dn||0; x.th += o.th||0; x.qh += o.qh||0; x.kn += o.kn||0; x.lt += laiTon(o); x.gnT += o.gnT||0;
     x.cvT += (o.gnT||0)-(o.dkT||0); x.cvN += slSo(o.c_giai_ngan_nam)-slSo(o.c_dao_khoan_gn_nam);   /* cột c_… có thể lưu dạng chữ → đổi số */

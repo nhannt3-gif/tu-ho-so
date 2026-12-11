@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.648
+- Đã làm: gộp 3.647 (#714); 3.648 bớt giật — đo bộ giả cỡ thật (gia31): dựng kỳ 608→244 ms, Kiểm tra kỳ 1024→231 ms đứng máy liền; slMoBangDan, nhuongMay trong slKiemTra, slChuan nhớ kết quả, twTinh31 khoa 1 lần.
+- Chờ ai: anh nhắn "gộp" 3.648 + thử máy thật.
+- Lưu ý / bẫy: phần còn lại là IndexedDB đọc / ghi khối lớn (hstd ~250 ms, mtt_ ~500 ms) — muốn giảm phải đổi cách lưu (chuỗi JSON / chia khối) → cần anh duyệt, dữ liệu cũ phải đọc được.
+
 ### 11/12/2026 — TK 2 · 3.647
 - Đã làm: gộp 3.645–3.646 (#713); 3.647 TO-DO bảng ẩn (cột Xã · Tổ, bấm tiêu đề sắp — chỉ cách xem, nkSx) + 📷 chụp ảnh kèm bằng khung camera của app (moCamera muc 'ghichu', CAM.cb).
 - Chờ ai: anh thử máy thật (webcam máy tính); ảnh "Đang chạy" khi giật lag.
