@@ -35,7 +35,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    hoanTac(); await new Promise(z=>setTimeout(z, 100)); const sauHT = dsDong(iso).map(m=>m.nd);
    return {nhan, coNut:!!nut, cu, moi, dom, sauHT, xaQL:(D.cauHinh.xaQuanLy || [])}; }, r1);
  const ngXa = s=>String(s || '').replace(/^(xã|phường|thị trấn)\s+/i, '');
- ok('② nhãn "📍 Xã › Tổ" trên dòng nhận ra được, dòng không có tổ thì không nhãn; nút ⇅ hiện', r2.coNut && r2.nhan[0]==='' && r2.nhan[1]==='📍 '+ngXa(r1.tB.tenXa)+' › Tổ '+r1.tB.ten && r2.nhan[3]==='📍 '+ngXa(r1.tA.tenXa)+' › Tổ '+r1.tA.ten && r2.nhan[4]==='' && r2.nhan[2]===r2.nhan[1], JSON.stringify(r2.nhan));
+ ok('② nhãn "📍 Xã › Tổ" trên dòng nhận ra được, dòng không có tổ thì nút 📍＋ (3.644); nút ⇅ hiện', r2.coNut && r2.nhan[0]==='📍＋' && r2.nhan[1]==='📍 '+ngXa(r1.tB.tenXa)+' › Tổ '+r1.tB.ten && r2.nhan[3]==='📍 '+ngXa(r1.tA.tenXa)+' › Tổ '+r1.tA.ten && r2.nhan[4]==='📍＋' && r2.nhan[2]===r2.nhan[1], JSON.stringify(r2.nhan));
  const nhomA = ['Tổ '+r1.tA.ten+' hộ C thiếu sổ', 'Tổ '+r1.tA.ten+' hộ D thẻ lưu'], nhomB = ['Tổ '+r1.tB.ten+' hộ A kiểm 10C', 'hộ B '+r1.khB+' làm lại Mẫu 03'], cuoi = ['đi họp giao ban chiều', 'gọi điện xã'];
  const ql = r2.xaQL, kx = t=>{ const i = ql.indexOf(t.tenXa); return [i<0 ? 999 : i, t.tenXa]; }, A1 = kx(r1.tA), B1 = kx(r1.tB);
  const AtruocB = A1[0]!==B1[0] ? A1[0]<B1[0] : (A1[1]===B1[1] ? r1.tA.diem<=r1.tB.diem || r1.tA.ten.localeCompare(r1.tB.ten, 'vi')<0 : A1[1].localeCompare(B1[1], 'vi')<0);
@@ -54,6 +54,26 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    const tos = KHO.maTo().map(m=>KHO.to(m)).filter(t=>t && !toLaTT(t) && t.ten), dung = tos.filter(t=>(' '+slChuan(t.ten)).endsWith(' '+slChuan(ngan))).length;
    const r = GCDB.do('Tổ '+ngan+' hộ Z thiếu sổ'); return {ngan, dung, r:r && [r.chac, r.ma]}; }, r1);
  ok('⑤ "Tổ <2 chữ cuối tên tổ trưởng>": đúng 1 tổ → chắc; nhiều tổ → không chắc', r5.dung===1 ? (r5.r && r5.r.join()==='true,'+r1.tA.ma) : (r5.r && r5.r[0]===false), JSON.stringify(r5));
+ /* ⑥ 3.644 (anh 11/12 "mỗi dòng nên có chỗ thêm chỉnh xã, tổ"): mã KH ↔ chữ "Tổ" lệch → "?"; bấm nhãn / 📍＋ → hộp Xã › Điểm GD › Tổ; chọn → 📍✓ (chọn tay thắng); ↺ để app tự nhận; ⇅ dùng tổ chọn tay */
+ const r6 = await p.evaluate(async(x)=>{ const iso = ngayISO(nay()); dsDong(iso).forEach(m=>{ m.ngay = '1999-01-02'; });
+   const lech = GCDB.do('Tổ '+x.tA.ten+' hộ Q '+x.khB+' kiểm sổ'); const m1 = dongThem(iso, 'đi xã ký giấy'), m2 = dongThem(iso, 'Tổ '+x.tA.ten+' hộ Q '+x.khB+' kiểm sổ'), m3 = dongThem(iso, 'Tổ '+x.tB.ten+' hộ R');
+   veLich(); await new Promise(z=>setTimeout(z, 150)); const nhan0 = Array.from(document.querySelectorAll('.dong-o .dong-db')).map(n=>n.textContent);
+   document.querySelector('.dong-db[data-a1="'+m1.id+'"]').click(); await new Promise(z=>setTimeout(z, 150));
+   const xaO = document.querySelector('#gcdb-hop select.pv-xa'); xaO.value = x.tC.xa; xaO.dispatchEvent(new Event('change', {bubbles:true})); await new Promise(z=>setTimeout(z, 100));
+   const nutC = document.querySelector('#gcdb-hop [data-lenh="gcdb.dat"][data-a1="'+x.tC.ma+'"]'); const coNut = !!nutC; if(nutC) nutC.click(); await new Promise(z=>setTimeout(z, 150));
+   const dbTo = ntTim(m1.id).dbTo, nhan1 = (document.querySelector('.dong-db[data-a1="'+m1.id+'"]') || {}).textContent || '';
+   /* tìm theo tên trong hộp */
+   document.querySelector('.dong-db[data-a1="'+m2.id+'"]').click(); await new Promise(z=>setTimeout(z, 150));
+   const tim = document.querySelector('#gcdb-hop .gcdb-tim'); tim.value = x.tB.ten.split(' ').slice(-2).join(' '); tim.dispatchEvent(new Event('input', {bubbles:true})); await new Promise(z=>setTimeout(z, 100));
+   const timThay = !!document.querySelector('#gcdb-hop [data-a1="'+x.tB.ma+'"]'); document.querySelector('#gcdb-hop [data-a1="'+x.tB.ma+'"]').click(); await new Promise(z=>setTimeout(z, 150));
+   const sap = GCDB.sap(dsDong(iso)); const r2 = GCDB.do(ntTim(m2.id));
+   document.querySelector('.dong-db[data-a1="'+m1.id+'"]').click(); await new Promise(z=>setTimeout(z, 150)); document.querySelector('[data-lenh="gcdb.boTay"]').click(); await new Promise(z=>setTimeout(z, 150));
+   const sauBo = ntTim(m1.id).dbTo, nhan2 = (document.querySelector('.dong-db[data-a1="'+m1.id+'"]') || {}).textContent || '';
+   hoanTac(); const sauHT = ntTim(m1.id).dbTo;
+   return {lech:lech && [lech.chac, /thuộc Tổ/.test(lech.ly)], nhan0, coNut, dbTo, nhan1, timThay, r2:r2 && [r2.chac, r2.ma, r2.theo], sap:[sap.chac, sap.chua], sauBo:sauBo || '', nhan2, sauHT}; }, r1);
+ ok('⑥ mã KH thuộc tổ khác chữ "Tổ <tên>" → "📍 ?" (lý do); dòng không nhận ra → "📍＋"', r6.lech && r6.lech.join()==='true,true'.replace('true,', 'false,') && r6.nhan0[0]==='📍＋' && r6.nhan0[1]==='📍 ?', JSON.stringify({lech:r6.lech, nhan0:r6.nhan0}));
+ ok('⑥ bấm nhãn → hộp chọn Xã › Tổ; chọn tổ → lưu dbTo, nhãn 📍✓; tìm theo tên tổ trưởng; tổ chọn tay thắng cả dòng lệch; ⇅ coi là chắc', r6.coNut && r6.dbTo===r1.tC.ma && r6.nhan1.indexOf('📍✓')===0 && r6.timThay && r6.r2 && r6.r2.join()==='true,'+r1.tB.ma+',tay' && r6.sap.join()==='3,0', JSON.stringify(r6));
+ ok('⑥ ↺ Để app tự nhận → bỏ dbTo, về 📍＋; ↶ hoàn tác lấy lại tổ chọn tay', r6.sauBo==='' && r6.nhan2==='📍＋' && r6.sauHT===r1.tC.ma, JSON.stringify({sauBo:r6.sauBo, nhan2:r6.nhan2, sauHT:r6.sauHT}));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t451 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();

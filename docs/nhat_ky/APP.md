@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 11/12/2026 — TK 2 · 3.644
+- Đã làm: gộp 3.643 (#711); 3.644 TO-DO chọn tay Xã › Tổ từng dòng (dbTo), mã KH ↔ chữ "Tổ" lệch → "?".
+- Chờ ai: anh báo "giật lag như hz thấp" — chờ ảnh danh sách "Đang chạy" ở thanh trạng thái để biết việc ngầm nào.
+- Lưu ý / bẫy: KHO.nap(kỳ rỗng) trả K rỗng — gán TO_K bằng K rỗng làm KHO.coKy() = true mà 0 tổ; kiểm K.to có tổ rồi mới toGanNeuTrong.
+
 ### 11/12/2026 — TK 2 · 3.643
 - Đã làm: gộp 3.642 (#710); anh báo nhãn / nút Sắp không chạy → 3.643 GCDB tự dựng kỳ chung khi rảnh ở Hôm nay + tên tổ trưởng ngắn.
 - Chờ ai: anh báo "chạy giật lag" — chưa rõ ở đâu (hỏi anh: Hôm nay / Theo dõi hộ vay / lúc mở app).

@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.644)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Bấm 📍＋ dòng Huỳnh Văn Tùng → chọn tổ | 📍✓ Xã › Tổ | |
+| 2 | Dòng Tổ Nguyễn Minh Luân (mã KH tổ khác) | 📍 ? — bấm chọn | |
+
+**Ghi chú kỹ thuật 3.644:** mẩu ghi chú thêm trường `dbTo` (mã tổ chọn tay); GCDB.chon / veHop / ghi; GCDB.do nhận mẩu hoặc chữ.
+
 ### Danh sách thử trên máy thật (3.643)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

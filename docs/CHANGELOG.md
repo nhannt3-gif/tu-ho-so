@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.644 — 11/12/2026 — TO-DO: chọn tay Xã › Tổ từng dòng (TK 2)
+- **Nguồn:** anh 11/12 (ảnh: 6/9 dòng có nhãn, 3 dòng không, 2 dòng mã KH ra tổ khác tổ anh ghi): "mỗi dòng nên có chỗ thêm chỉnh xã, tổ" → kế hoạch → "code và gộp".
+- **Sửa (js/04b5, js/04b3, css):** bấm nhãn 📍 (hoặc 📍＋ ở dòng chưa nhận ra) → hộp chọn Xã › Điểm GD (ô chọn như Lọc địa bàn) + ô tìm tên tổ trưởng / mã tổ → bấm tổ: lưu `dbTo` vào dòng (chữ không đổi, đồng bộ như ghi chú), nhãn 📍✓ màu xanh; ↺ Để app tự nhận; ↶ hoàn tác. Tổ chọn tay thắng mọi cách dò; ⇅ coi là chắc.
+- **Mã KH ↔ chữ "Tổ <tên>" lệch** (khách thuộc tổ khác tổ ghi) → "📍 ?" kèm lý do, không tự sắp (trước: lấy theo mã KH).
+- **Phụ:** chưa chọn kỳ chung → dựng kỳ mới nhất; kỳ rỗng thì không gán TO_K (tránh tab khác tưởng đã dựng).
+- **Phép thử:** t451 ⑥ (3 ý), ② đổi theo 📍＋.
+
 ## 3.643 — 11/12/2026 — Sửa nhãn Xã › Tổ / nút Sắp không chạy ở Hôm nay (TK 2)
 - **Nguồn:** anh 11/12 (ảnh TO-DO 9 dòng, không nhãn nào): "anh thấy chưa chạy được sắp xếp".
 - **Nguyên nhân:** trang Hôm nay mở đầu chưa dựng kỳ (TO_K chỉ dựng khi vào tab Tổ / Sao kê / Địa bàn…) → GCDB không có danh sách tổ → không nhãn, nút ⇅ báo chưa có số liệu. Phép thử 3.642 dựng kỳ sẵn nên không lộ.
