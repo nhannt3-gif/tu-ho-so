@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.651 — 12/12/2026 — Ghi chú không vẽ lại thừa (TK 2)
+- **Nguồn:** anh 12/12: "chỗ ghi chú kiểu em đang vẽ lại giao diện nên gây ra hiện tượng lag chỗ ghi chú".
+- **Đo:** 1 lần vẽ khung ghi chú (15 dòng, bộ giả cỡ thật) ~15 ms — không nặng; cái gây giật là khung bị THAY TOÀN BỘ mỗi khi việc khác gọi vẽ lại (đồng bộ, đổi kỳ, dựng xong số liệu…) dù nội dung không đổi → ảnh kèm nạp lại, nháy, con trỏ đang gõ nhảy.
+- **Sửa (js/04b3 `veNhatKy`):** nhớ HTML lần vẽ trước — giống hệt thì không thay khung; phải thay thì giữ ô đang gõ (textarea dòng / ô Gõ việc / ô tìm tổ): chữ chưa lưu, focus, vị trí con trỏ.
+- **Phép thử:** t453 (4 ý).
+
 ## 3.650 — 12/12/2026 — 📓 Nhật ký họp (TK 2)
 - **Nguồn:** anh 12/12: "trong ghi chú anh cần thêm 1 chức năng ghi nhật ký, kiểu có 1 cuộc họp sẽ ghi lại nội dung cuộc họp" → kế hoạch → "loại họp có thể chỉnh sửa trong cài đặt kế bên cho linh hoạt, ngày giờ như em đề xuất, địa bàn cho chọn, có thể có tại PGD, còn lại theo em".
 - **Gói mới js/04b6-nhat-ky-hop.js (NKH):** chế độ thứ 3 của ghi chú Hôm nay **📓 Họp** (cạnh Dòng / Note màu): danh sách cuộc họp của ngày (giờ · loại · dòng đầu nội dung · 📍 địa bàn · số việc / file), **＋ Ghi cuộc họp**, **📚 Tất cả cuộc họp** (tìm chữ không dấu, lọc loại). Hộp ghi: Loại (⚙ sửa danh sách ngay bên cạnh — `D.cauHinh.hopLoai`), Ngày, Giờ (mặc định lúc bấm), Địa bàn (🏢 Tại PGD hoặc dòng chọn Xã › Điểm GD › Hội › Tổ của GCDB), Chủ trì, Thành phần, Nội dung (tự lưu khi gõ), Kết luận / việc giao (hạn, **→ TO-DO** tạo dòng ngày hạn gắn tổ của cuộc họp), 📷 Chụp ảnh / 📁 File (cách gắn của ghi chú), 🖨 In biên bản (khuôn in chung), 🗑 Xóa (thùng rác).
