@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 12/12/2026 — TK 2 · 3.656
+- Đã làm: gộp 3.655 (#721); 3.656 ghi chú bỏ on…="" viết thẳng (data-lenh + bộ nghe chung khối ghi chú); HSSV giữ nguyên vì có thể ở cửa sổ nổi PiP.
+- Chờ ai: tiếp ma trận / kho PDF bảng gọn, sổ khóa localStorage.
+- Lưu ý / bẫy: phần tử trong cửa sổ nổi (Document PiP) KHÔNG nhận bộ nghe chung GD của trang chính — giữ on…="" ở đó.
+
 ### 12/12/2026 — TK 2 · 3.655
 - Đã làm: gộp 3.654 (#720); 3.655 gói mới js/36e DBL — Lịch · ghi chú · họp qua DBN sổ 'lc' (trước: đẩy ghi đè lich.json không kéo trước → 2 máy có thể mất ghi chú). 36e vào danh sách CHUNG của hồi quy.
 - Chờ ai: tiếp 3.656 chuẩn hóa mã ghi chú (onclick → data-lenh), rồi ma trận / kho PDF bảng gọn, sổ khóa localStorage.

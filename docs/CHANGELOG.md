@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.656 — 12/12/2026 — Chuẩn hóa mã phần ghi chú (TK 2)
+- **Nguồn:** anh 12/12: "do phần ghi chú làm đầu tiên nên còn kiểu cũ nên đồng bộ theo chuẩn mới … tất cả nên đồng bộ trong app" (trong lệnh "code hết và gộp").
+- **Sửa (js/04b2, js/04b3, js/04b):** bỏ toàn bộ `on…=""` viết thẳng trong khung ghi chú (Dòng / Note màu / 📎 / xem ảnh): bấm / đổi / gõ chữ → `data-lenh` (bộ nghe chung GD — chuẩn 3.476); rời ô (lưu + thu), vào ô (tự cao), phím Enter / Backspace của dòng, Enter ô Gõ việc, kéo thả mẩu Note màu, vuốt ảnh, nhấn chấm màu (giữ focus) → bộ nghe chung của khối ghi chú (`data-roi`, `data-keo`, `data-giu`, `data-a1/a2`). Giao diện, hành vi không đổi. **Giữ nguyên** các ô / nút HSSV (`hs…`, `ccChep`): có thể nằm trong cửa sổ nổi (Document Picture-in-Picture — trang riêng, bộ nghe chung không với tới) — ghi chú lý do trong mã.
+- **Phép thử:** t456 (8 ý: phím, ô Gõ việc, vào / rời ô, kéo thả, 📎, chấm màu, không còn on…="").
+
 ## 3.655 — 12/12/2026 — Lịch · ghi chú đồng bộ theo khuôn nhật ký chung (TK 2)
 - **Nguồn:** anh 12/12: "do phần ghi chú làm đầu tiên nên còn kiểu cũ nên đồng bộ theo chuẩn mới, nền màu vàng hay gì đó chỉ là giao diện còn tất cả nên đồng bộ trong app" (trong lệnh "code hết và gộp" bước thống nhất lưu trữ).
 - **Rủi ro đã có (đọc mã):** `dayLichLenDrive` GHI ĐÈ cả `_Hệ thống/lich.json` mà không kéo về gộp trước; máy chỉ kéo lịch 1 lần lúc nối Drive → mở 2 máy cùng ghi, máy đẩy sau có thể xóa ghi chú máy kia vừa ghi.
