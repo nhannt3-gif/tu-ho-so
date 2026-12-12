@@ -3,7 +3,7 @@
 > Mỗi khóa: **chủ** = file khai đầu tiên theo thứ tự nạp · số chỗ dùng · các file dùng · mô tả (ghi ở `tests/cau_hinh.json`). Luật: `docs/QUY_CHUAN_KIEN_TRUC.md` mục 13 (08/11/2026).
 > Khóa động (`D.cauHinh[k]`) không quét được. Khóa có trong sổ mà code không còn dùng → cột "dùng" = 0 (xem có bỏ được không — dữ liệu cũ vẫn phải đọc được).
 
-**186 khóa** trong code · 188 khóa trong sổ.
+**187 khóa** trong code · 189 khóa trong sổ.
 
 | Khóa | Chủ | Dùng | File | Mô tả |
 |---|---|---|---|---|
@@ -67,6 +67,7 @@
 | `hoiDoanThe` | 11-khung-tab.js | 1 | 11-khung-tab.js |  |
 | `hoMoi` | 25c-ho-so-giao-dien.js | 2 | 25c-ho-so-giao-dien.js · 33-so-ho-them.js |  |
 | `hopDenId` | 99b-kqgd-pdf.js | 7 | 99b-kqgd-pdf.js · 99h-tu-quet.js | 3.566: thư mục hộp đến trên Drive (📥 Lấy từ hộp đến, js/99b) — nhớ lần chọn trước |
+| `hopLoai` | 04b6-nhat-ky-hop.js | 4 | 04b6-nhat-ky-hop.js | Nhật ký họp: danh sách loại cuộc họp (3.650, sửa ở ⚙ cạnh ô chọn; trống = mặc định) |
 | `hsApCuoi` | 08-dia-ban.js | 6 | 08-dia-ban.js · 12-scan.js · 12d-scan-ocr-cau-noi.js |  |
 | `hsDiemCuoi` | 08-dia-ban.js | 3 | 08-dia-ban.js · 12-scan.js |  |
 | `hsDS` | 02-nen.js | 2 | 02-nen.js · 07-cccd.js |  |
@@ -123,7 +124,7 @@
 | `nhanGCDaGop` | 10-danh-sach.js | 2 | 10-danh-sach.js |  |
 | `nhanGhiChu` | 10-danh-sach.js | 1 | 10-danh-sach.js |  |
 | `nhomCau` | 04b3-hom-nay-lich-viec.js | 2 | 04b3-hom-nay-lich-viec.js · 06a-dong-bo-cai-dat.js |  |
-| `nkChe` | 04b2-hom-nay-ghi-chu.js | 2 | 04b2-hom-nay-ghi-chu.js |  |
+| `nkChe` | 04b2-hom-nay-ghi-chu.js | 4 | 04b2-hom-nay-ghi-chu.js · 04b6-nhat-ky-hop.js |  |
 | `nkSx` | 04b5-ghi-chu-dia-ban.js | 4 | 04b5-ghi-chu-dia-ban.js | TO-DO bảng ẩn: cột đang sắp {cot, giam} (3.647, chỉ cách xem) |
 | `p10c` | 99ib-10c-pdf.js | 3 | 99ib-10c-pdf.js | 3.619 gói 10C (js/99ib): tm = mã thư mục "01 Mau 10C da scan" giao ban (tự tìm, nhớ) · xem = ds (tổ trong DS giao ban) | tat (toàn PGD) |
 | `pbGonQD` | 48-phan-bo-gd.js | 3 | 48-phan-bo-gd.js | 3.467 (anh 04/11 "có nút chuyển xem gọn, 1 QĐ 1 dòng, nhấp vào hiện bảng bên phải") |

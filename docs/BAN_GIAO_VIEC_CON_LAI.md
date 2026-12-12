@@ -224,6 +224,22 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.650)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 📓 Họp › ＋ Ghi cuộc họp, gõ nội dung, đóng, mở lại | Nội dung còn nguyên | |
+| 2 | Việc giao có hạn → TO-DO | Dòng TO-DO ngày hạn có 📍 tổ | |
+| 3 | 🖨 In biên bản | Mở bản in đủ mục | |
+
+**Ghi chú kỹ thuật 3.650:** NKH (js/04b6); mẩu kieu 'hop' + trường hop; ntCheDo 'hop'; GCDB.dangKyNgoai / veK / idGoi.
+
+### Danh sách thử trên máy thật (3.649)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Bấm ✓ Xác nhận n | Dòng tự nhận có ✓ như chọn tay; ↶ về như cũ | |
+
+**Ghi chú kỹ thuật 3.649:** GCDB.demTuNhan / xacNhan; nút trong GCDB.nut.
+
 ### Danh sách thử trên máy thật (3.648)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

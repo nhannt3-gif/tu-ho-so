@@ -381,10 +381,11 @@ function veNhatKy(){
   /* 3.55 (anh chốt): nút ↶ Hoàn tác kiểu Word + số việc xong đưa lên cùng dòng tiêu đề — bớt một dòng dưới danh sách */
   var dd0 = che==='don' ? dsDong(c) : [], xong0 = dd0.filter(function(x){ return x.xong; }).length, nHT = soHoanTac();
   var nutHT = '<button class="nk-ht"'+(nHT?'':' disabled')+' data-lenh="f04b3.hoanTac" title="'+(nHT ? 'Hoàn tác (Ctrl+Z) — còn '+nHT+' bước' : 'Chưa có gì để hoàn tác')+'">↶'+(nHT?'<sup>'+nHT+'</sup>':'')+'</button>';
-  h += '<div class="nk-muc">'+(che==='don'?'TO-DO LIST<span class="nk-viet">'+(dd0.length ? xong0+'/'+dd0.length+' xong' : 'Ghi chép trong ngày')+'</span>':'GHI CHÉP<span class="nk-viet">Mẩu giấy màu</span>')+nutHT+
+  h += '<div class="nk-muc">'+(che==='don'?'TO-DO LIST<span class="nk-viet">'+(dd0.length ? xong0+'/'+dd0.length+' xong' : 'Ghi chép trong ngày')+'</span>':che==='hop'?'NHẬT KÝ HỌP<span class="nk-viet">Nội dung từng cuộc họp</span>':'GHI CHÉP<span class="nk-viet">Mẩu giấy màu</span>')+nutHT+
     '<span class="nt-doi">'+
       '<button class="nt-che'+(che==='don'?' bat':'')+'" data-lenh="f04b3.ntDatChe" data-a1="don" title="Danh sách gạch dòng, tick xong">▤ Dòng</button>'+
       '<button class="nt-che'+(che==='note'?' bat':'')+'" data-lenh="f04b3.ntDatChe" data-a1="note" title="Lưới mẩu giấy màu, ghim được">⬚ Note màu</button>'+
+      (typeof NKH!=='undefined' ? '<button class="nt-che'+(che==='hop'?' bat':'')+'" data-lenh="f04b3.ntDatChe" data-a1="hop" title="Nhật ký cuộc họp — ghi nội dung, kết luận, việc giao">📓 Họp</button>' : '')+   /* 3.650 */
     '</span>'+
     '<span class="nt-doi nt-phong">'+phongNhanh().map(function(k){
       return '<button class="nt-che'+(phongHienTai()===k?' bat':'')+'" data-lenh="f04b3.datPhongSo" data-a1="'+k+'" '+
@@ -401,7 +402,7 @@ function veNhatKy(){
     if(hq.length) h += '<div class="nk-nhac"><span>↪ Hôm qua còn <b>'+hq.length+'</b> việc chưa xong</span>'+
       '<button class="nho" data-lenh="f04b3.dongChuyenHomQua" data-a1="'+c+'" title="Chuyển các việc chưa xong hôm qua sang hôm nay">→ Hôm nay</button></div>';
     var bang = typeof GCDB!=='undefined', sx = bang && GCDB.dangSx();   /* 3.647: bảng ẩn — cột Xã · Tổ, bấm tiêu đề để sắp (chỉ cách xem) */
-    if(bang && dd.length) h += GCDB.dauBang();
+    if(bang && dd.length) h += GCDB.dauBang(dd, c);
     h += '<div class="dong-ds'+(bang ? ' dong-bang' : '')+'">'+(dd.length ? (bang ? GCDB.sapXem(dd) : dd).map(function(m){
         var chon = DONG_CHON.indexOf(m.id)>=0;
         return '<div class="dong-o nt-'+(m.mau||'trang')+(m.xong?' xong':'')+(chon?' dang-chon':'')+'">'+
@@ -430,6 +431,7 @@ function veNhatKy(){
       '<button class="nho" data-lenh="f04b3.dongChonHet" data-a1="'+c+'">Chọn hết</button>'+
       '<button class="nho" data-lenh="f04b3.dongBoChon">Bỏ chọn</button>'+
       '<button class="nho xau" data-lenh="f04b3.xoaDong">Xóa '+DONG_CHON.length+' dòng</button></div>';
+  }else if(che==='hop'){ h += NKH.ve(c);   /* 3.650: 📓 Nhật ký họp (js/04b6) */
   }else{
     var ds = ntNgay(c).filter(function(x){ return !x.ghim && (!x.chung || (x.nd||'').trim()); });
     h += '<div class="nt-them-hang">'+Object.keys(NT_MAU).map(function(k){

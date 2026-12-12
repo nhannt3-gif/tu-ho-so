@@ -119,24 +119,29 @@ var GCDB = (function(){
   M.hang = function(S, k){ if(typeof CAY==='undefined') return ''; var tt = function(f){ return 'data-lenh="gcdb.l" data-su="change" data-a1="'+k+'" data-a2="'+f+'"'; };
     var o = '<span class="gcdb-hang">📍 '+CAY.o('xa', S.xa, 'Xã', M.dsO(S, 'xa'), tt('xa'))+'<span class="pv-sep">›</span>'+CAY.o('diem', S.diem, 'Điểm GD', M.dsO(S, 'diem'), tt('diem'))+
       '<span class="pv-sep">›</span>'+CAY.o('hoi', S.hoi, 'Hội', M.dsO(S, 'hoi'), tt('hoi'))+'<span class="pv-sep">›</span>';
-    var t = k==='ghi' && S.ma ? M.moiMap()[S.ma] || M.thongTin(S.ma) : null;
+    var t = k!=='hop' && S.ma ? M.moiMap()[S.ma] || M.thongTin(S.ma) : null;
     if(t) o += '<span class="gcdb-chon" title="'+coChuHTML(M.phu(t))+' — dòng ghi mới sẽ gắn tổ này">✓ '+coChuHTML(M.chuTo(t))+'<b data-lenh="gcdb.bo" data-a1="'+k+'" title="Bỏ chọn tổ (dòng ghi sau để app tự nhận)">✕</b></span>';
     else o += '<span class="gcdb-timo"><input class="gcdb-tim" data-k="'+k+'" autocomplete="off" placeholder="Tổ: gõ tên / mã…" value="'+coChuHTML(S.q || '')+'" data-lenh="gcdb.tim" data-su="input" data-a1="'+k+'">'+
-      (k==='ghi' ? '<span class="gcdb-goi" id="gcdb-goi">'+M.goiHTML(S)+'</span>' : '')+'</span>';
+      (k!=='hop' ? '<span class="gcdb-goi" id="'+M.idGoi(k)+'">'+M.goiHTML(S, k)+'</span>' : '')+'</span>';
     if(k==='ghi' && !S.ma) o += '<span class="gcdb-xem" id="gcdb-xem"></span>';   /* 3.646: xem trước tổ tự nhận khi đang gõ */
-    if(S.xa || S.diem || S.hoi || S.q || (k==='ghi' && S.ma)) o += '<button class="gcdb-xoa" data-lenh="gcdb.xoa" data-a1="'+k+'" title="Bỏ chọn hết">✕</button>';
+    if(S.xa || S.diem || S.hoi || S.q || (k!=='hop' && S.ma)) o += '<button class="gcdb-xoa" data-lenh="gcdb.xoa" data-a1="'+k+'" title="Bỏ chọn hết">✕</button>';
     return o+'</span>'; };
-  M.goiHTML = function(S){ if(!S.q) return ''; var ds = M.loc(S, true).slice(0, 8); if(!ds.length) return '<span class="gcdb-goi-rong">Không có tổ khớp</span>';
+  M.idGoi = function(k){ return k==='ghi' ? 'gcdb-goi' : 'gcdb-goi-'+k; };
+  M.goiHTML = function(S, k){ k = k || 'ghi'; if(!S.q) return ''; var ds = M.loc(S, true).slice(0, 8); if(!ds.length) return '<span class="gcdb-goi-rong">Không có tổ khớp</span>';
     S.i = Math.max(0, Math.min(S.i || 0, ds.length-1));
-    return ds.map(function(t, i){ return '<span class="gcdb-goi-o'+(i===S.i ? ' bat' : '')+'" data-lenh="gcdb.goi" data-a1="ghi" data-a2="'+t.ma+'"><b>'+coChuHTML(M.chuTo(t))+'</b><small>'+coChuHTML(M.phu(t))+'</small></span>'; }).join(''); };
+    return ds.map(function(t, i){ return '<span class="gcdb-goi-o'+(i===S.i ? ' bat' : '')+'" data-lenh="gcdb.goi" data-a1="'+k+'" data-a2="'+t.ma+'"><b>'+coChuHTML(M.chuTo(t))+'</b><small>'+coChuHTML(M.phu(t))+'</small></span>'; }).join(''); };
   /* ① ghi mới */
   M.oGhi = function(){ if(!coKho()){ M.choKy(); return ''; } M.napMoi(); return '<div class="gcdb-ghi" id="gcdb-ghi">'+M.hang(M.G, 'ghi')+'</div>'; };
   M.veGhi = function(){ var e = document.getElementById('gcdb-ghi'); if(e) e.innerHTML = M.hang(M.G, 'ghi'); var n = document.getElementById('nk-dong-moi'), t = M.G.ma ? M.moiMap()[M.G.ma] || M.thongTin(M.G.ma) : null;
     if(n) n.placeholder = t ? 'Gõ việc cho '+M.chuTo(t)+' rồi bấm Enter…' : 'Gõ việc rồi bấm Enter…'; };
   M.chonTo = function(k, ma){ var t = M.moiMap()[ma] || M.thongTin(ma);
     if(k==='hop') return M.ghi(ma);
+    if(M.NGOAI[k]){ var S = M.NGOAI[k].S(); S.xa = t.xa || ''; S.diem = t.khoaDiem || t.diem || ''; S.hoi = String(t.dv || ''); S.ma = ma; S.q = ''; S.i = 0; M.NGOAI[k].chon(ma); M.NGOAI[k].ve(); return; }   /* 3.650: gói khác (Nhật ký họp) */
     M.G = {xa:t.xa || '', diem:t.khoaDiem || t.diem || '', hoi:String(t.dv || ''), ma:ma, q:'', i:0}; M.veGhi(); var n = document.getElementById('nk-dong-moi'); if(n) n.focus(); };
-  M.S = function(k){ return k==='hop' ? M.C : M.G; };
+  M.NGOAI = {};   /* 3.650: gói khác dùng dòng chọn — {S:()=>trạng thái, ve:()=>vẽ lại, chon:(ma)=>…} */
+  M.dangKyNgoai = function(k, o){ M.NGOAI[k] = o; };
+  M.veK = function(k){ if(k==='hop') M.veHop(); else if(M.NGOAI[k]) M.NGOAI[k].ve(); else M.veGhi(); };
+  M.S = function(k){ return k==='hop' ? M.C : M.NGOAI[k] ? M.NGOAI[k].S() : M.G; };
   /* ② hộp 📍 chỉnh dòng đã ghi */
   M.chon = function(id){ var m = typeof ntTim==='function' ? ntTim(id) : null; if(!m) return;
     var go = function(){ var r = null; try{ r = M.do(m); }catch(e){} var t = r && r.chac ? M.moiMap()[r.ma] : null;
@@ -156,12 +161,12 @@ var GCDB = (function(){
     luu(); if(typeof henDongBoLich==='function') henDongBoLich(); dongHop(); if(typeof veNhatKy==='function') veNhatKy(); };
   /* gõ ô Tổ: chỉ vẽ lại phần gợi ý (ghi) / danh sách (hộp) — giữ chữ đang gõ */
   M.go = function(k, el){ var S = M.S(k); if(!S) return; S.q = el.value; S.i = 0;
-    if(k==='ghi'){ var g = document.getElementById('gcdb-goi'); if(g) g.innerHTML = M.goiHTML(S); return; }
+    if(k!=='hop'){ var g = document.getElementById(M.idGoi(k)); if(g) g.innerHTML = M.goiHTML(S, k); return; }
     var pos = el.selectionStart; M.veHop(); var n = document.querySelector('#gcdb-hop .gcdb-tim'); if(n){ n.focus(); try{ n.setSelectionRange(pos, pos); }catch(e){} } };
   M.phim = function(ev){ var el = ev.target; if(!el || !el.classList || !el.classList.contains('gcdb-tim')) return; var k = el.getAttribute('data-k'), S = M.S(k); if(!S) return;
-    var ds = k==='ghi' ? (S.q ? M.loc(S, true).slice(0, 8) : []) : M.dsChon(S);
-    if(ev.key==='ArrowDown' || ev.key==='ArrowUp'){ if(k!=='ghi') return; ev.preventDefault(); S.i = Math.max(0, Math.min(ds.length-1, (S.i || 0)+(ev.key==='ArrowDown' ? 1 : -1))); var g = document.getElementById('gcdb-goi'); if(g) g.innerHTML = M.goiHTML(S); }
-    else if(ev.key==='Enter'){ ev.preventDefault(); var t = ds[k==='ghi' ? S.i || 0 : 0]; if(t) M.chonTo(k, t.ma); }
+    var ds = k!=='hop' ? (S.q ? M.loc(S, true).slice(0, 8) : []) : M.dsChon(S);
+    if(ev.key==='ArrowDown' || ev.key==='ArrowUp'){ if(k==='hop') return; ev.preventDefault(); S.i = Math.max(0, Math.min(ds.length-1, (S.i || 0)+(ev.key==='ArrowDown' ? 1 : -1))); var g = document.getElementById(M.idGoi(k)); if(g) g.innerHTML = M.goiHTML(S, k); }
+    else if(ev.key==='Enter'){ ev.preventDefault(); var t = ds[k!=='hop' ? S.i || 0 : 0]; if(t) M.chonTo(k, t.ma); }
     else if(ev.key==='Escape' && S.q){ ev.preventDefault(); ev.stopPropagation(); el.value = ''; M.go(k, el); } };
   if(typeof document!=='undefined') document.addEventListener('keydown', M.phim, true);
   /* 3.646: đang gõ ô "Gõ việc…" (chưa chọn tổ) → xem trước tổ app sẽ nhận */
@@ -187,9 +192,17 @@ var GCDB = (function(){
   M.SX = [['xong', '☐', 'Việc chưa xong lên trước'], ['xa', 'Xã', 'Theo xã (xã quản lý trước) › tổ › giờ ghi'], ['to', 'Tổ', 'Theo tên tổ trưởng › giờ ghi'], ['nd', 'Nội dung', 'Theo chữ A→Z'], ['gio', 'Giờ', 'Theo giờ ghi']];
   M.sxCua = function(){ var x = typeof D!=='undefined' && D.cauHinh && D.cauHinh.nkSx; return x && x.cot ? x : {cot:'', giam:0}; };
   M.dangSx = function(){ return !!M.sxCua().cot; };
-  M.dauBang = function(){ var x = M.sxCua(), o = function(k){ var c = M.SX.filter(function(z){ return z[0]===k; })[0], dang = x.cot===k;
+  M.dauBang = function(dd, iso){ var x = M.sxCua(), o = function(k){ var c = M.SX.filter(function(z){ return z[0]===k; })[0], dang = x.cot===k;
       return '<span class="dong-th dong-th-'+k+(dang ? ' bat' : '')+'" data-lenh="gcdb.sx" data-a1="'+k+'" title="'+c[2]+' — bấm: ▲ → ▼ → thứ tự ghi">'+c[1]+(dang ? (x.giam ? ' ▼' : ' ▲') : '')+'</span>'; };
     return '<div class="dong-dau">'+o('xong')+o('xa')+o('to')+o('nd')+o('gio')+'<span class="dong-th-cuoi">'+(x.cot ? '<span class="dong-th-ghi" data-lenh="gcdb.sx" data-a1="'+x.cot+'" data-a2="ve" title="Về thứ tự ghi">↺ thứ tự ghi</span>' : '')+'</span></div>'; };
+  /* 3.649 (anh 12/12 "app tự nhận sau khi xác nhận sẽ giống nhau hết cho dễ xem"): ✓ Xác nhận — dòng app tự nhận CHẮC → dbTo (như chọn tay) */
+  M.demTuNhan = function(dd){ var n = 0; dd.forEach(function(m){ if(m.dbTo) return; var r = null; try{ r = M.do(m); }catch(e){} if(r && r.chac) n++; }); return n; };
+  M.xacNhan = function(iso){ if(typeof dsDong!=='function') return; var doi = [], t = new Date().toISOString();
+    dsDong(iso).forEach(function(m){ if(m.dbTo) return; var r = null; try{ r = M.do(m); }catch(e){} if(r && r.chac && r.ma){ m.dbTo = r.ma; m.suaLuc = t; doi.push(m); } });
+    if(!doi.length) return bao('Không còn dòng nào app tự nhận để xác nhận.', 3);
+    if(typeof ghiHoanTac==='function') ghiHoanTac('xác nhận tổ '+doi.length+' dòng', function(){ var t2 = new Date().toISOString(); doi.forEach(function(m){ delete m.dbTo; m.suaLuc = t2; }); });
+    luu(); if(typeof henDongBoLich==='function') henDongBoLich(); if(typeof veNhatKy==='function') veNhatKy();
+    bao('✓ Đã xác nhận tổ cho '+doi.length+' dòng — ↶ để hoàn tác', 4); };
   M.khoaSx = function(m, cot){ var r = null; if(cot==='xa' || cot==='to'){ try{ r = M.do(m); }catch(e){} if(!r || !r.chac) return null; }
     if(cot==='xong') return m.xong ? 1 : 0;
     if(cot==='xa'){ var kx = M.khoaXa(r); return [kx[0], kx[1], chuan(r.ten), m.taoLuc || '']; }
@@ -217,12 +230,13 @@ var GCDB = (function(){
     if(typeof ghiHoanTac==='function') ghiHoanTac('sắp theo địa bàn', function(){ var t2 = new Date().toISOString(); ds.forEach(function(x){ x.thuTu = cu[x.id]; x.suaLuc = t2; }); });
     luu(); if(typeof henDongBoLich==='function') henDongBoLich(); if(typeof veLich==='function') veLich();
     bao('⇅ Đã sắp '+kq.chac+' dòng theo Xã › Điểm GD › Tổ'+(kq.chua ? ' · '+kq.chua+' dòng chưa rõ tổ để cuối' : '')+' — ↶ để hoàn tác', 5); };
-  M.nut = function(iso){ return '<button class="nt-che dong-sap" data-lenh="gcdb.sap" data-a1="'+iso+'" title="Sắp các dòng nhận ra chắc chắn tổ theo Xã › Điểm GD › Tổ (dòng chưa rõ để cuối) — ↶ hoàn tác được">⇅ Sắp theo địa bàn</button>'; };
-  if(typeof gdDangKy==='function') gdDangKy('gcdb', gdLenh({ sap:function(el){ M.sapNgay(gdA(el, 1)); }, sx:function(el){ M.doiSx(gdA(el, 1), gdA(el, 2)==='ve'); },
+  M.nut = function(iso){ var n = typeof dsDong==='function' ? M.demTuNhan(dsDong(iso)) : 0;   /* 3.649: + ✓ Xác nhận */
+    return (n ? '<button class="nt-che dong-xn" data-lenh="gcdb.xacNhan" data-a1="'+iso+'" title="Chốt '+n+' dòng app tự nhận thành tổ chọn tay (✓) — sửa chữ sau này không đổi tổ; ↶ hoàn tác được">✓ Xác nhận '+n+'</button>' : '')+'<button class="nt-che dong-sap" data-lenh="gcdb.sap" data-a1="'+iso+'" title="Sắp các dòng nhận ra chắc chắn tổ theo Xã › Điểm GD › Tổ (dòng chưa rõ để cuối) — ↶ hoàn tác được">⇅ Sắp theo địa bàn</button>'; };
+  if(typeof gdDangKy==='function') gdDangKy('gcdb', gdLenh({ sap:function(el){ M.sapNgay(gdA(el, 1)); }, sx:function(el){ M.doiSx(gdA(el, 1), gdA(el, 2)==='ve'); }, xacNhan:function(el){ M.xacNhan(gdA(el, 1)); },
     chon:function(el){ M.chon(gdA(el, 1)); }, dat:function(el){ M.ghi(gdA(el, 1)); }, boTay:function(){ M.ghi(''); }, dong:function(){ dongHop(); },
-    l:function(el){ var S = M.S(gdA(el, 1)), f = gdA(el, 2); if(!S) return; S[f] = el.value; if(f==='xa'){ S.diem = ''; S.hoi = ''; } if(f==='diem') S.hoi = ''; if(gdA(el, 1)==='hop') M.veHop(); else M.veGhi(); },
+    l:function(el){ var S = M.S(gdA(el, 1)), f = gdA(el, 2); if(!S) return; S[f] = el.value; if(f==='xa'){ S.diem = ''; S.hoi = ''; } if(f==='diem') S.hoi = ''; if(M.NGOAI[gdA(el, 1)] && M.NGOAI[gdA(el, 1)].doi) M.NGOAI[gdA(el, 1)].doi(); M.veK(gdA(el, 1)); },
     tim:function(el){ M.go(gdA(el, 1), el); }, goi:function(el){ M.chonTo(gdA(el, 1), gdA(el, 2)); },
-    bo:function(el){ var S = M.S(gdA(el, 1)); if(S){ S.ma = ''; S.q = ''; } M.veGhi(); },
-    xoa:function(el){ var k = gdA(el, 1); if(k==='hop'){ M.C.xa = M.C.diem = M.C.hoi = M.C.q = ''; M.veHop(); } else { M.G = {xa:'', diem:'', hoi:'', ma:'', q:'', i:0}; M.veGhi(); } } }));
+    bo:function(el){ var k = gdA(el, 1), S = M.S(k); if(S){ S.ma = ''; S.q = ''; } if(M.NGOAI[k] && M.NGOAI[k].chon) M.NGOAI[k].chon(''); M.veK(k); },
+    xoa:function(el){ var k = gdA(el, 1); if(M.NGOAI[k]){ var S = M.NGOAI[k].S(); S.xa = S.diem = S.hoi = S.q = S.ma = ''; S.i = 0; M.NGOAI[k].chon(''); M.NGOAI[k].ve(); return; } if(k==='hop'){ M.C.xa = M.C.diem = M.C.hoi = M.C.q = ''; M.veHop(); } else { M.G = {xa:'', diem:'', hoi:'', ma:'', q:'', i:0}; M.veGhi(); } } }));
   return M;
 })();
