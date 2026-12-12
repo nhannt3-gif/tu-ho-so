@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 12/12/2026 — TK 2 · 3.651
+- Đã làm: gộp 3.649–3.650 (#716, anh "gộp lên trước"); 3.651 veNhatKy không thay khung khi HTML không đổi + giữ ô đang gõ khi phải vẽ lại.
+- Chờ ai: anh nhắn "gộp" 3.651.
+- Lưu ý / bẫy: veNhatKy nay so HTML lần trước (e._h) — code nào sửa thẳng DOM trong #nhat-ky rồi muốn veNhatKy "đặt lại" phải xóa e._h trước.
+
 ### 12/12/2026 — TK 2 · 3.650
 - Đã làm: 3.650 gói mới js/04b6 NKH — 📓 Nhật ký họp (chế độ thứ 3 của ghi chú; mẩu kieu 'hop'; loại họp sửa ở ⚙ — D.cauHinh.hopLoai; địa bàn Tại PGD / dòng chọn GCDB; kết luận → TO-DO; In biên bản). 3.649 (PR #716) và 3.650 cùng nhánh, chờ "gộp".
 - Chờ ai: anh nhắn "gộp" (3.649 + 3.650).

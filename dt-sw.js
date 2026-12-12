@@ -1,5 +1,5 @@
 /* 3.233 — bản điện thoại chạy không mạng: chỉ giữ tệp của dt.html (không đụng bản máy tính). Mạng có → lấy bản mới, cất lại; mất mạng → dùng bản đã cất. */
-var KHO = 'tuhoso-dt-3.650';
+var KHO = 'tuhoso-dt-3.651';
 var TEP = ['dt.html', 'css/dt.css', 'js/01-thu-vien.js', 'js/dt/dt-lich.js', 'js/dt/dt-nen.js', 'js/dt/dt-giao-dien.js'];
 self.addEventListener('install', function(e){ self.skipWaiting(); e.waitUntil(caches.open(KHO).then(function(c){ return c.addAll(TEP).catch(function(){}); })); });
 /* 3.629 (TĐ1 — THAM_DINH_0512, anh "chỉ sửa lỗi"): kho bản máy tính 'tuhoso-may' trước giữ MỌI bản (?v= khác nhau) không bao giờ xóa → +5 MB / bản.

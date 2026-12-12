@@ -447,7 +447,16 @@ function veNhatKy(){
     '<input id="nk-dong-moi" placeholder="Gõ việc rồi bấm Enter…" onkeydown="dongGoThem(this,\''+c+'\',event)">'+
     '<button class="og-them" data-lenh="f04b3.themDong" data-a1="'+c+'">Thêm</button></div>';
   h += '</div>';   /* đóng .nk-trang */
-  e.innerHTML = h;
+  /* 3.651 (anh 12/12 "chỗ ghi chú kiểu em đang vẽ lại giao diện nên gây ra hiện tượng lag"): nội dung không đổi → KHÔNG thay khung (khỏi nạp lại ảnh, khỏi giật con trỏ);
+     phải vẽ lại thì giữ ô đang gõ (chữ chưa lưu + vị trí con trỏ) */
+  if(e._h===h && e.firstChild){ canCaoSo(); return; }
+  var a = document.activeElement, giu = null;
+  if(a && e.contains(a) && (a.tagName==='TEXTAREA' || a.tagName==='INPUT')){
+    giu = {id:a.id, a1:a.getAttribute('data-a1'), lop:a.className, v:a.value, s:a.selectionStart, t:a.selectionEnd}; }
+  e._h = h; e.innerHTML = h;
+  if(giu){ var n = giu.id ? document.getElementById(giu.id) : (giu.a1 ? e.querySelector((giu.lop ? '.'+giu.lop.trim().split(/\s+/)[0] : '')+'[data-a1="'+giu.a1+'"]') : null);
+    if(!n && giu.lop) n = e.querySelector('.'+giu.lop.trim().split(/\s+/)[0]);
+    if(n){ if(n.value!==giu.v) n.value = giu.v; n.focus(); try{ n.setSelectionRange(giu.s, giu.t); }catch(er){} if(n.classList.contains('dong-chu') && typeof dongCaoTuDong==='function') dongCaoTuDong(n); } }
   nkNapAnhNho();
   canCaoSo();
 }

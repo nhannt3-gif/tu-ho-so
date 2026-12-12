@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.650', ds:[
+var CO_GI_MOI = {ban:'3.651', ds:[
+  ["⚡ Ghi chú bớt giật: khung ghi chú chỉ vẽ lại khi nội dung đổi; phải vẽ lại thì giữ ô đang gõ (chữ chưa lưu, con trỏ)", "doiNgan(0)"],
   ["📓 Nhật ký họp trong ghi chú: ghi loại, ngày giờ, địa bàn (Tại PGD / Xã › Tổ), chủ trì, thành phần, nội dung tự lưu, kết luận → TO-DO, ảnh / file kèm, In biên bản", "doiNgan(0)"],
   ["📋 TO-DO: nút ✓ Xác nhận — chốt các dòng app tự nhận thành tổ chọn tay (hiện ✓ giống nhau); ô chọn Xã · Điểm GD · Hội đậm, nổi", "doiNgan(0)"],
   ["⚡ Bớt giật khi app chạy ngầm: dựng số liệu tháng và Kiểm tra kỳ chia nhỏ, nhường máy cho màn hình (đoạn đứng máy dài nhất 1 giây → 0,23 giây trên bộ giả cỡ thật)", "doiNgan(0)"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.650', ds:[
   ["📈 Theo dõi hộ vay cả năm: tháng cũ chưa Kiểm tra kỳ → app tự kiểm, Đạt thì tự chốt rồi lấy số; chưa Đạt ghi rõ thiếu file gì", "dhSL('sk')"],
   ["🩹 Theo dõi hộ vay cả năm: máy này mở được bản chốt các tháng trên Drive (trước chỉ ra tháng chốt tại máy); tháng thiếu ghi rõ lý do", "dhSL('sk')"],
   ["🩹 Lọc địa bàn khi mở Gia Lộc: nút 🏷 Tên ấp cũ không còn đè lên ô chọn ấp / nút ↺ — nằm trên dải tiêu đề, khung lọc gọn 1 hàng", "dhSL('sk')"],
-  ["📈 Theo dõi 1 hộ vay cả năm: diễn biến dư nợ từng tháng, TK 105 vào / ra, trả lãi / trả gốc, trả bằng 105 hay tiền mặt (suy luận) — mở từ thẻ khách hoặc bấm Mã KH ở báo cáo Sao kê TK 105", "dhSL('tc')"],
-  ["🔑 Drive bớt hỏi đăng nhập: việc chạy ngầm không còn tự mở cửa sổ Google; quyền sắp hết thì cú bấm kế tiếp của anh tự xin lại (cửa sổ chớp rồi đóng), việc hoãn tự chạy tiếp", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📈 Theo dõi 1 hộ vay cả năm: diễn biến dư nợ từng tháng, TK 105 vào / ra, trả lãi / trả gốc, trả bằng 105 hay tiền mặt (suy luận) — mở từ thẻ khách hoặc bấm Mã KH ở báo cáo Sao kê TK 105", "dhSL('tc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.651 · Đang gõ ghi chú trong lúc đồng bộ / đổi kỳ → không nháy, không mất chữ, con trỏ đứng yên",
     "3.650 · Hôm nay › ghi chú › 📓 Họp › ＋ Ghi cuộc họp → ghi nội dung, chọn tổ / Tại PGD, thêm việc giao có hạn → TO-DO; 🖨 In biên bản; ⚙ sửa loại họp",
     "3.649 · TO-DO có dòng app tự nhận tổ → bấm '✓ Xác nhận n' cạnh ⇅ → các dòng đó có ✓ như chọn tay; ↶ hoàn tác",
     "3.648 · Mở app / đổi kỳ / nạp file → trong lúc app dựng số liệu, kiểm tra kỳ: cuộn, gõ ghi chú vẫn mượt hơn trước",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.650', ds:[
     "3.637 · Để app mở > 1 giờ (máy tính) rồi bấm bình thường → không bị hỏi đăng nhập / không phải bấm Nối Drive; đồng bộ chạy tiếp",
     "3.636 · Nạp lại 1 bộ file Excel quen thuộc (Mẫu 31, Mẫu 18, sao kê…) → số dòng / số liệu như trước",
     "3.636 · Xuất 1 báo cáo Excel → mở được bằng Excel",
-    "3.635 · Để app mở yên 5–10 phút → đồng bộ vẫn nhận ghi chú / văn bản máy kia vừa thêm (chậm nhất ~1 phút)",
-    "3.634 · Lấy 10C / đồng bộ / tự chốt ma trận khi máy rảnh → ô trạng thái hiện tên việc + số đã làm / tổng + %, xong báo ✓"],
+    "3.635 · Để app mở yên 5–10 phút → đồng bộ vẫn nhận ghi chú / văn bản máy kia vừa thêm (chậm nhất ~1 phút)"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",
