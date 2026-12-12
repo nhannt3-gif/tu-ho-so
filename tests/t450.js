@@ -51,7 +51,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    await new Promise(z=>setTimeout(z, 50)); const td = f.contentDocument.querySelector('td[data-hnam]'); if(td) td.click(); HNAM.mo = g; f.remove(); return {gach:!!td && td.style.textDecoration==='underline', mo}; });
  ok('④ báo cáo Sao kê TK 105 (khung xem): ô Mã KH gạch chân, bấm → mở theo dõi cả năm', r4.gach && r4.mo==='4800000099', JSON.stringify(r4));
  /* ⑤ 3.640 (anh 11/12 "chưa ra số liệu"): máy này mất bản chốt + sổ thiếu tháng → nhận mã file từ sổ Drive, tải về; tháng thiếu ghi rõ lý do */
- const r5 = await p.evaluate(async(a)=>{ const th = a.th, kh = a.kh, nam = th.slice(0, 4), obj = await docFile('mtt_'+th), z = await slGZ(JSON.stringify(obj));
+ const r5 = await p.evaluate(async(a)=>{ const th = a.th, kh = a.kh, nam = th.slice(0, 4), obj = await docFile('mtt_'+th), z = await slGZ(JSON.stringify(obj, slJsonThay));   /* 3.657: như MTT.day (bản máy dạng gọn) */
    await xoaFile('mtt_'+th); delete MTT.SO[th]; MTT.coTheChot = ()=>false; const t0 = nam+'-01';
    window.coTheNoiDrive = ()=>true; DR.sanSang = true; window.baoDamDuong = ()=>Promise.resolve('tm'); window.timFileTrong = ()=>Promise.resolve({id:'so'});
    window.goiDrive = ()=>Promise.resolve({[th]:{id:'fid', dau:'khac'}, [t0]:{id:'hong', dau:'x'}, _id:'so'});
