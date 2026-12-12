@@ -187,9 +187,17 @@ var GCDB = (function(){
   M.SX = [['xong', '☐', 'Việc chưa xong lên trước'], ['xa', 'Xã', 'Theo xã (xã quản lý trước) › tổ › giờ ghi'], ['to', 'Tổ', 'Theo tên tổ trưởng › giờ ghi'], ['nd', 'Nội dung', 'Theo chữ A→Z'], ['gio', 'Giờ', 'Theo giờ ghi']];
   M.sxCua = function(){ var x = typeof D!=='undefined' && D.cauHinh && D.cauHinh.nkSx; return x && x.cot ? x : {cot:'', giam:0}; };
   M.dangSx = function(){ return !!M.sxCua().cot; };
-  M.dauBang = function(){ var x = M.sxCua(), o = function(k){ var c = M.SX.filter(function(z){ return z[0]===k; })[0], dang = x.cot===k;
+  M.dauBang = function(dd, iso){ var x = M.sxCua(), o = function(k){ var c = M.SX.filter(function(z){ return z[0]===k; })[0], dang = x.cot===k;
       return '<span class="dong-th dong-th-'+k+(dang ? ' bat' : '')+'" data-lenh="gcdb.sx" data-a1="'+k+'" title="'+c[2]+' — bấm: ▲ → ▼ → thứ tự ghi">'+c[1]+(dang ? (x.giam ? ' ▼' : ' ▲') : '')+'</span>'; };
     return '<div class="dong-dau">'+o('xong')+o('xa')+o('to')+o('nd')+o('gio')+'<span class="dong-th-cuoi">'+(x.cot ? '<span class="dong-th-ghi" data-lenh="gcdb.sx" data-a1="'+x.cot+'" data-a2="ve" title="Về thứ tự ghi">↺ thứ tự ghi</span>' : '')+'</span></div>'; };
+  /* 3.649 (anh 12/12 "app tự nhận sau khi xác nhận sẽ giống nhau hết cho dễ xem"): ✓ Xác nhận — dòng app tự nhận CHẮC → dbTo (như chọn tay) */
+  M.demTuNhan = function(dd){ var n = 0; dd.forEach(function(m){ if(m.dbTo) return; var r = null; try{ r = M.do(m); }catch(e){} if(r && r.chac) n++; }); return n; };
+  M.xacNhan = function(iso){ if(typeof dsDong!=='function') return; var doi = [], t = new Date().toISOString();
+    dsDong(iso).forEach(function(m){ if(m.dbTo) return; var r = null; try{ r = M.do(m); }catch(e){} if(r && r.chac && r.ma){ m.dbTo = r.ma; m.suaLuc = t; doi.push(m); } });
+    if(!doi.length) return bao('Không còn dòng nào app tự nhận để xác nhận.', 3);
+    if(typeof ghiHoanTac==='function') ghiHoanTac('xác nhận tổ '+doi.length+' dòng', function(){ var t2 = new Date().toISOString(); doi.forEach(function(m){ delete m.dbTo; m.suaLuc = t2; }); });
+    luu(); if(typeof henDongBoLich==='function') henDongBoLich(); if(typeof veNhatKy==='function') veNhatKy();
+    bao('✓ Đã xác nhận tổ cho '+doi.length+' dòng — ↶ để hoàn tác', 4); };
   M.khoaSx = function(m, cot){ var r = null; if(cot==='xa' || cot==='to'){ try{ r = M.do(m); }catch(e){} if(!r || !r.chac) return null; }
     if(cot==='xong') return m.xong ? 1 : 0;
     if(cot==='xa'){ var kx = M.khoaXa(r); return [kx[0], kx[1], chuan(r.ten), m.taoLuc || '']; }
@@ -217,8 +225,9 @@ var GCDB = (function(){
     if(typeof ghiHoanTac==='function') ghiHoanTac('sắp theo địa bàn', function(){ var t2 = new Date().toISOString(); ds.forEach(function(x){ x.thuTu = cu[x.id]; x.suaLuc = t2; }); });
     luu(); if(typeof henDongBoLich==='function') henDongBoLich(); if(typeof veLich==='function') veLich();
     bao('⇅ Đã sắp '+kq.chac+' dòng theo Xã › Điểm GD › Tổ'+(kq.chua ? ' · '+kq.chua+' dòng chưa rõ tổ để cuối' : '')+' — ↶ để hoàn tác', 5); };
-  M.nut = function(iso){ return '<button class="nt-che dong-sap" data-lenh="gcdb.sap" data-a1="'+iso+'" title="Sắp các dòng nhận ra chắc chắn tổ theo Xã › Điểm GD › Tổ (dòng chưa rõ để cuối) — ↶ hoàn tác được">⇅ Sắp theo địa bàn</button>'; };
-  if(typeof gdDangKy==='function') gdDangKy('gcdb', gdLenh({ sap:function(el){ M.sapNgay(gdA(el, 1)); }, sx:function(el){ M.doiSx(gdA(el, 1), gdA(el, 2)==='ve'); },
+  M.nut = function(iso){ var n = typeof dsDong==='function' ? M.demTuNhan(dsDong(iso)) : 0;   /* 3.649: + ✓ Xác nhận */
+    return (n ? '<button class="nt-che dong-xn" data-lenh="gcdb.xacNhan" data-a1="'+iso+'" title="Chốt '+n+' dòng app tự nhận thành tổ chọn tay (✓) — sửa chữ sau này không đổi tổ; ↶ hoàn tác được">✓ Xác nhận '+n+'</button>' : '')+'<button class="nt-che dong-sap" data-lenh="gcdb.sap" data-a1="'+iso+'" title="Sắp các dòng nhận ra chắc chắn tổ theo Xã › Điểm GD › Tổ (dòng chưa rõ để cuối) — ↶ hoàn tác được">⇅ Sắp theo địa bàn</button>'; };
+  if(typeof gdDangKy==='function') gdDangKy('gcdb', gdLenh({ sap:function(el){ M.sapNgay(gdA(el, 1)); }, sx:function(el){ M.doiSx(gdA(el, 1), gdA(el, 2)==='ve'); }, xacNhan:function(el){ M.xacNhan(gdA(el, 1)); },
     chon:function(el){ M.chon(gdA(el, 1)); }, dat:function(el){ M.ghi(gdA(el, 1)); }, boTay:function(){ M.ghi(''); }, dong:function(){ dongHop(); },
     l:function(el){ var S = M.S(gdA(el, 1)), f = gdA(el, 2); if(!S) return; S[f] = el.value; if(f==='xa'){ S.diem = ''; S.hoi = ''; } if(f==='diem') S.hoi = ''; if(gdA(el, 1)==='hop') M.veHop(); else M.veGhi(); },
     tim:function(el){ M.go(gdA(el, 1), el); }, goi:function(el){ M.chonTo(gdA(el, 1), gdA(el, 2)); },

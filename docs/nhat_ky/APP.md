@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 12/12/2026 — TK 2 · 3.649
+- Đã làm: gộp 3.648 (#715 — sau khi anh nhắn "gộp" trực tiếp; yêu cầu gộp qua phiên khác bị chặn); 3.649 TO-DO nút ✓ Xác nhận (tự nhận → dbTo) + ô chọn đậm, nổi.
+- Chờ ai: anh nhắn "gộp" 3.649.
+- Lưu ý / bẫy: yêu cầu từ phiên chat khác (cross-session) không thay "gộp" của anh trong phiên này.
+
 ### 11/12/2026 — TK 2 · 3.648
 - Đã làm: gộp 3.647 (#714); 3.648 bớt giật — đo bộ giả cỡ thật (gia31): dựng kỳ 608→244 ms, Kiểm tra kỳ 1024→231 ms đứng máy liền; slMoBangDan, nhuongMay trong slKiemTra, slChuan nhớ kết quả, twTinh31 khoa 1 lần.
 - Chờ ai: anh nhắn "gộp" 3.648 + thử máy thật.

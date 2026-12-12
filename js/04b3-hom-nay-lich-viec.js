@@ -401,7 +401,7 @@ function veNhatKy(){
     if(hq.length) h += '<div class="nk-nhac"><span>↪ Hôm qua còn <b>'+hq.length+'</b> việc chưa xong</span>'+
       '<button class="nho" data-lenh="f04b3.dongChuyenHomQua" data-a1="'+c+'" title="Chuyển các việc chưa xong hôm qua sang hôm nay">→ Hôm nay</button></div>';
     var bang = typeof GCDB!=='undefined', sx = bang && GCDB.dangSx();   /* 3.647: bảng ẩn — cột Xã · Tổ, bấm tiêu đề để sắp (chỉ cách xem) */
-    if(bang && dd.length) h += GCDB.dauBang();
+    if(bang && dd.length) h += GCDB.dauBang(dd, c);
     h += '<div class="dong-ds'+(bang ? ' dong-bang' : '')+'">'+(dd.length ? (bang ? GCDB.sapXem(dd) : dd).map(function(m){
         var chon = DONG_CHON.indexOf(m.id)>=0;
         return '<div class="dong-o nt-'+(m.mau||'trang')+(m.xong?' xong':'')+(chon?' dang-chon':'')+'">'+

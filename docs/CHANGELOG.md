@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.649 — 12/12/2026 — TO-DO: ✓ Xác nhận tổ tự nhận + ô chọn đậm (TK 2)
+- **Nguồn:** anh 12/12 (ảnh bảng TO-DO: dòng Tùng chọn tay có ✓ xanh, dòng tự nhận không): "nút xã, điểm GD để lọc cho màu đậm và nổi lên 1 chút, app tự nhận sau khi xác nhận sẽ giống nhau hết cho dễ xem".
+- **Sửa (js/04b5, js/04b3, css):** nút **✓ Xác nhận n** (cạnh ⇅ Sắp theo địa bàn, chỉ hiện khi còn dòng app tự nhận CHẮC) → ghi `dbTo` cho các dòng đó như chọn tay — hiện ✓ giống nhau, sửa chữ sau này không đổi tổ; ↶ hoàn tác. Ô chọn Xã · Điểm GD · Hội · ô Tổ ở dòng chọn: chữ đậm, nền sáng, viền nâu, bóng nổi; ô đã chọn đậm màu hơn.
+- **Phép thử:** t451 ⑪ (2 ý).
+
 ## 3.648 — 11/12/2026 — Bớt giật khi dựng số liệu / Kiểm tra kỳ (TK 2)
 - **Nguồn:** anh 11/12: "chạy giật lag", "giật lag như hz thấp" → đề xuất B → "ok tiếp tối ưu".
 - **Đo (bộ giả cỡ thật tests/gia31, 25 nghìn món, Playwright longtask):** trước — dựng kỳ (KHO.nap) đứng máy liền 608 ms, Kiểm tra kỳ 1.024 ms, chốt ma trận 612 ms. Sau — 244 ms, 231 ms, 447 ms (chốt chỉ chạy khi máy rảnh ≥ 60 giây; phần còn lại là trình duyệt ghi / đọc IndexedDB — không chia được nếu không đổi cách lưu).

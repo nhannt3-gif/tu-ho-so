@@ -135,6 +135,16 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    xongCam(); for(let i=0;i<30 && (ntTim(m.id).dinh || []).length<2;i++) await new Promise(z=>setTimeout(z, 200));
    return {coCam, tieu, xong, dinh:(ntTim(m.id).dinh || []).length, conCam:!!document.getElementById('cam')}; });
  ok('⑩ 📎 › 📷 Chụp ảnh → khung camera trong app (không cần mở hồ sơ), chụp 2 tấm → Xong → 2 ảnh lưu kèm đúng dòng', r10.coCam && /ghi chú/.test(r10.tieu) && r10.xong==='visible' && r10.dinh===2 && !r10.conCam, JSON.stringify(r10));
+ /* ⑪ 3.649 (anh 12/12 "nút xã, điểm GD cho màu đậm, nổi lên · app tự nhận sau khi xác nhận sẽ giống nhau hết"): ✓ Xác nhận n → dòng tự nhận thành chọn tay (✓), ↶ hoàn tác; ô chọn đậm */
+ const r11 = await p.evaluate(async(x)=>{ const iso = ngayISO(nay()); dsDong(iso).forEach(m=>{ m.ngay = '1999-01-05'; }); D.cauHinh.nkSx = null; GCDB.G = {xa:'', diem:'', hoi:'', ma:'', q:'', i:0};
+   ['Tổ '+x.tA.ten+' hộ A', 'không tổ', 'Tổ '+x.tB.ten+' hộ B'].forEach(c=>dongThem(iso, c)); veLich(); await new Promise(z=>setTimeout(z, 100));
+   const nut = document.querySelector('[data-lenh="gcdb.xacNhan"]'), chu = nut ? nut.textContent : ''; nut.click(); await new Promise(z=>setTimeout(z, 100));
+   const db = dsDong(iso).map(m=>m.dbTo || ''), tay = Array.from(document.querySelectorAll('.dong-o')).map(o=>{ const t = o.querySelector('.dong-cto'); return t ? t.classList.contains('dong-db-tay') : false; });
+   const conNut = !!document.querySelector('[data-lenh="gcdb.xacNhan"]'); hoanTac(); const sauHT = dsDong(iso).map(m=>m.dbTo || '');
+   const o = document.querySelector('#gcdb-ghi select.pv-xa'), cs = o ? getComputedStyle(o) : {};
+   return {chu, db, tay, conNut, sauHT, dam:cs.fontWeight, bong:cs.boxShadow}; }, r1);
+ ok('⑪ nút "✓ Xác nhận 2" → 2 dòng tự nhận thành chọn tay (✓ giống nhau), dòng không tổ để nguyên; hết dòng để xác nhận thì nút ẩn; ↶ hoàn tác', r11.chu==='✓ Xác nhận 2' && r11.db.join()===[r1.tA.ma, '', r1.tB.ma].join() && r11.tay.join()==='true,false,true' && !r11.conNut && r11.sauHT.join()===',,', JSON.stringify(r11));
+ ok('⑪ ô chọn Xã / Điểm GD / Hội đậm, có bóng nổi', r11.dam==='600' && r11.bong && r11.bong!=='none', JSON.stringify({dam:r11.dam, bong:r11.bong}));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t451 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();
