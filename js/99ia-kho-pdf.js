@@ -91,7 +91,7 @@ var KPDF = (function(){
       var k = M.khoa(e.loai, e.ky), co = M.S.muc[k], dich = null;
       return KHO.docBang(e.loai, e.ky).then(function(b){
         if(!b || !b.cot) throw new Error('chưa đọc được bảng');
-        dich = {loai:e.loai, ky:e.ky, ngay:e.ngay || e.ky, tenFile:e.tenFile, kich:e.kich, hash:e.hash, soDong:e.soDong, tong:e.tong, b:{n:b.n, cot:b.cot},
+        dich = {loai:e.loai, ky:e.ky, ngay:e.ngay || e.ky, tenFile:e.tenFile, kich:e.kich, hash:e.hash, soDong:e.soDong, tong:e.tong, b:{n:b.n, cot:(typeof slJsonThay==='function' ? JSON.parse(JSON.stringify(b.cot, slJsonThay)) : b.cot)},   /* 3.653: bảng máy dạng gọn → mảng thường (sổ KPDF lên Drive bằng JSON) */
           luc:e.luc || luc, may:e.may, ban:e.ban, id:e.goc || '', tuKho:luc};
         return docFile('sl_g_'+e.loai+'_'+e.ky).then(function(g){ return g ? luuFile('kpdf_g_'+e.loai+'_'+e.ky, g) : null; });
       }).then(function(){ if(!e.goc){ dich.choDay = true; return; } return baoDamDuong(M.thuMucLoai(dich)).then(function(cha){ return M.doi(e.goc, cha, M.ten(dich)); }); })
