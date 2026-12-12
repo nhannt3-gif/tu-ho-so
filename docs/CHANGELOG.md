@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.653 — 12/12/2026 — Bảng số liệu lưu dạng gọn trong máy (TK 2)
+- **Nguồn:** anh 12/12 duyệt "đổi cách lưu bảng" (đề xuất sau khi đo: đoạn đứng máy còn lại lúc mở app là trình duyệt đọc bảng lớn từ IndexedDB) → "code và làm theo em, gộp".
+- **Đo (bộ giả cỡ thật gia31, bảng Mẫu 31 175 cột × 25 nghìn dòng):** đọc bảng từ IndexedDB 331–406 ms → 50–55 ms; sao chép cấu trúc 520 → 34 ms; dựng bộ kỳ: tổng thời gian đứng máy 766 → 242 ms, đoạn dài nhất 206 → 162 ms; Kiểm tra kỳ tổng 1.080 → 760 ms. Đoạn còn lại ~0,15–0,2 s chủ yếu là trình duyệt dọn bộ nhớ sau khi dựng 25 nghìn dòng.
+- **Sửa (js/22-so-lieu, js/99ia):** `slBangGon` — khi lưu bảng vào máy: cột mã (chỉ số từ điển) → Uint16Array / Int32Array, cột số (toàn số hữu hạn) → Float64Array, cột chữ giữ nguyên; `slMoBang` / `slMoBangDan` đọc cả 2 dạng (`slCotThang`) — giá trị ra y hệt. Lưu dạng gọn ở: nạp file (slGhi), tải từ Drive (slDocBang), dời ô (slDoiKhoa). Bảng cũ đọc ra → `slHenGon` chuyển dạng gọn khi máy rảnh (từng bảng 1). **Drive giữ mảng thường** (`slJsonThay` khi JSON) — máy khác / bản cũ đọc như trước; kho PDF chép bảng từ kho số liệu đổi về mảng thường.
+- **Phép thử:** t454 (4 ý: dạng gọn + đọc y hệt, bảng cũ tự chuyển, JSON Drive mảng thường, bộ kỳ gọn = cũ); hồi quy đủ.
+
 ## 3.652 — 12/12/2026 — Hoàn chỉnh Nhật ký họp + bớt giật lúc mở app (TK 2)
 - **Nguồn:** anh 12/12: "đã giảm giật nhưng vẫn còn, em tiếp tục nghiên cứu và hoàn chỉnh chức năng họp" → đề xuất 6 mục → "code và làm theo em, gộp".
 - **Họp (js/04b6, js/04b, js/04b3):** ① việc giao có trạng thái ✓ xong (dòng TO-DO đã tick) / ⏰ quá hạn / đang làm; danh sách cuộc họp ghi ☑ xong/tổng + ⏰; **Cần xử lý** ở Hôm nay có "📓 n việc giao quá hạn" (bấm → 📚 Tất cả lọc quá hạn). ② **📋 Chèn mẫu** — khung đề mục theo loại họp (mặc định cho Giao ban / Họp tổ / Làm việc với xã / Hội; sửa ở ⚙ — `D.cauHinh.hopMau`). ③ Thành phần: chip gợi ý từ các cuộc họp trước. ④ Lịch: ngày có cuộc họp có dấu 📓. ⑤ In biên bản kèm tối đa 6 ảnh + chỗ ký Thư ký / Chủ trì. ⑥ 📚 Tất cả: lọc theo Xã › Điểm GD › Hội › Tổ (dòng chọn) + ⏰ có việc quá hạn.
