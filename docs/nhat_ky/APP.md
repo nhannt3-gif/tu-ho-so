@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 12/12/2026 — TK 2 · 3.652
+- Đã làm: gộp 3.651 (#717); 3.652 hoàn chỉnh Họp (theo dõi việc giao, Cần xử lý, mẫu theo loại, thành phần gợi ý, lịch 📓, in ảnh + ký, lọc xã / tổ) + bớt giật (slXaTenTu nhớ chữ hoa, slMoBangDan theo thời gian).
+- Chờ ai: anh đã duyệt "code và làm theo em, gộp" → gộp khi hồi quy + CI đạt; tiếp 3.653 đổi cách lưu bảng (typed array) — anh đã duyệt.
+- Lưu ý / bẫy: đo bộ gia31: đoạn đứng máy còn lại lúc mở app chủ yếu là IndexedDB đọc bảng lớn (q.onsuccess ~0,2 s / bảng).
+
 ### 12/12/2026 — TK 2 · 3.651
 - Đã làm: gộp 3.649–3.650 (#716, anh "gộp lên trước"); 3.651 veNhatKy không thay khung khi HTML không đổi + giữ ô đang gõ khi phải vẽ lại.
 - Chờ ai: anh nhắn "gộp" 3.651.

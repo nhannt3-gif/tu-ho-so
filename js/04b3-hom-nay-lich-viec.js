@@ -766,6 +766,9 @@ function veHomNay(){
     v.push({so:canXL.length, tit:'Ghi chú đánh dấu cần xử lý', ngan:'🖼 '+canXL.length+' ghi chú cần xử lý',
       p:'Cũ nhất từ '+ngayVN(canXL[canXL.length-1].ngay), gap:false, di:3});
   }
+  if(typeof NKH!=='undefined'){ var qhH = NKH.quaHan(); if(qhH.length)   /* 3.652: việc giao từ cuộc họp quá hạn */
+    v.push({so:qhH.length, tit:'Việc giao từ cuộc họp quá hạn', ngan:'📓 '+qhH.length+' việc giao quá hạn', p:qhH.slice(0, 3).map(function(x){ return x.k.nd; }).join(' · '), gap:true,
+      fn:function(){ NKH.L.qh = '1'; NKH.tatCa(); }}); }
   var h = '';
   if(v.length){
     /* 3.53 (anh chốt): gom thành MỘT dòng — bấm chip đi thẳng tới việc, bấm ▾ mở thẻ đầy đủ, ▴ thu lại */

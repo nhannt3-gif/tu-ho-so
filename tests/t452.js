@@ -52,7 +52,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    t.value = ''; t.dispatchEvent(new Event('input', {bubbles:true})); const s = document.querySelector('#nkh-tat').parentNode.querySelector('select[data-a1="loai"]'); s.value = 'Giao ban PGD'; s.dispatchEvent(new Event('change', {bubbles:true}));
    const loc = Array.from(document.querySelectorAll('#nkh-tat .nkh-o')).map(x=>x.querySelector('.nkh-loai').textContent); NKH.L = {q:'', loai:''}; dongHop();
    return {chu, soNgay, tat0, tim, loc, id2}; }, r2);
- ok('④ danh sách ngày: giờ · loại · dòng đầu nội dung · 📍 địa bàn · ☑ số việc; 📚 Tất cả: tìm chữ không dấu, lọc loại', /Họp tổ TK&VV/.test(r4.chu) && /Kiểm tra sổ sách tổ/.test(r4.chu) && /📍/.test(r4.chu) && /☑ 1/.test(r4.chu) && r4.soNgay===2 && r4.tat0===2 && r4.tim===1 && r4.loc.join()==='Giao ban PGD', JSON.stringify(r4));
+ ok('④ danh sách ngày: giờ · loại · dòng đầu nội dung · 📍 địa bàn · ☑ số việc; 📚 Tất cả: tìm chữ không dấu, lọc loại', /Họp tổ TK&VV/.test(r4.chu) && /Kiểm tra sổ sách tổ/.test(r4.chu) && /📍/.test(r4.chu) && /☑ 0\/1/.test(r4.chu) && r4.soNgay===2 && r4.tat0===2 && r4.tim===1 && r4.loc.join()==='Giao ban PGD', JSON.stringify(r4));
  /* ⑤ ⚙ sửa loại họp */
  const r5 = await p.evaluate(async(a)=>{ NKH.mo(a.id); await new Promise(z=>setTimeout(z, 50)); document.querySelector('[data-lenh="nkh.suaLoai"]').click(); await new Promise(z=>setTimeout(z, 50));
    document.getElementById('nkh-loai').value = 'Họp tổ TK&VV\nHọp chi bộ\nHọp tổ TK&VV\n\nKhác'; document.querySelector('[data-lenh="nkh.luuLoai"]').click(); await new Promise(z=>setTimeout(z, 80));
@@ -67,6 +67,28 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    return {inOk:/NHẬT KÝ CUỘC HỌP/.test(h) && /Kiểm tra sổ sách tổ/.test(h) && /Chủ trì:<\/b> CBTD/.test(h) && /Thu lãi tồn hộ A — hạn 20\/12\/2026/.test(h) && /<\/body>/.test(h), luoiCoHop:/Kiểm tra sổ sách tổ/.test(luoi), conLai, rac}; }, r2);
  ok('⑥ 🖨 In biên bản: tiêu đề, thời gian, địa điểm, chủ trì, nội dung, kết luận kèm hạn (khuôn in chung)', r6.inOk, JSON.stringify(r6));
  ok('⑦ cuộc họp không lẫn vào lưới Note màu; 🗑 Xóa → vào thùng rác (noteXoa)', !r6.luoiCoHop && !r6.conLai && r6.rac, JSON.stringify(r6));
+ /* ⑧ 3.652 (anh 12/12 "hoàn chỉnh chức năng họp" → "code và làm theo em"): theo dõi việc giao · Cần xử lý · mẫu theo loại · thành phần gợi ý · lịch 📓 · in kèm ảnh + chỗ ký · lọc Tất cả theo tổ / quá hạn */
+ const r8 = await p.evaluate(async(x)=>{ const iso = LICH.chon; ntDatChe('hop');
+   NKH.moi(iso); const id = NKH.id, m = ntTim(id); m.hop.loai = 'Họp tổ TK&VV'; m.hop.thanhPhan = ''; m.hop.to = x.tA.ma; m.hop.xa = x.tA.xa || '';
+   m.hop.kl = [{id:'k1', nd:'Việc quá hạn', han:'2020-01-01', todo:''}, {id:'k2', nd:'Việc sẽ xong', han:'2099-01-01', todo:''}, {id:'k3', nd:'Việc đang làm', han:'2099-02-01', todo:''}];
+   NKH.mo(id); await new Promise(z=>setTimeout(z, 50)); document.querySelector('[data-lenh="nkh.todo"][data-a1="k2"]').click(); await new Promise(z=>setTimeout(z, 50));
+   const d2 = ntTim(ntTim(id).hop.kl[1].todo); d2.xong = new Date().toISOString(); NKH.mo(id); await new Promise(z=>setTimeout(z, 50));
+   const tt = Array.from(document.querySelectorAll('#nkh-hop .nkh-tt')).map(e=>e.textContent);
+   /* mẫu */ const coMau = !!document.querySelector('[data-lenh="nkh.chenMau"]'); ntTim(id).nd = 'Ghi trước'; document.querySelector('[data-lenh="nkh.chenMau"]').click(); await new Promise(z=>setTimeout(z, 50)); const nd = ntTim(id).nd;
+   /* thành phần gợi ý từ cuộc họp khác */ NKH.moi(iso); const id2 = NKH.id; ntTim(id2).hop.thanhPhan = 'Tổ trưởng, Hội ND xã'; NKH.mo(id);
+   const chip = Array.from(document.querySelectorAll('#nkh-hop .nkh-chip')).map(e=>e.getAttribute('data-a1')); document.querySelector('#nkh-hop .nkh-chip[data-a1="Hội ND xã"]').click(); await new Promise(z=>setTimeout(z, 50)); const tp = ntTim(id).hop.thanhPhan;
+   dongHop(); veLich(); await new Promise(z=>setTimeout(z, 50));
+   const dong = Array.from(document.querySelectorAll('.nkh-o')).map(e=>e.textContent).find(t=>/Ghi trước/.test(t)) || '', lich = !!document.querySelector('.lc-o[data-iso="'+iso+'"] .lc-hop');
+   ve(); await new Promise(z=>setTimeout(z, 100)); const cxl = Array.from(document.querySelectorAll('.gon-chip')).map(e=>e.textContent).join('|');
+   /* in */ ntTim(id).dinh = [{k:'rieng', id:'a1', ten:'a.jpg', anh:true, co:10}]; const lnd = window.layNoiDung; window.layNoiDung = ()=>Promise.resolve(new Blob(['xx'], {type:'image/jpeg'}));
+   const ib = window.inBlob; let inH = ''; window.inBlob = (b)=>b.text().then(t=>{ inH = t; }); NKH.id = id; await NKH.in(); await new Promise(z=>setTimeout(z, 100)); window.inBlob = ib; window.layNoiDung = lnd; ntTim(id).dinh = [];
+   /* lọc Tất cả */ NKH.L = {q:'', loai:'', qh:''}; NKH.LS = {xa:'', diem:'', hoi:'', ma:'', q:'', i:0}; NKH.tatCa(); await new Promise(z=>setTimeout(z, 50));
+   const tat0 = document.querySelectorAll('#nkh-tat .nkh-o').length; document.querySelector('[data-lenh="nkh.locQH"]').click(); const tatQH = document.querySelectorAll('#nkh-tat .nkh-o').length; document.querySelector('[data-lenh="nkh.locQH"]').click();
+   GCDB.chonTo('nkhl', x.tA.ma); await new Promise(z=>setTimeout(z, 50)); const tatTo = document.querySelectorAll('#nkh-tat .nkh-o').length; dongHop(); NKH.LS = {xa:'', diem:'', hoi:'', ma:'', q:'', i:0};
+   return {tt, coMau, nd, chip, tp, dong, lich, cxl, inAnh:/<img src="data:image\/jpeg/.test(inH), inKy:/CHỦ TRÌ/.test(inH) && /THƯ KÝ/.test(inH), tat0, tatQH, tatTo}; }, r1);
+ ok('⑧ việc giao: ✓ xong (tick ở TO-DO) · ⏰ quá hạn · đang làm; danh sách ghi ☑ xong/tổng và ⏰; Cần xử lý ở Hôm nay có "📓 … việc giao quá hạn"', r8.tt.join()==='⏰ quá hạn,✓ xong,đang làm' && /☑ 1\/3/.test(r8.dong) && /⏰ 1/.test(r8.dong) && /📓 \d+ việc giao quá hạn/.test(r8.cxl), JSON.stringify(r8));
+ ok('⑧ 📋 Chèn mẫu theo loại (nối sau phần đã ghi); thành phần gợi ý từ cuộc họp trước, bấm để thêm; lịch có dấu 📓', r8.coMau && /^Ghi trước\n\n1\. Tình hình hoạt động của tổ:/.test(r8.nd) && r8.chip.indexOf('Hội ND xã')>=0 && r8.tp==='Hội ND xã' && r8.lich, JSON.stringify({nd:r8.nd, chip:r8.chip, tp:r8.tp, lich:r8.lich}));
+ ok('⑧ In biên bản kèm ảnh + chỗ ký Thư ký / Chủ trì; 📚 Tất cả lọc ⏰ có việc quá hạn và theo tổ', r8.inAnh && r8.inKy && r8.tatQH>=1 && r8.tatQH<r8.tat0 && r8.tatTo>=1 && r8.tatTo<r8.tat0, JSON.stringify(r8));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t452 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();
