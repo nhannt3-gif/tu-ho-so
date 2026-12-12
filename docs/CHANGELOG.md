@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.650 — 12/12/2026 — 📓 Nhật ký họp (TK 2)
+- **Nguồn:** anh 12/12: "trong ghi chú anh cần thêm 1 chức năng ghi nhật ký, kiểu có 1 cuộc họp sẽ ghi lại nội dung cuộc họp" → kế hoạch → "loại họp có thể chỉnh sửa trong cài đặt kế bên cho linh hoạt, ngày giờ như em đề xuất, địa bàn cho chọn, có thể có tại PGD, còn lại theo em".
+- **Gói mới js/04b6-nhat-ky-hop.js (NKH):** chế độ thứ 3 của ghi chú Hôm nay **📓 Họp** (cạnh Dòng / Note màu): danh sách cuộc họp của ngày (giờ · loại · dòng đầu nội dung · 📍 địa bàn · số việc / file), **＋ Ghi cuộc họp**, **📚 Tất cả cuộc họp** (tìm chữ không dấu, lọc loại). Hộp ghi: Loại (⚙ sửa danh sách ngay bên cạnh — `D.cauHinh.hopLoai`), Ngày, Giờ (mặc định lúc bấm), Địa bàn (🏢 Tại PGD hoặc dòng chọn Xã › Điểm GD › Hội › Tổ của GCDB), Chủ trì, Thành phần, Nội dung (tự lưu khi gõ), Kết luận / việc giao (hạn, **→ TO-DO** tạo dòng ngày hạn gắn tổ của cuộc họp), 📷 Chụp ảnh / 📁 File (cách gắn của ghi chú), 🖨 In biên bản (khuôn in chung), 🗑 Xóa (thùng rác).
+- **Lưu:** 1 cuộc họp = 1 mẩu ghi chú `kieu:'hop'` (chung kho + đồng bộ lịch, thùng rác); `ntNgay` bỏ mẩu họp khỏi lưới Note màu. GCDB (js/04b5) thêm `dangKyNgoai` để gói khác dùng dòng chọn.
+- **Phép thử:** t452 (8 ý).
+
 ## 3.649 — 12/12/2026 — TO-DO: ✓ Xác nhận tổ tự nhận + ô chọn đậm (TK 2)
 - **Nguồn:** anh 12/12 (ảnh bảng TO-DO: dòng Tùng chọn tay có ✓ xanh, dòng tự nhận không): "nút xã, điểm GD để lọc cho màu đậm và nổi lên 1 chút, app tự nhận sau khi xác nhận sẽ giống nhau hết cho dễ xem".
 - **Sửa (js/04b5, js/04b3, css):** nút **✓ Xác nhận n** (cạnh ⇅ Sắp theo địa bàn, chỉ hiện khi còn dòng app tự nhận CHẮC) → ghi `dbTo` cho các dòng đó như chọn tay — hiện ✓ giống nhau, sửa chữ sau này không đổi tổ; ↶ hoàn tác. Ô chọn Xã · Điểm GD · Hội · ô Tổ ở dòng chọn: chữ đậm, nền sáng, viền nâu, bóng nổi; ô đã chọn đậm màu hơn.

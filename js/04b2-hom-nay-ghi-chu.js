@@ -186,7 +186,7 @@ function dongChuyenHomQua(iso){
   luu(); henDongBoLich(); veNhatKy(); veLich();
   bao('Đã chuyển '+ds.length+' việc chưa xong sang hôm nay.', 4);
 }
-function ntCheDo(){ return D.cauHinh.nkChe==='note' ? 'note' : 'don'; }
+function ntCheDo(){ return D.cauHinh.nkChe==='note' ? 'note' : (D.cauHinh.nkChe==='hop' && typeof NKH!=='undefined') ? 'hop' : 'don'; }   /* 3.650: + 📓 Họp (js/04b6) */
 /* Enter ở giữa danh sách = thêm dòng mới ngay dưới; ô rỗng + Backspace = xóa dòng */
 function dongPhim(ev, id, iso){
   if(ev.key==='Enter'){
@@ -206,13 +206,13 @@ function dongCaoTuDong(el){ el.style.height='auto'; el.style.height=(el.scrollHe
 function ntDatChe(che){
   if(ntCheDo()===che) return;
   D.cauHinh.nkChe = che; luu(); veNhatKy();
-  bao(che==='note' ? 'Chế độ Note: mẩu giấy màu, ghim được. Chữ cũ vẫn còn nguyên.'
+  bao(che==='hop' ? '📓 Nhật ký họp: ghi nội dung từng cuộc họp — bấm ＋ Ghi cuộc họp.' : che==='note' ? 'Chế độ Note: mẩu giấy màu, ghim được. Chữ cũ vẫn còn nguyên.'
                    : 'Chế độ Đơn giản: một ô ghi chép như trước.', 4);
 }
 function ntNgay(iso){
   /* xếp ổn định: ghim trước, rồi theo thứ tự anh sắp (thuTu), rồi theo lúc tạo — KHÔNG theo lúc sửa
      (nếu theo lúc sửa thì mẩu nhảy chỗ ngay khi đang gõ) */
-  return ntData().note.filter(function(x){ return x.ngay===iso; })
+  return ntData().note.filter(function(x){ return x.ngay===iso && x.kieu!=='hop'; })   /* 3.650: cuộc họp hiện ở chế độ 📓 Họp */
     .sort(function(a,b){
       return (b.ghim?1:0)-(a.ghim?1:0) ||
              ((a.thuTu===undefined?9999:a.thuTu) - (b.thuTu===undefined?9999:b.thuTu)) ||
