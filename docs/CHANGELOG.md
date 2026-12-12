@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.648 — 11/12/2026 — Bớt giật khi dựng số liệu / Kiểm tra kỳ (TK 2)
+- **Nguồn:** anh 11/12: "chạy giật lag", "giật lag như hz thấp" → đề xuất B → "ok tiếp tối ưu".
+- **Đo (bộ giả cỡ thật tests/gia31, 25 nghìn món, Playwright longtask):** trước — dựng kỳ (KHO.nap) đứng máy liền 608 ms, Kiểm tra kỳ 1.024 ms, chốt ma trận 612 ms. Sau — 244 ms, 231 ms, 447 ms (chốt chỉ chạy khi máy rảnh ≥ 60 giây; phần còn lại là trình duyệt ghi / đọc IndexedDB — không chia được nếu không đổi cách lưu).
+- **Sửa (kết quả số liệu không đổi):** ① `slMoBangDan` (js/22-so-lieu) — giải nén bảng từng 3.000 dòng, nhường máy giữa phần; `slBo0` nhường máy sau đọc bảng + dùng giải nén từng phần. ② `slKiemTra` (js/22k) nhường máy ở 3 chỗ (sau phép đối chiếu sẵn có · giữa 2 nửa phép kiểm · trước bảng đối chiếu chéo). ③ `slChuan` nhớ kết quả theo chuỗi (hàm thuần; tối đa 50 nghìn mục rồi làm lại) — Kiểm tra kỳ chuẩn hóa tên xã ~100 nghìn lần. ④ `twTinh31` (js/22i) gọi khoa(o) 1 lần / dòng (trước 2 lần).
+- **Phép thử:** hồi quy đủ 330/331 — t396 trượt khi chạy song song: phép thử đọc dấu lãi dồn trên bộ cũ trong khi toNap dùng bộ đã làm mới sau slGhi (dựng bộ nay nhường máy nên chậm hơn) → t396 kiểm trên bộ toNap dùng (K8.B); chạy 4 bản song song đạt cả 4.
+
 ## 3.647 — 11/12/2026 — TO-DO dạng bảng ẩn + chụp ảnh kèm bằng khung camera của app (TK 2)
 - **Nguồn:** anh 11/12: "nếu được các dòng sắp xếp theo như 1 bảng ẩn, có thể sắp xếp khi nhấp vào" · "nếu chưa có xã tổ của dòng coi như trống" · "chỗ thêm file kèm sau này nên nối với camera để chụp ảnh và lưu kèm" → kế hoạch → "code và gộp".
 - **Bảng ẩn (js/04b5, js/04b3, css):** dòng tiêu đề mảnh ☐ · Xã · Tổ · Nội dung · Giờ; mỗi dòng có cột Xã, Tổ (app tự nhận / chọn tay ✓; chưa rõ → trống, rê chuột thấy 📍＋; "?" khi lệch). Bấm tiêu đề: ▲ → ▼ → về thứ tự ghi (+ chữ "↺ thứ tự ghi"). Sắp Xã: xã quản lý trước › tổ › giờ ghi. Dòng trống luôn cuối, giữ thứ tự ghi. **Chỉ cách xem** — thứ tự lưu không đổi (⇅ Sắp theo địa bàn vẫn để đổi hẳn); nhớ ở `D.cauHinh.nkSx`; đang sắp thì ẩn ↑↓. Điện thoại: ẩn cột Xã / Giờ. Bỏ nhãn chip 📍 cạnh giờ (thay bằng 2 cột).
