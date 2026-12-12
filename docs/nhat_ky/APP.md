@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 12/12/2026 — TK 2 · 3.655
+- Đã làm: gộp 3.654 (#720); 3.655 gói mới js/36e DBL — Lịch · ghi chú · họp qua DBN sổ 'lc' (trước: đẩy ghi đè lich.json không kéo trước → 2 máy có thể mất ghi chú). 36e vào danh sách CHUNG của hồi quy.
+- Chờ ai: tiếp 3.656 chuẩn hóa mã ghi chú (onclick → data-lenh), rồi ma trận / kho PDF bảng gọn, sổ khóa localStorage.
+- Lưu ý / bẫy: ghi chép ngày kiểu cũ (nhatKy) bị app tách thành dòng TO-DO khi vẽ (3.18) — đồng bộ k|ngày vẫn đúng, phép thử tìm theo chữ.
+
 ### 12/12/2026 — TK 2 · 3.654
 - Đã làm: gộp 3.653 (#719); 3.654 GCDB nguồn tổ = danh bạ (không dựng kỳ lúc mở app vì ghi chú) + slNapSan kỳ phụ chờ anh để yên máy ≥ 2,5 s.
 - Chờ ai: tiếp bước thống nhất lưu trữ (anh "code hết và gộp"): ma trận / kho PDF bảng gọn → sổ khóa localStorage → Lịch qua DBN. Đính chính: danh sách hồ sơ ĐÃ qua DBN 'kd' từ 3.627 — bước 2 chỉ còn Lịch.
