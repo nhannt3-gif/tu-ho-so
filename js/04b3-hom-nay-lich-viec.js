@@ -408,8 +408,7 @@ function veNhatKy(){
         return '<div class="dong-o nt-'+(m.mau||'trang')+(m.xong?' xong':'')+(chon?' dang-chon':'')+'">'+
           '<span class="dong-tick" data-lenh="f04b3.dongXong" data-a1="'+m.id+'" title="'+(m.xong?'Bỏ đánh dấu xong':'Đánh dấu xong')+'">'+(m.xong?'✓':'')+'</span>'+
           (bang ? GCDB.oCot(m) : '')+
-          '<textarea rows="1" class="dong-chu" data-lenh="f04b3.ntGo" data-su="input" data-a1="'+m.id+'" onfocus="dongCaoTuDong(this)" '+
-            'onblur="ntRoiO(\''+m.id+'\');this.style.height=\'\'" onkeydown="dongPhim(event,\''+m.id+'\',\''+c+'\')">'+coChuHTML(m.nd||'')+'</textarea>'+
+          '<textarea rows="1" class="dong-chu" data-lenh="f04b3.ntGo" data-su="input" data-a1="'+m.id+'" data-a2="'+c+'" data-roi="1">'+coChuHTML(m.nd||'')+'</textarea>'+
           '<span class="dong-gio">'+(m.xong ? 'xong '+m.xong.slice(11,16) : (m.taoLuc||'').slice(11,16))+'</span>'+
           '<span class="dong-thaotac">'+
             '<button title="Gắn ảnh / file" data-lenh="f04b3.nkMenuDinh" data-a1="'+m.id+'">📎</button>'+
@@ -422,7 +421,7 @@ function veNhatKy(){
           '<span class="nt-luu" id="nt-luu-'+m.id+'"></span>'+
           /* 3.53: chấm màu chỉ hiện khi chạm / rê vào dòng — các nút khác hiện sẵn */
           '<span class="dong-mau">'+Object.keys(NT_MAU).map(function(k){
-              return '<i class="dcham nt-'+k+(m.mau===k?' bat':'')+'" title="'+NT_MAU[k]+'" onmousedown="event.preventDefault()" data-lenh="f04b3.dongDoiMau" data-a1="'+m.id+'" data-a2="'+k+'"></i>';
+              return '<i class="dcham nt-'+k+(m.mau===k?' bat':'')+'" title="'+NT_MAU[k]+'" data-giu="1" data-lenh="f04b3.dongDoiMau" data-a1="'+m.id+'" data-a2="'+k+'"></i>';
             }).join('')+'<small>màu dòng</small></span></div>'+nkDinhHTML(m);
       }).join('') : '<div class="lc-rong">Chưa có việc nào — gõ vào ô dưới cùng rồi bấm Enter</div>')+'</div>';
     if(DONG_CHON.length) h += '<div class="dong-nhom">Đã chọn <b>'+DONG_CHON.length+'</b> dòng'+
@@ -444,7 +443,7 @@ function veNhatKy(){
   h += '</div>';   /* đóng .nk-than */
   if(che==='don' && typeof GCDB!=='undefined') h += GCDB.oGhi();   /* 3.645: 📍 Xã › Điểm GD › Hội › Tổ cho dòng ghi mới */
   if(che==='don') h += '<div class="o-go"><button class="og-cam" data-lenh="f04b3.nkChupNhanh" title="Chụp ảnh — tự lưu thành một dòng của ngày này">📷</button>'+
-    '<input id="nk-dong-moi" placeholder="Gõ việc rồi bấm Enter…" onkeydown="dongGoThem(this,\''+c+'\',event)">'+
+    '<input id="nk-dong-moi" placeholder="Gõ việc rồi bấm Enter…" data-a1="'+c+'">'+
     '<button class="og-them" data-lenh="f04b3.themDong" data-a1="'+c+'">Thêm</button></div>';
   h += '</div>';   /* đóng .nk-trang */
   /* 3.651 (anh 12/12 "chỗ ghi chú kiểu em đang vẽ lại giao diện nên gây ra hiện tượng lag"): nội dung không đổi → KHÔNG thay khung (khỏi nạp lại ảnh, khỏi giật con trỏ);
@@ -936,6 +935,14 @@ function kyThieu(){
 
 /* ---------- 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f04b3.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng hàm cũ, tham số ở data-a1…, data-dong="1" = đóng hộp trước ---------- */
 var HN_VIEC = [];   /* 3.562: việc "Cần xử lý" đang hiện (fn là hàm, trước là chuỗi lệnh onclick) */
+/* 3.656: bộ nghe chung khối TO-DO (thay on…="" viết thẳng) — dòng: vào ô tự cao, rời ô lưu + thu, phím (Enter / Backspace…); ô Gõ việc: Enter; chấm màu: giữ focus */
+if(typeof document!=='undefined'){
+  document.addEventListener('focusin', function(ev){ var t = ev.target; if(t && t.classList && t.classList.contains('dong-chu')) dongCaoTuDong(t); });
+  document.addEventListener('focusout', function(ev){ var t = ev.target; if(t && t.classList && t.classList.contains('dong-chu')) t.style.height = ''; });
+  document.addEventListener('keydown', function(ev){ var t = ev.target; if(!t || !t.classList) return;
+    if(t.classList.contains('dong-chu')) dongPhim(ev, t.getAttribute('data-a1'), t.getAttribute('data-a2'));
+    else if(t.id==='nk-dong-moi') dongGoThem(t, t.getAttribute('data-a1'), ev); });
+  document.addEventListener('mousedown', function(ev){ if(ev.target && ev.target.closest && ev.target.closest('[data-giu="1"]')) ev.preventDefault(); }); }
 gdDangKy('f04b3', gdLenh({   /* 3.562: thay onclick / oninput viết thẳng */
   phong:function(el){ datPhongSo(gdA(el, 1)); dongHop(); }, lcXong:function(el){ lcXong(gdA(el, 1)); },
   ntGo:function(el){ ntGo(gdA(el, 1), el); dongCaoTuDong(el); }, xoaDong:function(){ dongXoa(DONG_CHON.slice()); },

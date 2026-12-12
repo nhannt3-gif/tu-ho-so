@@ -45,6 +45,13 @@ def boChuoi(t):
     return ''.join(out)
 js2=boChuoi(js)
 # 3.557: hàm bị thay hẳn (xem thước đo thay_han) — bỏ qua tên làm khóa trong bảng lệnh ({ten:function…})
+def khoa_may_la():
+    try:
+        import importlib.util
+        sp = importlib.util.spec_from_file_location('so_khoa_may', os.path.join(G,'tools','so_khoa_may.py')); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        return len(set(m.quet()) - set(m.doc_so().get('khoa', {})))
+    except Exception: return 0
+
 def thay_han(t):
     ra=[]
     for m in re.finditer(r'^function ([\w$]+)\s*\(',t,re.M):
@@ -141,8 +148,10 @@ if len(sys.argv)<2:
         # 3.502: khóa D.cauHinh dùng trong code mà chưa ghi sổ tests/cau_hinh.json (tools/so_cau_hinh.py --them) — mốc 0
         # 3.557 (anh 20/11 "rà soát chuẩn hóa code cho gọn"): hàm bị THAY HẲN — `function x(){…}` rồi file sau gán `x = function…` mà không giữ bản cũ (bọc) → thân cũ là mã chết; mốc 0
         'thay_han':len(thay_han(js2)),
-        'cau_hinh_la':len(set(k for t in nd.values() for k in re.findall(r'\bcauHinh\.([A-Za-z_$][\w$]*)', t)) - set(json.load(open(os.path.join(G,'tests','cau_hinh.json'),encoding='utf-8'))['khoa']) if os.path.exists(os.path.join(G,'tests','cau_hinh.json')) else set())}
-    ten={'js_kb':'JS KB','css_kb':'CSS KB','ham':'hàm chung','bien':'biến chung','mo_coi':'mồ côi','dong_dai':'dòng >400','onclick':'onclick','file_lon':'file >150 KB','kho_thang':'đọc thẳng biến kho','ma_tran_ngoai':'đọc ma trận chốt ngoài gói','bang_goc':'đọc thẳng bảng gốc','nhanh_mau':'nhánh mẫu riêng (js/25*)','ham_chet':'hàm không tới được','ham_trung':'hàm trùng','css_chet':'lớp CSS chết','goi_moi':'hàm rời ở gói mới','cau_hinh_la':'khóa cấu hình chưa ghi sổ','thay_han':'hàm bị thay hẳn'}
+        'cau_hinh_la':len(set(k for t in nd.values() for k in re.findall(r'\bcauHinh\.([A-Za-z_$][\w$]*)', t)) - set(json.load(open(os.path.join(G,'tests','cau_hinh.json'),encoding='utf-8'))['khoa']) if os.path.exists(os.path.join(G,'tests','cau_hinh.json')) else set()),
+        # 3.657 (anh 12/12 "lưu trữ thống nhất" → sổ khóa máy): khóa localStorage / sessionStorage trong code chưa ghi sổ tests/khoa_may.json (tools/so_khoa_may.py --them) — mốc 0
+        'khoa_may_la':khoa_may_la()}
+    ten={'js_kb':'JS KB','css_kb':'CSS KB','ham':'hàm chung','bien':'biến chung','mo_coi':'mồ côi','dong_dai':'dòng >400','onclick':'onclick','file_lon':'file >150 KB','kho_thang':'đọc thẳng biến kho','ma_tran_ngoai':'đọc ma trận chốt ngoài gói','bang_goc':'đọc thẳng bảng gốc','nhanh_mau':'nhánh mẫu riêng (js/25*)','ham_chet':'hàm không tới được','ham_trung':'hàm trùng','css_chet':'lớp CSS chết','goi_moi':'hàm rời ở gói mới','cau_hinh_la':'khóa cấu hình chưa ghi sổ','thay_han':'hàm bị thay hẳn','khoa_may_la':'khóa máy chưa ghi sổ'}
     pm=os.path.join(G,'tests','do_moc.json'); moc=json.load(open(pm,encoding='utf-8')) if os.path.exists(pm) else {}
     if MOC or not moc: json.dump(do,open(pm,'w',encoding='utf-8'),ensure_ascii=False,indent=1); moc=do
     vuot=[k for k in do if k in moc and do[k]>moc[k] and k not in ('js_kb','css_kb','ham','bien')]

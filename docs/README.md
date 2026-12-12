@@ -25,6 +25,7 @@
 | `QUY_TAC_SOAN_MAU.md` · `GOP_Y_MAU.md` | Soạn / sửa mẫu in |
 | `KE_HOACH_PHAN_BO_KH.md` | Tab 🎯 Phân bổ kế hoạch |
 | `SO_CAU_HINH.md` (tự sinh) | Khóa cấu hình `D.cauHinh` — chủ, chỗ dùng (3.502) |
+| `SO_KHOA_MAY.md` (tự sinh) | Khóa localStorage / sessionStorage riêng máy — loại, chỗ dùng, mô tả (3.657; `tools/so_khoa_may.py`) |
 | `DA_CHOT.md` (tự sinh) | Phép thử đã chốt (hồi quy theo đổi) |
 | `DO_TOC_DO.md` | Số đo tốc độ, đề xuất tốc độ chưa làm |
 | `BAN_GIAO_VIEC_CON_LAI.md` | Bảng thử máy thật từng bản + ghi chú kỹ thuật (grep, không đọc cả) |

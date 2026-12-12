@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.655', ds:[
+var CO_GI_MOI = {ban:'3.657', ds:[
+  ["🗄 Ma trận chốt tháng lưu máy cùng dạng gọn như kho số liệu; có sổ khóa lưu riêng máy (docs/SO_KHOA_MAY.md) — dùng y như cũ", "doiNgan(7)"],
+  ["🧹 Ghi chú theo chuẩn mã chung của app (sự kiện qua bộ nghe chung, không còn gắn thẳng trong HTML) — dùng y như cũ", "doiNgan(0)"],
   ["🔄 Lịch · ghi chú · cuộc họp đồng bộ Drive theo khuôn chung (từng mục, bản sau thắng) — 2 máy cùng ghi không còn mất ghi chú của nhau", "doiNgan(0)"],
   ["⚡ Mở app nhanh hơn: ghi chú nhận Xã · Tổ ngay từ danh bạ (không chờ dựng số liệu); dựng sẵn các tháng phụ chỉ khi anh để yên máy", "doiNgan(0)"],
   ["⚡ Mở app / đổi kỳ nhanh hơn: bảng số liệu lưu trong máy dạng gọn — đọc bảng Mẫu 31 từ 0,33–0,4 giây còn 0,05 giây; bảng cũ tự chuyển khi máy rảnh", "doiNgan(0)"],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.655', ds:[
   ["📋 TO-DO dạng bảng ẩn: cột ☐ · Xã · Tổ · Nội dung · Giờ — bấm tiêu đề để sắp ▲ ▼ (chỉ cách xem, dòng chưa rõ xã / tổ để trống, xếp cuối)", "doiNgan(0)"],
   ["📷 Chụp ảnh kèm ghi chú: 📎 › 📷 Chụp ảnh / nút 📷 mở khung camera ngay trong app (cả webcam máy tính), chụp nhiều tấm → Xong → lưu kèm dòng", "doiNgan(0)"],
   ["📍 TO-DO tự nhận thêm theo CCCD, số khế ước (KU), tên hộ sau chữ \"hộ\"; đang gõ dòng mới hiện trước \"📍 sẽ gắn: Tổ … (theo …)\"", "doiNgan(0)"],
-  ["📍 TO-DO LIST: dòng chọn Xã › Điểm GD › Hội › Tổ ngay trên ô Gõ việc — chọn tổ rồi gõ, các dòng ghi đều gắn tổ; hộp 📍 chỉnh dòng dùng chung dòng chọn này", "doiNgan(0)"],
-  ["📍 TO-DO LIST: bấm nhãn / 📍＋ để chọn tay Xã › Điểm GD › Tổ cho từng dòng (📍✓); mã KH và chữ \"Tổ …\" chỉ 2 tổ khác nhau → 📍 ? để anh chọn", "doiNgan(0)"],
-  ["🩹 TO-DO LIST: nhãn 📍 Xã › Tổ / nút ⇅ chạy được ngay ở Hôm nay (tự dựng số liệu tổ khi máy rảnh); nhận cả tên tổ trưởng ngắn (\"Tổ Hồng Nhung\") nếu đúng 1 tổ", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📍 TO-DO LIST: dòng chọn Xã › Điểm GD › Hội › Tổ ngay trên ô Gõ việc — chọn tổ rồi gõ, các dòng ghi đều gắn tổ; hộp 📍 chỉnh dòng dùng chung dòng chọn này", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.657 · Số liệu › ma trận chốt: tháng đã chốt mở / xem lịch sử năm khách như cũ; máy cũ mở app vẫn đọc được bản chốt cũ",
+    "3.656 · Ghi chú: Enter thêm dòng, Backspace dòng rỗng xóa, Gõ việc + Enter, kéo thả Note màu, 📎 xem / gỡ / chụp, vuốt ảnh trên điện thoại — như cũ",
     "3.655 · Mở app ở 2 máy, ghi TO-DO ở cả 2 → khoảng 1 phút sau mỗi máy thấy đủ dòng của máy kia; sửa / xóa 1 dòng ở máy này → máy kia theo",
     "3.654 · Mở app ở Hôm nay → cột Xã · Tổ và dòng chọn tổ hiện ngay; trong lúc rê chuột / gõ, app không dựng thêm tháng cũ",
     "3.653 · Mở app, đổi kỳ, vào Sao kê / Tổ → mượt hơn; số liệu các báo cáo y như trước",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.655', ds:[
     "3.643 · Mở app (Hôm nay) chờ vài giây → các dòng TO-DO có 📍 Xã › Tổ; dòng 'Tổ Hồng Nhung …' (tên ngắn) có nhãn nếu chỉ 1 tổ; bấm ⇅ Sắp theo địa bàn",
     "3.642 · Hôm nay › TO-DO LIST: dòng có mã KH / \"Tổ <tên tổ trưởng>\" hiện 📍 Xã › Tổ; bấm ⇅ Sắp theo địa bàn → gom theo Xã › Điểm GD › Tổ, dòng chưa rõ xuống cuối; ↶ về như cũ",
     "3.641 · Mở 📈 Theo dõi hộ vay cả năm 1 khách (lần đầu chờ 1–3 phút, xem thanh tiến độ 'Kiểm tra kỳ T… / Chốt T…') → tháng Đạt có số; tháng chưa Đạt ghi 'thiếu file …'; Nạp & KT các tháng đó hiện ✓ / thiếu",
-    "3.640 · Mở 📈 Theo dõi hộ vay cả năm của 1 khách → tháng 9, 10 (đã chốt trên Drive) có số liệu; tháng 1–8 ghi lý do (chưa nạp Mẫu 31 / Kiểm tra kỳ chưa Đạt)",
-    "3.639 · Số liệu › Sao kê (hoặc Tra cứu) › lọc Phường Gia Lộc → khung Lọc địa bàn không còn chữ đè; nút 🏷 Tên ấp cũ ở dải tiêu đề, bấm vẫn hiện danh sách",
-    "3.638 · Tra cứu khách › 📈 Theo dõi cả năm → 3 bảng (TK 105 · dư nợ · từng món), đầu có ngày vay; In / Excel"],
+    "3.640 · Mở 📈 Theo dõi hộ vay cả năm của 1 khách → tháng 9, 10 (đã chốt trên Drive) có số liệu; tháng 1–8 ghi lý do (chưa nạp Mẫu 31 / Kiểm tra kỳ chưa Đạt)"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

@@ -656,7 +656,7 @@ function hsNoiDong(){ var w = HS_PIP; if(!w) return; HS_PIP = null; try{ w.close
 function dbSoMa(a, b){ var x = String(a.ma||''), y = String(b.ma||'');
   if(!x && !y) return String(a.xa||a.ten||'').localeCompare(String(b.xa||b.ten||''), 'vi');
   if(!x) return 1; if(!y) return -1; return x.localeCompare(y, 'vi', {numeric:true}); }
-function dbMa(ma){ return ma ? '<code class="db-ma" onclick="event.stopPropagation();event.preventDefault();ccChep(\''+coChuHTML(ma)+'\')" title="Bấm để chép mã">'+coChuHTML(ma)+'</code>' : '<code class="db-ma trong">chưa có mã</code>'; }
+function dbMa(ma){ return ma ? '<code class="db-ma" data-lenh="f04b.chepMa" data-a1="'+coChuHTML(ma)+'" title="Bấm để chép mã">'+coChuHTML(ma)+'</code>' : '<code class="db-ma trong">chưa có mã</code>'; }
 function dbTim(el){ CC.db.tim = el.value; var t = document.getElementById('db-cay'); if(t) t.innerHTML = dbCayHTML(); }
 function dbCayHTML(){
   var q = boDau(String(CC.db.tim||'')).toLowerCase().trim();
@@ -701,7 +701,10 @@ function dbChepBang(){
 /* ---------- trang NHẬT KÝ CÔNG VIỆC (giấy vàng) của ngày đang chọn ---------- */
 
 /* ---------- 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f04b.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng hàm cũ, tham số ở data-a1…, data-dong="1" = đóng hộp trước ---------- */
+/* 3.656: các ô / nút HSSV (hs…, ccChep trong khung HSSV) GIỮ on…="" viết thẳng — chúng có thể nằm trong CỬA SỔ NỔI (Document Picture-in-Picture,
+   trang riêng — bộ nghe chung GD của trang chính không nghe được) */
 gdDangKy('f04b', gdLenh({
+  chepMa:function(el, ev){ if(ev){ ev.preventDefault(); } ccChep(gdA(el, 1)); },
   ctvXem:function(el, ev){ CTV.xem = gdA(el, 1); veCC(); },
   ctvTim:function(el, ev){ CTV.tim = el.value; ctvVeDS(); },
   ctvMo:function(el, ev){ var i = +gdA(el, 1); CTV.mo = CTV.mo===i ? -1 : i; ctvVeDS(); },
