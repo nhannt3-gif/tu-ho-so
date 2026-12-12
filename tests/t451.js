@@ -13,7 +13,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  const r1 = await p.evaluate(async(files)=>{ await xongTV; try{dongHop()}catch(e){} window.SL_KHONG_TU_KIEM = 1;
    for(const f of files){ const s=atob(f.b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); const kq = await slDocFile(new File([u], f.n)); if(!kq.loi && kq.ky) try{ await slGhi(kq); }catch(e){} }
    const e31 = KHO.dsBang('hstd').filter(e=>String(e.ky).length===7).sort((a, c)=>a.ky<c.ky ? 1 : -1)[0]; const K = await KHO.nap(String(e31.ky)); KHO.datKy(K);
-   const tos = KHO.maTo().map(m=>KHO.to(m)).filter(t=>t && !toLaTT(t) && t.ten && t.xa && slChuan(t.ten).split(' ').length>=2);
+   const tos = GCDB.dsToMoi().filter(t=>t && t.ten && t.xa && slChuan(t.ten).split(' ').length>=2);   /* 3.654: nguồn tổ của GCDB (danh bạ) */
    const dem = {}; tos.forEach(t=>{ const n = slChuan(t.ten); dem[n] = (dem[n] || 0)+1; }); const don = tos.filter(t=>dem[slChuan(t.ten)]===1);
    const xa = {}; don.forEach(t=>{ (xa[t.xa] = xa[t.xa] || []).push(t); }); const dsXa = Object.keys(xa);
    const tA = xa[dsXa[0]][0], tB = (xa[dsXa[1]] || xa[dsXa[0]])[dsXa[1] ? 0 : 1];
@@ -44,16 +44,17 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  const mong = (AtruocB ? nhomA.concat(nhomB) : nhomB.concat(nhomA)).concat(cuoi);
  ok('③ ⇅ sắp: dòng chắc chắn theo Xã › Điểm GD › Tổ (trong tổ giữ thứ tự), 2 dòng chưa rõ xuống cuối giữ thứ tự; màn hình vẽ lại đúng', r2.moi.join('|')===mong.join('|') && r2.dom.join('|')===mong.join('|'), JSON.stringify({moi:r2.moi, mong}));
  ok('③ ↶ hoàn tác → về đúng thứ tự cũ; chữ từng dòng không đổi', r2.sauHT.join('|')===r2.cu.join('|') && r2.moi.slice().sort().join('|')===r2.cu.slice().sort().join('|'), JSON.stringify(r2.sauHT));
- /* ④ 3.643 (anh 11/12 "chưa chạy được sắp xếp"): mở Hôm nay khi CHƯA dựng kỳ (TO_K trống) + danh bạ khách chưa nạp → tự dựng kỳ chung rồi vẽ lại có nhãn; mã KH tra qua món Mẫu 31 */
- const r4 = await p.evaluate(async(x)=>{ const iso = ngayISO(nay()), K0 = KHO.kyDung(); D.cauHinh.kyChung = K0.thang || D.cauHinh.kyChung; KHO.datKy(null); GCDB.daThu = false; GCDB.ten = null;
-   const dk0 = KHO.dsKhach; KHO.dsKhach = ()=>({}); veLich(); const truoc = document.querySelectorAll('.dong-cto:not(.dong-db-them)').length;
-   await (GCDB.dangNap || Promise.resolve()); await new Promise(z=>setTimeout(z, 300));
-   const sau = Array.from(document.querySelectorAll('.dong-o')).map(__nh); const coKy = KHO.coKy(); KHO.dsKhach = dk0;
-   return {truoc, sau, coKy, kh:sau.find(t=>t && t===sau[1]) ? 1 : 0}; }, r1);
- ok('④ Hôm nay chưa dựng kỳ → tự dựng kỳ chung, vẽ lại có nhãn; danh bạ khách trống thì mã KH tra qua món Mẫu 31', r4.coKy && r4.truoc===0 && r4.sau.filter(Boolean).length>=4 && r4.sau.some(t=>t==='📍 '+ngXa(r1.tB.tenXa)+' › Tổ '+r1.tB.ten), JSON.stringify(r4));
+ /* ④ 3.643 → 3.654 (anh 12/12 "khi mới mở cập nhật còn chậm"): mở Hôm nay khi CHƯA dựng kỳ (TO_K trống) → nhận tổ NGAY từ danh bạ, KHÔNG dựng kỳ;
+    danh bạ chưa đọc xong lúc vẽ → chờ danh bạ rồi vẽ lại có nhãn */
+ const r4 = await p.evaluate(async(x)=>{ KHO.datKy(null); GCDB.daThu = false; GCDB.ten = null; GCDB.DB = null; veLich(); await new Promise(z=>setTimeout(z, 100));
+   const ngay = Array.from(document.querySelectorAll('.dong-o')).map(__nh), coKy1 = KHO.coKy(), dangDung = !!GCDB.dangNap;
+   const dk0 = KHO.dsKhach; KHO.dsKhach = ()=>({}); GCDB.DB = null; veNhatKy(); const trong = document.querySelectorAll('.dong-cto:not(.dong-db-them)').length;
+   KHO.dsKhach = dk0; await new Promise(z=>setTimeout(z, 1500)); const sau = Array.from(document.querySelectorAll('.dong-o')).map(__nh);
+   return {ngay, coKy1, dangDung, trong, sau, coKy2:KHO.coKy()}; }, r1);
+ ok('④ chưa dựng kỳ → cột Xã · Tổ có ngay từ danh bạ, không dựng kỳ; danh bạ chưa sẵn → chờ rồi tự vẽ lại', !r4.coKy1 && !r4.dangDung && !r4.coKy2 && r4.ngay.some(t=>t==='📍 '+ngXa(r1.tB.tenXa)+' › Tổ '+r1.tB.ten) && r4.trong===0 && r4.sau.join('|')===r4.ngay.join('|'), JSON.stringify(r4));
  /* ⑤ 3.643: tên ngắn (2 chữ cuối tên tổ trưởng) — khớp đúng 1 tổ thì chắc; đủ họ tên ưu tiên */
  const r5 = await p.evaluate((x)=>{ GCDB.ten = null; const w = slChuan(x.tA.ten).split(' '), ngan = x.tA.ten.split(/\s+/).slice(-2).join(' ');
-   const tos = KHO.maTo().map(m=>KHO.to(m)).filter(t=>t && !toLaTT(t) && t.ten), dung = tos.filter(t=>(' '+slChuan(t.ten)).endsWith(' '+slChuan(ngan))).length;
+   const tos = GCDB.dsToMoi().filter(t=>t && t.ten), dung = tos.filter(t=>(' '+slChuan(t.ten)).endsWith(' '+slChuan(ngan))).length;
    const r = GCDB.do('Tổ '+ngan+' hộ Z thiếu sổ'); return {ngan, dung, r:r && [r.chac, r.ma]}; }, r1);
  ok('⑤ "Tổ <2 chữ cuối tên tổ trưởng>": đúng 1 tổ → chắc; nhiều tổ → không chắc', r5.dung===1 ? (r5.r && r5.r.join()==='true,'+r1.tA.ma) : (r5.r && r5.r[0]===false), JSON.stringify(r5));
  /* ⑥ 3.644 (anh 11/12 "mỗi dòng nên có chỗ thêm chỉnh xã, tổ"): mã KH ↔ chữ "Tổ" lệch → "?"; bấm nhãn / 📍＋ → hộp Xã › Điểm GD › Tổ; chọn → 📍✓ (chọn tay thắng); ↺ để app tự nhận; ⇅ dùng tổ chọn tay */
