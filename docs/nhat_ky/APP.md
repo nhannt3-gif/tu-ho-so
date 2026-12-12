@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 12/12/2026 — TK 2 · 3.653
+- Đã làm: gộp 3.652 (#718); 3.653 bảng số liệu lưu dạng gọn trong máy (typed array) — đọc IndexedDB ~7× nhanh; Drive giữ mảng thường. Báo anh bản đồ lưu trữ (máy: 2 kho chung + ~20 khóa localStorage lẻ; 3 kiểu nén bảng; đồng bộ Drive 2 cách) + đề xuất 3 bước thống nhất.
+- Chờ ai: anh duyệt bước thống nhất lưu trữ (1 bảng gọn cho ma trận / kho PDF · 2 lịch + chỉ mục qua DBN · 3 sổ khóa localStorage).
+- Lưu ý / bẫy: cột bảng trong máy có thể là TypedArray — code mới đọc b.cot phải dùng slCotThang / slMoBang, JSON thì dùng slJsonThay.
+
 ### 12/12/2026 — TK 2 · 3.652
 - Đã làm: gộp 3.651 (#717); 3.652 hoàn chỉnh Họp (theo dõi việc giao, Cần xử lý, mẫu theo loại, thành phần gợi ý, lịch 📓, in ảnh + ký, lọc xã / tổ) + bớt giật (slXaTenTu nhớ chữ hoa, slMoBangDan theo thời gian).
 - Chờ ai: anh đã duyệt "code và làm theo em, gộp" → gộp khi hồi quy + CI đạt; tiếp 3.653 đổi cách lưu bảng (typed array) — anh đã duyệt.
