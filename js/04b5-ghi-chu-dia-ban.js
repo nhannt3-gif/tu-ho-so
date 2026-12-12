@@ -9,6 +9,24 @@ var GCDB = (function(){
   var chuan = function(s){ return typeof slChuan==='function' ? slChuan(s) : String(s || '').toLowerCase(); };
   var vi = function(a, b){ return String(a || '').localeCompare(String(b || ''), 'vi', {numeric:true}); };
   var coKho = function(){ return typeof KHO!=='undefined' && KHO.coKy && KHO.coKy(); };
+  /* 3.654 (anh 12/12 ảnh: "khi mới mở cập nhật còn chậm" — cột Xã · Tổ trống tới khi dựng xong kỳ): NGUỒN TỔ = DANH BẠ (đọc sẵn lúc mở app, nhẹ) —
+     tổ của khách có mặt trong Mẫu 31 mới nhất của danh bạ (KHO.dsKhach: xa, tenXa, toTen, dv) + danh bạ tổ (KHO.toDanhBa: tên tổ trưởng, điểm GD, ấp).
+     Không còn dựng kỳ chỉ vì ghi chú; danh bạ trống (máy mới) → như cũ (dựng kỳ khi rảnh). */
+  M.danhBa = function(){ var dk = typeof KHO!=='undefined' && KHO.dsKhach ? KHO.dsKhach() : {}, luc = (typeof SLM!=='undefined' && SLM.dbLuc) || '';
+    if(M.DB && M.DB.dk===dk && M.DB.luc===luc) return M.DB.ds;
+    var ks = Object.keys(dk), max = '', T = {}, ds = [];
+    ks.forEach(function(k){ var c = dk[k]; if(c && c.to && String(c.ky || '') > max) max = String(c.ky || ''); });
+    ks.forEach(function(k){ var c = dk[k]; if(!c || !c.to || String(c.ky || '')!==max || (typeof TO_GIA!=='undefined' && c.to===TO_GIA)) return;
+      var t = T[c.to]; if(!t){ t = T[c.to] = {ma:String(c.to), ten:c.toTen || '', xa:c.xa || '', tenXa:c.tenXa || '', dv:c.dv || '', thon:c.thon || '', tenThon:c.tenThon || '', khoaDiem:'', tenDiem:''}; ds.push(t); }
+      if(!t.xa && c.xa){ t.xa = c.xa; t.tenXa = c.tenXa || ''; } if(!t.ten && c.toTen) t.ten = c.toTen; if(!t.dv && c.dv) t.dv = c.dv; });
+    ds.forEach(function(t){ var d = KHO.toDanhBa ? KHO.toDanhBa(t.ma) : null; if(d){ if(d.ten) t.ten = d.ten; if(d.diem){ t.tenDiem = String(d.diem); t.khoaDiem = String(d.diem); } if(!t.dv && d.dv) t.dv = d.dv; if(d.tenThon) t.tenThon = d.tenThon; } });
+    ds = ds.filter(function(t){ return !/tr[ựu]c ti[ếe]p/i.test(t.ten+' '+t.tenXa); });
+    M.DB = {dk:dk, luc:luc, ds:ds}; M.MAP = null; M.ten = null; return ds; };
+  M.coNguon = function(){ return M.danhBa().length>0 || coKho(); };
+  /* danh bạ đọc xong sau lần vẽ đầu → chờ tối đa 15 giây rồi vẽ lại; vẫn không có (máy mới, chưa danh bạ) → dựng kỳ như cũ */
+  M.choDB = function(){ if(M.hDB) return; var n = 0; M.hDB = setInterval(function(){
+      if(M.danhBa().length){ clearInterval(M.hDB); M.hDB = null; if(typeof veNhatKy==='function' && document.querySelector('.nk-trang')) veNhatKy(); return; }
+      if(++n>15){ clearInterval(M.hDB); M.hDB = null; M.choKy(); } }, 1000); };
   /* 3.643 (anh 11/12 ảnh "chưa chạy được sắp xếp"): trang Hôm nay mở đầu thì chưa dựng kỳ (TO_K chỉ dựng khi vào tab Tổ / Sao kê…) → không nhãn nào.
      Chưa có kỳ → dựng kỳ chung 1 lần (như Địa bàn / Scan / Tra Mẫu 31: KHO.nap + toGanNeuTrong), xong vẽ lại Hôm nay (đang gõ trong dòng thì để lần vẽ sau). */
   M.choKy = function(){ if(coKho()) return Promise.resolve(true); if(M.dangNap) return M.dangNap; if(M.daThu || typeof kyChungLay!=='function' || typeof KHO==='undefined' || !KHO.nap) return Promise.resolve(false);
@@ -22,11 +40,11 @@ var GCDB = (function(){
         if(ok && typeof veLich==='function' && document.querySelector('.dong-ds') && !(a && a.classList && a.classList.contains('dong-chu'))) veLich();
         return ok; }); };
   /* danh sách tổ theo tên tổ trưởng chuẩn hóa — dựng lại khi đổi kỳ */
-  M.dsTen = function(){ var K = KHO.kyDung ? KHO.kyDung() : null; if(M.ten && M.K===K) return M.ten; M.K = K; M.ten = [];
-    KHO.maTo().forEach(function(m){ var t = KHO.to(m); if(!t || (typeof toLaTT==='function' && toLaTT(t)) || !t.ten) return; var n = chuan(t.ten), w = n.split(' '); if(w.length<2) return;
+  M.dsTen = function(){ var ds = M.dsToMoi(); if(M.ten && M.tenNguon===ds) return M.ten; M.tenNguon = ds; M.ten = [];   /* 3.654: theo nguồn tổ (danh bạ / kỳ) */
+    ds.forEach(function(t){ var m = t.ma; if(!t.ten) return; var n = chuan(t.ten), w = n.split(' '); if(w.length<2) return;
       M.ten.push({n:n, ma:m, du:1}); for(var k = Math.min(3, w.length-1); k>=2; k--) M.ten.push({n:w.slice(-k).join(' '), ma:m, du:0}); });   /* 3.643: tên ngắn (2–3 chữ cuối) — anh hay ghi "Tổ Hồng Nhung" */
     return M.ten; };
-  M.thongTin = function(ma, kh){ var t = (coKho() ? KHO.to(ma) : null) || (M.KM && M.KM.to ? M.KM.to[ma] : null), d = !t && KHO.toDanhBa ? KHO.toDanhBa(ma) : null;   /* 3.645: + Mẫu 31 mới nhất */
+  M.thongTin = function(ma, kh){ var t = M.moiMap()[ma] || (coKho() ? KHO.to(ma) : null) || (M.KM && M.KM.to ? M.KM.to[ma] : null), d = !t && KHO.toDanhBa ? KHO.toDanhBa(ma) : null;   /* 3.645: + Mẫu 31 mới nhất */
     var x = t || d || {}; return {ma:ma, ten:x.ten || (kh && kh.toTen) || '', xa:x.xa || (kh && kh.xa) || '', tenXa:x.tenXa || (kh && kh.tenXa) || '', diem:x.khoaDiem || x.diem || '', tenDiem:x.tenDiem || ''}; };
   /* → {chac:true, ma, ten, xa, tenXa, diem, tenDiem, theo:'tay'|'kh'|'to'|'ten'} | {chac:false, ly} | null
      3.644 (anh 11/12 "mỗi dòng nên có chỗ thêm chỉnh xã, tổ"): m = mẩu (hoặc chữ) — m.dbTo (anh chọn tay) thắng hết;
@@ -71,14 +89,14 @@ var GCDB = (function(){
         else ra = tos.length===1 ? {ma:tos[0], goc:'hộ '+ten} : (tos.length ? {trung:tos.length, goc:'hộ '+ten} : null); } }
     return ra; };
   M.do = function(m){ var mau = m && typeof m==='object' ? m : null, nd = String(mau ? mau.nd : m || '');
-    if(!coKho()){ M.choKy(); return null; }
+    if(!M.coNguon()){ M.choDB(); return null; }
     if(mau && mau.dbTo){ var y = M.thongTin(mau.dbTo); y.chac = true; y.theo = 'tay'; y.goc = 'anh chọn tay'; return y; }
     if(!nd.trim()) return null;
     var tenTo = function(ma, k){ var t = M.thongTin(ma, k); return 'Tổ '+(t.ten || ma); };
     var a = M.doHS(nd), tn = M.doTen(nd);
     if(a && tn && tn.ma && tn.ma!==a.ma) return {chac:false, ly:a.goc+' thuộc '+tenTo(a.ma, a.k)+', chữ ghi '+tenTo(tn.ma)+' — bấm để chọn tổ đúng'};
     if(a){ var r = M.thongTin(a.ma, a.k); r.chac = true; r.theo = 'kh'; r.goc = a.goc; return r; }
-    var mm, re = /(^|\D)(\d{7})(?!\d)/g; while((mm = re.exec(nd))){ if(KHO.to(mm[2])){ var b = M.thongTin(mm[2]); b.chac = true; b.theo = 'to'; b.goc = 'mã tổ '+mm[2]; return b; } }
+    var mm, re = /(^|\D)(\d{7})(?!\d)/g; while((mm = re.exec(nd))){ if(M.moiMap()[mm[2]] || (coKho() && KHO.to(mm[2]))){ var b = M.thongTin(mm[2]); b.chac = true; b.theo = 'to'; b.goc = 'mã tổ '+mm[2]; return b; } }
     var ho = M.doHo(nd, tn && tn.ma);
     if(tn && tn.ma){ if(ho && ho.ma && !ho.khop && ho.ma!==tn.ma) return {chac:false, ly:ho.goc+' thuộc '+tenTo(ho.ma)+', chữ ghi '+tenTo(tn.ma)+' — bấm để chọn tổ đúng'};
       var c = M.thongTin(tn.ma); c.chac = true; c.theo = 'ten'; c.goc = 'tên tổ trưởng'+(ho && ho.khop ? ' + '+ho.goc : ''); return c; }
@@ -99,9 +117,10 @@ var GCDB = (function(){
   M.G = {xa:'', diem:'', hoi:'', ma:'', q:'', i:0}; M.C = null;
   M.napMoi = function(){ var ds = KHO.dsKyHS ? KHO.dsKyHS() : []; if(!ds.length || M.kyMoi===ds[0] || !KHO.soBang || !KHO.soBang()) return; M.kyMoi = ds[0];
     KHO.nap(ds[0]).then(function(K){ if(K && K.to && Object.keys(K.to).length){ M.KM = K; M.MAP = null; M.veGhi(); M.veHop(); } }, function(){ M.kyMoi = ''; }); };
-  M.dsToMoi = function(){ var ds = M.KM ? KHO.dsToKy(M.KM) : (coKho() ? KHO.maTo().map(function(x){ return KHO.to(x); }) : []);
+  M.dsToMoi = function(){ var db = M.danhBa(); if(db.length) return db;   /* 3.654: danh bạ trước */
+    var ds = M.KM ? KHO.dsToKy(M.KM) : (coKho() ? KHO.maTo().map(function(x){ return KHO.to(x); }) : []);
     return ds.filter(function(t){ return t && t.ma && !(typeof toLaTT==='function' && toLaTT(t)); }); };
-  M.moiMap = function(){ if(M.MAP && M.MAP.K===M.KM) return M.MAP.m; var m = {}; M.dsToMoi().forEach(function(t){ m[t.ma] = t; }); M.MAP = {K:M.KM, m:m}; return m; };
+  M.moiMap = function(){ var ds0 = M.dsToMoi(); if(M.MAP && M.MAP.ds===ds0) return M.MAP.m; var m = {}; ds0.forEach(function(t){ m[t.ma] = t; }); M.MAP = {ds:ds0, m:m}; return m; };
   M.hoiTen = function(dv){ return dv ? (typeof tdnHoi==='function' && tdnHoi(dv)) || 'Hội '+dv : ''; };
   M.loc = function(S, coQ){ var q = coQ && S.q ? chuan(S.q) : '', ql = (typeof D!=='undefined' && D.cauHinh && D.cauHinh.xaQuanLy) || [];
     return M.dsToMoi().filter(function(t){ return (!S.xa || t.xa===S.xa) && (!S.diem || t.khoaDiem===S.diem) && (!S.hoi || String(t.dv || '')===S.hoi) &&
@@ -131,7 +150,7 @@ var GCDB = (function(){
     S.i = Math.max(0, Math.min(S.i || 0, ds.length-1));
     return ds.map(function(t, i){ return '<span class="gcdb-goi-o'+(i===S.i ? ' bat' : '')+'" data-lenh="gcdb.goi" data-a1="'+k+'" data-a2="'+t.ma+'"><b>'+coChuHTML(M.chuTo(t))+'</b><small>'+coChuHTML(M.phu(t))+'</small></span>'; }).join(''); };
   /* ① ghi mới */
-  M.oGhi = function(){ if(!coKho()){ M.choKy(); return ''; } M.napMoi(); return '<div class="gcdb-ghi" id="gcdb-ghi">'+M.hang(M.G, 'ghi')+'</div>'; };
+  M.oGhi = function(){ if(!M.coNguon()){ M.choDB(); return ''; } if(!M.danhBa().length) M.napMoi();   /* 3.654: có danh bạ thì khỏi dựng kỳ */ return '<div class="gcdb-ghi" id="gcdb-ghi">'+M.hang(M.G, 'ghi')+'</div>'; };
   M.veGhi = function(){ var e = document.getElementById('gcdb-ghi'); if(e) e.innerHTML = M.hang(M.G, 'ghi'); var n = document.getElementById('nk-dong-moi'), t = M.G.ma ? M.moiMap()[M.G.ma] || M.thongTin(M.G.ma) : null;
     if(n) n.placeholder = t ? 'Gõ việc cho '+M.chuTo(t)+' rồi bấm Enter…' : 'Gõ việc rồi bấm Enter…'; };
   M.chonTo = function(k, ma){ var t = M.moiMap()[ma] || M.thongTin(ma);
@@ -145,11 +164,11 @@ var GCDB = (function(){
   /* ② hộp 📍 chỉnh dòng đã ghi */
   M.chon = function(id){ var m = typeof ntTim==='function' ? ntTim(id) : null; if(!m) return;
     var go = function(){ var r = null; try{ r = M.do(m); }catch(e){} var t = r && r.chac ? M.moiMap()[r.ma] : null;
-      M.C = {id:id, xa:r && r.chac ? r.xa : '', diem:r && r.chac ? (t ? t.khoaDiem : r.diem) : '', hoi:'', q:''}; M.napMoi();
+      M.C = {id:id, xa:r && r.chac ? r.xa : '', diem:r && r.chac ? (t ? t.khoaDiem : r.diem) : '', hoi:'', q:''}; if(!M.danhBa().length) M.napMoi();
       moHop('<div class="hop-tit">📍 Xã › Tổ của dòng ghi chú</div><div class="gcdb-nd">'+coChuHTML(m.nd || '')+'</div><div id="gcdb-hop"></div>'+
         '<div class="hop-nut">'+(m.dbTo ? '<button data-lenh="gcdb.boTay">↺ Để app tự nhận</button>' : '')+'<button class="chinh" data-lenh="gcdb.dong">Đóng</button></div>');
       M.veHop(); var n = document.querySelector('#gcdb-hop .gcdb-tim'); if(n) n.focus(); };
-    if(coKho()) return go(); M.daThu = false; M.choKy().then(function(ok){ if(ok) go(); else bao('Chưa có số liệu tổ (Mẫu 31) — nạp Mẫu 31 ở Số liệu.', 5); }); };
+    if(M.coNguon()) return go(); M.daThu = false; M.choKy().then(function(ok){ if(ok) go(); else bao('Chưa có số liệu tổ (Mẫu 31) — nạp Mẫu 31 ở Số liệu.', 5); }); };
   M.dsChon = function(C){ return C.xa || C.diem || C.hoi || C.q ? M.loc(C, true).slice(0, 80) : []; };
   M.veHop = function(){ var e = document.getElementById('gcdb-hop'), C = M.C; if(!e || !C) return; var m = ntTim(C.id), ds = M.dsChon(C);
     e.innerHTML = '<div class="gcdb-loc">'+M.hang(C, 'hop')+'</div>'+
@@ -223,7 +242,7 @@ var GCDB = (function(){
     a.sort(function(p, q){ var xp = M.khoaXa(p.r), xq = M.khoaXa(q.r); return (xp[0]-xq[0]) || vi(xp[1], xq[1]) || vi(p.r.tenDiem, q.r.tenDiem) || vi(p.r.ten, q.r.ten) || vi(p.r.ma, q.r.ma) || (p.i-q.i); });
     return {ds:a.map(function(z){ return z.x; }).concat(b), chac:a.length, chua:b.length}; };
   M.sapNgay = function(iso){ if(typeof dsDong!=='function') return; var ds = dsDong(iso); if(!ds.length) return bao('Chưa có dòng nào để sắp.', 3);
-    if(!coKho()){ bao('Đang dựng số liệu tổ (Mẫu 31) để nhận ra địa bàn…', 3); M.daThu = false; return M.choKy().then(function(ok){ if(ok) M.sapNgay(iso); else bao('Chưa có số liệu tổ (Mẫu 31) để nhận ra địa bàn — nạp Mẫu 31 ở Số liệu.', 5); }); }
+    if(!M.coNguon()){ bao('Đang dựng số liệu tổ (Mẫu 31) để nhận ra địa bàn…', 3); M.daThu = false; return M.choKy().then(function(ok){ if(ok) M.sapNgay(iso); else bao('Chưa có số liệu tổ (Mẫu 31) để nhận ra địa bàn — nạp Mẫu 31 ở Số liệu.', 5); }); }
     var kq = M.sap(ds); if(!kq.chac) return bao('Chưa dòng nào nhận ra chắc chắn tổ — ghi thêm mã KH / mã tổ / "Tổ <tên tổ trưởng>" rồi sắp lại.', 5);
     var cu = {}; ds.forEach(function(x){ cu[x.id] = x.thuTu; }); var t = new Date().toISOString();
     kq.ds.forEach(function(x, i){ if(x.thuTu!==i){ x.thuTu = i; x.suaLuc = t; } });

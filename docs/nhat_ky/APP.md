@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 12/12/2026 — TK 2 · 3.654
+- Đã làm: gộp 3.653 (#719); 3.654 GCDB nguồn tổ = danh bạ (không dựng kỳ lúc mở app vì ghi chú) + slNapSan kỳ phụ chờ anh để yên máy ≥ 2,5 s.
+- Chờ ai: tiếp bước thống nhất lưu trữ (anh "code hết và gộp"): ma trận / kho PDF bảng gọn → sổ khóa localStorage → Lịch qua DBN. Đính chính: danh sách hồ sơ ĐÃ qua DBN 'kd' từ 3.627 — bước 2 chỉ còn Lịch.
+- Lưu ý / bẫy: GCDB.dsToMoi ưu tiên danh bạ — phép thử dựng tổ phải lấy từ GCDB.dsToMoi() (tên tổ trưởng danh bạ có thể khác KHO.to).
+
 ### 12/12/2026 — TK 2 · 3.653
 - Đã làm: gộp 3.652 (#718); 3.653 bảng số liệu lưu dạng gọn trong máy (typed array) — đọc IndexedDB ~7× nhanh; Drive giữ mảng thường. Báo anh bản đồ lưu trữ (máy: 2 kho chung + ~20 khóa localStorage lẻ; 3 kiểu nén bảng; đồng bộ Drive 2 cách) + đề xuất 3 bước thống nhất.
 - Chờ ai: anh duyệt bước thống nhất lưu trữ (1 bảng gọn cho ma trận / kho PDF · 2 lịch + chỉ mục qua DBN · 3 sổ khóa localStorage).

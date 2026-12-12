@@ -983,6 +983,8 @@ function slBoXoa(ky){   /* số liệu kỳ vừa đổi (nạp / xóa / kéo t�
   [SL_BO, TO_KS, TH_KS, TO_MAP].forEach(function(O){ Object.keys(O).forEach(function(k){ if(k===ky || String(k).slice(0, 7)===th || String(k).length>7) delete O[k]; }); });   /* 3.136: kỳ ngày mượn bảng tháng trước → bỏ mọi bộ theo ngày cho chắc */ TO_BD = null; TO_BDT = null; TO_PVC = null;   /* 3.128: + bản đồ khách → tổ */
   if(TH_K && String(TH_K.ky).slice(0, 7)===th) TH_K = null;
 }
+var SL_THAO_TAC = 0;   /* 3.654: lúc anh thao tác gần nhất (dựng sẵn kỳ phụ chờ máy rảnh) */
+if(typeof document!=='undefined') ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function(ev){ document.addEventListener(ev, function(){ SL_THAO_TAC = Date.now(); }, {passive:true, capture:true}); });
 function slNapSan(lai){   /* nạp ngầm: ngày mới nhất + tháng mới nhất trước, rồi các tháng còn lại lúc rảnh; chip ⚡ báo tiến độ từng kỳ
      3.136 (anh chốt): dựng sẵn cả kỳ NGÀY mới nhất; nạp file xong gọi lại (lai) — đang chạy thì chạy thêm 1 lượt khi xong */
   if(SL_SAN_NAP.chay){ if(lai) SL_SAN_NAP.lai = true; return; } var gioi = slDungSanSo();   /* 3.598 A11 */
@@ -997,7 +999,9 @@ function slNapSan(lai){   /* nạp ngầm: ngày mới nhất + tháng mới nh�
   var uuTien = ds.slice(0, ds.indexOf(truoc(moiNhat))>=0 ? ds.indexOf(truoc(moiNhat))+1 : 2);
   var can = ds.filter(function(ky){ return !TO_KS[ky]; });
   SL_SAN_NAP = {chay:true, xong:ds.length-can.length, tong:ds.length, ds:ds, dang:''}; slNapSanChip();
-  var ranh = function(ky){ return new Promise(function(r){ setTimeout(r, uuTien.indexOf(ky)>=0 ? 50 : 1000); }); };   /* nghỉ giữa các kỳ cho máy kịp vẽ, không giật — 3.412: kỳ ưu tiên dựng liền, các tháng khác nghỉ 1 giây (ngầm, không làm chậm thao tác) */
+  var ranh = function(ky){ return new Promise(function(r){ if(uuTien.indexOf(ky)>=0) return setTimeout(r, 50);
+    /* 3.654 (anh 12/12 "khi mới mở cập nhật còn chậm"): kỳ không ưu tiên → chờ anh để yên máy ≥ 2,5 giây (không chen lúc đang rê / gõ / cuộn) */
+    var cho = function(){ if(Date.now()-SL_THAO_TAC >= 2500 && !(typeof document!=='undefined' && document.hidden)) return setTimeout(r, 0); setTimeout(cho, 700); }; setTimeout(cho, 1000); }); };   /* nghỉ giữa các kỳ cho máy kịp vẽ, không giật — 3.412: kỳ ưu tiên dựng liền, các tháng khác nghỉ 1 giây (ngầm, không làm chậm thao tác) */
   var het = function(){ SL_SAN_NAP.xong++; SL_SAN_NAP.dang = ''; slNapSanChip(); };
   return can.reduce(function(p, ky){ return p.then(function(){ return ranh(ky); }).then(function(){ SL_SAN_NAP.dang = ky; slNapSanChip(); return TO_KS[ky] ? null : toNap(ky); }).then(het, het); }, Promise.resolve())
     .then(function(){ var l = SL_SAN_NAP.lai; SL_SAN_NAP.chay = false; SL_SAN_NAP.lai = false; slNapSanChip(); if(l) slNapSan(); });

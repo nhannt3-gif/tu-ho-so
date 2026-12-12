@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.654 — 12/12/2026 — Mở app: ghi chú không chờ dựng kỳ, dựng sẵn tháng phụ khi rảnh (TK 2)
+- **Nguồn:** anh 12/12 (ảnh TO-DO cột Xã · Tổ trống): "khi mới mở cập nhật còn chậm" → "ok code và gộp".
+- **Nguyên nhân:** ① ghi chú (GCDB) chỉ nhận tổ khi đã dựng kỳ → lúc mở app phải dựng kỳ (nặng nhất) mới hiện cột Xã · Tổ / dòng chọn. ② dựng sẵn số liệu (slNapSan) dựng tới 12 tháng, giữa các tháng chỉ nghỉ 1 giây dù anh đang thao tác.
+- **Sửa:** ① js/04b5 — nguồn tổ = **danh bạ** (KHO.dsKhach: tổ của khách có mặt trong Mẫu 31 mới nhất của danh bạ, xã, Hội + KHO.toDanhBa: tên tổ trưởng, điểm GD, ấp); bỏ tổ vay trực tiếp; danh bạ chưa đọc xong lúc vẽ → chờ tối đa 15 giây rồi vẽ lại; máy chưa có danh bạ → dựng kỳ như cũ. Không dựng kỳ chỉ vì ghi chú / hộp chọn. ② js/22-so-lieu — kỳ không ưu tiên chỉ dựng khi anh để yên máy ≥ 2,5 giây (2 kỳ ưu tiên vẫn dựng ngay).
+- **Phép thử:** t451 ④ viết lại (chưa dựng kỳ → có nhãn ngay từ danh bạ, không dựng kỳ; danh bạ chưa sẵn → chờ rồi vẽ lại), ① / ⑤ lấy tổ theo nguồn của GCDB.
+
 ## 3.653 — 12/12/2026 — Bảng số liệu lưu dạng gọn trong máy (TK 2)
 - **Nguồn:** anh 12/12 duyệt "đổi cách lưu bảng" (đề xuất sau khi đo: đoạn đứng máy còn lại lúc mở app là trình duyệt đọc bảng lớn từ IndexedDB) → "code và làm theo em, gộp".
 - **Đo (bộ giả cỡ thật gia31, bảng Mẫu 31 175 cột × 25 nghìn dòng):** đọc bảng từ IndexedDB 331–406 ms → 50–55 ms; sao chép cấu trúc 520 → 34 ms; dựng bộ kỳ: tổng thời gian đứng máy 766 → 242 ms, đoạn dài nhất 206 → 162 ms; Kiểm tra kỳ tổng 1.080 → 760 ms. Đoạn còn lại ~0,15–0,2 s chủ yếu là trình duyệt dọn bộ nhớ sau khi dựng 25 nghìn dòng.
