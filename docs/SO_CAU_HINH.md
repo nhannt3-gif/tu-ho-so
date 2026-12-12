@@ -83,7 +83,7 @@
 | `inThe` | 06a-dong-bo-cai-dat.js | 2 | 06a-dong-bo-cai-dat.js · 19-danh-muc.js |  |
 | `kaMuc` | 12b-scan-dien-thoai.js | 2 | 12b-scan-dien-thoai.js |  |
 | `kaTM` | — | 0 |  |  |
-| `kdBoCu` | 36-dong-bo-khoi.js | 6 | 36-dong-bo-khoi.js |  |
+| `kdBoCu` | 36-dong-bo-khoi.js | 8 | 36-dong-bo-khoi.js · 36e-dong-bo-lich.js |  |
 | `khdCT` | 99d-o-khd.js | 5 | 99d-o-khd.js | 3.570: chỉ tiêu KHĐ ô Sao kê (js/99d) — {pt: % giảm so 31/12, mặc định 30 theo CV 180; pgd: số món PGD theo phụ lục tỉnh} |
 | `khoiMo` | 04b3-hom-nay-lich-viec.js | 4 | 04b3-hom-nay-lich-viec.js |  |
 | `kieuTen` | 03-doc-pdf.js | 5 | 03-doc-pdf.js · 06-hop-thoai.js |  |
@@ -179,7 +179,7 @@
 | `tcTim` | 22f-tra-cuu.js | 2 | 22f-tra-cuu.js |  |
 | `tenCauTruc` | 03-doc-pdf.js | 1 | 03-doc-pdf.js |  |
 | `thTK` | 22i-tong-hop.js | 2 | 22i-tong-hop.js |  |
-| `thumuc` | 03-doc-pdf.js | 71 | 03-doc-pdf.js · 04b2-hom-nay-ghi-chu.js · 04b3-hom-nay-lich-viec.js · 04d-bo-ho-so.js · 06-hop-thoai.js · 06a-dong-bo-cai-dat.js …+19 | mục trong thùng rác → file nằm ở _ThungRac |
+| `thumuc` | 03-doc-pdf.js | 72 | 03-doc-pdf.js · 04b2-hom-nay-ghi-chu.js · 04b3-hom-nay-lich-viec.js · 04d-bo-ho-so.js · 06-hop-thoai.js · 06a-dong-bo-cai-dat.js …+20 | mục trong thùng rác → file nằm ở _ThungRac |
 | `tk104Tay` | 28-tv-tk.js | 3 | 28-tv-tk.js |  |
 | `tkChon` | 28-tv-tk.js | 5 | 28-tv-tk.js · 72-ho-vay.js | TK chính: anh đã chọn (js/28) → số dư lớn nhất |
 | `toCot` | 22gb-to-giao-dien.js | 1 | 22gb-to-giao-dien.js |  |

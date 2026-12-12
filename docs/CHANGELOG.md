@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.655 — 12/12/2026 — Lịch · ghi chú đồng bộ theo khuôn nhật ký chung (TK 2)
+- **Nguồn:** anh 12/12: "do phần ghi chú làm đầu tiên nên còn kiểu cũ nên đồng bộ theo chuẩn mới, nền màu vàng hay gì đó chỉ là giao diện còn tất cả nên đồng bộ trong app" (trong lệnh "code hết và gộp" bước thống nhất lưu trữ).
+- **Rủi ro đã có (đọc mã):** `dayLichLenDrive` GHI ĐÈ cả `_Hệ thống/lich.json` mà không kéo về gộp trước; máy chỉ kéo lịch 1 lần lúc nối Drive → mở 2 máy cùng ghi, máy đẩy sau có thể xóa ghi chú máy kia vừa ghi.
+- **Gói mới js/36e-dong-bo-lich.js (DBL):** sổ nhật ký đồng bộ `lc` (js/36b DBN — như danh sách hồ sơ / số liệu / kho PDF / cài đặt): mỗi việc lịch (v|id), mẩu ghi chú — TO-DO / Note màu / cuộc họp (n|id), ghi chép ngày (k|ngày) là 1 mục; đẩy = file thay đổi nhỏ `_Hệ thống/lich/td_lc_…`, kéo xong mới đẩy, bản Drive xác nhận sau thắng; xóa lan (kèm dấu xóa cho đường cũ). Kéo mỗi phút (tab đang mở) + khi quay lại app + lúc nối Drive. `lich.json` vẫn ghi cho máy chưa cập nhật (thôi khi bật "Máy cũ đã cập nhật hết"); đọc `lich.json` bỏ mục đã theo nhật ký. Cắm rút: tắt nhật ký đồng bộ → đường cũ.
+- **Phép thử:** t455 (3 máy giả + Drive giả, 8 ý).
+
 ## 3.654 — 12/12/2026 — Mở app: ghi chú không chờ dựng kỳ, dựng sẵn tháng phụ khi rảnh (TK 2)
 - **Nguồn:** anh 12/12 (ảnh TO-DO cột Xã · Tổ trống): "khi mới mở cập nhật còn chậm" → "ok code và gộp".
 - **Nguyên nhân:** ① ghi chú (GCDB) chỉ nhận tổ khi đã dựng kỳ → lúc mở app phải dựng kỳ (nặng nhất) mới hiện cột Xã · Tổ / dòng chọn. ② dựng sẵn số liệu (slNapSan) dựng tới 12 tháng, giữa các tháng chỉ nghỉ 1 giây dù anh đang thao tác.
