@@ -190,7 +190,7 @@ function veLich(){
           (nhanNgayAm(iso).length?' · '+nhanNgayAm(iso).join(' · '):''))+'">'+
         '<span class="dl">'+d.getDate()+'</span>'+
         '<span class="al">'+(am.ngay===1 ? am.ngay+'/'+am.thang : am.ngay)+'</span>'+
-        (cham?'<i class="lc-cham '+cham+'"></i>':'')+'</button>';
+        (cham?'<i class="lc-cham '+cham+'"></i>':'')+(typeof NKH!=='undefined' && NKH.coNgay(iso) ? '<i class="lc-hop" title="Có cuộc họp">📓</i>' : '')+'</button>';   /* 3.652: ngày có cuộc họp */
     }
   }
   h += '</div>'+ccCotHTML()+'</div>';   /* 3.62 (việc W): lịch 70% + cột 🧰 Công cụ bên phải */

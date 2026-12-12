@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.651', ds:[
+var CO_GI_MOI = {ban:'3.652', ds:[
+  ["📓 Họp hoàn chỉnh: theo dõi việc giao (✓ xong / ⏰ quá hạn), Cần xử lý báo việc quá hạn, 📋 mẫu nội dung theo loại, thành phần gợi ý, lịch có dấu 📓, in kèm ảnh + chỗ ký, lọc theo xã / tổ", "doiNgan(0)"],
+  ["⚡ Mở app bớt giật thêm: gom tên xã nhanh hơn, giải nén nhường máy theo thời gian", "doiNgan(0)"],
   ["⚡ Ghi chú bớt giật: khung ghi chú chỉ vẽ lại khi nội dung đổi; phải vẽ lại thì giữ ô đang gõ (chữ chưa lưu, con trỏ)", "doiNgan(0)"],
   ["📓 Nhật ký họp trong ghi chú: ghi loại, ngày giờ, địa bàn (Tại PGD / Xã › Tổ), chủ trì, thành phần, nội dung tự lưu, kết luận → TO-DO, ảnh / file kèm, In biên bản", "doiNgan(0)"],
   ["📋 TO-DO: nút ✓ Xác nhận — chốt các dòng app tự nhận thành tổ chọn tay (hiện ✓ giống nhau); ô chọn Xã · Điểm GD · Hội đậm, nổi", "doiNgan(0)"],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.651', ds:[
   ["🩹 TO-DO LIST: nhãn 📍 Xã › Tổ / nút ⇅ chạy được ngay ở Hôm nay (tự dựng số liệu tổ khi máy rảnh); nhận cả tên tổ trưởng ngắn (\"Tổ Hồng Nhung\") nếu đúng 1 tổ", "doiNgan(0)"],
   ["📍 TO-DO LIST: mỗi dòng hiện nhãn Xã › Tổ (nhận ra từ mã KH, mã tổ hoặc \"Tổ <tên tổ trưởng>\"); nút ⇅ Sắp theo địa bàn — chỉ dời dòng chắc chắn, ↶ hoàn tác", "doiNgan(0)"],
   ["📈 Theo dõi hộ vay cả năm: tháng cũ chưa Kiểm tra kỳ → app tự kiểm, Đạt thì tự chốt rồi lấy số; chưa Đạt ghi rõ thiếu file gì", "dhSL('sk')"],
-  ["🩹 Theo dõi hộ vay cả năm: máy này mở được bản chốt các tháng trên Drive (trước chỉ ra tháng chốt tại máy); tháng thiếu ghi rõ lý do", "dhSL('sk')"],
-  ["🩹 Lọc địa bàn khi mở Gia Lộc: nút 🏷 Tên ấp cũ không còn đè lên ô chọn ấp / nút ↺ — nằm trên dải tiêu đề, khung lọc gọn 1 hàng", "dhSL('sk')"],
-  ["📈 Theo dõi 1 hộ vay cả năm: diễn biến dư nợ từng tháng, TK 105 vào / ra, trả lãi / trả gốc, trả bằng 105 hay tiền mặt (suy luận) — mở từ thẻ khách hoặc bấm Mã KH ở báo cáo Sao kê TK 105", "dhSL('tc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🩹 Theo dõi hộ vay cả năm: máy này mở được bản chốt các tháng trên Drive (trước chỉ ra tháng chốt tại máy); tháng thiếu ghi rõ lý do", "dhSL('sk')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.652 · 📓 Họp: thêm việc giao có hạn → TO-DO → tick xong ở TO-DO → cuộc họp hiện ✓ xong; việc quá hạn hiện ⏰ và có ở Cần xử lý",
+    "3.652 · ⚙ loại họp → sửa mẫu → 📋 Chèn mẫu; 🖨 In biên bản có ảnh + chỗ ký",
     "3.651 · Đang gõ ghi chú trong lúc đồng bộ / đổi kỳ → không nháy, không mất chữ, con trỏ đứng yên",
     "3.650 · Hôm nay › ghi chú › 📓 Họp › ＋ Ghi cuộc họp → ghi nội dung, chọn tổ / Tại PGD, thêm việc giao có hạn → TO-DO; 🖨 In biên bản; ⚙ sửa loại họp",
     "3.649 · TO-DO có dòng app tự nhận tổ → bấm '✓ Xác nhận n' cạnh ⇅ → các dòng đó có ✓ như chọn tay; ↶ hoàn tác",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.651', ds:[
     "3.638 · Tra cứu khách › 📈 Theo dõi cả năm → 3 bảng (TK 105 · dư nợ · từng món), đầu có ngày vay; In / Excel",
     "3.638 · Báo cáo Sao kê biến động TK 105 › bấm Mã KH → mở theo dõi cả năm",
     "3.637 · Để app mở > 1 giờ (máy tính) rồi bấm bình thường → không bị hỏi đăng nhập / không phải bấm Nối Drive; đồng bộ chạy tiếp",
-    "3.636 · Nạp lại 1 bộ file Excel quen thuộc (Mẫu 31, Mẫu 18, sao kê…) → số dòng / số liệu như trước",
-    "3.636 · Xuất 1 báo cáo Excel → mở được bằng Excel",
-    "3.635 · Để app mở yên 5–10 phút → đồng bộ vẫn nhận ghi chú / văn bản máy kia vừa thêm (chậm nhất ~1 phút)"],
+    "3.636 · Nạp lại 1 bộ file Excel quen thuộc (Mẫu 31, Mẫu 18, sao kê…) → số dòng / số liệu như trước"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

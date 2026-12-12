@@ -3,7 +3,7 @@
 > Mỗi khóa: **chủ** = file khai đầu tiên theo thứ tự nạp · số chỗ dùng · các file dùng · mô tả (ghi ở `tests/cau_hinh.json`). Luật: `docs/QUY_CHUAN_KIEN_TRUC.md` mục 13 (08/11/2026).
 > Khóa động (`D.cauHinh[k]`) không quét được. Khóa có trong sổ mà code không còn dùng → cột "dùng" = 0 (xem có bỏ được không — dữ liệu cũ vẫn phải đọc được).
 
-**187 khóa** trong code · 189 khóa trong sổ.
+**188 khóa** trong code · 190 khóa trong sổ.
 
 | Khóa | Chủ | Dùng | File | Mô tả |
 |---|---|---|---|---|
@@ -68,6 +68,7 @@
 | `hoMoi` | 25c-ho-so-giao-dien.js | 2 | 25c-ho-so-giao-dien.js · 33-so-ho-them.js |  |
 | `hopDenId` | 99b-kqgd-pdf.js | 7 | 99b-kqgd-pdf.js · 99h-tu-quet.js | 3.566: thư mục hộp đến trên Drive (📥 Lấy từ hộp đến, js/99b) — nhớ lần chọn trước |
 | `hopLoai` | 04b6-nhat-ky-hop.js | 4 | 04b6-nhat-ky-hop.js | Nhật ký họp: danh sách loại cuộc họp (3.650, sửa ở ⚙ cạnh ô chọn; trống = mặc định) |
+| `hopMau` | 04b6-nhat-ky-hop.js | 5 | 04b6-nhat-ky-hop.js | Nhật ký họp: mẫu nội dung theo loại {loại: chữ} (3.652, sửa ở ⚙; không có = mẫu mặc định) |
 | `hsApCuoi` | 08-dia-ban.js | 6 | 08-dia-ban.js · 12-scan.js · 12d-scan-ocr-cau-noi.js |  |
 | `hsDiemCuoi` | 08-dia-ban.js | 3 | 08-dia-ban.js · 12-scan.js |  |
 | `hsDS` | 02-nen.js | 2 | 02-nen.js · 07-cccd.js |  |

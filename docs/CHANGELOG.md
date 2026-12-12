@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.652 — 12/12/2026 — Hoàn chỉnh Nhật ký họp + bớt giật lúc mở app (TK 2)
+- **Nguồn:** anh 12/12: "đã giảm giật nhưng vẫn còn, em tiếp tục nghiên cứu và hoàn chỉnh chức năng họp" → đề xuất 6 mục → "code và làm theo em, gộp".
+- **Họp (js/04b6, js/04b, js/04b3):** ① việc giao có trạng thái ✓ xong (dòng TO-DO đã tick) / ⏰ quá hạn / đang làm; danh sách cuộc họp ghi ☑ xong/tổng + ⏰; **Cần xử lý** ở Hôm nay có "📓 n việc giao quá hạn" (bấm → 📚 Tất cả lọc quá hạn). ② **📋 Chèn mẫu** — khung đề mục theo loại họp (mặc định cho Giao ban / Họp tổ / Làm việc với xã / Hội; sửa ở ⚙ — `D.cauHinh.hopMau`). ③ Thành phần: chip gợi ý từ các cuộc họp trước. ④ Lịch: ngày có cuộc họp có dấu 📓. ⑤ In biên bản kèm tối đa 6 ảnh + chỗ ký Thư ký / Chủ trì. ⑥ 📚 Tất cả: lọc theo Xã › Điểm GD › Hội › Tổ (dòng chọn) + ⏰ có việc quá hạn.
+- **Giật (js/22-so-lieu):** slXaTenTu tính chữ hoa / thường 1 lần mỗi tên (124 → 19 ms / bộ cỡ thật); slMoBangDan nhường máy theo thời gian (~25 ms). Phần còn lại lúc mở app là trình duyệt đọc bảng lớn từ IndexedDB (~0,2 s / bảng) → bản sau đổi cách lưu (anh đã duyệt).
+- **Phép thử:** t452 ⑧ (3 ý), ④ đổi theo ☑ xong/tổng.
+
 ## 3.651 — 12/12/2026 — Ghi chú không vẽ lại thừa (TK 2)
 - **Nguồn:** anh 12/12: "chỗ ghi chú kiểu em đang vẽ lại giao diện nên gây ra hiện tượng lag chỗ ghi chú".
 - **Đo:** 1 lần vẽ khung ghi chú (15 dòng, bộ giả cỡ thật) ~15 ms — không nặng; cái gây giật là khung bị THAY TOÀN BỘ mỗi khi việc khác gọi vẽ lại (đồng bộ, đổi kỳ, dựng xong số liệu…) dù nội dung không đổi → ảnh kèm nạp lại, nháy, con trỏ đang gõ nhảy.

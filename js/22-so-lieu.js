@@ -501,7 +501,7 @@ function slMoBangDan(b){
   if(!b) return Promise.resolve([]); if(b._rows) return Promise.resolve(b._rows);
   var n = b.n, rows = new Array(n), ks = Object.keys(b.cot), m = ks.length, i = 0;
   var gt = ks.map(function(f){ var c = b.cot[f]; return Array.isArray(c) ? c : c.d; }), cs = ks.map(function(f){ var c = b.cot[f]; return Array.isArray(c) ? null : c.i; });
-  var phan = function(){ var het = Math.min(n, i+3000), j; for(; i<het; i++){ var o = {}; for(j=0;j<m;j++) o[ks[j]] = cs[j] ? gt[j][cs[j][i]] : gt[j][i]; rows[i] = o; }
+  var phan = function(){ var t0 = Date.now(), j; while(i<n){ var het = Math.min(n, i+500); for(; i<het; i++){ var o = {}; for(j=0;j<m;j++) o[ks[j]] = cs[j] ? gt[j][cs[j][i]] : gt[j][i]; rows[i] = o; } if(Date.now()-t0 > 25) break; }   /* 3.652: nhường theo thời gian (~25 ms) thay vì cố định 3.000 dòng */
     if(i<n) return nhuongMay().then(phan);
     if(!b._rows) Object.defineProperty(b, '_rows', {value:rows, enumerable:false, configurable:true});
     return b._rows; };
@@ -1012,8 +1012,11 @@ function slXaTenTu(hs, dsto, phu){   /* LÕI CHUNG (3.472): mã xã → tên chu
   /* 3.479 (anh 05/11 "tên xã lại viết hoa hết, phải viết hoa đầu từ như trước"): File Tổ trưởng ghi TENXA TOÀN CHỮ HOA → đếm phiếu không phân biệt hoa thường,
      hiển thị cách viết có chữ thường (Mẫu 31 / danh bạ — viết hoa đầu từ); chỉ có bản toàn chữ hoa → tự viết hoa đầu từ */
   var hoa = function(x){ return x===x.toLocaleUpperCase('vi') && x!==x.toLocaleLowerCase('vi'); };
-  var cong = function(xa, tx, n){ xa = String(xa || ''); tx = String(tx || '').replace(/\s+/g, ' ').trim(); if(!xa || !tx || slLaTT(tx)) return;
-    var d = dem[xa] = dem[xa] || {}, k = tx.toLocaleLowerCase('vi'), o = d[k] = d[k] || {n:0, viet:{}}; o.n += n; if(!hoa(tx)) o.viet[tx] = (o.viet[tx] || 0)+n; };
+  var nho = Object.create(null);   /* 3.652: 25 nghìn dòng chỉ vài chục tên xã — tính chữ thường / chữ hoa 1 lần mỗi tên (trước: mỗi dòng ~120 ms / bộ cỡ thật) */
+  var cong = function(xa, tx0, n){ xa = String(xa || ''); var r0 = String(tx0 || ''), c = nho[r0];
+    if(!c){ var tx = r0.replace(/\s+/g, ' ').trim(); c = nho[r0] = {tx:tx, bo:!tx || slLaTT(tx), k:tx.toLocaleLowerCase('vi'), h:tx ? hoa(tx) : false}; }
+    if(!xa || c.bo) return;
+    var d = dem[xa] = dem[xa] || {}, o = d[c.k] = d[c.k] || {n:0, viet:{}}; o.n += n; if(!c.h) o.viet[c.tx] = (o.viet[c.tx] || 0)+n; };
   var hien = function(k, o){ var v = Object.keys(o.viet).sort(function(a, b){ return o.viet[b]-o.viet[a]; })[0];
     return v || k.replace(/(^| )(\S)/g, function(m, a, b){ return a+b.toLocaleUpperCase('vi'); }); };
   (hs || []).forEach(function(o){ if(o.to && o.xa && !toXa[o.to]) toXa[o.to] = String(o.xa); dem[String(o.xa || '')] = dem[String(o.xa || '')] || {}; });
