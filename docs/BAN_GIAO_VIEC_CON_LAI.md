@@ -224,6 +224,13 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.657)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở app máy đã có ma trận chốt (bản cũ), xem lịch sử năm 1 khách | Như cũ; sau ~1 phút rảnh bản trong máy tự đổi dạng gọn | |
+
+**Ghi chú kỹ thuật 3.657:** MTT.gon (js/99k) · slHenGon(id, doi) (js/22) · tools/so_khoa_may.py + tests/khoa_may.json + kiem.py khoa_may_la.
+
 ### Danh sách thử trên máy thật (3.656)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

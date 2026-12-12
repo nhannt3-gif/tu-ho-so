@@ -347,3 +347,8 @@ Một chỗ quyết định: `toDong0` (`js/22g-to.js`) lúc dựng cây tổ c�
 5. Có hồi quy đủ trước khi gộp; anh cần gấp thì gộp trước nhưng **báo rõ hồi quy chưa xong** và báo lại khi xong.
 Phép thử giữ bài học này: t373 (File Tổ trưởng chữ hoa → bộ số liệu, cây tổ, mẫu KTGS ra hoa đầu từ).
 
+
+## 19. Chỗ lưu — thống nhất 3 tầng, khóa lưu máy phải ghi sổ (anh 12/12/2026 "các chỗ lưu có thống nhất với nhau hay mỗi tab lưu 1 kiểu" → "code hết và gộp", bản 3.655–3.657)
+1. **Dữ liệu chính** → kho chung `D` (IndexedDB theo ngăn + bản đọc nhanh `tuhoso_v1`). **File / bảng lớn** → kho file `luuFile` / `docFile` (IndexedDB, tiền tố theo gói: `sl_`, `mtt_`, `kpdf_`, `dbn_`, `hs_`…). Không mở kho IndexedDB riêng mới.
+2. **Đồng bộ nhiều máy** → nhật ký thay đổi `DBN` (js/36b: `DBN.dangKy(ten, {chup, ap})`) — sổ đã có: sl, kd, kp, ch, lc (lịch). Dữ liệu đồng bộ mới đăng ký 1 sổ DBN, không tự viết file Drive ghi đè.
+3. **localStorage / sessionStorage** chỉ cho trạng thái vặt riêng máy (thu gọn / mở, hàng chờ, công tắc cứu 1 máy…), không chứa dữ liệu chính. Khóa MỚI đặt tiền tố `tuhoso_`; khóa cũ giữ tên (đổi tên = mất trạng thái trên máy anh). Mọi khóa ghi sổ `tests/khoa_may.json` (`python3 tools/so_khoa_may.py --them` rồi ghi mô tả; bảng `docs/SO_KHOA_MAY.md` tự sinh) — `tests/kiem.py` chặn khóa chưa ghi sổ (mốc 0).

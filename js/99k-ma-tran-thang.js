@@ -25,6 +25,10 @@ var MTT = (function(){
   M.nen = function(rows){ var ks = M.khoa(rows), cot = {}, i = 0;   /* nén từng nhóm 15 cột, nghỉ giữa nhóm */
     var mot = function(){ if(i>=ks.length) return Promise.resolve({n:rows.length, cot:cot}); var c = slNen(rows, ks.slice(i, i+15)); for(var k in c) cot[k] = c[k]; i += 15; return M.nghi().then(mot); };
     return mot(); };
+  /* 3.657 (anh 12/12 "lưu trữ thống nhất" → "code hết và gộp"): lưu máy dạng bảng GỌN như kho số liệu (cột số → Float64Array, chỉ mục từ điển → Uint16/Int32Array)
+     — đọc IndexedDB nhanh hơn nhiều (Mẫu 31: 330–400 ms → ~50 ms); Drive vẫn JSON mảng thường (slJsonThay); bản cũ đọc ra → tự đổi khi máy rảnh (slHenGon). Đang chốt thì không đổi (khỏi ghi đè bản mới). */
+  M.gon = function(o){ if(!o || o.gon || typeof slBangGonCot!=='function' || M.dangChot) return o; var x = {}; for(var k in o) if(Object.prototype.hasOwnProperty.call(o, k)) x[k] = o[k];
+    ['mon', 'to', 'diem'].forEach(function(k){ if(x[k] && x[k].cot) x[k] = slBangGonCot(x[k]); }); x.gon = 1; return x; };
   M.dung = function(K, thang){
     var B = K.B || {}, goc = kcGoc(B) || [], c = typeof MCH!=='undefined' ? MCH.ctx(K) : null;
     var trM = c ? MCH.TRUONG.filter(function(f){ return f.gop.indexOf('mon')>=0; }) : [];
@@ -53,7 +57,7 @@ var MTT = (function(){
     return M.dangChot = M.napSo().then(function(){ return KHO.nap(thang); }).then(function(K){ if(!K || !K.B) throw new Error('Chưa dựng được số liệu '+kyVN(thang));
       var x = null, n = {}; return M.dung(K, thang).then(function(d){ x = d; return M.nen(x.mon); }).then(function(a){ n.mon = a; return M.nen(x.to); }).then(function(a){ n.to = a; return M.nen(x.diem); })
         .then(function(a){ obj = {v:1, thang:thang, luc:new Date().toISOString(), ban:APP_BAN, dau:M.dau(thang), nguon:M.nguon(thang), tong:x.tong, mon:n.mon, to:n.to, diem:a}; return docFile('mtt_'+thang); }); }).then(function(cu){ return cu ? luuFile('mtt_'+thang+'_truoc', cu).then(function(){ Object.keys(M.SO || {}).forEach(function(k){ if(k!==thang && /^\d{4}-\d{2}$/.test(k)) xoaFile('mtt_'+k+'_truoc'); }); }) : null; })   /* 3.617 A13: trên máy chỉ giữ 1 bản trước (tháng vừa chốt lại) — mỗi bản ~11 MB ở cỡ 25 nghìn món; bản cũ hơn có lịch sử phiên bản file Drive */
-      .then(function(){ return luuFile('mtt_'+thang, obj); })
+      .then(function(){ obj.mon = slBangGonCot(obj.mon); obj.to = slBangGonCot(obj.to); obj.diem = slBangGonCot(obj.diem); obj.gon = 1; return luuFile('mtt_'+thang, obj); })   /* 3.657: dạng gọn */
       .then(function(){ var s = M.SO[thang] || {}; M.SO[thang] = {luc:obj.luc, dau:obj.dau, tong:obj.tong, n:{mon:obj.mon.n, to:obj.to.n, diem:obj.diem.n}, ban:APP_BAN, ms:Date.now()-t0, id:s.id || '', truoc:s.luc || ''}; return luuFile('mtt_so', M.SO); })
       .then(function(){ M.dangChot = null; setTimeout(function(){ M.day(thang).catch(function(){}); }, 50); return M.SO[thang]; }, function(er){ M.dangChot = null; throw er; });
   };
@@ -66,7 +70,7 @@ var MTT = (function(){
       .then(function(){ Object.keys(soDr || {}).forEach(function(k){ if(/^\d{4}-\d{2}$/.test(k) && !M.SO[k] && soDr[k] && soDr[k].id) M.SO[k] = soDr[k]; });
         var s = M.SO[thang], d = soDr && soDr[thang];
         if(s && d && d.id && d.dau && d.dau===s.dau){ s.id = d.id; return; }   /* máy khác đã chốt cùng nguồn → bỏ qua */
-        return docFile('mtt_'+thang).then(function(obj){ if(!obj) return; return slGZ(JSON.stringify(obj)).then(function(z){ var ten = M.TEN+thang+z.duoi, idCu = (s || {}).id || (d && d.id) || '';
+        return docFile('mtt_'+thang).then(function(obj){ if(!obj) return; return slGZ(JSON.stringify(obj, slJsonThay)).then(function(z){ var ten = M.TEN+thang+z.duoi, idCu = (s || {}).id || (d && d.id) || '';
           return (idCu ? Promise.resolve(idCu) : timFileTrong(ten, idTM).then(function(f){ return f ? f.id : ''; })).then(function(cu){ return slGhiBlob(ten, idTM, z.blob, cu, null, 1); }); })
           .then(function(r){ if(r && r.id && M.SO[thang]) M.SO[thang].id = r.id; }); }); })
       .then(function(){ var id = soF ? soF.id : (M.SO._id || ''); return slGhiBlob(M.SO_TEN, idTM, new Blob([JSON.stringify(M.SO)], {type:'application/json'}), id, null, 1); })
@@ -109,8 +113,8 @@ var MTT = (function(){
   /* 3.617 A13 (anh 05/12 "code vấn đề kho em tối ưu"): opt (tùy chọn, không có = đủ như cũ) — {bang:['mon','to','diem'] chỉ mở bảng cần, cot:{mon:[trường]} chỉ giải nén cột cần}; bảng không mở → [] */
   M.mo = function(b, cot){ if(!b) return []; if(!cot) return slMoBang(b); var c = {}; cot.forEach(function(f){ if(b.cot[f]) c[f] = b.cot[f]; }); return slMoBang({n:b.n, cot:c}); };
   M.doc = function(thang, opt){ opt = opt || {}; var co = function(k){ return !opt.bang || opt.bang.indexOf(k)>=0; }, cot = opt.cot || {}; return M.napSo().then(function(){ return docFile('mtt_'+thang); }).then(function(obj){
-      if(obj) return obj; var s = M.SO[thang]; if(!s || !s.id || !coTheNoiDrive()) return null;
-      delete M.loiDoc[thang]; return slTaiBlob(s.id).then(slMoGZ).then(function(chu){ var o = typeof chu==='string' ? JSON.parse(chu) : chu;   /* 3.640: slMoGZ đã trả đối tượng — trước đây JSON.parse lần 2 → luôn lỗi, máy khác không mở được bản chốt Drive */ return luuFile('mtt_'+thang, o).then(function(){ return o; }); }).catch(function(e){ M.loiDoc[thang] = String(e && e.message || e); console.warn('MTT doc', thang, e); return null; }); })
+      if(obj){ if(!obj.gon && typeof slHenGon==='function') slHenGon('mtt_'+thang, M.gon); return obj; } var s = M.SO[thang]; if(!s || !s.id || !coTheNoiDrive()) return null;
+      delete M.loiDoc[thang]; return slTaiBlob(s.id).then(slMoGZ).then(function(chu){ var o = typeof chu==='string' ? JSON.parse(chu) : chu;   /* 3.640: slMoGZ đã trả đối tượng — trước đây JSON.parse lần 2 → luôn lỗi, máy khác không mở được bản chốt Drive */ o = M.gon(o); return luuFile('mtt_'+thang, o).then(function(){ return o; }); }).catch(function(e){ M.loiDoc[thang] = String(e && e.message || e); console.warn('MTT doc', thang, e); return null; }); })
     .then(function(obj){ if(!obj) return null; return {thang:obj.thang, luc:obj.luc, ban:obj.ban, tong:obj.tong, nguon:obj.nguon, dau:obj.dau, mon:co('mon') ? M.mo(obj.mon, cot.mon) : [], to:co('to') ? M.mo(obj.to, cot.to) : [], diem:co('diem') ? M.mo(obj.diem, cot.diem) : []}; }); };
   /* ---------- tự chốt ngầm (từng tháng 1, khi rảnh) ---------- */
   /* 3.613 (anh 04/12 "cái gì làm tự động thì nên làm và chỉ báo, không cần anh bấm chốt"): tự chốt mọi tháng Đạt —

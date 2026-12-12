@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 12/12/2026 — TK 2 · 3.657
+- Đã làm: 3.657 lưu trữ thống nhất bước 3 — ma trận chốt tháng lưu máy dạng gọn (MTT.gon, bản cũ tự đổi khi rảnh; Drive vẫn JSON); sổ khóa lưu máy (tools/so_khoa_may.py → docs/SO_KHOA_MAY.md, tests/khoa_may.json, kiem.py "khóa máy chưa ghi sổ" mốc 0); QUY_CHUAN mục 19. t457.
+- Không làm: kho PDF bảng gọn — bảng nhỏ trong sổ kpdf, không đáng rủi ro (đã ghi CHANGELOG).
+- Lưu ý / bẫy: khóa localStorage MỚI phải ghi sổ (`python3 tools/so_khoa_may.py --them` + mô tả) nếu không kiem.py vượt mốc; tiền tố `tuhoso_`.
+
 ### 12/12/2026 — TK 2 · 3.656
 - Đã làm: gộp 3.655 (#721); 3.656 ghi chú bỏ on…="" viết thẳng (data-lenh + bộ nghe chung khối ghi chú); HSSV giữ nguyên vì có thể ở cửa sổ nổi PiP.
 - Chờ ai: tiếp ma trận / kho PDF bảng gọn, sổ khóa localStorage.

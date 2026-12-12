@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.657 — 12/12/2026 — Lưu trữ thống nhất bước 3: ma trận chốt dạng gọn + sổ khóa lưu máy (TK 2)
+- **Nguồn:** anh 12/12: "các chỗ lưu có thống nhất với nhau hay mỗi tab lưu 1 kiểu" → "code hết và gộp" (bước 1 = 3.653 bảng gọn kho số liệu, bước 2 = 3.655 Lịch qua nhật ký đồng bộ).
+- **Ma trận chốt tháng (js/99k MTT):** lưu máy `mtt_<tháng>` dạng bảng gọn như kho số liệu 3.653 (`slBangGonCot`: cột số → Float64Array, chỉ mục từ điển → Uint16/Int32Array). Drive vẫn JSON mảng thường (`slJsonThay`) — máy cũ đọc được. Bản cũ trong máy đọc ra → tự đổi khi máy rảnh (`slHenGon(id, MTT.gon)`; js/22 `slHenGon` nhận hàm đổi riêng). Đang chốt thì không đổi (khỏi ghi đè bản mới). Đo bộ giả cỡ thật gia31 (25.001 món, 182 cột): đọc IndexedDB 75–120 ms → 70–100 ms (lợi ít hơn Mẫu 31 vì bảng ma trận đa phần cột từ điển) — mục tiêu chính là cùng 1 định dạng.
+- **Kho PDF: không đổi** — bảng PDF nằm trong sổ `kpdf` nhỏ (vài trăm dòng / file), đổi dạng không đáng rủi ro.
+- **Sổ khóa lưu máy (mới):** `tools/so_khoa_may.py` quét `localStorage / sessionStorage` (khóa chữ, hằng, hàm bọc `doc(k)` / `lsDoc(k)`) → `docs/SO_KHOA_MAY.md` (30 khóa: loại, chỗ dùng, mô tả ở `tests/khoa_may.json`). `tests/kiem.py` thước đo mới "khóa máy chưa ghi sổ" (mốc 0). QUY_CHUAN mục 19: 3 tầng lưu (kho D / kho file IndexedDB / DBN đồng bộ), localStorage chỉ trạng thái vặt riêng máy, khóa mới tiền tố `tuhoso_`, khóa cũ giữ tên.
+- **Phép thử:** t457 (4 ý: chốt → gọn + đọc y hệt, bản cũ tự đổi, JSON Drive, sổ khóa đủ).
+
 ## 3.656 — 12/12/2026 — Chuẩn hóa mã phần ghi chú (TK 2)
 - **Nguồn:** anh 12/12: "do phần ghi chú làm đầu tiên nên còn kiểu cũ nên đồng bộ theo chuẩn mới … tất cả nên đồng bộ trong app" (trong lệnh "code hết và gộp").
 - **Sửa (js/04b2, js/04b3, js/04b):** bỏ toàn bộ `on…=""` viết thẳng trong khung ghi chú (Dòng / Note màu / 📎 / xem ảnh): bấm / đổi / gõ chữ → `data-lenh` (bộ nghe chung GD — chuẩn 3.476); rời ô (lưu + thu), vào ô (tự cao), phím Enter / Backspace của dòng, Enter ô Gõ việc, kéo thả mẩu Note màu, vuốt ảnh, nhấn chấm màu (giữ focus) → bộ nghe chung của khối ghi chú (`data-roi`, `data-keo`, `data-giu`, `data-a1/a2`). Giao diện, hành vi không đổi. **Giữ nguyên** các ô / nút HSSV (`hs…`, `ccChep`): có thể nằm trong cửa sổ nổi (Document Picture-in-Picture — trang riêng, bộ nghe chung không với tới) — ghi chú lý do trong mã.

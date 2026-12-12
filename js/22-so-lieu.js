@@ -507,13 +507,13 @@ function slBangGonCot(t){ if(!t || !t.cot) return t; var o = {}; for(var k in t)
   Object.keys(t.cot).forEach(function(f){ o.cot[f] = slCotGon(t.cot[f]); }); return o; }
 function slBangGon(b){ if(!b || !b.cot || b.gon) return b; var o = slBangGonCot(b); if(o.lap) o.lap = slBangGonCot(o.lap); o.gon = 1; return o; }
 function slJsonThay(k, v){ return v && typeof v==='object' && typeof ArrayBuffer!=='undefined' && ArrayBuffer.isView(v) ? Array.prototype.slice.call(v) : (k==='gon' ? undefined : v); }
-var SL_GON_CHO = [];   /* bảng cũ (mảng thường) đọc ra → chuyển dạng gọn khi máy rảnh, từng bảng 1 */
-function slHenGon(id){ if(SL_GON_CHO.indexOf(id)>=0) return; SL_GON_CHO.push(id); if(SL_GON_CHO.length===1) setTimeout(slChayGon, 4000); }
+var SL_GON_CHO = [], SL_GON_HAM = {};   /* bảng cũ (mảng thường) đọc ra → chuyển dạng gọn khi máy rảnh, từng bảng 1 · 3.657: doi = hàm đổi riêng (ma trận chốt MTT.gon), không có = slBangGon */
+function slHenGon(id, doi){ if(doi) SL_GON_HAM[id] = doi; if(SL_GON_CHO.indexOf(id)>=0) return; SL_GON_CHO.push(id); if(SL_GON_CHO.length===1) setTimeout(slChayGon, 4000); }
 function slChayGon(){ var id = SL_GON_CHO[0]; if(!id) return;
-  var tiep = function(){ SL_GON_CHO.shift(); if(SL_GON_CHO.length) setTimeout(slChayGon, 1500); };
+  var doi = SL_GON_HAM[id] || slBangGon, tiep = function(){ delete SL_GON_HAM[id]; SL_GON_CHO.shift(); if(SL_GON_CHO.length) setTimeout(slChayGon, 1500); };
   (typeof nhuongMay==='function' ? nhuongMay() : Promise.resolve()).then(function(){ return docFile(id); }).then(function(hien){
-    if(!hien || hien.gon || !hien.cot) return;   /* đã đổi / đã xóa thì thôi */
-    return luuFile(id, slBangGon(hien)); }).then(tiep, function(er){ console.warn('slChayGon', er); tiep(); }); }
+    if(!hien || hien.gon) return; var moi = doi(hien); if(!moi || moi===hien) return;   /* đã đổi / đã xóa / không đổi được thì thôi */
+    return luuFile(id, moi); }).then(tiep, function(er){ console.warn('slChayGon', er); tiep(); }); }
 /* 3.648 (anh 11/12 "giật lag như hz thấp" → "tiếp tối ưu"; đo bộ giả cỡ thật: dựng kỳ khóa máy 0,6 s, Kiểm tra kỳ 1 s liền): giải nén từng 3.000 dòng, nhường máy giữa các phần
    — kết quả y như slMoBang (cùng mảng, cùng thứ tự trường, gắn b._rows). Dùng ở slBo0 (dựng bộ kỳ). */
 function slMoBangDan(b){
