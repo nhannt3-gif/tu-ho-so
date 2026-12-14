@@ -428,13 +428,22 @@ function tenFileNK(f){
   var m = fileBoMuc(f);
   return m ? (m.tenMoi||m.ten||m.tenCu||f.ten||'') : (f.ten||'(file)')+' — không còn';
 }
-function nkDinhHTML(m){
-  var ds = m.dinh||[]; if(!ds.length) return '';
-  return '<div class="nk-dinh">'+ds.map(function(f, i){
+/* 3.659 (anh 14/12 "làm ảnh nhỏ lại chỉ có ký hiệu để biết, nhấp vào mới mở ra, cho gọn"): ảnh đính kèm = 1 chip 🖼 (📄 ảnh tài liệu đã cắt) · số ảnh;
+   bấm → khung xem lớn (‹ › lật ảnh, gỡ ảnh ở trong khung xem). Không vẽ ảnh nhỏ trong danh sách. */
+function nkChipAnh(m){
+  var i0 = -1, n = 0, tl = false, tit = [];
+  (m.dinh||[]).forEach(function(f, i){ if(f.k==='rieng' && f.anh){ if(i0<0) i0 = i; n++; if(f.quet) tl = true; tit.push(f.ten+(f.co ? ' · '+kichCo(f.co) : '')); } });
+  if(!n) return '';
+  return '<span class="nk-chip-anh" data-lenh="f04b2.nkXem" data-a1="'+m.id+'" data-a2="'+i0+'" title="'+coChuHTML(tit.join('\n'))+'\n— bấm để xem">'+(tl ? '📄' : '🖼')+(n>1 ? ' '+n : '')+'</span>';
+}
+/* boAnh: chip ảnh đã đặt cùng hàng chữ (kiểu Dòng) → ở đây chỉ còn file khác */
+function nkDinhHTML(m, boAnh){
+  var ds = m.dinh||[], chip = boAnh ? '' : nkChipAnh(m), con = ds.some(function(f){ return !(f.k==='rieng' && f.anh); });
+  if(!chip && !con) return '';
+  return '<div class="nk-dinh">'+chip+ds.map(function(f, i){
     var go = '<button class="nk-go" title="'+(f.k==='rieng'?'Bỏ file này (vào thùng rác)':'Gỡ liên kết — file gốc giữ nguyên')+'" '+
       'data-lenh="f04b2.nkGo" data-a1="'+m.id+'" data-a2="'+i+'">✕</button>';
-    if(f.k==='rieng' && f.anh) return '<span class="nk-anh" data-lenh="f04b2.nkXem" data-a1="'+m.id+'" data-a2="'+i+'" title="'+coChuHTML(f.ten+(f.co?' · '+kichCo(f.co):''))+'">'+
-      '<img data-nk="'+f.id+'" alt="">'+go+'</span>';
+    if(f.k==='rieng' && f.anh) return '';   /* 3.659: ảnh gom vào chip nkChipAnh */
     var ic = f.k==='scan' ? '🪪' : f.k==='ka' ? '✍' : f.k==='rieng' ? '📎' : '📄';
     return '<span class="nk-tep" data-lenh="f04b2.nkXem" data-a1="'+m.id+'" data-a2="'+i+'" title="Bấm để xem">'+ic+' <span>'+coChuHTML(tenFileNK(f))+'</span>'+
       (f.co ? '<small>'+kichCo(f.co)+'</small>' : '')+go+'</span>';
@@ -490,7 +499,7 @@ function nkXem(nid, i){
       '<button class="nk-lb-nut trai" data-lenh="f04b2.nkLat" data-a1="-1">‹</button><img id="nk-lb-anh" alt="">'+
       '<button class="nk-lb-nut phai" data-lenh="f04b2.nkLat" data-a1="1">›</button></div>'+
     '<div class="hop-phu" id="nk-lb-ten"></div>'+
-    '<div class="hang-nut" id="nk-lb-nut"><button class="nho" data-lenh="f04b2.nkTaiVe">⬇ Tải về</button><button class="nho chinh" data-lenh="hop.dong">Đóng (Esc)</button></div>', true);
+    '<div class="hang-nut" id="nk-lb-nut"><button class="nho" data-lenh="f04b2.nkGoXem" title="Bỏ ảnh này (vào thùng rác)">🗑 Gỡ ảnh</button><button class="nho" data-lenh="f04b2.nkTaiVe">⬇ Tải về</button><button class="nho chinh" data-lenh="hop.dong">Đóng (Esc)</button></div>', true);
   nkVeLB();
 }
 function nkDuong(m, f){
@@ -518,6 +527,12 @@ function nkVuot(ev){
   if(NK_XEM.x0===null) return;
   var dx = ev.changedTouches[0].clientX - NK_XEM.x0; NK_XEM.x0 = null;
   if(Math.abs(dx) > 40) nkLat(dx < 0 ? 1 : -1);
+}
+/* 3.659: gỡ ảnh đang xem (nút ✕ trên ảnh nhỏ cũ chuyển vào khung xem) — như nkGo: thùng rác + Hoàn tác */
+function nkGoXem(){
+  var f = NK_XEM.ds[NK_XEM.i], m = ntTim(NK_XEM.nid); if(!f || !m) return;
+  var i = (m.dinh||[]).indexOf(f); if(i<0) return;
+  dongHop(); nkGo(m.id, i);
 }
 function nkTaiVe(){
   var f = NK_XEM.ds[NK_XEM.i]; if(!f) return;
@@ -780,7 +795,7 @@ gdDangKy('f04b2', gdLenh({
   moGanFileNK:function(el, ev){ moGanFileNK(gdA(el, 1)); },
   nkLat:function(el, ev){ nkLat(+gdA(el, 1)); },
   nkMenuDinh:function(el, ev){ nkMenuDinh(gdA(el, 1)); },
-  nkTaiVe:function(el, ev){ nkTaiVe(); },
+  nkTaiVe:function(el, ev){ nkTaiVe(); }, nkGoXem:function(){ nkGoXem(); },
   ntChuyen:function(el, ev){ ntChuyen(gdA(el, 1), +gdA(el, 2)); },
   ntDoiGhim:function(el, ev){ ntDoiGhim(gdA(el, 1)); },
   ntDoiMau:function(el, ev){ ntDoiMau(gdA(el, 1), gdA(el, 2)); },

@@ -224,6 +224,13 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.659)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ghi chú dòng có ảnh | Chip 🖼 / 📄 nhỏ cùng hàng; bấm mở xem; 🗑 Gỡ ảnh được | |
+
+**Ghi chú kỹ thuật 3.659:** nkChipAnh + nkDinhHTML(m, boAnh) (js/04b2); nkGoXem.
+
 ### Danh sách thử trên máy thật (3.658)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
