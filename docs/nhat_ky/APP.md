@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 14/12/2026 — TK 2 · 3.658
+- Đã làm: đo lại "lưu sẵn bộ kỳ" (anh duyệt) — đọc bộ lưu sẵn đứng máy 1 cục ~215 ms, dựng lại hiện chia nhỏ (≤ 58 ms) → KHÔNG làm, báo anh (còn chờ anh: đếm cột trống Mẫu 31 thật). 3.658 gói quét dùng chung QTL (js/13b, bọc xuLyTuAnh + moManCG của Scan) + NKQ (js/04b7) ảnh tài liệu trong ghi chú (camera 📄 Tài liệu, ✂ cắt viền, ⌗ 4 góc, ↺ gốc, 📤 gửi / 📋 chép). t458.
+- Bước tiếp: anh dặn "xong em rà soát báo anh thêm để tối ưu thêm phần quét tài liệu trong tab scan" → rà js/12*, js/13, js/41 báo đề xuất (chưa code).
+- Lưu ý / bẫy: chỗ nào cần quét → gọi QTL (không chép code Scan). Mục đính kèm ghi chú có thể có goc / quet; cắt lại tạo file id mới (không ghi đè file đã lên Drive). t451 có lần trượt khi máy bận (chạy lại đạt).
+
 ### 12/12/2026 — TK 2 · 3.657
 - Đã làm: 3.657 lưu trữ thống nhất bước 3 — ma trận chốt tháng lưu máy dạng gọn (MTT.gon, bản cũ tự đổi khi rảnh; Drive vẫn JSON); sổ khóa lưu máy (tools/so_khoa_may.py → docs/SO_KHOA_MAY.md, tests/khoa_may.json, kiem.py "khóa máy chưa ghi sổ" mốc 0); QUY_CHUAN mục 19. t457.
 - Không làm: kho PDF bảng gọn — bảng nhỏ trong sổ kpdf, không đáng rủi ro (đã ghi CHANGELOG).
