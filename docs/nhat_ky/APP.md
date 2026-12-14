@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 14/12/2026 — TK 2 · 3.659
+- Đã làm: gộp 3.658 (#723); 3.659 ảnh kèm ghi chú thành chip 🖼 / 📄 (số ảnh), bấm mới mở; gỡ ảnh trong khung xem. t459. Báo anh rà soát tab Scan (5 đề xuất) — anh: tab Scan gọi QTL để sau.
+- Chờ anh: duyệt đề xuất tối ưu Scan (1 lọc Giấy trắng nhanh hơn + 5 nút camera kiểu chung); đếm cột trống Mẫu 31 thật (tốc độ mở app).
+- Lưu ý / bẫy: danh sách ghi chú không còn img[data-nk] — muốn hiện ảnh nhỏ ở chỗ khác phải tự gọi nkLayAnhNho.
+
 ### 14/12/2026 — TK 2 · 3.658
 - Đã làm: đo lại "lưu sẵn bộ kỳ" (anh duyệt) — đọc bộ lưu sẵn đứng máy 1 cục ~215 ms, dựng lại hiện chia nhỏ (≤ 58 ms) → KHÔNG làm, báo anh (còn chờ anh: đếm cột trống Mẫu 31 thật). 3.658 gói quét dùng chung QTL (js/13b, bọc xuLyTuAnh + moManCG của Scan) + NKQ (js/04b7) ảnh tài liệu trong ghi chú (camera 📄 Tài liệu, ✂ cắt viền, ⌗ 4 góc, ↺ gốc, 📤 gửi / 📋 chép). t458.
 - Bước tiếp: anh dặn "xong em rà soát báo anh thêm để tối ưu thêm phần quét tài liệu trong tab scan" → rà js/12*, js/13, js/41 báo đề xuất (chưa code).

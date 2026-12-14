@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.659 — 14/12/2026 — Ảnh kèm ghi chú thành chip nhỏ (TK 2)
+- **Nguồn:** anh 14/12: "em làm ảnh nhỏ lại chỉ có ký hiệu để biết, nhấp vào mới mở ra, cho gọn" → "code và gộp, tab scan gọi để sau vì nó đang ổn".
+- **Sửa (js/04b2, js/04b3, js/04b7, css):** bỏ ảnh nhỏ 64 px dưới dòng; ảnh kèm gom thành **1 chip** `nkChipAnh`: 🖼 (📄 khi có ảnh tài liệu đã cắt) + số ảnh nếu > 1, rê chuột hiện tên + dung lượng. Kiểu Dòng: chip cùng hàng chữ (trước giờ); Note màu / Họp: chip trong mẩu. File khác (📎 PDF…) giữ chip tên file. Bấm chip → khung xem lớn như cũ (‹ › lật ảnh). Nút ✕ trên ảnh nhỏ chuyển vào khung xem thành **🗑 Gỡ ảnh** (thùng rác + Hoàn tác như cũ). Danh sách không còn tải ảnh nhỏ → vẽ nhẹ hơn.
+- **Không làm:** tab Scan gọi QTL (anh: để sau, đang ổn).
+- **Phép thử:** t459 (5 ý).
+
 ## 3.658 — 14/12/2026 — Quét tài liệu dùng chung + ảnh tài liệu trong ghi chú (TK 2)
 - **Nguồn:** anh 14/12: "anh chụp bằng cam của laptop và add vào ghi chú, nên có thêm chức năng đọc nhận dạng cắt viền" → "em dùng tính năng của bên scan" → "anh cũng cần lưu định dạng vì ảnh sẽ dễ gửi cho tổ trưởng xem hơn, anh phải cắt lọc chuẩn" → "code và gộp" → "em nên làm chức năng quét riêng, rồi chỗ nào cần cứ gọi".
 - **Gói mới js/13b QTL — quét tài liệu dùng chung:** bọc nguyên bộ xử lý của Scan (`xuLyTuAnh`: tìm mép giấy → nắn phối cảnh → xoay chữ đứng → làm thẳng → lọc theo Cài đặt › Scan) + màn kéo 4 góc có kính lúp (js/12 `moManCG`, móc mới `CG.tra`). Không thuật toán mới. API: `QTL.chup` (camera chế độ Tài liệu) · `QTL.chuan` · `QTL.lam` (cắt lại từ ảnh gốc) · `QTL.chinh` (kéo 4 góc) · `QTL.gui` / `QTL.chep`. Ảnh ra JPG 0,9, khổ A4 cạnh dài 1754 px.

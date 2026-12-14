@@ -409,6 +409,7 @@ function veNhatKy(){
           '<span class="dong-tick" data-lenh="f04b3.dongXong" data-a1="'+m.id+'" title="'+(m.xong?'Bỏ đánh dấu xong':'Đánh dấu xong')+'">'+(m.xong?'✓':'')+'</span>'+
           (bang ? GCDB.oCot(m) : '')+
           '<textarea rows="1" class="dong-chu" data-lenh="f04b3.ntGo" data-su="input" data-a1="'+m.id+'" data-a2="'+c+'" data-roi="1">'+coChuHTML(m.nd||'')+'</textarea>'+
+          nkChipAnh(m)+   /* 3.659: ảnh kèm = chip nhỏ cùng hàng chữ */
           '<span class="dong-gio">'+(m.xong ? 'xong '+m.xong.slice(11,16) : (m.taoLuc||'').slice(11,16))+'</span>'+
           '<span class="dong-thaotac">'+
             '<button title="Gắn ảnh / file" data-lenh="f04b3.nkMenuDinh" data-a1="'+m.id+'">📎</button>'+
@@ -422,7 +423,7 @@ function veNhatKy(){
           /* 3.53: chấm màu chỉ hiện khi chạm / rê vào dòng — các nút khác hiện sẵn */
           '<span class="dong-mau">'+Object.keys(NT_MAU).map(function(k){
               return '<i class="dcham nt-'+k+(m.mau===k?' bat':'')+'" title="'+NT_MAU[k]+'" data-giu="1" data-lenh="f04b3.dongDoiMau" data-a1="'+m.id+'" data-a2="'+k+'"></i>';
-            }).join('')+'<small>màu dòng</small></span></div>'+nkDinhHTML(m);
+            }).join('')+'<small>màu dòng</small></span></div>'+nkDinhHTML(m, true);
       }).join('') : '<div class="lc-rong">Chưa có việc nào — gõ vào ô dưới cùng rồi bấm Enter</div>')+'</div>';
     if(DONG_CHON.length) h += '<div class="dong-nhom">Đã chọn <b>'+DONG_CHON.length+'</b> dòng'+
       '<span class="dn-mau">'+Object.keys(NT_MAU).map(function(k){

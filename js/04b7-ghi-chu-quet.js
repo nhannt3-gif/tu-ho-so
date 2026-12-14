@@ -91,7 +91,7 @@ var NKQ = (function(){
     }
     if(q && QTL.coGui()) h += '<button class="nho" data-lenh="nkq.gui" title="Gửi qua Zalo / ứng dụng khác">📤 Gửi</button>';
     if(q && QTL.coChep()) h += '<button class="nho" data-lenh="nkq.chep" title="Chép ảnh — dán thẳng vào Zalo máy tính (Ctrl+V)">📋 Chép ảnh</button>';
-    return h+'<button class="nho" data-lenh="f04b2.nkTaiVe">⬇ Tải về</button><button class="nho chinh" data-lenh="hop.dong">Đóng (Esc)</button>';
+    return h+'<button class="nho" data-lenh="f04b2.nkGoXem" title="Bỏ ảnh này (vào thùng rác)">🗑 Gỡ ảnh</button><button class="nho" data-lenh="f04b2.nkTaiVe">⬇ Tải về</button><button class="nho chinh" data-lenh="hop.dong">Đóng (Esc)</button>';
   };
   if(typeof gdDangKy==='function') gdDangKy('nkq', gdLenh({ cat:function(){ M.cat(); }, goc4:function(){ M.goc4(); }, xoay:function(){ M.xoay(); },
     loc:function(el){ M.loc(el.value); }, veGoc:function(){ M.veGoc(); },
