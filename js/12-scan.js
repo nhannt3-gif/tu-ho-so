@@ -662,12 +662,14 @@ function dongChinhGoc(){ var e = document.getElementById('cg'); if(e) e.classLis
 /* nút 📐 trong màn kéo viền: bật tự làm thẳng cho ảnh này rồi cắt lại theo khung đang kéo */
 function cgThang(){
   if(!CG) return;
+  if(CG.tra){ CG.thang = true; return xongChinhGoc(); }   /* 3.658: quét dùng chung (QTL, js/13b) */
   if(CG.ka){ KA.thang = true; return xongChinhGoc(); }
   var x = HANG[CG.i]; if(x) x.thang = true;
   xongChinhGoc();
 }
 function xongChinhGoc(){
   if(!CG) return;
+  if(CG.tra){ var tra = CG.tra, g4 = xepGoc4(CG.goc), th = !!CG.thang; dongChinhGoc(); return tra(g4, th); }   /* 3.658: quét dùng chung (QTL) — trả khung anh chỉnh cho nơi gọi */
   if(CG.ka){
     KA.khung = xepGoc4(CG.goc); KA.xoayTay = false; dongChinhGoc();
     batChay(true, 'Đang nắn ảnh…');

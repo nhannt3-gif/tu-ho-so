@@ -11,6 +11,11 @@
 var CAM = {on:false};
 function coCamera(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
 function camTuDong(){ return D.cauHinh.camTuDong!==false; }
+/* 3.658 (anh 14/12 "chụp bằng cam laptop add vào ghi chú … dùng tính năng của bên scan … làm chức năng quét riêng, chỗ nào cần cứ gọi"):
+   camera có cb + chonTL (QTL.chup, js/13b) → nút 📄 Tài liệu (dò khung tờ giấy như Quét tài liệu) / 🖼 Ảnh thường; nhớ lựa chọn theo máy-cài đặt camTaiLieu */
+function nkTaiLieuCam(){ return D.cauHinh.camTaiLieu!==false; }
+function nkKieuCam(v){ D.cauHinh.camTaiLieu = !!v; luu(); if(!CAM.on) return; CAM.che = v ? 'tailieu' : 'ky'; CAM.tuDong = v ? camTuDong() : false; CAM.quad = null; CAM.yen = 0; veThanhCam(); }
+function nkTuDongCam(){ CAM.tuDong = !CAM.tuDong; D.cauHinh.camTuDong = CAM.tuDong; luu(); veThanhCam(); }
 /* 3.75 (AP): thời gian giữ yên trước khi tự chụp — ⚡ Nhanh 0,5s (mặc định) / Vừa 0,8s / Chắc 1,2s; nhớ theo máy */
 var CAM_GIU_DS = [500, 800, 1200];
 function camGiu(){ var v = +D.cauHinh.camGiu; return CAM_GIU_DS.indexOf(v)>=0 ? v : 500; }
@@ -40,8 +45,9 @@ function moCamera(o){
   if(!coCamera()) return baoLoi('Trình duyệt này không mở được camera trong app — dùng chụp bằng camera máy.');
   if(!HS.mo && !o.cb) return moHoSo();   /* 3.647: o.cb (chụp cho ghi chú) — không cần mở hồ sơ */
   dongHop();
-  CAM = {on:true, muc:o.muc, che:o.muc==='scan' ? (SC.che==='the'?'the':'tailieu') : (o.muc==='cccd'?'the':'ky'),
-    tuDong:o.cb ? false : (o.tuDong!==undefined ? o.tuDong : camTuDong()), anh:[], quad:null, yen:0, sanSang:true, tr:0, xam:null, dong:0, cb:o.cb || null};
+  var nkTL = !!(o.cb && o.chonTL) && nkTaiLieuCam();
+  CAM = {on:true, muc:o.muc, chonTL:!!(o.cb && o.chonTL), che:o.muc==='scan' ? (SC.che==='the'?'the':'tailieu') : (o.muc==='cccd'?'the':nkTL?'tailieu':'ky'),
+    tuDong:o.cb ? (nkTL && camTuDong()) : (o.tuDong!==undefined ? o.tuDong : camTuDong()), anh:[], quad:null, yen:0, sanSang:true, tr:0, xam:null, dong:0, cb:o.cb || null};
   var e = document.createElement('div'); e.id = 'cam';
   e.innerHTML = '<div class="cam-tren"><button data-lenh="f12c.dongCam">✕</button>'+
       '<span id="cam-tieu"></span><select id="cam-chon" data-lenh="f12c.doiCamMay" data-su="change" style="display:none"></select></div>'+
@@ -60,7 +66,10 @@ function veThanhCam(){
   t.textContent = ({scan:(CAM.che==='the'?'Quét thẻ':'Quét tài liệu'), ky:'Chụp chữ ký', cccd:'Chụp CCCD mặt trước', ghichu:'Chụp ảnh kèm ghi chú'}[CAM.muc] || 'Chụp ảnh')+
     (CAM.anh.length ? ' · '+CAM.anh.length+' ảnh' : '');
   var k = document.getElementById('cam-kieu');
-  if(k && CAM.cb) k.innerHTML = '';   /* 3.647: ảnh ghi chú — chụp tay, không tự chụp */
+  if(k && CAM.cb){ var tl = CAM.che==='tailieu';   /* 3.658: QTL — 📄 Tài liệu (dò khung, cắt lọc như Scan) / 🖼 Ảnh thường (3.647: chụp tay) */
+    k.innerHTML = !CAM.chonTL ? '' : '<button class="'+(tl?'bat':'')+'" data-lenh="f12c.nkKieuCam" data-a1="1">📄 Tài liệu</button>'+
+      '<button class="'+(!tl?'bat':'')+'" data-lenh="f12c.nkKieuCam" data-a1="">🖼 Ảnh thường</button>'+
+      (tl ? '<button class="'+(CAM.tuDong?'bat':'')+'" data-lenh="f12c.nkTuDongCam" title="Bật: giữ yên khi khung xanh là tự chụp · Tắt: bấm nút tròn">⚡ Tự chụp</button>' : ''); }
   else if(k) k.innerHTML = '<button class="'+(CAM.tuDong?'bat':'')+'" onclick="CAM.tuDong=true;D.cauHinh.camTuDong=true;luu();veThanhCam()">⚡ Tự động</button>'+
     '<button class="'+(!CAM.tuDong?'bat':'')+'" data-lenh="f12c.doiThuCongCam">✋ Thủ công</button>'+
     (CAM.tuDong ? '<button data-lenh="f12c.doiGiuCam" title="Giữ yên bao lâu thì tự chụp — bấm để đổi: Nhanh 0,5s · Vừa 0,8s · Chắc 1,2s">⏱ '+nhanGiuCam()+'</button>' : '');
@@ -82,7 +91,9 @@ function goiCam(txt){
   var g = document.getElementById('cam-goi'); if(!g) return;
   if(txt){ g.textContent = txt; return; }
   var n = CAM.anh.length;
-  g.textContent = CAM.cb ? 'Bấm nút tròn'+(laDT()?'':' / phím cách')+' để chụp — chụp được nhiều tấm, xong bấm Xong'+(n ? ' ('+n+' ảnh)' : '')
+  g.textContent = CAM.cb && CAM.che==='tailieu' ? 'Đặt tờ giấy trên nền tối — '+(CAM.tuDong ? 'giữ yên khi khung xanh là tự chụp' : 'khung xanh bám mép giấy thì bấm nút tròn'+(laDT()?'':' / phím cách'))+
+      ' · chụp được nhiều tờ, xong bấm Xong (tự cắt viền, nắn thẳng, lọc giấy trắng)'+(n ? ' ('+n+' ảnh)' : '')
+    : CAM.cb ? 'Bấm nút tròn'+(laDT()?'':' / phím cách')+' để chụp — chụp được nhiều tấm, xong bấm Xong'+(n ? ' ('+n+' ảnh)' : '')
     : !CAM.tuDong ? 'Bấm nút tròn để chụp'+(laDT()?'':' (hoặc phím cách)')
     : CAM.muc==='ky' ? 'Giữ yên máy trên chữ ký — tự chụp'
     : CAM.che==='the' ? (CAM.muc==='cccd' ? 'Đưa mặt trước CCCD vào khung — tự chụp khi thấy khung xanh'
@@ -207,8 +218,8 @@ function chupCam(tuDong){
   });
 }
 function xongCam(){
-  var anh = CAM.anh.slice(), cb = CAM.cb; dongCam();
-  if(cb){ if(anh.length) cb(anh); return; }   /* 3.647: ảnh ghi chú → trả về nơi gọi */
+  var anh = CAM.anh.slice(), cb = CAM.cb, tl = CAM.che==='tailieu'; dongCam();
+  if(cb){ if(anh.length) cb(anh, {taiLieu:tl}); return; }   /* 3.658: taiLieu → nơi gọi cắt lọc (QTL.chup) */   /* 3.647: ảnh ghi chú → trả về nơi gọi */
   if(anh.length) nhanVaoScan(anh, 'camera');
 }
 function dongCam(){
@@ -388,5 +399,7 @@ gdDangKy('f12c', gdLenh({
   doiThuCongCam:function(el, ev){ doiThuCongCam(); },
   dongBoNgay:function(el, ev){ dongBoNgay(); },
   dongCam:function(el, ev){ dongCam(); },
+  nkKieuCam:function(el, ev){ nkKieuCam(!!gdA(el, 1)); },
+  nkTuDongCam:function(el, ev){ nkTuDongCam(); },
   xongCam:function(el, ev){ xongCam(); }
 }));

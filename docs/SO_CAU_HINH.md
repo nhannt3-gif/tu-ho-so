@@ -3,7 +3,7 @@
 > Mỗi khóa: **chủ** = file khai đầu tiên theo thứ tự nạp · số chỗ dùng · các file dùng · mô tả (ghi ở `tests/cau_hinh.json`). Luật: `docs/QUY_CHUAN_KIEN_TRUC.md` mục 13 (08/11/2026).
 > Khóa động (`D.cauHinh[k]`) không quét được. Khóa có trong sổ mà code không còn dùng → cột "dùng" = 0 (xem có bỏ được không — dữ liệu cũ vẫn phải đọc được).
 
-**188 khóa** trong code · 190 khóa trong sổ.
+**189 khóa** trong code · 191 khóa trong sổ.
 
 | Khóa | Chủ | Dùng | File | Mô tả |
 |---|---|---|---|---|
@@ -19,7 +19,8 @@
 | `boThang` | 06a-dong-bo-cai-dat.js | 3 | 06a-dong-bo-cai-dat.js · 06c-drive.js | 3.144: sau khi kéo chỉ mục — bỏ dữ liệu tab Tháng |
 | `camGiu` | 12c-scan-camera-drive.js | 2 | 12c-scan-camera-drive.js |  |
 | `camId` | 12c-scan-camera-drive.js | 3 | 12c-scan-camera-drive.js |  |
-| `camTuDong` | 12c-scan-camera-drive.js | 4 | 12c-scan-camera-drive.js |  |
+| `camTaiLieu` | 12c-scan-camera-drive.js | 2 | 12c-scan-camera-drive.js |  |
+| `camTuDong` | 12c-scan-camera-drive.js | 5 | 12c-scan-camera-drive.js |  |
 | `capThang` | 04c-van-ban-thang.js | 2 | 04c-van-ban-thang.js |  |
 | `cayMo` | 04c-van-ban-thang.js | 4 | 04c-van-ban-thang.js |  |
 | `ccNho` | 28-tv-tk.js | 6 | 28-tv-tk.js | ---------- ⑤ Giấy lĩnh: tổ trưởng (Mã CIF TT) → TK 104 · CCCD anh gõ tay nhớ theo mã KH (D.cauHinh.ccNho, đồng… |

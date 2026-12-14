@@ -337,7 +337,8 @@ function tenAnhNK(){
 }
 /* lưu một file vào mục m (ảnh thì nén + làm ảnh nhỏ) */
 function nkLuuFile(m, file, chup){
-  var id = 'nf'+idMoi(), anh = /^image\//.test(file.type||'');
+  var id = 'nf'+idMoi(), anh = /^image\//.test(file.type||''), q = file._qtl;   /* 3.658: ảnh tài liệu đã cắt lọc (QTL) — giữ nguyên chất lượng, kèm ảnh gốc (NKQ, js/04b7) */
+  if(q && typeof NKQ!=='undefined') return NKQ.luu(m, file, q, id);
   var buoc = anh ? nkAnhRa(file, NK_CANH, 0.72).then(function(b){
       return (b.size >= file.size && /jpe?g/i.test(file.type)) ? file : b;   /* ảnh vốn đã nhẹ thì giữ bản gốc */
     }).catch(function(){ return file; }) : Promise.resolve(file);
@@ -355,6 +356,8 @@ function nkLuuFile(m, file, chup){
 }
 /* mở camera (chup) hoặc hộp chọn file — phải gọi ngay trong lần bấm */
 function nkChonFile(chup, cb){
+  /* 3.658: có gói quét dùng chung (QTL, js/13b) → camera chế độ 📄 Tài liệu / 🖼 Ảnh thường, ảnh tài liệu cắt viền, nắn thẳng, lọc giấy trắng trước khi lưu kèm */
+  if(chup && typeof QTL!=='undefined' && typeof coCamera==='function' && coCamera() && !NK_CAM_CU) return QTL.chup({muc:'ghichu'}, cb);
   /* 3.647 (anh 11/12 "chỗ thêm file kèm nên nối với camera để chụp ảnh và lưu kèm"): có camera trong trình duyệt → khung camera của app (chụp nhiều tấm, Xong → lưu kèm);
      không có / bị chặn quyền → chọn file như cũ (điện thoại: camera của máy) */
   if(chup && typeof coCamera==='function' && coCamera() && typeof moCamera==='function' && !NK_CAM_CU){ moCamera({muc:'ghichu', cb:cb}); return; }
@@ -487,7 +490,7 @@ function nkXem(nid, i){
       '<button class="nk-lb-nut trai" data-lenh="f04b2.nkLat" data-a1="-1">‹</button><img id="nk-lb-anh" alt="">'+
       '<button class="nk-lb-nut phai" data-lenh="f04b2.nkLat" data-a1="1">›</button></div>'+
     '<div class="hop-phu" id="nk-lb-ten"></div>'+
-    '<div class="hang-nut"><button class="nho" data-lenh="f04b2.nkTaiVe">⬇ Tải về</button><button class="nho chinh" data-lenh="hop.dong">Đóng (Esc)</button></div>', true);
+    '<div class="hang-nut" id="nk-lb-nut"><button class="nho" data-lenh="f04b2.nkTaiVe">⬇ Tải về</button><button class="nho chinh" data-lenh="hop.dong">Đóng (Esc)</button></div>', true);
   nkVeLB();
 }
 function nkDuong(m, f){
@@ -505,6 +508,7 @@ function nkVeLB(){
     if(e){ e.onload = function(){ setTimeout(function(){ URL.revokeObjectURL(u); }, 1000); }; e.src = u; }
   });
   Array.prototype.forEach.call(document.querySelectorAll('.nk-lb-nut'), function(b){ b.style.visibility = NK_XEM.ds.length>1 ? '' : 'hidden'; });
+  var hn = document.getElementById('nk-lb-nut'); if(hn && typeof NKQ!=='undefined') hn.innerHTML = NKQ.nutXem(f);   /* 3.658: ✂ cắt viền · kéo 4 góc · gửi */
 }
 function nkLat(n){
   if(NK_XEM.ds.length<2) return;
@@ -520,7 +524,7 @@ function nkTaiVe(){
   layNoiDung({id:f.id, driveId:f.driveId, co:f.co}).then(function(b){
     if(!b) return baoLoi('Chưa lấy được ảnh.');
     var a = document.createElement('a'), u = URL.createObjectURL(b);
-    a.href = u; a.download = f.ten; document.body.appendChild(a); a.click(); a.remove();
+    a.href = u; a.download = typeof NKQ!=='undefined' ? NKQ.tenTai(f) : f.ten; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(u); }, 3000);
   });
 }
@@ -577,8 +581,8 @@ function nkFileCuaRac(r){ return r.note ? (r.note.dinh||[]) : (r.nkFile ? [r.nkF
 /* driveId các file riêng ở Hôm nay (kể cả đang ở thùng rác) — Lập chỉ mục / Quét rác coi là file của app */
 function nkDriveIds(){
   var ra = [];
-  ntData().note.forEach(function(m){ (m.dinh||[]).forEach(function(f){ if(f.driveId) ra.push(f.driveId); }); });
-  (D.rac||[]).forEach(function(r){ if(r.khoCu==='homNay') nkFileCuaRac(r).forEach(function(f){ if(f.driveId) ra.push(f.driveId); }); });
+  ntData().note.forEach(function(m){ (m.dinh||[]).forEach(function(f){ if(f.driveId) ra.push(f.driveId); if(f.goc && f.goc.driveId) ra.push(f.goc.driveId); }); });   /* 3.658: + ảnh gốc của ảnh đã cắt */
+  (D.rac||[]).forEach(function(r){ if(r.khoCu==='homNay') nkFileCuaRac(r).forEach(function(f){ if(f.driveId) ra.push(f.driveId); if(f.goc && f.goc.driveId) ra.push(f.goc.driveId); }); });
   return ra;
 }
 /* đưa file riêng lên Drive: Tủ hồ sơ / Nhật ký / YYYY-MM (chỉ máy đã tạo file mới đẩy) */

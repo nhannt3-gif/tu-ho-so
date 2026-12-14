@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.658 — 14/12/2026 — Quét tài liệu dùng chung + ảnh tài liệu trong ghi chú (TK 2)
+- **Nguồn:** anh 14/12: "anh chụp bằng cam của laptop và add vào ghi chú, nên có thêm chức năng đọc nhận dạng cắt viền" → "em dùng tính năng của bên scan" → "anh cũng cần lưu định dạng vì ảnh sẽ dễ gửi cho tổ trưởng xem hơn, anh phải cắt lọc chuẩn" → "code và gộp" → "em nên làm chức năng quét riêng, rồi chỗ nào cần cứ gọi".
+- **Gói mới js/13b QTL — quét tài liệu dùng chung:** bọc nguyên bộ xử lý của Scan (`xuLyTuAnh`: tìm mép giấy → nắn phối cảnh → xoay chữ đứng → làm thẳng → lọc theo Cài đặt › Scan) + màn kéo 4 góc có kính lúp (js/12 `moManCG`, móc mới `CG.tra`). Không thuật toán mới. API: `QTL.chup` (camera chế độ Tài liệu) · `QTL.chuan` · `QTL.lam` (cắt lại từ ảnh gốc) · `QTL.chinh` (kéo 4 góc) · `QTL.gui` / `QTL.chep`. Ảnh ra JPG 0,9, khổ A4 cạnh dài 1754 px.
+- **Camera (js/12c):** nơi gọi có `chonTL` → nút 📄 Tài liệu (dò khung tờ giấy, ⚡ tự chụp như Quét tài liệu) / 🖼 Ảnh thường; nhớ ở cài đặt `camTaiLieu` (mặc định Tài liệu).
+- **Ghi chú (gói mới js/04b7 NKQ + js/04b2):** 📷 Chụp ảnh gọi `QTL.chup`; ảnh tài liệu lưu kèm bản đã cắt + **giữ ảnh gốc** (`goc`, `quet` trong mục đính kèm). Khung xem ảnh: ✂ Cắt viền (ảnh đã gắn trước) · ⌗ Kéo 4 góc · ⟳ Xoay · kiểu lọc · ↺ Ảnh gốc · 📤 Gửi (điện thoại → Zalo) · 📋 Chép ảnh (máy tính → dán Zalo) · ⬇ Tải về tên `GhiChu_<ngày giờ>_<dòng ghi chú>.jpg`. Cắt lại = file mới; bản cắt cũ đã lên Drive → thùng rác Hôm nay. Mã Drive ảnh gốc tính là file của app (không bị quét rác).
+- **Không làm:** 🔤 Đọc chữ (anh chưa chốt). Bên Scan không đổi hành vi.
+- **Phép thử:** t458 (8 ý, ảnh tờ giấy giả máy vẽ, camera giả của trình duyệt).
+
 ## 3.657 — 12/12/2026 — Lưu trữ thống nhất bước 3: ma trận chốt dạng gọn + sổ khóa lưu máy (TK 2)
 - **Nguồn:** anh 12/12: "các chỗ lưu có thống nhất với nhau hay mỗi tab lưu 1 kiểu" → "code hết và gộp" (bước 1 = 3.653 bảng gọn kho số liệu, bước 2 = 3.655 Lịch qua nhật ký đồng bộ).
 - **Ma trận chốt tháng (js/99k MTT):** lưu máy `mtt_<tháng>` dạng bảng gọn như kho số liệu 3.653 (`slBangGonCot`: cột số → Float64Array, chỉ mục từ điển → Uint16/Int32Array). Drive vẫn JSON mảng thường (`slJsonThay`) — máy cũ đọc được. Bản cũ trong máy đọc ra → tự đổi khi máy rảnh (`slHenGon(id, MTT.gon)`; js/22 `slHenGon` nhận hàm đổi riêng). Đang chốt thì không đổi (khỏi ghi đè bản mới). Đo bộ giả cỡ thật gia31 (25.001 món, 182 cột): đọc IndexedDB 75–120 ms → 70–100 ms (lợi ít hơn Mẫu 31 vì bảng ma trận đa phần cột từ điển) — mục tiêu chính là cùng 1 định dạng.

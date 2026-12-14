@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.658)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ghi chú › 📷 Chụp ảnh (laptop), chế độ 📄 Tài liệu | Khung xanh bám mép giấy; ảnh lưu đã cắt, nền trắng | |
+| 2 | Mở ảnh cũ trong ghi chú › ✂ Cắt viền / ⌗ Kéo 4 góc / ↺ Ảnh gốc | Cắt đúng; về gốc được | |
+| 3 | 📋 Chép ảnh → Ctrl+V vào Zalo PC; điện thoại 📤 Gửi | Ảnh đã cắt gửi được | |
+
+**Ghi chú kỹ thuật 3.658:** QTL (js/13b) dùng chung — chỗ khác cần quét gọi QTL.chup / QTL.chuan; NKQ (js/04b7) chỉ phần ghi chú; móc CG.tra (js/12).
+
 ### Danh sách thử trên máy thật (3.657)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
