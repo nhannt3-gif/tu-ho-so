@@ -38,6 +38,7 @@ scanXongHop = function(bl){
       o('luu', '🗄', 'Lưu vào tủ', 'tự nhận khách (đọc CCCD / 🔎 Tra Mẫu 31 ở ô Tên file) — chưa rõ thì vào ⏳ Chờ sắp xếp', 'qlLuuTu()')+   /* 3.278: gộp "Lưu vào app" + "Lưu vào app + khai ngay" */
       o('may', '💾', 'Lưu vào máy', 'chỉ ra file PDF, không lưu vào app', 'scanLuuMay()')+
       o('gui', '📤', 'Gửi Zalo', laMayBan() ? 'tải file, kéo vào Zalo' : 'bảng chia sẻ', 'scanGui()')+
+      scanNutJPG(laThe)+   /* 3.663: ảnh JPG — tổ trưởng mở xem ngay trên điện thoại */
     '</div>'+
     '<div class="hop-phu">Chưa lưu gì cho tới khi anh bấm Lưu. Rõ khách → tên chuẩn <i>MãKH - Họ tên - Loại</i>, đúng thư mục; chưa rõ → <i>Scan chờ sắp xếp</i>. <a href="#" data-lenh="ql.chonKH">Chọn khách từng người…</a></div>'+
     '<div class="hang-nut"><button class="nho" data-lenh="f35.xemTruocHang">‹ Xem lại</button><button class="nho xau" data-lenh="f35.scanXongBo">✕ Bỏ</button><button class="nho chinh" data-lenh="f35.scanXongBo">✓ Xong</button></div>', true);
@@ -52,6 +53,37 @@ scanLuuMay = function(){ if(!SX) return; var ten = scanTenFile(), bl = SX.bl;
   if(laMayBan()){ taiXuongBlob(bl, ten); bao('Đã lưu vào máy: '+ten+' (thư mục Tải xuống).', 5); } else chiaSePDF(bl, ten);
   scanDa('may'); };
 scanGui = function(){ if(!SX) return; chiaSePDF(SX.bl, scanTenFile()); scanDa('gui'); };
+/* ---- 3.663 (anh 16/12 "Làm Scan JPG Zalo" — rà soát Scan mục 4): gửi bản quét dạng ẢNH JPG (dễ xem trên Zalo hơn PDF) ----
+   🖼 Gửi ảnh JPG: tài liệu mỗi trang 1 ảnh; CCCD mỗi người 1 ảnh (mặt trước trên, mặt sau dưới). Điện thoại → bảng chia sẻ (Zalo nhận nhiều ảnh); máy tính → tải về từng ảnh.
+   📋 Chép ảnh (máy tính): 1 ảnh ghép (scanAnhGhep có sẵn) → dán thẳng vào Zalo PC bằng Ctrl+V. Ảnh lấy từ hàng chờ đã cắt lọc — không xử lý lại. */
+function scanNutJPG(laThe){
+  var o = function(k, ico, chu, phu){ return '<button class="sx-o'+(SX.da[k] ? ' da' : '')+'" data-lenh="f35.'+(k==='jpg' ? 'scanGuiJPG' : 'scanChepAnh')+'" data-sx="'+k+'"><b>'+ico+'</b><span>'+chu+(SX.da[k] ? ' ✓' : '')+'<small>'+phu+'</small></span></button>'; };
+  return o('jpg', '🖼', 'Gửi ảnh JPG', (laThe ? 'mỗi người 1 ảnh (2 mặt)' : 'mỗi trang 1 ảnh')+(laMayBan() ? ' — tải về, kéo vào Zalo' : ' — bảng chia sẻ'))+
+    (laMayBan() && typeof QTL!=='undefined' && QTL.coChep() ? o('chep', '📋', 'Chép ảnh', 'dán thẳng vào Zalo máy tính (Ctrl+V)') : '');
+}
+function scanDaNut(k){ if(!SX) return; SX.da[k] = 1; var b = document.querySelector('.sx-luoi .sx-o[data-sx="'+k+'"]'); if(b && !b.classList.contains('da')){ b.classList.add('da'); b.querySelector('span').firstChild.textContent += ' ✓'; } }
+function scanBlobAnh(x){ return x.kieu==='trang' ? anhTrangPDF(hangRaTrang(x), 1240).then(function(u){ return fetch(u).then(function(r){ return r.blob(); }); }) : docAnhHS(x.id); }
+/* thẻ: mặt trước trên, mặt sau dưới, nền trắng, JPG 0,9 */
+function scanGhepDoc(ds){
+  return Promise.all(ds.map(function(b){ return b ? createImageBitmap(b) : null; })).then(function(bm){ bm = bm.filter(Boolean); if(!bm.length) throw new Error('Không đọc được ảnh');
+    var W = Math.max.apply(null, bm.map(function(x){ return x.width; })), khe = 24, c = document.createElement('canvas');
+    c.width = W+2*khe; c.height = bm.reduce(function(a, x){ return a+Math.round(x.height*W/x.width)+khe; }, khe);
+    var g = c.getContext('2d'), y = khe; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    bm.forEach(function(x){ var h = Math.round(x.height*W/x.width); g.drawImage(x, khe, y, W, h); y += h+khe; if(x.close) x.close(); });
+    return canvasRaBlob(c, 0.9); });
+}
+function scanDsJPG(){
+  var ten = scanTenFile().replace(/\.pdf$/i, ''), nhom = scanNhom(), laThe = SC.che==='the';
+  var phan = laThe ? nhom : nhom[0].map(function(x){ return [x]; });
+  return Promise.all(phan.map(function(ds){ return Promise.all(ds.map(scanBlobAnh)).then(function(bl){ return bl.length===1 && bl[0] ? bl[0] : scanGhepDoc(bl); }); }))
+    .then(function(ra){ return ra.map(function(b, i){ return new File([b], ten+(ra.length>1 ? '_'+(i+1) : '')+'.jpg', {type:'image/jpeg'}); }); });
+}
+function scanGuiJPG(){ if(!SX || typeof QTL==='undefined') return;
+  scanDsJPG().then(function(ds){ return QTL.guiNhieu(ds, SX.ten).then(function(kq){ if(!kq) return; scanDaNut('jpg');
+      bao(kq==='tai' ? 'Đã tải '+ds.length+' ảnh JPG về máy — kéo vào Zalo để gửi.' : 'Đã mở bảng chia sẻ '+ds.length+' ảnh.', 4); }); })
+    .catch(function(er){ baoLoi('Không gửi được ảnh: '+(er && er.message || er)); }); }
+function scanChepAnh(){ if(!SX || typeof QTL==='undefined') return;
+  QTL.chep(scanAnhGhep()).then(function(){ scanDaNut('chep'); }); }
 /* lưu tạm (Chờ khai báo): KHÔNG tự đưa lên Drive */
 ghiLuuTam = function(ds, loiBao){
   var bay = new Date().toISOString();
@@ -136,6 +168,7 @@ function kaGuiMoi(){ if(!KA.bl) return; var ten = kaTenMoi(), f = new File([KA.b
 /* ---------- 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f35.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng hàm cũ, tham số ở data-a1…, data-dong="1" = đóng hộp trước ---------- */
 gdDangKy('f35', gdLenh({
   batDauScan:function(el, ev){ batDauScan(gdA(el, 1)); },
+  scanGuiJPG:function(){ scanGuiJPG(); }, scanChepAnh:function(){ scanChepAnh(); },   /* 3.663 */
   kaGuiMoi:function(el, ev){ kaGuiMoi(); },
   kaLuuMay:function(el, ev){ kaLuuMay(); },
   luuKA:function(el, ev){ luuKA(); },

@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 16/12/2026 — TK 2 · 3.663
+- Đã làm: gộp 3.662 (#726); 3.663 Scan hộp ⑤ thêm 🖼 Gửi ảnh JPG + 📋 Chép ảnh (máy tính); QTL.guiNhieu. t462; t151 đếm 4 nút chuẩn cũ.
+- Chờ anh: tab Scan gọi QTL (để sau); đếm cột trống Mẫu 31 thật (giảm giật mở app).
+- Lưu ý / bẫy: nút mới ở hộp Scan có data-sx (scanDaNut đánh ✓) — nút cũ vẫn onclick + scanDa.
+
 ### 16/12/2026 — TK 2 · 3.662
 - Đã làm: gộp 3.660 + 3.661 (#725 — CI phần 2 lần đầu lỗi cài trình duyệt (packages.microsoft.com 403), chạy lại 1 lần đạt); 3.662 lọc màu cũng ở luồng nền (chép chuỗi bọc apLoc js/13 → 35 → 52). Trang đứng 4 trang: 0 ms.
 - Chờ anh: Scan lưu JPG + gửi Zalo; tab Scan gọi QTL (để sau); đếm cột trống Mẫu 31 thật.

@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.663 — 16/12/2026 — Scan gửi ảnh JPG cho Zalo (TK 2)
+- **Nguồn:** anh 16/12 "Làm Scan JPG Zalo" (rà soát Scan mục 4: ảnh dễ xem trên Zalo hơn PDF).
+- **Hộp "làm gì với bản này?" (js/35):** thêm **🖼 Gửi ảnh JPG** — tài liệu mỗi trang 1 ảnh, CCCD mỗi người 1 ảnh (mặt trước trên, mặt sau dưới); tên `<Tên file>_1.jpg…`; ảnh lấy thẳng từ hàng chờ đã cắt lọc (trang PDF nhập vào → vẽ 1240 px). Điện thoại → bảng chia sẻ 1 lần đủ ảnh (Zalo); máy tính → tải về từng ảnh. Máy tính thêm **📋 Chép ảnh**: 1 ảnh ghép (`scanAnhGhep` có sẵn) → dán Zalo PC (Ctrl+V). Nút cũ In · Lưu vào tủ · Lưu vào máy · Gửi Zalo (PDF) giữ nguyên. Nút mới qua lệnh chung (`f35.scanGuiJPG`, `f35.scanChepAnh`).
+- **QTL (js/13b):** thêm `QTL.guiNhieu(files)` gửi nhiều ảnh 1 lần (dùng chung).
+- **Phép thử:** t462 (7 ý); t151 đếm 4 nút chuẩn cũ (bỏ qua nút ảnh mới).
+
 ## 3.662 — 16/12/2026 — Scan: lọc màu cũng ở luồng nền (TK 2)
 - **Nguồn:** anh 16/12 "ok gộp và tiếp tục tối ưu".
 - **XLN (js/13):** luồng nền chạy trọn xuLyTuAnh kể cả **lọc màu** — chép nguyên chuỗi bọc `apLoc` (js/13 gốc `SC_AP_LOC_CU` → js/35 Văn bản rõ `LP_AP_LOC` → js/52 Photo rõ / Xám / Giấy trắng / Đen trắng / Magic) + hàm lọc js/52 (`XLN.TEN_PHU`, `XLN.CHUOI`). Trang chỉ còn vẽ ảnh trả về + nén JPG. Gói sau bọc thêm apLoc mà luồng nền thiếu hàm → lỗi → tự làm trên trang như cũ.
