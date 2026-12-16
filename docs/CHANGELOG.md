@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.664 — 16/12/2026 — In DS tổ: A4 ngang + tuổi TT / TP, SĐT tổ phó, dư nợ tổ
+- **Nguồn:** anh 16/12 "thêm vào bảng đó các cột tuổi của tổ trưởng, tổ phó, sđt tổ phó, dư nợ tổ" · "dọc không đủ thì in giấy ngang" · "code" (theo khuyến nghị: tuổi tròn đến ngày số liệu, dư nợ đồng, nguồn Mẫu 31).
+- **js/58b (TCIN):** 12 cột STT · Tổ trưởng · Tuổi TT · SĐT TT · Tổ phó · Tuổi TP · SĐT tổ phó · Mã tổ · Ấp · TV · Có DN · Dư nợ tổ; mẫu `tcto` `ngang:true`. `TCIN.tuoi(ns, den)` tuổi tròn đến ngày số liệu (TC_K.ngay / cuối tháng; chỉ có năm → hiệu năm). Ngày sinh TT = NGAYSINHTT File Tổ trưởng → danh bạ khách theo MATT / cif; TP = danh bạ khách theo MATP (File không có ngày sinh tổ phó → không phải khách vay thì trống). SĐT tổ phó = MOBILETP. Dư nợ tổ = tổng dư nợ gốc thành viên `KHO.tvChuan` (cùng kỳ, cùng cách đếm TV / Có DN); Cộng điểm / xã / tổng có dư nợ.
+- **Phép thử:** t463 (mới, 13 ý — File Tổ trưởng giả).
+
 ## 3.663 — 16/12/2026 — Scan gửi ảnh JPG cho Zalo (TK 2)
 - **Nguồn:** anh 16/12 "Làm Scan JPG Zalo" (rà soát Scan mục 4: ảnh dễ xem trên Zalo hơn PDF).
 - **Hộp "làm gì với bản này?" (js/35):** thêm **🖼 Gửi ảnh JPG** — tài liệu mỗi trang 1 ảnh, CCCD mỗi người 1 ảnh (mặt trước trên, mặt sau dưới); tên `<Tên file>_1.jpg…`; ảnh lấy thẳng từ hàng chờ đã cắt lọc (trang PDF nhập vào → vẽ 1240 px). Điện thoại → bảng chia sẻ 1 lần đủ ảnh (Zalo); máy tính → tải về từng ảnh. Máy tính thêm **📋 Chép ảnh**: 1 ảnh ghép (`scanAnhGhep` có sẵn) → dán Zalo PC (Ctrl+V). Nút cũ In · Lưu vào tủ · Lưu vào máy · Gửi Zalo (PDF) giữ nguyên. Nút mới qua lệnh chung (`f35.scanGuiJPG`, `f35.scanChepAnh`).

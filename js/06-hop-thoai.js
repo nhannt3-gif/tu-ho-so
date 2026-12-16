@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.663', ds:[
+var CO_GI_MOI = {ban:'3.664', ds:[
+  ["🖨 In DS tổ (Tra cứu KH › danh sách tổ): in A4 ngang, thêm cột Tuổi tổ trưởng · Tuổi tổ phó · SĐT tổ phó · Dư nợ tổ; dòng Cộng điểm / xã / tổng có dư nợ", ""],
   ["🖼 Scan: gửi bản quét dạng ảnh JPG cho Zalo (tài liệu mỗi trang 1 ảnh, CCCD mỗi người 1 ảnh 2 mặt); máy tính có 📋 Chép ảnh dán thẳng Zalo", "doiNgan(4)"],
   ["⚡ Scan: cả bước lọc màu (Văn bản rõ, Photo rõ, Giấy trắng…) cũng chạy nền — quét nhiều trang màn hình hầu như không đứng", "doiNgan(4)"],
   ["⚡ Scan: cắt, nắn, xoay ảnh chạy ở luồng nền — quét nhiều trang màn hình không đứng (ảnh ra y như cũ)", "doiNgan(4)"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.663', ds:[
   ["⚡ Mở app nhanh hơn: ghi chú nhận Xã · Tổ ngay từ danh bạ (không chờ dựng số liệu); dựng sẵn các tháng phụ chỉ khi anh để yên máy", "doiNgan(0)"],
   ["⚡ Mở app / đổi kỳ nhanh hơn: bảng số liệu lưu trong máy dạng gọn — đọc bảng Mẫu 31 từ 0,33–0,4 giây còn 0,05 giây; bảng cũ tự chuyển khi máy rảnh", "doiNgan(0)"],
   ["📓 Họp hoàn chỉnh: theo dõi việc giao (✓ xong / ⏰ quá hạn), Cần xử lý báo việc quá hạn, 📋 mẫu nội dung theo loại, thành phần gợi ý, lịch có dấu 📓, in kèm ảnh + chỗ ký, lọc theo xã / tổ", "doiNgan(0)"],
-  ["⚡ Mở app bớt giật thêm: gom tên xã nhanh hơn, giải nén nhường máy theo thời gian", "doiNgan(0)"],
-  ["⚡ Ghi chú bớt giật: khung ghi chú chỉ vẽ lại khi nội dung đổi; phải vẽ lại thì giữ ô đang gõ (chữ chưa lưu, con trỏ)", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["⚡ Mở app bớt giật thêm: gom tên xã nhanh hơn, giải nén nhường máy theo thời gian", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.664 · Tra cứu KH › danh sách tổ › 🖨 In DS tổ: bản in A4 ngang 12 cột — Tuổi TT, Tuổi TP, SĐT tổ phó, Dư nợ tổ (đồng); dòng Cộng có tổng dư nợ",
     "3.663 · Scan › quét xong › 🖼 Gửi ảnh JPG (điện thoại: chọn Zalo; máy tính: kéo ảnh tải về vào Zalo) · 📋 Chép ảnh rồi Ctrl+V vào Zalo PC",
     "3.662 · Scan › quét 5–10 trang: bấm / cuộn được ngay trong lúc app cắt lọc; ảnh như cũ",
     "3.661 · Scan › quét 5–10 trang tài liệu / CCCD: màn hình vẫn bấm được trong lúc xử lý, ảnh như cũ",
@@ -1092,9 +1093,9 @@ var CO_GI_MOI = {ban:'3.663', ds:[
     "3.650 · Hôm nay › ghi chú › 📓 Họp › ＋ Ghi cuộc họp → ghi nội dung, chọn tổ / Tại PGD, thêm việc giao có hạn → TO-DO; 🖨 In biên bản; ⚙ sửa loại họp",
     "3.649 · TO-DO có dòng app tự nhận tổ → bấm '✓ Xác nhận n' cạnh ⇅ → các dòng đó có ✓ như chọn tay; ↶ hoàn tác",
     "3.648 · Mở app / đổi kỳ / nạp file → trong lúc app dựng số liệu, kiểm tra kỳ: cuộn, gõ ghi chú vẫn mượt hơn trước",
-    "3.647 · TO-DO: bấm tiêu đề Xã / Tổ / Giờ → sắp ▲, bấm lần 2 ▼, lần 3 về thứ tự ghi; dòng chưa có tổ nằm cuối",
-    "3.647 · 📎 trên 1 dòng › 📷 Chụp ảnh → khung camera (máy tính: webcam) → chụp 2 tấm → Xong → dòng có 2 ảnh"],
+    "3.647 · TO-DO: bấm tiêu đề Xã / Tổ / Giờ → sắp ▲, bấm lần 2 ▼, lần 3 về thứ tự ghi; dòng chưa có tổ nằm cuối"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
+    "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",
     "3.514 · 🛡 KTGS: bỏ nút \"Tích tổ có lịch\" và hàng \"Theo kế hoạch\" ở chỗ chọn tổ — Kế hoạch năm để riêng (in theo tháng vẫn ở Kế hoạch năm)",
@@ -1113,8 +1114,7 @@ var CO_GI_MOI = {ban:'3.663', ds:[
     "3.455 · 🖼 Trực quan: khung phải chỉ 1 ô → cả danh sách, ô đang chọn mở rộng (đủ chức năng cũ)",
     "3.453 · 10C: 2 danh sách tích Kết nạp / Cho ra cũ ở cột trái → bảng hộ vay của tổ (vẫn hiện nếu rút mô-đun)",
     "3.452 · 10B: danh sách tích Kết nạp cũ ở cột trái → bảng hộ vay của tổ (vẫn hiện nếu rút mô-đun)",
-    "3.449 · 10A: danh sách tích tổ viên cũ ở cột trái → bảng hộ vay của tổ (vẫn hiện nếu rút mô-đun 10A)",
-    "3.448 · 10A: lựa chọn \"Củng cố\" (3.446) → \"Kiện toàn\" theo VB 4336 (giá trị cũ tự đọc như Kiện toàn)"]};
+    "3.449 · 10A: danh sách tích tổ viên cũ ở cột trái → bảng hộ vay của tổ (vẫn hiện nếu rút mô-đun 10A)"]};
 function noiDungCoGiMoi(){
   return '<h3>Bản '+CO_GI_MOI.ban+' có gì mới</h3><div class="hd-moi">'+CO_GI_MOI.ds.map(function(x){
       return '<button class="hd-moi-dong" onclick="'+x[1]+'">'+coChuHTML(x[0])+' <span>›</span></button>'; }).join('')+'</div>'+

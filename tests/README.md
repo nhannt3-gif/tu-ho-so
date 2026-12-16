@@ -308,6 +308,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t448.js` | 3.636 T1 SheetJS 0.20.3 trong repo: nạp, máy cũ tự nâng, mất mạng dùng bản cũ, sai dấu không nạp, luồng phụ + xuất / đọc lại. |
 | `node tests/t449.js` | 3.637 xin lại quyền Drive theo cú bấm: việc ngầm không mở cửa sổ Google, hoãn + tự chạy sau khi có quyền, quyền sắp hết bấm thì xin trước, gộp lệnh đọc trùng. |
 | `node tests/t450.js` | 3.638 HNAM theo dõi 1 hộ cả năm: tính nhiều tháng (vào / ra 105, suy luận trả bằng gì, dư nợ, từng món), khớp báo cáo 1 tháng, hộp / in / Excel. |
+| `node tests/t463.js` | 3.664 In DS tổ A4 ngang: 12 cột, tuổi TT (NGAYSINHTT) / TP (danh bạ theo MATP, trống khi không phải khách), SĐT tổ phó, dư nợ tổ = tổng dư nợ Mẫu 31, dòng Cộng có dư nợ, TV / Có DN giữ cách cũ — File Tổ trưởng giả. |
 
 
 
