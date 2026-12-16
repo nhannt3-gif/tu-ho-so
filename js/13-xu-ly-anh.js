@@ -453,14 +453,18 @@ function canXemLai(x){
 /* ==========================================================
    3.661 (anh 16/12 "tiếp tối ưu" — rà soát Scan mục 2): XLN — CẮT NẮN LỌC Ở LUỒNG NỀN (Web Worker + OffscreenCanvas).
    Cùng NGUYÊN các hàm ở trên (chép mã hàm vào luồng nền lúc chạy — không có bản thứ 2 để lệch), màn hình không đứng khi quét nhiều trang.
-   Luồng nền làm phần HÌNH: tìm khung · nắn phối cảnh · xoay · làm thẳng; bước LỌC MÀU (apLoc — các gói 35, 52 bọc thêm Văn bản rõ, Photo rõ…) chạy trên trang như cũ.
+   3.662 (anh 16/12 "tiếp tục tối ưu"): cả bước LỌC MÀU cũng ở luồng nền — chép nguyên chuỗi bọc apLoc (js/13 gốc = SC_AP_LOC_CU → js/35 Văn bản rõ = LP_AP_LOC
+   → js/52 Photo rõ / Xám / Giấy trắng / Đen trắng / Magic) + hàm lọc của js/52. Gói sau bọc thêm apLoc mà luồng nền thiếu hàm → lỗi → tự làm trên trang (an toàn).
    Máy / trình duyệt không có luồng nền vẽ ảnh, hoặc luồng nền lỗi → tự làm như cũ trên trang (báo 1 dòng nhật ký, cả phiên dùng cách cũ).
    XLN.lam(ảnh | khung vẽ, x, tuDong, chấtLượng) → Promise<Blob JPG>; x nhận lại khung / xoay / mặt / độ tin y như xuLyTuAnh.
    ========================================================== */
 var XLN = (function(){
   var M = {w:null, hong:'', cho:{}, so:0, HET:30000,
     TEN:['quaKhung', 'laMauThe', 'giongThe', 'timKhungThe', 'timKhungGiay', 'heSoPhoiCanh', 'xepGoc4', 'dai2', 'khoRa', 'nanPhoiCanh', 'xoayCanvas', 'khungMacDinh',
-      'dacTrungThe', 'huongThe', 'xuLyTuAnh', 'thangBat', 'doNghieng', 'xoayNho'],
+      'dacTrungThe', 'huongThe', 'xuLyTuAnh', 'thangBat', 'doNghieng', 'xoayNho',
+      'nenSang', 'locMagic', 'canBangTrang', 'lamNet', 'nenSang3', 'gtBang', 'locGiayTrang', 'locXam', 'locDenTrang'],
+    TEN_PHU:['lpTiNen', 'lpCong', 'lpBoCham', 'lpGhiXam', 'lpPhanVi', 'locPhoto', 'locXam2', 'locTrang2', 'locDenTrang2', 'lpItMau', 'locMagic2'],   /* js/52 — có thì chép */
+    CHUOI:['SC_AP_LOC_CU', 'LP_AP_LOC', 'apLoc'],   /* chuỗi bọc lọc màu, cũ → mới */
     VAO:['che', 'khung', 'tin', 'xoay', 'xoayTay', 'xoayTuDong', 'thang', 'loc', 'mat', 'tinHuong', 'nghieng'],
     RA:['khung', 'tin', 'xoay', 'xoayTuDong', 'mat', 'tinHuong', 'nghieng', 'loc']};
   M.co = function(){ return !M.hong && typeof Worker!=='undefined' && typeof OffscreenCanvas!=='undefined' && typeof createImageBitmap!=='undefined' && typeof Blob!=='undefined' && typeof URL!=='undefined'; };
@@ -468,9 +472,9 @@ var XLN = (function(){
     var ham = function(n){ var f = window[n]; return f && f.goc ? f.goc : f; };   /* js/68 đo tốc độ bọc hàm → lấy hàm gốc */
     var thieu = M.TEN.filter(function(n){ return typeof ham(n)!=='function'; }); if(thieu.length) throw new Error('thiếu hàm '+thieu.join(', '));
     return 'var document = {createElement:function(){ return new OffscreenCanvas(1, 1); }};\n'+
-      'var KHO_THE = '+JSON.stringify(KHO_THE)+', TS_THE = '+JSON.stringify(TS_THE)+', TEN_LOC = '+JSON.stringify(TEN_LOC)+';\n'+
-      'var apLoc = function(c){ return c; };\n'+   /* lọc màu làm trên trang */
-      M.TEN.map(function(n){ return 'var '+n+' = ('+String(ham(n))+');'; }).join('\n')+'\n'+
+      'var KHO_THE = '+JSON.stringify(KHO_THE)+', TS_THE = '+JSON.stringify(TS_THE)+', TEN_LOC = '+JSON.stringify(TEN_LOC)+', GT_BANG = null;\n'+
+      M.TEN.concat(M.TEN_PHU.filter(function(n){ return typeof ham(n)==='function'; })).map(function(n){ return 'var '+n+' = ('+String(ham(n))+');'; }).join('\n')+'\n'+
+      M.CHUOI.filter(function(n){ return typeof ham(n)==='function'; }).map(function(n){ return 'var '+n+' = ('+String(ham(n))+');'; }).join('\n')+'\n'+
       'onmessage = function(e){ var d = e.data; try{ var x = d.x, c = xuLyTuAnh(d.anh, x, d.tuDong); if(d.anh.close) d.anh.close();\n'+
       '  var bm = c.transferToImageBitmap(); postMessage({id:d.id, bm:bm, x:x}, [bm]);\n'+
       '}catch(er){ postMessage({id:d.id, loi:String(er && er.message || er)}); } };';
@@ -494,7 +498,7 @@ var XLN = (function(){
       w.postMessage({id:id, anh:bm, x:gui, tuDong:!!tuDong, cl:cl || 0.9}, [bm]); }); })
       .then(function(d){ M.RA.forEach(function(k){ if(d.x[k]!==undefined) x[k] = d.x[k]; else delete x[k]; });
           var c = document.createElement('canvas'); c.width = d.bm.width; c.height = d.bm.height; c.getContext('2d').drawImage(d.bm, 0, 0); if(d.bm.close) d.bm.close();
-          apLoc(c, x.loc, x.che); return canvasRaBlob(c, cl || 0.9); },
+          return canvasRaBlob(c, cl || 0.9); },   /* 3.662: đã lọc màu ở luồng nền */
         function(er){ M.tat(String(er && er.message || er)); return M.trang(im, x, tuDong, cl); });
   };
   return M;

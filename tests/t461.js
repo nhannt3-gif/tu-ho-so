@@ -1,4 +1,4 @@
-// t461 (3.661 — anh 16/12 "tiếp tối ưu" — rà soát Scan mục 2): XLN (js/13) cắt nắn ở LUỒNG NỀN, lọc màu trên trang như cũ. Ảnh GIẢ máy vẽ.
+// t461 (3.661 + 3.662 — anh 16/12 "tiếp tối ưu" — rà soát Scan mục 2): XLN (js/13) cắt nắn ở LUỒNG NỀN, lọc màu trên trang như cũ. Ảnh GIẢ máy vẽ.
 //   ① tài liệu: luồng nền chạy thật (không rơi về cách cũ), ảnh ra TRÙNG KHỚP cách cũ (0 điểm lệch), khung / xoay / làm thẳng y hệt
 //   ② thẻ (che 'the', lọc Magic / Photo của js/52): trùng khớp + mặt / độ tin hướng y hệt · ③ máy không có luồng nền vẽ ảnh → tự làm như cũ, kết quả đúng
 //   ④ luồng nền lỗi → tắt cả phiên, làm lại cách cũ (không mất ảnh) · ⑤ đường quét thật (xuLyAnhScan, QTL ghi chú) đi qua XLN · ⑥ trang đỡ đứng: tổng đoạn đứng giảm
@@ -22,7 +22,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  const r1 = await p.evaluate(()=>so(()=>giay(0), 'tailieu'));
  ok('① tài liệu: luồng nền chạy thật, ảnh ra trùng khớp cách cũ (0 điểm lệch), khung / xoay / làm thẳng / lọc y hệt', r1.w && !r1.hong && r1.cung && r1.lech===0 && r1.x, JSON.stringify(r1));
  const r2 = await p.evaluate(()=>so(the, 'the'));
- ok('② thẻ: trùng khớp cách cũ, mặt / độ tin hướng / lọc y hệt (lọc của gói js/52 chạy trên trang)', r2.w && !r2.hong && r2.cung && r2.lech===0 && r2.x, JSON.stringify(r2));
+ ok('② thẻ: trùng khớp cách cũ, mặt / độ tin hướng / lọc y hệt (cả lọc của gói js/52)', r2.w && !r2.hong && r2.cung && r2.lech===0 && r2.x, JSON.stringify(r2));
  const r3 = await p.evaluate(async()=>{ const OC = window.OffscreenCanvas; window.OffscreenCanvas = undefined; const co = XLN.co(); const x = {che:'tailieu'}; const bl = await XLN.lam(giay(1), x, true, 0.9);
    window.OffscreenCanvas = OC; return {co, ok:bl && bl.size>1000 && !!x.khung}; });
  ok('③ máy không có luồng nền vẽ ảnh → tự làm trên trang như cũ, vẫn ra ảnh', r3.co===false && r3.ok, JSON.stringify(r3));
@@ -40,6 +40,13 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
      await new Promise(z=>setTimeout(z, 300)); return {tong:window.__lt.reduce((a, v)=>a+v, 0), max:Math.max(0, ...window.__lt)}; };
    const cu = await lam(false), nen = await lam(true); return {cu, nen}; });
  ok('⑥ 4 trang: tổng thời gian trang đứng giảm ≥ 30% so với làm trên trang', r6.nen.tong <= r6.cu.tong*0.7, JSON.stringify(r6)); console.log('   đo:', JSON.stringify(r6));
+ /* 3.662: bước lọc màu cũng ở luồng nền — mọi kiểu lọc (js/13 + js/35 Văn bản rõ + js/52 Photo rõ / Xám / Giấy trắng / Đen trắng / Magic) trùng khớp cách cũ */
+ const r7 = await p.evaluate(async()=>{ const kq = {}; for(const [loc, che, ve] of [['vanban', 'tailieu', ()=>giay(4)], ['giay', 'tailieu', ()=>giay(4)], ['xam', 'tailieu', ()=>giay(4)], ['dentrang', 'tailieu', ()=>giay(4)],
+     ['goc', 'tailieu', ()=>giay(4)], ['magic', 'the', the], ['photo', 'the', the]]){
+     const x1 = {che, loc}, x2 = {che, loc}; const d1 = await px(await XLN.trang(ve(), x1, true, 0.9)), d2 = await px(await XLN.lam(ve(), x2, true, 0.9)); let lech = 0;
+     if(d1.length!==d2.length) lech = -1; else for(let i=0;i<d1.length;i++) if(d1[i]!==d2[i]) lech++; kq[loc] = lech; }
+   return {kq, hong:XLN.hong, w:!!XLN.w}; });
+ ok('⑦ 3.662: bước lọc màu ở luồng nền — 7 kiểu lọc (Văn bản rõ, Giấy trắng, Xám, Đen trắng, Gốc, Magic, Photo rõ) trùng khớp cách cũ, không rơi về cách cũ', !r7.hong && r7.w && Object.values(r7.kq).every(v=>v===0), JSON.stringify(r7));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t461 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();
