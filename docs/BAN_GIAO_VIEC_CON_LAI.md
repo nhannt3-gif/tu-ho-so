@@ -224,6 +224,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.664) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tra cứu KH › danh sách tổ (lọc 1 điểm, 1 Hội) › 🖨 In DS tổ | A4 ngang, 12 cột, tên không gãy dòng | |
+| 2 | Cột Tuổi TT / Tuổi TP | Tuổi tròn đến ngày số liệu; tổ phó không phải khách vay → trống | |
+| 3 | Cột SĐT tổ phó | Theo File Tổ trưởng (MOBILETP) | |
+| 4 | Cột Dư nợ tổ + dòng Cộng điểm | Khớp tổng dư nợ tổ trên Tra cứu / Tổ TK&VV cùng kỳ | |
+
+**Ghi chú kỹ thuật 3.664:** File Tổ trưởng không có ngày sinh tổ phó → tra danh bạ khách theo mã KH tổ phó (MATP); tổ chỉ có Thông tin tổ trưởng (không DSTO) thì SĐT tổ phó trống.
+
 ### Danh sách thử trên máy thật (3.663)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
