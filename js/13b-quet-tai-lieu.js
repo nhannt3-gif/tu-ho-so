@@ -55,6 +55,13 @@ var QTL = (function(){
   M.coChep = function(){ return !!(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem!=='undefined'); };
   M.gui = function(pb, ten){ return Promise.resolve(pb).then(function(b){ return navigator.share({files:[new File([b], ten, {type:b.type || 'image/jpeg'})], title:ten}); })
     .catch(function(er){ if(er && er.name==='AbortError') return; baoLoi('Không gửi được: '+(er && er.message || er)); }); };
+  /* 3.663: gửi nhiều ảnh 1 lần (điện thoại → bảng chia sẻ, Zalo nhận nhiều ảnh); máy không chia sẻ được nhiều file → tải về từng file */
+  M.guiNhieu = function(ds, tieu){
+    var co = false; try{ co = !!(navigator.canShare && navigator.canShare({files:ds})); }catch(e){}
+    if(co && !(typeof laMayBan==='function' && laMayBan())) return navigator.share({files:ds, title:tieu || ''}).then(function(){ return 'gui'; }, function(er){ if(er && er.name==='AbortError') return ''; throw er; });
+    ds.forEach(function(f, i){ setTimeout(function(){ if(typeof taiXuongBlob==='function') taiXuongBlob(f, f.name); }, i*350); });
+    return Promise.resolve('tai');
+  };
   M.png = function(b){ return anhTuBlob(b).then(function(im){ var c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
     c.getContext('2d').drawImage(im, 0, 0); return new Promise(function(ok){ c.toBlob(ok, 'image/png'); }); }); };
   M.chep = function(pb){   /* gọi NGAY trong lần bấm — ClipboardItem nhận Promise */

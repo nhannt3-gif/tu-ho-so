@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.663)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | iPhone: Scan tài liệu 3 trang → 🖼 Gửi ảnh JPG → Zalo | Zalo nhận 3 ảnh | |
+| 2 | Máy tính: 📋 Chép ảnh → Ctrl+V vào Zalo PC | Dán được 1 ảnh | |
+
+**Ghi chú kỹ thuật 3.663:** scanNutJPG / scanDsJPG / scanGuiJPG / scanChepAnh (js/35); QTL.guiNhieu.
+
 ### Danh sách thử trên máy thật (3.662)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
