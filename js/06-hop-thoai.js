@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.659', ds:[
+var CO_GI_MOI = {ban:'3.660', ds:[
+  ["📅 Biên bản họp: ô ngày hiện kiểu Việt 16/12/2026 (gõ 16/12 cũng được, 📅 mở lịch), giờ 24 giờ", "doiNgan(0)"],
+  ["⚡ Scan: lọc Giấy trắng nhanh ~10 lần, ảnh ra y như cũ", "doiNgan(4)"],
   ["🖼 Ảnh kèm ghi chú gọn lại: chỉ còn chip nhỏ 🖼 / 📄 (số ảnh) cùng hàng chữ — bấm mới mở xem; gỡ ảnh ở trong khung xem", "doiNgan(0)"],
   ["📄 Chụp ảnh ghi chú chế độ Tài liệu: tự cắt viền, nắn thẳng, lọc giấy trắng như Scan; khung xem ảnh có ✂ Cắt viền · ⌗ Kéo 4 góc · ↺ Ảnh gốc · 📤 Gửi / 📋 Chép ảnh cho Zalo", "doiNgan(0)"],
   ["🗄 Ma trận chốt tháng lưu máy cùng dạng gọn như kho số liệu; có sổ khóa lưu riêng máy (docs/SO_KHOA_MAY.md) — dùng y như cũ", "doiNgan(7)"],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.659', ds:[
   ["⚡ Ghi chú bớt giật: khung ghi chú chỉ vẽ lại khi nội dung đổi; phải vẽ lại thì giữ ô đang gõ (chữ chưa lưu, con trỏ)", "doiNgan(0)"],
   ["📓 Nhật ký họp trong ghi chú: ghi loại, ngày giờ, địa bàn (Tại PGD / Xã › Tổ), chủ trì, thành phần, nội dung tự lưu, kết luận → TO-DO, ảnh / file kèm, In biên bản", "doiNgan(0)"],
   ["📋 TO-DO: nút ✓ Xác nhận — chốt các dòng app tự nhận thành tổ chọn tay (hiện ✓ giống nhau); ô chọn Xã · Điểm GD · Hội đậm, nổi", "doiNgan(0)"],
-  ["⚡ Bớt giật khi app chạy ngầm: dựng số liệu tháng và Kiểm tra kỳ chia nhỏ, nhường máy cho màn hình (đoạn đứng máy dài nhất 1 giây → 0,23 giây trên bộ giả cỡ thật)", "doiNgan(0)"],
-  ["📋 TO-DO dạng bảng ẩn: cột ☐ · Xã · Tổ · Nội dung · Giờ — bấm tiêu đề để sắp ▲ ▼ (chỉ cách xem, dòng chưa rõ xã / tổ để trống, xếp cuối)", "doiNgan(0)"],
-  ["📷 Chụp ảnh kèm ghi chú: 📎 › 📷 Chụp ảnh / nút 📷 mở khung camera ngay trong app (cả webcam máy tính), chụp nhiều tấm → Xong → lưu kèm dòng", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["⚡ Bớt giật khi app chạy ngầm: dựng số liệu tháng và Kiểm tra kỳ chia nhỏ, nhường máy cho màn hình (đoạn đứng máy dài nhất 1 giây → 0,23 giây trên bộ giả cỡ thật)", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.660 · Họp › ô Ngày / Giờ / Hạn: gõ 16/12, 8h30; bấm 📅 chọn trên lịch",
+    "3.660 · Scan › quét nhiều trang tài liệu: máy đỡ đứng khi cắt lọc",
     "3.659 · Ghi chú: dòng có ảnh chỉ hiện chip 🖼 2 cùng hàng; bấm chip mở xem, ‹ › lật ảnh, 🗑 Gỡ ảnh (Hoàn tác được)",
     "3.658 · Ghi chú › 📷 Chụp ảnh bằng camera laptop: chế độ 📄 Tài liệu ra ảnh đã cắt, nền trắng; mở ảnh cũ bấm ✂ Cắt viền; 📋 Chép ảnh rồi Ctrl+V vào Zalo PC",
     "3.657 · Số liệu › ma trận chốt: tháng đã chốt mở / xem lịch sử năm khách như cũ; máy cũ mở app vẫn đọc được bản chốt cũ",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.659', ds:[
     "3.647 · 📎 trên 1 dòng › 📷 Chụp ảnh → khung camera (máy tính: webcam) → chụp 2 tấm → Xong → dòng có 2 ảnh",
     "3.646 · Gõ dòng mới có CCCD / số KU / 'hộ <tên>' → trước khi Enter thấy '📍 sẽ gắn: Tổ … (theo …)'; Enter → nhãn 📍, rê chuột ghi 'theo CCCD …1234'",
     "3.645 · Hôm nay › TO-DO: ô 'Tổ: gõ tên / mã…' trên ô Gõ việc → gõ tên tổ trưởng → ↓ / Enter chọn → gõ việc Enter → dòng có 📍✓; ghi tiếp vẫn gắn tổ; ✕ bỏ chọn",
-    "3.644 · TO-DO: bấm 📍＋ ở dòng chưa có nhãn → chọn xã / gõ tên tổ trưởng → bấm tổ → dòng hiện 📍✓ Xã › Tổ; ⇅ sắp theo tổ đã chọn; bấm lại → ↺ Để app tự nhận",
-    "3.643 · Mở app (Hôm nay) chờ vài giây → các dòng TO-DO có 📍 Xã › Tổ; dòng 'Tổ Hồng Nhung …' (tên ngắn) có nhãn nếu chỉ 1 tổ; bấm ⇅ Sắp theo địa bàn",
-    "3.642 · Hôm nay › TO-DO LIST: dòng có mã KH / \"Tổ <tên tổ trưởng>\" hiện 📍 Xã › Tổ; bấm ⇅ Sắp theo địa bàn → gom theo Xã › Điểm GD › Tổ, dòng chưa rõ xuống cuối; ↶ về như cũ"],
+    "3.644 · TO-DO: bấm 📍＋ ở dòng chưa có nhãn → chọn xã / gõ tên tổ trưởng → bấm tổ → dòng hiện 📍✓ Xã › Tổ; ⇅ sắp theo tổ đã chọn; bấm lại → ↺ Để app tự nhận"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

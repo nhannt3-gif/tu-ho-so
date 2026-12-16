@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 16/12/2026 — TK 2 · 3.660
+- Đã làm: gộp 3.659 (#724); 3.660 ô ngày / giờ kiểu Việt dùng chung NGVN (js/21) áp hộp Biên bản họp; Scan lọc Giấy trắng nhanh ~10 lần (ảnh trùng khớp 0 điểm lệch); nút ⚡ camera qua lệnh chung. t460.
+- Chờ anh: các đề xuất Scan còn lại (2 luồng nền · 3 tab Scan gọi QTL — anh "để sau" · 4 Scan lưu JPG + gửi Zalo); đếm cột trống Mẫu 31 thật.
+- Lưu ý / bẫy: ô ngày NGVN = ô chữ + ô date ẩn (.ngvn-an) mang data-lenh — phép thử / code cũ đặt value ô date rồi bắn change vẫn chạy.
+
 ### 14/12/2026 — TK 2 · 3.659
 - Đã làm: gộp 3.658 (#723); 3.659 ảnh kèm ghi chú thành chip 🖼 / 📄 (số ảnh), bấm mới mở; gỡ ảnh trong khung xem. t459. Báo anh rà soát tab Scan (5 đề xuất) — anh: tab Scan gọi QTL để sau.
 - Chờ anh: duyệt đề xuất tối ưu Scan (1 lọc Giấy trắng nhanh hơn + 5 nút camera kiểu chung); đếm cột trống Mẫu 31 thật (tốc độ mở app).

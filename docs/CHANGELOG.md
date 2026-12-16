@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.660 — 16/12/2026 — Ô ngày / giờ kiểu Việt cho biên bản họp + tối ưu lọc Giấy trắng của Scan (TK 2)
+- **Nguồn:** anh 16/12: "ok gộp và tối ưu, biên bản họp chỗ chọn ngày chưa thực hiện" → chọn "Hiện kiểu Việt"; tối ưu theo bản rà soát Scan (mục 1 + 5).
+- **Ô ngày / giờ kiểu Việt dùng chung (js/21 NGVN):** `NGVN.ngay(iso, thuộc tính)` = ô gõ `16/12/2026` (nhận 16/12 → năm nay, 16-12-26, 16122026) + nút 📅 mở lịch của máy (ô date ẩn giữ nguyên lệnh + giá trị ISO của nơi gọi — nơi gọi không đổi cách đọc); `NGVN.gio` = giờ 24 giờ (nhận 8h30, 830, 14g). Gõ sai → báo, giữ giá trị cũ. Áp vào hộp **Biên bản họp**: Ngày, Giờ, Hạn việc giao (trước: ô của trình duyệt hiện 12/16/2026, 08:33 AM). Chỗ khác cần thì gọi NGVN.
+- **Scan — lọc Giấy trắng (js/13):** nền sáng 3 kênh tính 1 lượt (`nenSang3`: đếm tần suất thay sắp xếp, 1 lần làm mờ cho cả 3 kênh) + bảng tra thay lũy thừa. Đo: 1 trang A4 ~900 ms → ~80 ms; **ảnh ra trùng khớp cách cũ (0 điểm ảnh lệch)**. Áp cho cả lọc Xám / Đen trắng (dùng Giấy trắng). Magic màu (thẻ) không đổi.
+- **Camera (js/12c):** nút ⚡ Tự động bỏ onclick viết thẳng → lệnh chung `f12c.tuDongCam`.
+- **Phép thử:** t460 (7 ý).
+
 ## 3.659 — 14/12/2026 — Ảnh kèm ghi chú thành chip nhỏ (TK 2)
 - **Nguồn:** anh 14/12: "em làm ảnh nhỏ lại chỉ có ký hiệu để biết, nhấp vào mới mở ra, cho gọn" → "code và gộp, tab scan gọi để sau vì nó đang ổn".
 - **Sửa (js/04b2, js/04b3, js/04b7, css):** bỏ ảnh nhỏ 64 px dưới dòng; ảnh kèm gom thành **1 chip** `nkChipAnh`: 🖼 (📄 khi có ảnh tài liệu đã cắt) + số ảnh nếu > 1, rê chuột hiện tên + dung lượng. Kiểu Dòng: chip cùng hàng chữ (trước giờ); Note màu / Họp: chip trong mẩu. File khác (📎 PDF…) giữ chip tên file. Bấm chip → khung xem lớn như cũ (‹ › lật ảnh). Nút ✕ trên ảnh nhỏ chuyển vào khung xem thành **🗑 Gỡ ảnh** (thùng rác + Hoàn tác như cũ). Danh sách không còn tải ảnh nhỏ → vẽ nhẹ hơn.
