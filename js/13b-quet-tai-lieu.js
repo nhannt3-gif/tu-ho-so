@@ -18,8 +18,8 @@ var QTL = (function(){
       c.width = Math.round(im.width*k); c.height = Math.round(im.height*k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
       if(khoa) M.nho = {khoa:khoa, cv:c}; return c; }); };
   M.sao = function(q){ var x = {}; for(var k in (q || {})) if(Object.prototype.hasOwnProperty.call(q, k)) x[k] = q[k]; return x; };
-  M.xuLy = function(cv, q){ var x = M.sao(q); x.che = 'tailieu'; var c = xuLyTuAnh(cv, x, !x.khung);
-    return canvasRaBlob(c, M.CL).then(function(b){ return {b:b, q:{khung:x.khung, tin:x.tin, xoay:x.xoay || 0, xoayTay:!!x.xoayTay, xoayTuDong:!!x.xoayTuDong, thang:x.thang, loc:x.loc}}; }); };
+  M.xuLy = function(cv, q){ var x = M.sao(q); x.che = 'tailieu';
+    return (typeof XLN!=='undefined' ? XLN.lam(cv, x, !x.khung, M.CL) : canvasRaBlob(xuLyTuAnh(cv, x, !x.khung), M.CL)).then(function(b){   /* 3.661: luồng nền */ return {b:b, q:{khung:x.khung, tin:x.tin, xoay:x.xoay || 0, xoayTay:!!x.xoayTay, xoayTuDong:!!x.xoayTuDong, thang:x.thang, loc:x.loc}}; }); };
   M.nghi = function(){ return typeof nhuongMay==='function' ? nhuongMay() : new Promise(function(r){ setTimeout(r, 0); }); };
   M.chay = function(on, t){ if(on){ if(typeof batChay==='function') batChay(true, t || 'Đang cắt viền, nắn thẳng, lọc giấy trắng…'); } else if(typeof tatChay==='function') tatChay(); };
   M.chuan = function(ds){

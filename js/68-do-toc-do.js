@@ -18,7 +18,7 @@ function dtdBoc(ten, chu, k){   /* bọc hàm chu[k] (toàn cục hoặc trong �
       else dtdGhi(ten, ms, nhan); }, function(){ dtdGhi(ten+' (lỗi)', performance.now()-t0, nhan, noi); });
     else dtdGhi(ten, performance.now()-t0, nhan);
     return r; };
-  g.dtd = 1; chu[k] = g;
+  g.dtd = 1; g.goc = f; chu[k] = g;   /* 3.661: giữ hàm gốc — XLN chép mã hàm vào luồng nền */
 }
 function dtdGan(){
   [['Nối Drive', 'noiDrive'], ['Kéo chỉ mục văn bản', 'taiChiMucTuDrive'], ['Đẩy chỉ mục văn bản', 'dayChiMucLenDrive'], ['Đồng bộ scan', 'dongBoScan'],

@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 16/12/2026 — TK 2 · 3.661
+- Đã làm: 3.661 XLN (js/13) Scan cắt nắn ở luồng nền, lọc màu trên trang (js/35, js/52 bọc apLoc); tự về cách cũ khi lỗi. t461. Đính chính 3.660 (Xám / Đen trắng không dùng locGiayTrang).
+- Chờ anh: Scan lưu JPG + gửi Zalo (mục 4); tab Scan gọi QTL (để sau); đếm cột trống Mẫu 31 thật.
+- Lưu ý / bẫy: XLN chép mã hàm js/13 vào luồng nền theo danh sách XLN.TEN — bước hình học gọi hàm mới thì thêm tên; hàm bị bọc (js/68) phải có .goc.
+
 ### 16/12/2026 — TK 2 · 3.660
 - Đã làm: gộp 3.659 (#724); 3.660 ô ngày / giờ kiểu Việt dùng chung NGVN (js/21) áp hộp Biên bản họp; Scan lọc Giấy trắng nhanh ~10 lần (ảnh trùng khớp 0 điểm lệch); nút ⚡ camera qua lệnh chung. t460.
 - Chờ anh: các đề xuất Scan còn lại (2 luồng nền · 3 tab Scan gọi QTL — anh "để sau" · 4 Scan lưu JPG + gửi Zalo); đếm cột trống Mẫu 31 thật.

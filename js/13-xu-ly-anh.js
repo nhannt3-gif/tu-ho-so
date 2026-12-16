@@ -395,7 +395,7 @@ function xuLyAnhScan(x, tuDong){
     if(!b) throw new Error('Ảnh gốc không còn');
     return anhTuBlob(b);
   }).then(function(im){
-    return canvasRaBlob(xuLyTuAnh(im, x, tuDong), 0.9);
+    return XLN.lam(im, x, tuDong, 0.9);   /* 3.661: luồng nền */
   }).then(function(bl){ x.co = bl.size; return luuAnhHS(x.id, bl); }).then(function(){ return x; });
 }
 function thangBat(x){ return x.thang!==undefined ? !!x.thang : x.che!=='the'; }
@@ -450,3 +450,52 @@ function canXemLai(x){
   if(x.kieu!=='anh' || x.tin===undefined) return false;
   return x.che==='the' ? (x.tin<0.52 || (x.tinHuong!==undefined && x.tinHuong<0.2)) : x.tin<0.5;
 }
+/* ==========================================================
+   3.661 (anh 16/12 "tiếp tối ưu" — rà soát Scan mục 2): XLN — CẮT NẮN LỌC Ở LUỒNG NỀN (Web Worker + OffscreenCanvas).
+   Cùng NGUYÊN các hàm ở trên (chép mã hàm vào luồng nền lúc chạy — không có bản thứ 2 để lệch), màn hình không đứng khi quét nhiều trang.
+   Luồng nền làm phần HÌNH: tìm khung · nắn phối cảnh · xoay · làm thẳng; bước LỌC MÀU (apLoc — các gói 35, 52 bọc thêm Văn bản rõ, Photo rõ…) chạy trên trang như cũ.
+   Máy / trình duyệt không có luồng nền vẽ ảnh, hoặc luồng nền lỗi → tự làm như cũ trên trang (báo 1 dòng nhật ký, cả phiên dùng cách cũ).
+   XLN.lam(ảnh | khung vẽ, x, tuDong, chấtLượng) → Promise<Blob JPG>; x nhận lại khung / xoay / mặt / độ tin y như xuLyTuAnh.
+   ========================================================== */
+var XLN = (function(){
+  var M = {w:null, hong:'', cho:{}, so:0, HET:30000,
+    TEN:['quaKhung', 'laMauThe', 'giongThe', 'timKhungThe', 'timKhungGiay', 'heSoPhoiCanh', 'xepGoc4', 'dai2', 'khoRa', 'nanPhoiCanh', 'xoayCanvas', 'khungMacDinh',
+      'dacTrungThe', 'huongThe', 'xuLyTuAnh', 'thangBat', 'doNghieng', 'xoayNho'],
+    VAO:['che', 'khung', 'tin', 'xoay', 'xoayTay', 'xoayTuDong', 'thang', 'loc', 'mat', 'tinHuong', 'nghieng'],
+    RA:['khung', 'tin', 'xoay', 'xoayTuDong', 'mat', 'tinHuong', 'nghieng', 'loc']};
+  M.co = function(){ return !M.hong && typeof Worker!=='undefined' && typeof OffscreenCanvas!=='undefined' && typeof createImageBitmap!=='undefined' && typeof Blob!=='undefined' && typeof URL!=='undefined'; };
+  M.nguon = function(){
+    var ham = function(n){ var f = window[n]; return f && f.goc ? f.goc : f; };   /* js/68 đo tốc độ bọc hàm → lấy hàm gốc */
+    var thieu = M.TEN.filter(function(n){ return typeof ham(n)!=='function'; }); if(thieu.length) throw new Error('thiếu hàm '+thieu.join(', '));
+    return 'var document = {createElement:function(){ return new OffscreenCanvas(1, 1); }};\n'+
+      'var KHO_THE = '+JSON.stringify(KHO_THE)+', TS_THE = '+JSON.stringify(TS_THE)+', TEN_LOC = '+JSON.stringify(TEN_LOC)+';\n'+
+      'var apLoc = function(c){ return c; };\n'+   /* lọc màu làm trên trang */
+      M.TEN.map(function(n){ return 'var '+n+' = ('+String(ham(n))+');'; }).join('\n')+'\n'+
+      'onmessage = function(e){ var d = e.data; try{ var x = d.x, c = xuLyTuAnh(d.anh, x, d.tuDong); if(d.anh.close) d.anh.close();\n'+
+      '  var bm = c.transferToImageBitmap(); postMessage({id:d.id, bm:bm, x:x}, [bm]);\n'+
+      '}catch(er){ postMessage({id:d.id, loi:String(er && er.message || er)}); } };';
+  };
+  M.mo = function(){ if(M.w) return M.w;
+    var u = URL.createObjectURL(new Blob([M.nguon()], {type:'text/javascript'})); M.w = new Worker(u); URL.revokeObjectURL(u);
+    M.w.onmessage = function(e){ var d = e.data, c = M.cho[d.id]; if(!c) return; delete M.cho[d.id]; clearTimeout(c.hen); if(d.loi) c.loi(new Error(d.loi)); else c.ok(d); };
+    M.w.onerror = function(e){ M.tat('lỗi luồng nền: '+(e && e.message || e)); };
+    return M.w; };
+  M.tat = function(ly){ if(!M.hong){ M.hong = ly; console.warn('XLN: dùng cách cũ trên trang —', ly); }
+    if(M.w){ try{ M.w.terminate(); }catch(e){} M.w = null; }
+    Object.keys(M.cho).forEach(function(k){ var c = M.cho[k]; delete M.cho[k]; clearTimeout(c.hen); c.loi(new Error(ly)); }); };
+  M.trang = function(im, x, tuDong, cl){ return canvasRaBlob(xuLyTuAnh(im, x, tuDong), cl || 0.9); };
+  M.lam = function(im, x, tuDong, cl){
+    if(!M.co()) return M.trang(im, x, tuDong, cl);
+    if(!x.loc && typeof locMacDinh==='function') x.loc = locMacDinh(x.che==='the' ? 'the' : 'tailieu');   /* luồng nền không đọc được cài đặt */
+    var gui = {}; M.VAO.forEach(function(k){ if(x[k]!==undefined) gui[k] = x[k]; });
+    return createImageBitmap(im).then(function(bm){ return new Promise(function(ok, loi){
+      var id = ++M.so, w; try{ w = M.mo(); }catch(er){ bm.close && bm.close(); return loi(er); }
+      M.cho[id] = {ok:ok, loi:loi, hen:setTimeout(function(){ M.tat('quá '+(M.HET/1000)+' giây'); }, M.HET)};
+      w.postMessage({id:id, anh:bm, x:gui, tuDong:!!tuDong, cl:cl || 0.9}, [bm]); }); })
+      .then(function(d){ M.RA.forEach(function(k){ if(d.x[k]!==undefined) x[k] = d.x[k]; else delete x[k]; });
+          var c = document.createElement('canvas'); c.width = d.bm.width; c.height = d.bm.height; c.getContext('2d').drawImage(d.bm, 0, 0); if(d.bm.close) d.bm.close();
+          apLoc(c, x.loc, x.che); return canvasRaBlob(c, cl || 0.9); },
+        function(er){ M.tat(String(er && er.message || er)); return M.trang(im, x, tuDong, cl); });
+  };
+  return M;
+})();

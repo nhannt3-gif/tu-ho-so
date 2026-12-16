@@ -4,10 +4,17 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.661 — 16/12/2026 — Scan: cắt nắn ở luồng nền (TK 2)
+- **Nguồn:** anh 16/12 "tiếp tối ưu" (rà soát Scan mục 2: xử lý ở luồng nền).
+- **XLN (js/13):** tìm khung · nắn phối cảnh · xoay · làm thẳng chạy trong Web Worker + OffscreenCanvas — mã hàm chép NGUYÊN từ js/13 lúc chạy (không có bản thứ 2); bước **lọc màu (apLoc) chạy trên trang như cũ** vì js/35, js/52 bọc thêm kiểu lọc (Văn bản rõ, Photo rõ…). Không có luồng nền vẽ ảnh / luồng nền lỗi / quá 30 giây → tự làm trên trang như cũ (cả phiên). Áp cho tab Scan (`xuLyAnhScan`), CCCD (`chuanAnhCT`), quét ghi chú (QTL). js/68 đo tốc độ giữ hàm gốc (`g.goc`).
+- **Đo (4 trang giả 2000×1500):** tổng thời gian trang đứng 1.522 → 664 ms, đoạn đứng dài nhất 494 → 176 ms; **ảnh ra trùng khớp cách cũ (0 điểm lệch)**, cả tài liệu và thẻ.
+- **Đính chính 3.660:** lọc Giấy trắng nhanh áp cho Văn bản rõ + Giấy trắng; Xám / Đen trắng / Magic dùng bộ lọc js/52 (không đổi).
+- **Phép thử:** t461 (6 ý).
+
 ## 3.660 — 16/12/2026 — Ô ngày / giờ kiểu Việt cho biên bản họp + tối ưu lọc Giấy trắng của Scan (TK 2)
 - **Nguồn:** anh 16/12: "ok gộp và tối ưu, biên bản họp chỗ chọn ngày chưa thực hiện" → chọn "Hiện kiểu Việt"; tối ưu theo bản rà soát Scan (mục 1 + 5).
 - **Ô ngày / giờ kiểu Việt dùng chung (js/21 NGVN):** `NGVN.ngay(iso, thuộc tính)` = ô gõ `16/12/2026` (nhận 16/12 → năm nay, 16-12-26, 16122026) + nút 📅 mở lịch của máy (ô date ẩn giữ nguyên lệnh + giá trị ISO của nơi gọi — nơi gọi không đổi cách đọc); `NGVN.gio` = giờ 24 giờ (nhận 8h30, 830, 14g). Gõ sai → báo, giữ giá trị cũ. Áp vào hộp **Biên bản họp**: Ngày, Giờ, Hạn việc giao (trước: ô của trình duyệt hiện 12/16/2026, 08:33 AM). Chỗ khác cần thì gọi NGVN.
-- **Scan — lọc Giấy trắng (js/13):** nền sáng 3 kênh tính 1 lượt (`nenSang3`: đếm tần suất thay sắp xếp, 1 lần làm mờ cho cả 3 kênh) + bảng tra thay lũy thừa. Đo: 1 trang A4 ~900 ms → ~80 ms; **ảnh ra trùng khớp cách cũ (0 điểm ảnh lệch)**. Áp cho cả lọc Xám / Đen trắng (dùng Giấy trắng). Magic màu (thẻ) không đổi.
+- **Scan — lọc Giấy trắng (js/13):** nền sáng 3 kênh tính 1 lượt (`nenSang3`: đếm tần suất thay sắp xếp, 1 lần làm mờ cho cả 3 kênh) + bảng tra thay lũy thừa. Đo: 1 trang A4 ~900 ms → ~80 ms; **ảnh ra trùng khớp cách cũ (0 điểm ảnh lệch)**. Áp cho kiểu lọc **Văn bản rõ** (mặc định tài liệu — js/35) và **Giấy trắng** (js/52 locTrang2). _(Đính chính 3.661: Xám / Đen trắng / Magic dùng bộ lọc khác ở js/52 — không đổi; 3.660 ghi nhầm là áp cả Xám / Đen trắng.)_
 - **Camera (js/12c):** nút ⚡ Tự động bỏ onclick viết thẳng → lệnh chung `f12c.tuDongCam`.
 - **Phép thử:** t460 (7 ý).
 

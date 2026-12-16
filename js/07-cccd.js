@@ -172,7 +172,7 @@ function chuanAnh(file, che){
 function chuanAnhCT(file, che){
   var x = {che: che==='a4' ? 'tailieu' : 'the'};
   return thuGoc(file).then(anhTuBlob).then(function(im){
-    return canvasRaBlob(xuLyTuAnh(im, x, true), 0.9);
+    return typeof XLN!=='undefined' ? XLN.lam(im, x, true, 0.9) : canvasRaBlob(xuLyTuAnh(im, x, true), 0.9);   /* 3.661: luồng nền */
   }).then(function(b){ return {blob:b, mat:x.mat, x:x}; });
 }
 
