@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.661', ds:[
+var CO_GI_MOI = {ban:'3.662', ds:[
+  ["⚡ Scan: cả bước lọc màu (Văn bản rõ, Photo rõ, Giấy trắng…) cũng chạy nền — quét nhiều trang màn hình hầu như không đứng", "doiNgan(4)"],
   ["⚡ Scan: cắt, nắn, xoay ảnh chạy ở luồng nền — quét nhiều trang màn hình không đứng (ảnh ra y như cũ)", "doiNgan(4)"],
   ["📅 Biên bản họp: ô ngày hiện kiểu Việt 16/12/2026 (gõ 16/12 cũng được, 📅 mở lịch), giờ 24 giờ", "doiNgan(0)"],
   ["⚡ Scan: lọc Giấy trắng nhanh ~10 lần, ảnh ra y như cũ", "doiNgan(4)"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.661', ds:[
   ["📓 Họp hoàn chỉnh: theo dõi việc giao (✓ xong / ⏰ quá hạn), Cần xử lý báo việc quá hạn, 📋 mẫu nội dung theo loại, thành phần gợi ý, lịch có dấu 📓, in kèm ảnh + chỗ ký, lọc theo xã / tổ", "doiNgan(0)"],
   ["⚡ Mở app bớt giật thêm: gom tên xã nhanh hơn, giải nén nhường máy theo thời gian", "doiNgan(0)"],
   ["⚡ Ghi chú bớt giật: khung ghi chú chỉ vẽ lại khi nội dung đổi; phải vẽ lại thì giữ ô đang gõ (chữ chưa lưu, con trỏ)", "doiNgan(0)"],
-  ["📓 Nhật ký họp trong ghi chú: ghi loại, ngày giờ, địa bàn (Tại PGD / Xã › Tổ), chủ trì, thành phần, nội dung tự lưu, kết luận → TO-DO, ảnh / file kèm, In biên bản", "doiNgan(0)"],
-  ["📋 TO-DO: nút ✓ Xác nhận — chốt các dòng app tự nhận thành tổ chọn tay (hiện ✓ giống nhau); ô chọn Xã · Điểm GD · Hội đậm, nổi", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📓 Nhật ký họp trong ghi chú: ghi loại, ngày giờ, địa bàn (Tại PGD / Xã › Tổ), chủ trì, thành phần, nội dung tự lưu, kết luận → TO-DO, ảnh / file kèm, In biên bản", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.662 · Scan › quét 5–10 trang: bấm / cuộn được ngay trong lúc app cắt lọc; ảnh như cũ",
     "3.661 · Scan › quét 5–10 trang tài liệu / CCCD: màn hình vẫn bấm được trong lúc xử lý, ảnh như cũ",
     "3.660 · Họp › ô Ngày / Giờ / Hạn: gõ 16/12, 8h30; bấm 📅 chọn trên lịch",
     "3.660 · Scan › quét nhiều trang tài liệu: máy đỡ đứng khi cắt lọc",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.661', ds:[
     "3.648 · Mở app / đổi kỳ / nạp file → trong lúc app dựng số liệu, kiểm tra kỳ: cuộn, gõ ghi chú vẫn mượt hơn trước",
     "3.647 · TO-DO: bấm tiêu đề Xã / Tổ / Giờ → sắp ▲, bấm lần 2 ▼, lần 3 về thứ tự ghi; dòng chưa có tổ nằm cuối",
     "3.647 · 📎 trên 1 dòng › 📷 Chụp ảnh → khung camera (máy tính: webcam) → chụp 2 tấm → Xong → dòng có 2 ảnh",
-    "3.646 · Gõ dòng mới có CCCD / số KU / 'hộ <tên>' → trước khi Enter thấy '📍 sẽ gắn: Tổ … (theo …)'; Enter → nhãn 📍, rê chuột ghi 'theo CCCD …1234'",
-    "3.645 · Hôm nay › TO-DO: ô 'Tổ: gõ tên / mã…' trên ô Gõ việc → gõ tên tổ trưởng → ↓ / Enter chọn → gõ việc Enter → dòng có 📍✓; ghi tiếp vẫn gắn tổ; ✕ bỏ chọn"],
+    "3.646 · Gõ dòng mới có CCCD / số KU / 'hộ <tên>' → trước khi Enter thấy '📍 sẽ gắn: Tổ … (theo …)'; Enter → nhãn 📍, rê chuột ghi 'theo CCCD …1234'"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.514 · 🛡 KTGS: bỏ thanh Bắt buộc / Đột xuất và 4 thẻ con — thay bằng 5 nút",
     "3.514 · 🛡 KTGS: màn Định kỳ 06+16 và màn Báo cáo tổng hợp Mẫu 04 gộp vào 🎯 Kiểm tra tổ (tích nhiều tổ)",

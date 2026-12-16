@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.662 — 16/12/2026 — Scan: lọc màu cũng ở luồng nền (TK 2)
+- **Nguồn:** anh 16/12 "ok gộp và tiếp tục tối ưu".
+- **XLN (js/13):** luồng nền chạy trọn xuLyTuAnh kể cả **lọc màu** — chép nguyên chuỗi bọc `apLoc` (js/13 gốc `SC_AP_LOC_CU` → js/35 Văn bản rõ `LP_AP_LOC` → js/52 Photo rõ / Xám / Giấy trắng / Đen trắng / Magic) + hàm lọc js/52 (`XLN.TEN_PHU`, `XLN.CHUOI`). Trang chỉ còn vẽ ảnh trả về + nén JPG. Gói sau bọc thêm apLoc mà luồng nền thiếu hàm → lỗi → tự làm trên trang như cũ.
+- **Đo (4 trang giả 2000×1500):** thời gian trang đứng ≥ 50 ms: 1.309 ms → **0** (3.661: 664 ms). **7 kiểu lọc trùng khớp cách cũ (0 điểm lệch)**.
+- **Phép thử:** t461 ⑦ (7 kiểu lọc).
+
 ## 3.661 — 16/12/2026 — Scan: cắt nắn ở luồng nền (TK 2)
 - **Nguồn:** anh 16/12 "tiếp tối ưu" (rà soát Scan mục 2: xử lý ở luồng nền).
 - **XLN (js/13):** tìm khung · nắn phối cảnh · xoay · làm thẳng chạy trong Web Worker + OffscreenCanvas — mã hàm chép NGUYÊN từ js/13 lúc chạy (không có bản thứ 2); bước **lọc màu (apLoc) chạy trên trang như cũ** vì js/35, js/52 bọc thêm kiểu lọc (Văn bản rõ, Photo rõ…). Không có luồng nền vẽ ảnh / luồng nền lỗi / quá 30 giây → tự làm trên trang như cũ (cả phiên). Áp cho tab Scan (`xuLyAnhScan`), CCCD (`chuanAnhCT`), quét ghi chú (QTL). js/68 đo tốc độ giữ hàm gốc (`g.goc`).
