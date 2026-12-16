@@ -70,7 +70,7 @@ function veThanhCam(){
     k.innerHTML = !CAM.chonTL ? '' : '<button class="'+(tl?'bat':'')+'" data-lenh="f12c.nkKieuCam" data-a1="1">📄 Tài liệu</button>'+
       '<button class="'+(!tl?'bat':'')+'" data-lenh="f12c.nkKieuCam" data-a1="">🖼 Ảnh thường</button>'+
       (tl ? '<button class="'+(CAM.tuDong?'bat':'')+'" data-lenh="f12c.nkTuDongCam" title="Bật: giữ yên khi khung xanh là tự chụp · Tắt: bấm nút tròn">⚡ Tự chụp</button>' : ''); }
-  else if(k) k.innerHTML = '<button class="'+(CAM.tuDong?'bat':'')+'" onclick="CAM.tuDong=true;D.cauHinh.camTuDong=true;luu();veThanhCam()">⚡ Tự động</button>'+
+  else if(k) k.innerHTML = '<button class="'+(CAM.tuDong?'bat':'')+'" data-lenh="f12c.tuDongCam">⚡ Tự động</button>'+
     '<button class="'+(!CAM.tuDong?'bat':'')+'" data-lenh="f12c.doiThuCongCam">✋ Thủ công</button>'+
     (CAM.tuDong ? '<button data-lenh="f12c.doiGiuCam" title="Giữ yên bao lâu thì tự chụp — bấm để đổi: Nhanh 0,5s · Vừa 0,8s · Chắc 1,2s">⏱ '+nhanGiuCam()+'</button>' : '');
   var x = document.getElementById('cam-xong'); if(x) x.style.visibility = ((CAM.muc==='scan' || CAM.cb) && CAM.anh.length) ? 'visible' : 'hidden';
@@ -401,5 +401,6 @@ gdDangKy('f12c', gdLenh({
   dongCam:function(el, ev){ dongCam(); },
   nkKieuCam:function(el, ev){ nkKieuCam(!!gdA(el, 1)); },
   nkTuDongCam:function(el, ev){ nkTuDongCam(); },
+  tuDongCam:function(){ CAM.tuDong = true; D.cauHinh.camTuDong = true; luu(); veThanhCam(); },   /* 3.660: thay onclick viết thẳng */
   xongCam:function(el, ev){ xongCam(); }
 }));

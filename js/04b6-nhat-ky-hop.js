@@ -66,8 +66,8 @@ var NKH = (function(){
     e.innerHTML =
       '<div class="nkh-hang"><label>Loại <select data-lenh="nkh.go" data-su="change" data-a1="loai">'+loai.map(function(x){ return '<option'+(x===h.loai ? ' selected' : '')+'>'+coChuHTML(x)+'</option>'; }).join('')+'</select></label>'+
         '<button class="nho nkh-cd" data-lenh="nkh.suaLoai" title="Sửa danh sách loại họp">⚙</button>'+
-        '<label>Ngày <input type="date" data-lenh="nkh.go" data-su="change" data-a1="ngay" value="'+coChuHTML(m.ngay)+'"></label>'+
-        '<label>Giờ <input type="time" data-lenh="nkh.go" data-su="change" data-a1="gio" value="'+coChuHTML(h.gio || '')+'"></label></div>'+
+        '<label>Ngày '+NGVN.ngay(m.ngay, 'data-lenh="nkh.go" data-su="change" data-a1="ngay"')+'</label>'+   /* 3.660: kiểu Việt 16/12/2026 · 24 giờ */
+        '<label>Giờ '+NGVN.gio(h.gio, 'data-lenh="nkh.go" data-su="change" data-a1="gio"')+'</label></div>'+
       '<div class="nkh-hang"><span class="nkh-nhan">Địa bàn</span><button class="nho nkh-pgd'+(h.pgd ? ' bat' : '')+'" data-lenh="nkh.pgd" title="Họp tại PGD">🏢 Tại PGD</button>'+
         (h.pgd ? '' : '<span id="nkh-db" class="nkh-db-o">'+(typeof GCDB!=='undefined' ? GCDB.hang(M.S, 'nkh') : '')+'</span>')+'</div>'+
       '<div class="nkh-hang"><label class="nkh-ngan">Chủ trì '+o('chuTri', h.chuTri, 'Người chủ trì', '')+'</label><label class="nkh-dai">Thành phần '+o('thanhPhan', h.thanhPhan, 'Thành phần tham dự', '')+'</label></div>'+
@@ -76,7 +76,7 @@ var NKH = (function(){
       '<textarea class="nkh-noi" rows="9" data-lenh="nkh.go" data-su="input" data-a1="nd" placeholder="Nội dung cuộc họp — gõ thoải mái, tự lưu">'+coChuHTML(m.nd || '')+'</textarea>'+
       '<div class="nkh-kl-tit">Kết luận / việc giao <button class="nho" data-lenh="nkh.themKL">＋ thêm việc</button></div>'+
       '<div class="nkh-kl">'+(h.kl || []).map(function(k){ return '<div class="nkh-kl-o"><input class="nkh-kl-nd" data-lenh="nkh.kl" data-su="input" data-a1="'+k.id+'" data-a2="nd" value="'+coChuHTML(k.nd || '')+'" placeholder="Việc giao / kết luận">'+
-          '<label>Hạn <input type="date" data-lenh="nkh.kl" data-su="change" data-a1="'+k.id+'" data-a2="han" value="'+coChuHTML(k.han || '')+'"></label>'+
+          '<label>Hạn '+NGVN.ngay(k.han, 'data-lenh="nkh.kl" data-su="change" data-a1="'+k.id+'" data-a2="han"')+'</label>'+
           (k.todo && M.tim(k.todo) ? '<span class="nkh-todo" title="Đã đưa vào TO-DO ngày '+coChuHTML(M.ngayVN(M.tim(k.todo).ngay))+'">✓ TO-DO</span>' : '<button class="nho" data-lenh="nkh.todo" data-a1="'+k.id+'" title="Đưa việc này vào TO-DO ngày hạn (không có hạn → ngày họp), gắn tổ của cuộc họp">→ TO-DO</button>')+
           M.ttHTML(k, m)+'<button class="nho xau" data-lenh="nkh.boKL" data-a1="'+k.id+'" title="Bỏ dòng này">✕</button></div>'; }).join('')+'</div>'+
       '<div class="nkh-kem">'+((m.dinh || []).length && typeof nkDinhHTML==='function' ? nkDinhHTML(m) : '')+'</div>'+

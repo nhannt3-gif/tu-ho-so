@@ -2599,6 +2599,13 @@
   
   
   
+  /* 3.660: ô ngày / giờ kiểu Việt (NGVN, js/21) */
+  .ngvn{position:relative;display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+  .ngvn-chu{width:7.2em;font:inherit;font-variant-numeric:tabular-nums}
+  .ngvn-gio{width:4.2em;font:inherit;font-variant-numeric:tabular-nums;text-align:center}
+  .ngvn-lich{border:0;background:transparent;cursor:pointer;font-size:15px;padding:0 3px;line-height:1}
+  .ngvn-an{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+  .ngvn .ngay-gy{display:none !important}
   .ngay-gy{display:inline-block;font-size:11px;color:#555;margin:0 4px;white-space:nowrap;vertical-align:middle}
   .ngay-gy b{color:#0b5394}
 /* 3.145: tổ dư nợ 0 còn trên DSTO / LEN_31 → cần đóng tổ */
