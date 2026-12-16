@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 16/12/2026 — App (phiên cloud) · 3.665
+- Đã làm: gộp #727 (3.663) + #728 (3.664). 3.665 Mẫu 10A (js/mau/10a.js) mục I 2 cột đánh số theo trang (1–30 / 31–100), khung 100 ô, khóa 5 trang (II · 5. · III); Word (js/25b) bảng tr-sang-in → đoạn ngắt trang 1 pt. t464 mới, t358 sửa theo bố cục mới.
+- Chờ anh: thử máy thật bảng 3.665; quyết thứ tự tổ viên 10A (mẫu anh gửi: TT, TP đầu rồi theo tên — app đang theo Mã KH 3.449).
+- Lưu ý / bẫy: trang 2 khung 35 hàng × 7,1 mm chỉ dư ~8 mm — đổi cỡ chữ / lề 10A phải đo lại (t464 ý "không tràn").
+
 ### 16/12/2026 — App (phiên cloud) · 3.664
 - Đã làm: 3.664 In DS tổ (js/58b TCIN) A4 ngang 12 cột: + Tuổi TT / Tuổi TP / SĐT tổ phó / Dư nợ tổ, dòng Cộng có dư nợ. t463. Nhánh nối tiếp 3.663 (#727) — gộp sau #727.
 - Chờ anh: thử máy thật (bảng thử 3.664); gộp #727 trước rồi PR này.

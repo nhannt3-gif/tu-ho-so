@@ -1,6 +1,8 @@
 // 3.443 (anh 02/11) — Mẫu 10A/TD: khung cố định 100 tổ viên, 3 cột × 34 dòng (đánh số dọc theo cột), nằm trang 1–2;
 //   3.443.1 (anh 02/11): cả mẫu 4 trang, chừa chỗ ký — bỏ ngắt trang cứng (dòng khung cao cố định giữ bố cục), lề 15 mm, tên dài thu chữ.
 //   Tích > 100 tổ viên → báo, chỉ in 100. Bộ GIẢ tests/gianho31.
+//   3.665 (anh 16/12 "dùng mẫu này thay cho mẫu 3 cột" · "chuyển sang mẫu 5 trang"): khung 2 cột (số · tên) đánh số theo trang — trang 1: 1–30, trang 2: 31–100; 5 trang (II · 5. · III đầu trang 3 · 4 · 5).
+//   Các ý khóa 3 cột / 4 trang (3.443–3.454) sửa theo bố cục mới; phép riêng bố cục 5 trang: t464.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const fs=require('fs'), path=require('path'), os=require('os'), cp=require('child_process');
 (async()=>{ const b=await chromium.launch(); const loi=[];
@@ -20,35 +22,36 @@ const fs=require('fs'), path=require('path'), os=require('os'), cp=require('chil
    pvChon('hst','to', pvLuaChon(TO_K.to, C, 'to', true)[0].k); await w(1200);
    const t = TO_K.to[C.to], tv = hsoTVTo(t);
    hsoChonMau('10a'); await w(400);
-   const dem = () => { const d = new DOMParser().parseFromString(HSO.x.h, 'text/html'), tb = d.querySelector('table.tv100'); return {d, tb}; };
-   let {d, tb} = dem();
-   const o100 = tb ? [...tb.querySelectorAll('td')].map(x=>x.textContent.trim()).filter(x=>/^\d+\./.test(x)) : [];
-   ok('khung 3 cột × 34 dòng, đủ 100 ô đánh số', tb && tb.rows.length===34 && tb.rows[0].cells.length===3 && o100.length===100, tb && (tb.rows.length+' dòng · '+o100.length+' ô'));
-   ok('đánh số dọc theo cột: dòng 1 = 1 · 35 · 69; dòng 34 = 34 · 68 · Tổng số (3.448: cột cuối như gốc)', tb && /^1\./.test(tb.rows[0].cells[0].textContent) && /^35\./.test(tb.rows[0].cells[1].textContent) && /^69\./.test(tb.rows[0].cells[2].textContent) && /^68\./.test(tb.rows[33].cells[1].textContent) && /^Tổng số:/.test(tb.rows[33].cells[2].textContent.trim()) && !tb.rows[32].cells[2].textContent.trim() && /^100\./.test(tb.rows[31].cells[2].textContent));
+   const dem = () => { const d = new DOMParser().parseFromString(HSO.x.h, 'text/html'), tbs = [...d.querySelectorAll('table.tv100')], tb = tbs[0]; return {d, tb, tbs}; };
+   const so = tbs => tbs.flatMap(t=>[...t.querySelectorAll('td:nth-child(odd)')].map(x=>x.textContent.trim()));
+   let {d, tb, tbs} = dem();
+   const o100 = so(tbs);
+   ok('3.665: khung 2 bảng (trang 1: 15 hàng, trang 2: 35 hàng) × 4 ô (số · tên · số · tên), đủ 100 số', tbs.length===2 && tbs[0].rows.length===15 && tbs[1].rows.length===35 && tb.rows[0].cells.length===4 && o100.length===100, tbs.length+' bảng · '+o100.length+' số');
+   ok('3.665: đánh số theo trang: trang 1 dòng 1 = 1 · 16, dòng 15 = 15 · 30; trang 2 dòng 1 = 31 · 66, dòng 35 = 65 · 100; Tổng số dưới khung', tb.rows[0].cells[0].textContent.trim()==='1' && tb.rows[0].cells[2].textContent.trim()==='16' && tb.rows[14].cells[2].textContent.trim()==='30' && tbs[1].rows[0].cells[0].textContent.trim()==='31' && tbs[1].rows[0].cells[2].textContent.trim()==='66' && tbs[1].rows[34].cells[0].textContent.trim()==='65' && tbs[1].rows[34].cells[2].textContent.trim()==='100' && /^Tổng số:/.test((tbs[1].nextElementSibling||{}).textContent||''));
    const daTich = hso10aDs(t).filter(k=>HSO.tv[k.kh || k.khoa]!==false);   /* 3.449: danh sách theo Mã KH + TT / TP */
-   ok('tổ viên tích điền theo thứ tự, ô sau trống chấm; Tổng số đúng', daTich.length>0 && tb.rows[0].cells[0].textContent.indexOf(daTich[0].ten)>=0 && /\.{10}/.test(tb.rows[33].cells[1].textContent) && new RegExp('Tổng số: '+daTich.length+' ?tổ viên').test(d.body.textContent), daTich.length+' tổ viên');
+   ok('tổ viên tích điền theo thứ tự, ô sau trống chấm; Tổng số đúng', daTich.length>0 && tb.rows[0].cells[1].textContent.indexOf(daTich[0].ten)>=0 && /\.{10}/.test(tbs[1].rows[34].cells[3].textContent) && new RegExp('Tổng số: '+daTich.length+' ?tổ viên').test(d.body.textContent), daTich.length+' tổ viên');
    ok('3.446: khung chữ cỡ 13 (không lớp s12), dòng cao cố định (data-cao)', !/\bs12\b/.test(tb.className) && +tb.getAttribute('data-cao')>0);
    const pII = [...d.querySelectorAll('p')].find(x=>/II\. QUY ƯỚC/.test(x.textContent));
-   ok('3.454: khóa ngắt bản in trước "b) Tổ phó" và "III." (tr-sang-in), phần II không ngắt', pII && !/tr-sang/.test(pII.className) && (HSO.x.h.match(/class="(kt-b )?tr-sang-in"/g)||[]).length===2 && /class="tr-sang-in"[^>]*>b\) Tổ phó/.test(HSO.x.h) && /class="kt-b tr-sang-in"[^>]*><b>III\./.test(HSO.x.h));
+   ok('3.665: khóa ngắt bản in trước khung trang 2, "II.", "5.", "III." (tr-sang-in); "b) Tổ phó" không ngắt', pII && /tr-sang-in/.test(pII.className) && (HSO.x.h.match(/class="[^"]*tr-sang-in"/g)||[]).length===4 && /class="khung0 tv100 tr-sang-in"/.test(HSO.x.h) && /class="tr-sang-in"[^>]*>5\. Các tổ viên/.test(HSO.x.h) && !/tr-sang-in"[^>]*>b\) Tổ phó/.test(HSO.x.h) && /class="kt-b tr-sang-in"[^>]*><b>III\./.test(HSO.x.h));
    ok('3.443.1: lề trên / dưới 15 mm', hsoMauK('10a').mg[0]===15 && hsoMauK('10a').mg[2]===15, JSON.stringify(hsoMauK('10a').mg));
    /* xem trước = bản in: khung trang 1–2, cả mẫu 4 trang, chừa chỗ UBND ký */
    hsoXem(); await w(2500);
    const kd = document.getElementById('hso-xem-khung').contentDocument, tg = [...kd.querySelectorAll('.tr-tg')].map(x=>x.innerText.replace(/\s+/g, ' '));
-   const i100 = tg.findIndex(x=>/\b100\./.test(x)), iII = tg.findIndex(x=>/II\. QUY ƯỚC/.test(x));
-   ok('bản in: khung 1–100 + Tổng số ở trang 1–2, phần II nối sau ở trang 2', i100===1 && /Tổng số/.test(tg[1]||'') && iII===1, tg.length+' trang · 100 ở trang '+(i100+1)+' · II ở trang '+(iII+1));
-   ok('cả mẫu đúng 4 trang', tg.length===4, tg.length+' trang');
+   const i100 = tg.findIndex(x=>/(^| )100( |$)/.test(x)), iII = tg.findIndex(x=>/II\. QUY ƯỚC/.test(x));
+   ok('3.665 bản in: khung 1–100 + Tổng số ở trang 1–2, phần II đầu trang 3', i100===1 && /Tổng số/.test(tg[1]||'') && iII===2, tg.length+' trang · 100 ở trang '+(i100+1)+' · II ở trang '+(iII+1));
+   ok('3.665: cả mẫu đúng 5 trang', tg.length===5, tg.length+' trang');
    const nd = [...kd.querySelectorAll('.tr-nd')], Ln = nd[nd.length-1], rb = Ln.getBoundingClientRect().bottom, kb = [...Ln.querySelectorAll('p,td')].reduce((m,e)=>Math.max(m, e.getBoundingClientRect().bottom), 0), trong = (rb-kb)/(96/25.4);
-   ok('trang 4: dưới chỗ UBND ký còn ≥ 25 mm', trong>=25, trong.toFixed(1)+' mm');
+   ok('trang 5: dưới chỗ UBND ký còn ≥ 25 mm', trong>=25, trong.toFixed(1)+' mm');
    const tieu = [...kd.querySelectorAll('.tr-tg')].map(x=>{ const ps = [...x.querySelectorAll('.tr-nd p')].filter(p=>p.textContent.trim()); return ps.length ? ps[ps.length-1].textContent.trim() : ''; });
    ok('tiêu đề mục II–IV không treo cuối trang', !tieu.some(t=>/^(II|III|IV)\. /.test(t)), tieu.map(t=>t.slice(0, 20)).join(' | '));
-   /* 3.454 (anh 02/11 "khóa cứng trang 3–4; trang 1–2 dài ra thì bớt dòng khung") — tên dài làm phần đầu dư dòng → vẫn 4 trang, trang 3 = "b) Tổ phó", trang 4 = "III." */
+   /* 3.454 → 3.665 (anh 16/12 "chuyển sang mẫu 5 trang"): tên dài làm phần đầu dư dòng → vẫn 5 trang, trang 3 = "II.", trang 4 = "5.", trang 5 = "III."; trang 1 giữ 15 hàng (1–30), thu chiều cao hàng */
    { const kt = async(ten, dk)=>{ hsoXem(); await w(2500); const kd2 = document.getElementById('hso-xem-khung').contentDocument, tr = [...kd2.querySelectorAll('.tr-nd')].map(x=>x.innerText.replace(/\s+/g, ' ').trim()), x = omLap('10a', TO_K.to[hsoCH().to]);
-       ok('3.454 '+ten+': 4 trang, trang 3 "b) Tổ phó", trang 4 "III."'+(dk ? ', '+dk[0] : ''), tr.length===4 && /^b\) Tổ phó/.test(tr[2]||'') && /^III\. BẦU/.test(tr[3]||'') && (!dk || dk[1](x)), tr.length+' trang · khung '+x.dong+' hàng × '+x.cao+' mm · dư '+x.du); try{ dongHop(); }catch(e){} };
+       ok('3.665 '+ten+': 5 trang, trang 2 bắt đầu "31", trang 3 "II.", trang 4 "5.", trang 5 "III."'+(dk ? ', '+dk[0] : ''), tr.length===5 && /^31 /.test(tr[1]||'') && /^II\. QUY/.test(tr[2]||'') && /^5\. Các tổ viên/.test(tr[3]||'') && /^III\. BẦU/.test(tr[4]||'') && (!dk || dk[1](x)), tr.length+' trang · trang 1 '+x.dong+' hàng × '+x.cao+' mm · dư '+x.du); try{ dongHop(); }catch(e){} };
      const dai = 'Nguyễn Thị Hoàng Phương Thảo Nguyên Giả';
-     await kt('như thường', ['đủ 34 hàng', x=>x.dong===34 && x.du===0]);
-     omDatCach('10a', 'truongAp', 'kb'); omDatKB('10a', 'truongAp', dai); await kt('Trưởng ấp tên dài', ['bớt hàng khung', x=>x.du>=1 && x.dong===34-x.du && x.cao===HSO_10A_CAO]);
-     omDatCach('10a', 'thuKy', 'kb'); omDatKB('10a', 'thuKy', dai); await kt('+ Thư ký tên dài', ['bớt hàng khung', x=>x.du>=2 && x.dong===34-x.du]);
-     omDatCach('10a', 'tv', 'cham'); await kt('khung để chấm + tên dài', ['giữ 34 hàng (100 ô), thu chiều cao hàng', x=>x.dong===34 && x.cao<HSO_10A_CAO]);
+     await kt('như thường', ['15 hàng × 7 mm', x=>x.dong===15 && x.du===0 && x.cao===7]);
+     omDatCach('10a', 'truongAp', 'kb'); omDatKB('10a', 'truongAp', dai); await kt('Trưởng ấp tên dài', ['giữ 15 hàng, thu chiều cao', x=>x.du>=1 && x.dong===15 && x.cao<7]);
+     omDatCach('10a', 'thuKy', 'kb'); omDatKB('10a', 'thuKy', dai); await kt('+ Thư ký tên dài', ['giữ 15 hàng, thu thêm', x=>x.du>=2 && x.dong===15 && x.cao<7]);
+     omDatCach('10a', 'tv', 'cham'); await kt('khung để chấm + tên dài', ['giữ 15 hàng (100 ô)', x=>x.dong===15]);
      ['truongAp', 'thuKy'].forEach(k=>{ omDatKB('10a', k, ''); omDatCach('10a', k, 'tu'); }); omDatCach('10a', 'tv', 'tu'); hsoVe(); await w(300); }
    /* Word */
    const x = hsoLap(); let b64 = '';
@@ -57,11 +60,12 @@ const fs=require('fs'), path=require('path'), os=require('os'), cp=require('chil
    /* tên dài → thu chữ trong ô (không xuống dòng) */
    { const g0 = window.hsoTVTo; window.hsoTVTo = tt => [{kh:'GD1', ten:'Nguyễn Thị Ngọc Phương Thảo', mon:[]}, {kh:'GD2', ten:'Lê Văn An', mon:[]}];
      hsoVe(); await w(500); const t2 = dem().tb; window.hsoTVTo = g0;
-     ok('tên dài (5 chữ) thu cỡ 9–11, tên ngắn giữ cỡ 12', /\bs(9|10|11)\b/.test(t2.rows[0].cells[0].innerHTML) && !/class="s(9|10|11)"/.test(t2.rows[1].cells[0].innerHTML), t2.rows[0].cells[0].innerHTML.slice(0, 80)); }
+     const dai7 = 'Nguyễn Thị Ngọc Phương Thảo Hoàng Nguyên Giả Dài Thêm'; window.hsoTVTo = tt => [{kh:'GD1', ten:dai7, mon:[]}, {kh:'GD2', ten:'Lê Văn An', mon:[]}]; hsoVe(); await w(500); const t3 = dem().tb; window.hsoTVTo = g0;
+     ok('3.665: cột tên rộng (≈ 70 mm) — tên 5 chữ giữ cỡ chữ thân; tên rất dài mới thu cỡ 11–13, tên ngắn giữ cỡ thân', !/class="s(11|12|13)"/.test(t2.rows[0].cells[1].innerHTML) && /class="s(11|12|13)"/.test(t3.rows[0].cells[1].innerHTML) && !/class="s(11|12|13)"/.test(t3.rows[1].cells[1].innerHTML), t3.rows[0].cells[1].innerHTML.slice(0, 80)); }
    /* > 100 tổ viên: chỉ in 100, báo */
    const goc = window.hsoTVTo; window.hsoTVTo = tt => { const a = goc(tt).slice(); for(let i=a.length;i<105;i++) a.push({kh:'GIA'+i, ten:'Tổ Viên Giả '+i, mon:[]}); return a; };
-   hsoVe(); await w(600); ({d, tb} = dem()); window.__TUY = document.getElementById('hso-tuy').textContent;
-   ok('tích 105 → khung vẫn 100 ô, Tổng số 100, có cảnh báo', tb.querySelectorAll('td').length===102 && /Tổng số: 100 ?tổ viên/.test(d.body.textContent) && /tối đa 100/.test(window.__TUY), [tb.querySelectorAll('td').length, (d.body.textContent.match(/Tổng số: [^t]*/)||[''])[0], (window.__TUY.match(/⚠ Đang tích[^.]*/)||['không có cảnh báo'])[0]].join(' | '));
+   hsoVe(); await w(600); ({d, tb, tbs} = dem()); window.__TUY = document.getElementById('hso-tuy').textContent;
+   ok('tích 105 → khung vẫn 100 ô, Tổng số 100, có cảnh báo', so(tbs).length===100 && so(tbs)[99]==='100' && /Tổng số: 100 ?tổ viên/.test(d.body.textContent) && /tối đa 100/.test(window.__TUY), [so(tbs).length, (d.body.textContent.match(/Tổng số: [^t]*/)||[''])[0], (window.__TUY.match(/⚠ Đang tích[^.]*/)||['không có cảnh báo'])[0]].join(' | '));
    window.hsoTVTo = goc; hsoVe(); await w(300);
    /* 3.446 (anh 02/11): cỡ 13 đều, tiêu đề 15; chữ điền liền + in thường; tên hoa đầu từ; ô chọn Về việc / họp tháng-quý; Chọn nhanh */
    { const h = HSO.x.h, d2 = new DOMParser().parseFromString(h, 'text/html');
@@ -142,10 +146,10 @@ const fs=require('fs'), path=require('path'), os=require('os'), cp=require('chil
  const b64 = await p.evaluate(()=>window.__W||''); let xml = '';
  if(b64){ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 't358-')), f = path.join(tmp, '10a.docx'); fs.writeFileSync(f, Buffer.from(b64, 'base64')); xml = cp.execSync('unzip -p '+f+' word/document.xml').toString(); }
  const okN = (ten, dk, chi) => R.push((dk ? '✓ ' : '✗ ')+ten+(chi!==undefined ? ' — '+chi : ''));
- okN('3.492 Word: khóa trang như bản in — 2 chỗ ngắt cứng ("b) Tổ phó", "III."), hàng khung Word thấp hơn bản in 0,5 mm (bù phông Word)', (xml.match(/<w:pageBreakBefore\/>/g)||[]).length===2 && /w:trHeight w:val="\d+" w:hRule="exact"/.test(xml) && +(xml.match(/w:trHeight w:val="(\d+)"/)||[])[1] < 329);
- okN('Word: 34 dòng khung cao cố định (trHeight exact)', (xml.match(/w:hRule="exact"/g)||[]).length===34, (xml.match(/w:hRule="exact"/g)||[]).length);
+ okN('3.665 Word: khóa trang như bản in — 4 chỗ ngắt cứng (khung trang 2, "II.", "5.", "III."), hàng khung Word thấp hơn bản in 0,5 mm (bù phông Word)', (xml.match(/<w:pageBreakBefore\/>/g)||[]).length===4 && /w:trHeight w:val="\d+" w:hRule="exact"/.test(xml) && +(xml.match(/w:trHeight w:val="(\d+)"/)||[])[1] < 397, (xml.match(/<w:pageBreakBefore\/>/g)||[]).length);
+ okN('3.665 Word: 50 dòng khung cao cố định (15 + 35, trHeight exact)', (xml.match(/w:hRule="exact"/g)||[]).length===50, (xml.match(/w:hRule="exact"/g)||[]).length);
  okN('3.449 Word: dòng họ tên có tab thật + điểm dừng tab', /<w:tabs><w:tab w:val="left" w:pos="\d+"\/><\/w:tabs>/.test(xml) && /<w:r><w:tab\/><\/w:r>/.test(xml));
- okN('Word: khung 3 cột chia đều', /<w:tblGrid>(<w:gridCol w:w="(\d+)"\/>){3}<\/w:tblGrid>/.test(xml));
+ okN('3.665 Word: khung 4 cột (số · tên · số · tên)', /<w:tblGrid>(<w:gridCol w:w="(\d+)"\/>){4}<\/w:tblGrid>/.test(xml));
  R.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = R.filter(x=>x[0]==='✗').length+loi.length; console.log(sai ? '✗ '+sai+' sai' : '✓ t358 đạt'); await b.close(); process.exit(sai?1:0);
 })();

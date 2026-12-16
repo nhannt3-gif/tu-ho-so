@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.665 — 16/12/2026 — Mẫu 10A: danh sách tổ viên 2 cột, 5 trang
+- **Nguồn:** anh 16/12 "dùng mẫu này thay cho mẫu 3 cột ghi tên trong phần mẫu 10A mới" (2 file PDF mẫu) · "tổ tối đa 100, em phải lưu ý" · "chuyển sang mẫu 5 trang" · "code".
+- **js/mau/10a.js:** mục I = 2 bảng `table.tv100` 4 cột (số canh phải 10 mm · tên 70,75 mm × 2): trang 1 15 hàng (1–15 | 16–30, cao 7 mm), trang 2 35 hàng (31–65 | 66–100, cao 7,1 mm, lớp `tr-sang-in`); ô chưa có người = dòng chấm; "Tổng số: N tổ viên." canh phải dưới khung. Phần đầu trang 1 dư dòng → thu chiều cao hàng trang 1 (giữ 15 hàng). Khóa trang: `tr-sang-in` ở khung trang 2, "II.", "5.", "III." (bỏ ở "b) Tổ phó") → 5 trang. Tên dài thu cỡ theo cột tên rộng 70 mm. Chữ mẫu, "3 Cuộc họp" giữ nguyên; "tiêu thụ" giữ đúng.
+- **js/25b (Word, phần chung):** bảng có lớp `tr-sang` / `tr-sang-in` → đoạn ngắt trang cao 1 pt trước bảng (chỉ 10A dùng). LibreOffice mở bản Word: 5 trang, đầu trang như bản in.
+- **Phép thử:** t464 (mới, 26 ý — tổ 0 / 30 / 90 / 100 / 105 người, Word); t358 sửa các ý khóa 3 cột / 4 trang theo bố cục mới.
+
 ## 3.664 — 16/12/2026 — In DS tổ: A4 ngang + tuổi TT / TP, SĐT tổ phó, dư nợ tổ
 - **Nguồn:** anh 16/12 "thêm vào bảng đó các cột tuổi của tổ trưởng, tổ phó, sđt tổ phó, dư nợ tổ" · "dọc không đủ thì in giấy ngang" · "code" (theo khuyến nghị: tuổi tròn đến ngày số liệu, dư nợ đồng, nguồn Mẫu 31).
 - **js/58b (TCIN):** 12 cột STT · Tổ trưởng · Tuổi TT · SĐT TT · Tổ phó · Tuổi TP · SĐT tổ phó · Mã tổ · Ấp · TV · Có DN · Dư nợ tổ; mẫu `tcto` `ngang:true`. `TCIN.tuoi(ns, den)` tuổi tròn đến ngày số liệu (TC_K.ngay / cuối tháng; chỉ có năm → hiệu năm). Ngày sinh TT = NGAYSINHTT File Tổ trưởng → danh bạ khách theo MATT / cif; TP = danh bạ khách theo MATP (File không có ngày sinh tổ phó → không phải khách vay thì trống). SĐT tổ phó = MOBILETP. Dư nợ tổ = tổng dư nợ gốc thành viên `KHO.tvChuan` (cùng kỳ, cùng cách đếm TV / Có DN); Cộng điểm / xã / tổng có dư nợ.

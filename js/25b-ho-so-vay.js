@@ -665,7 +665,8 @@ function hsoDocx(x){   /* HTML các mẫu → .docx: đoạn, bảng (gộp ô, 
   var khoi = function(el, f){ var r = [], truoc = '';
     Array.prototype.forEach.call(el.children, function(n){
       if(n.tagName==='P'){ r.push(doan(n, f)); truoc = 'p'; }
-      else if(n.tagName==='TABLE'){ if(truoc==='t') r.push('<w:p><w:pPr><w:spacing w:after="0"/></w:pPr></w:p>'); r.push(bang(n, f)); truoc = 't'; }
+      else if(n.tagName==='TABLE'){ if(lop(n, 'tr-sang') || lop(n, 'tr-sang-in')) r.push('<w:p><w:pPr><w:pageBreakBefore/><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>');   /* 3.665: bảng buộc sang trang (10A khung trang 2) → đoạn ngắt trang cao 1 pt trước bảng */
+        else if(truoc==='t') r.push('<w:p><w:pPr><w:spacing w:after="0"/></w:pPr></w:p>'); r.push(bang(n, f)); truoc = 't'; }
       else if(n.tagName==='IMG'){ r.push('<w:p>'+hinh(n)+'</w:p>'); truoc = 'p'; }
       else if(n.tagName==='DIV'){ var st = n.style || {}, g2 = f;
         if(lop(n, 'om-goc') || lop(n, 'om-co')){ g2 = Object.assign({}, f, {om:1}); var x = pt(st.fontSize); if(x) g2.sz = Math.round(x*2); if(st.lineHeight && !isNaN(+st.lineHeight)) g2.omLh = +st.lineHeight; }   /* 3.490 */

@@ -309,6 +309,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t449.js` | 3.637 xin lại quyền Drive theo cú bấm: việc ngầm không mở cửa sổ Google, hoãn + tự chạy sau khi có quyền, quyền sắp hết bấm thì xin trước, gộp lệnh đọc trùng. |
 | `node tests/t450.js` | 3.638 HNAM theo dõi 1 hộ cả năm: tính nhiều tháng (vào / ra 105, suy luận trả bằng gì, dư nợ, từng món), khớp báo cáo 1 tháng, hộp / in / Excel. |
 | `node tests/t463.js` | 3.664 In DS tổ A4 ngang: 12 cột, tuổi TT (NGAYSINHTT) / TP (danh bạ theo MATP, trống khi không phải khách), SĐT tổ phó, dư nợ tổ = tổng dư nợ Mẫu 31, dòng Cộng có dư nợ, TV / Có DN giữ cách cũ — File Tổ trưởng giả. |
+| `node tests/t464.js` | 3.665 Mẫu 10A 2 cột 5 trang: khung 100 ô đánh số theo trang (1–30 / 31–100), ô trống chấm, Tổng số; 5 trang (II · 5. · III đầu trang) với tổ 0 / 30 / 90 / 100 / 105 người, không tràn; Word 2 bảng 4 cột + 4 ngắt trang. |
 
 
 

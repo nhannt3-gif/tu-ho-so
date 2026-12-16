@@ -1,14 +1,14 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 16/12/2026 14:54 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 16/12/2026 17:10 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
-| App | **3.664** |
+| App | **3.665** |
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 0 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 9 việc (mục 13) |
-| Hộp thư còn mở | 39 dòng |
+| Hộp thư còn mở | 40 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
 
@@ -86,3 +86,6 @@
 - 03/12 · TK 1 → TK 2, anh: Anh chốt 02/12 (phiên giao ban): ① mọi chỉ tiêu lấy Mẫu 31 làm chuẩn, mẫu khác để so — Mẫu 31 lệch biểu TW thì báo anh, …
 - 03/12 · TK 1 → TK 2, anh: Anh chốt 03/12 (TB KL theo phiên): ① số tổng của điểm giao dịch, cả xã/phường, từng Hội — kể cả lãi tồn — lấy theo KQGD …
 - 05/12 · TK 1 (kiểm tra) → TK 2, anh: Kiểm 10C (việc 2 mục 2b) — phía giao ban, số đếm từ Drive (chỉ đọc): thư mục Mau 10C moi 37 file PDF = 34 tổ (3 tổ có _2…
+
+**→ anh, TK 2** (1)
+- 16/12 · App (phiên cloud) → anh, TK 2: Anh chốt 16/12 — Mẫu 10A chuyển 5 trang (thay khóa 4 trang 3.454): mục I danh sách tổ viên 2 cột (số · tên), đánh số the…
