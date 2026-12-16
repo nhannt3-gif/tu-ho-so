@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 16/12/2026 — App (phiên cloud) · 3.664
+- Đã làm: 3.664 In DS tổ (js/58b TCIN) A4 ngang 12 cột: + Tuổi TT / Tuổi TP / SĐT tổ phó / Dư nợ tổ, dòng Cộng có dư nợ. t463. Nhánh nối tiếp 3.663 (#727) — gộp sau #727.
+- Chờ anh: thử máy thật (bảng thử 3.664); gộp #727 trước rồi PR này.
+- Lưu ý / bẫy: File Tổ trưởng không có ngày sinh tổ phó → tuổi TP tra danh bạ khách theo MATP (tổ phó không vay → trống). Dư nợ tổ = tổng dn KHO.tvChuan (không lấy cột DUNO File Tổ trưởng).
+
 ### 16/12/2026 — TK 2 · 3.663
 - Đã làm: gộp 3.662 (#726); 3.663 Scan hộp ⑤ thêm 🖼 Gửi ảnh JPG + 📋 Chép ảnh (máy tính); QTL.guiNhieu. t462; t151 đếm 4 nút chuẩn cũ.
 - Chờ anh: tab Scan gọi QTL (để sau); đếm cột trống Mẫu 31 thật (giảm giật mở app).
