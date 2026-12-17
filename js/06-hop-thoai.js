@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.665', ds:[
+var CO_GI_MOI = {ban:'3.666', ds:[
+  ["⚡ Sao kê toàn PGD nhanh gần gấp đôi (định dạng số tiền nhanh ~20 lần) — số liệu, bản in y như cũ", "doiNgan(7)"],
   ["📄 Mẫu 10A: danh sách tổ viên 2 cột (số · tên) như mẫu anh gửi — trang 1 số 1–30, trang 2 số 31–100, ô trống chấm, Tổng số dưới khung; cả mẫu 5 trang (II · 5. · III đầu trang)", ""],
   ["🖨 In DS tổ (Tra cứu KH › danh sách tổ): in A4 ngang, thêm cột Tuổi tổ trưởng · Tuổi tổ phó · SĐT tổ phó · Dư nợ tổ; dòng Cộng điểm / xã / tổng có dư nợ", ""],
   ["🖼 Scan: gửi bản quét dạng ảnh JPG cho Zalo (tài liệu mỗi trang 1 ảnh, CCCD mỗi người 1 ảnh 2 mặt); máy tính có 📋 Chép ảnh dán thẳng Zalo", "doiNgan(4)"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.665', ds:[
   ["🧹 Ghi chú theo chuẩn mã chung của app (sự kiện qua bộ nghe chung, không còn gắn thẳng trong HTML) — dùng y như cũ", "doiNgan(0)"],
   ["🔄 Lịch · ghi chú · cuộc họp đồng bộ Drive theo khuôn chung (từng mục, bản sau thắng) — 2 máy cùng ghi không còn mất ghi chú của nhau", "doiNgan(0)"],
   ["⚡ Mở app nhanh hơn: ghi chú nhận Xã · Tổ ngay từ danh bạ (không chờ dựng số liệu); dựng sẵn các tháng phụ chỉ khi anh để yên máy", "doiNgan(0)"],
-  ["⚡ Mở app / đổi kỳ nhanh hơn: bảng số liệu lưu trong máy dạng gọn — đọc bảng Mẫu 31 từ 0,33–0,4 giây còn 0,05 giây; bảng cũ tự chuyển khi máy rảnh", "doiNgan(0)"],
-  ["📓 Họp hoàn chỉnh: theo dõi việc giao (✓ xong / ⏰ quá hạn), Cần xử lý báo việc quá hạn, 📋 mẫu nội dung theo loại, thành phần gợi ý, lịch có dấu 📓, in kèm ảnh + chỗ ký, lọc theo xã / tổ", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["⚡ Mở app / đổi kỳ nhanh hơn: bảng số liệu lưu trong máy dạng gọn — đọc bảng Mẫu 31 từ 0,33–0,4 giây còn 0,05 giây; bảng cũ tự chuyển khi máy rảnh", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.666 · Số liệu › Sao kê › theo chương trình / TK 105 toàn PGD: ra nhanh hơn, số y như cũ",
     "3.665 · Hồ sơ › Hồ sơ Tổ › chọn tổ › Mẫu 10A › 👁 Xem: trang 1 có 1–30 (2 cột), trang 2 có 31–100 + \"Tổng số: N tổ viên.\", trang 3 bắt đầu II, trang 4 bắt đầu 5., trang 5 bắt đầu III; Word cũng 5 trang",
     "3.664 · Tra cứu KH › danh sách tổ › 🖨 In DS tổ: bản in A4 ngang 12 cột — Tuổi TT, Tuổi TP, SĐT tổ phó, Dư nợ tổ (đồng); dòng Cộng có tổng dư nợ",
     "3.663 · Scan › quét xong › 🖼 Gửi ảnh JPG (điện thoại: chọn Zalo; máy tính: kéo ảnh tải về vào Zalo) · 📋 Chép ảnh rồi Ctrl+V vào Zalo PC",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.665', ds:[
     "3.652 · ⚙ loại họp → sửa mẫu → 📋 Chèn mẫu; 🖨 In biên bản có ảnh + chỗ ký",
     "3.651 · Đang gõ ghi chú trong lúc đồng bộ / đổi kỳ → không nháy, không mất chữ, con trỏ đứng yên",
     "3.650 · Hôm nay › ghi chú › 📓 Họp › ＋ Ghi cuộc họp → ghi nội dung, chọn tổ / Tại PGD, thêm việc giao có hạn → TO-DO; 🖨 In biên bản; ⚙ sửa loại họp",
-    "3.649 · TO-DO có dòng app tự nhận tổ → bấm '✓ Xác nhận n' cạnh ⇅ → các dòng đó có ✓ như chọn tay; ↶ hoàn tác",
-    "3.648 · Mở app / đổi kỳ / nạp file → trong lúc app dựng số liệu, kiểm tra kỳ: cuộn, gõ ghi chú vẫn mượt hơn trước"],
+    "3.649 · TO-DO có dòng app tự nhận tổ → bấm '✓ Xác nhận n' cạnh ⇅ → các dòng đó có ✓ như chọn tay; ↶ hoàn tác"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

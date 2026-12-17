@@ -35,7 +35,9 @@ function tdnNgay(v){   /* ô ngày Excel: dd/mm/yyyy (hoặc mm/dd/yyyy khi TDN_
   var m = String(v).trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/); if(m) return TDN_MD ? m[3]+'-'+hai(+m[1])+'-'+hai(+m[2]) : m[3]+'-'+hai(+m[2])+'-'+hai(+m[1]);
   m = String(v).trim().match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[0] : '';
 }
-function tdnTien(n){ return Math.round(n||0).toLocaleString('vi-VN').replace(/,/g,'.'); }
+/* 3.666 (anh 17/12 "tiếp tối ưu" — đo Sao kê toàn PGD: định dạng tiền chiếm 1,5–1,7 s / báo cáo): bộ định dạng dựng 1 lần (toLocaleString dựng lại mỗi lần gọi) — kết quả y hệt */
+var TDN_NF = (typeof Intl!=='undefined' && Intl.NumberFormat) ? new Intl.NumberFormat('vi-VN') : null;
+function tdnTien(n){ var v = Math.round(n||0); return (TDN_NF ? TDN_NF.format(v) : v.toLocaleString('vi-VN')).replace(/,/g,'.'); }
 function tdnTr(n){ n = n||0; return n>=1e9 ? (n/1e9).toFixed(2).replace('.',',')+' tỷ' : (n>=1e6 ? (Math.round(n/1e5)/10).toString().replace('.',',')+' tr' : tdnTien(n)); }
 function tdnCuoiKy(ky){ var y = +ky.slice(0,4), m = +ky.slice(5,7); return ky+'-'+hai(new Date(y, m, 0).getDate()); }
 function tdnSoNgay(a, b){ if(!a||!b) return 0; return Math.round((Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8,10)) - Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)))/864e5); }
