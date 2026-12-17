@@ -12,6 +12,13 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 17/12/2026 — App (phiên cloud) · BÀN GIAO (main = 3.665, anh đang thử máy thật)
+- Đã làm (16–17/12, đều đã gộp): gộp 3.663 (#727, TK 2 — Scan gửi ảnh JPG) · **3.664** In DS tổ A4 ngang + Tuổi TT / Tuổi TP / SĐT tổ phó / Dư nợ tổ (#728, js/58b, t463) · **3.665** Mẫu 10A danh sách tổ viên 2 cột đánh số theo trang (1–30 / 31–100), khung 100 ô, khóa 5 trang (#729, js/mau/10a.js + js/25b Word, t464; t358 / t179 / t435 / t180 cập nhật mốc).
+- Đang dở: — (không có code dở).
+- Bước tiếp: sửa lỗi anh báo khi thử máy thật 3.664 / 3.665; nếu anh chọn đổi thứ tự tổ viên 10A (C12) → làm bản sau (đổi luật 3.449, phải hỏi lại anh cách xếp tên).
+- Chờ ai: **anh** thử máy thật 3.664 (Tra cứu KH › 🖨 In DS tổ: A4 ngang, tuổi, SĐT tổ phó, dư nợ khớp Tổ TK&VV) + 3.665 (Hồ sơ Tổ › 10A: 5 trang, Word 5 trang) — bảng thử `docs/BAN_GIAO_VIEC_CON_LAI.md`; **anh** quyết C12 (thứ tự tổ viên 10A).
+- Lưu ý / bẫy: 10A trang 2 khung 35 hàng × 7,1 mm chỉ dư ~8 mm — đổi cỡ chữ / lề / hàng phải đo lại (t464 "không tràn"); bảng có lớp `tr-sang-in` → Word chèn đoạn ngắt trang 1 pt (js/25b, chỉ 10A dùng). In DS tổ: tuổi tổ phó tra danh bạ khách theo MATP (File Tổ trưởng không có ngày sinh tổ phó) → tổ phó không vay để trống. Bản sao nông (shallow) trong phiên cloud: đặt `remote.origin.fetch` cho nhánh mới, nếu không hook báo "chưa đẩy" sai.
+
 ### 16/12/2026 — App (phiên cloud) · 3.665
 - Đã làm: gộp #727 (3.663) + #728 (3.664). 3.665 Mẫu 10A (js/mau/10a.js) mục I 2 cột đánh số theo trang (1–30 / 31–100), khung 100 ô, khóa 5 trang (II · 5. · III); Word (js/25b) bảng tr-sang-in → đoạn ngắt trang 1 pt. t464 mới, t358 sửa theo bố cục mới.
 - Chờ anh: thử máy thật bảng 3.665; quyết thứ tự tổ viên 10A (mẫu anh gửi: TT, TP đầu rồi theo tên — app đang theo Mã KH 3.449).

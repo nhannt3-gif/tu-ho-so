@@ -1,13 +1,13 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 16/12/2026 17:10 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 17/12/2026 08:33 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
 | App | **3.665** |
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 0 luật chưa đạt / chưa chạy ở một bên |
-| Chờ anh quyết | 9 việc (mục 13) |
+| Chờ anh quyết | 10 việc (mục 13) |
 | Hộp thư còn mở | 40 dòng |
 
 ## Luật đã chốt nhưng một bên chưa áp
@@ -35,6 +35,7 @@
 - **C8** Ngày khách chuyển khoản vào TK 105: cần file sao kê giao dịch chi tiết _(cần: TK 2)_
 - **C9** Văn bản về gia hạn nợ — ✓ 15/11: anh chỉ QĐ 54 trên Drive (kèm VB 7442) → QT-C-20 chốt (sổ luật 1.12), app 3.540 _(cần: TK 1, TK 2)_
 - **C10** Duyệt quy tắc dùng số cho văn bản tháng 11 (KE_HOACH_KY_DOI_CHIEU.md mục 6) _(cần: TK 1, TK 2)_
+- **C12** Thứ tự tổ viên Mẫu 10A: mẫu anh gửi 16/12 xếp Tổ trưởng, Tổ phó đầu rồi theo tên; app đang theo Mã KH (anh chốt 3.449). … _(cần: App)_
 
 ## Hộp thư còn mở — theo bên nhận
 
@@ -81,11 +82,9 @@
 **→ TK 2** (1)
 - 05/12 · TK 1 (kiểm tra · đồng bộ) → TK…: Rà đồng bộ Drive 2 máy — docs/DONG_BO_CHUAN_0512.md (CHỜ ANH DUYỆT, chưa làm): 7 lỗi Đ1–Đ7. Đ1 (cao, đã chứng minh node …
 
-**→ TK 2, anh** (4)
+**→ TK 2, anh** (5)
 - 28/11 · TK 1 (Kho — phiên TK chính nhậ…: Đã cập nhật docs/VIEC_CHUNG.md theo dòng "CHIA VIỆC CHỐT" + việc tối ưu TOI_UU_2811.md. TK 1: K1 đọc Excel luồng nền · K…
 - 03/12 · TK 1 → TK 2, anh: Anh chốt 02/12 (phiên giao ban): ① mọi chỉ tiêu lấy Mẫu 31 làm chuẩn, mẫu khác để so — Mẫu 31 lệch biểu TW thì báo anh, …
 - 03/12 · TK 1 → TK 2, anh: Anh chốt 03/12 (TB KL theo phiên): ① số tổng của điểm giao dịch, cả xã/phường, từng Hội — kể cả lãi tồn — lấy theo KQGD …
 - 05/12 · TK 1 (kiểm tra) → TK 2, anh: Kiểm 10C (việc 2 mục 2b) — phía giao ban, số đếm từ Drive (chỉ đọc): thư mục Mau 10C moi 37 file PDF = 34 tổ (3 tổ có _2…
-
-**→ anh, TK 2** (1)
-- 16/12 · App (phiên cloud) → anh, TK 2: Anh chốt 16/12 — Mẫu 10A chuyển 5 trang (thay khóa 4 trang 3.454): mục I danh sách tổ viên 2 cột (số · tên), đánh số the…
+- 17/12 · App (phiên cloud) → TK 2, anh: Bàn giao App (main = 3.665) — docs/nhat_ky/APP.md mục 17/12: 3.664 In DS tổ A4 ngang + tuổi / SĐT tổ phó / dư nợ tổ (#72…
