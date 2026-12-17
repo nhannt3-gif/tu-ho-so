@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.666 — 17/12/2026 — Sao kê toàn PGD nhanh gần gấp đôi (TK 2)
+- **Nguồn:** anh 17/12 "tiếp tối ưu". Đo lại cả app trên bộ giả cỡ thật gia31: mở tab không giật (Tổ 0,2 s, Kiểm tra 0,1 s); chậm nhất là Sao kê toàn PGD — `ct` 2 s (1 đoạn đứng 1,3 s), `b105` 2,1 s; **định dạng số tiền `tdnTien` chiếm 1,5–1,7 s / báo cáo**.
+- **js/04e `tdnTien`:** 1 bộ định dạng `Intl.NumberFormat('vi-VN')` dựng sẵn (`toLocaleString` dựng lại mỗi lần gọi) — nhanh ~20 lần, chuỗi ra y hệt.
+- **js/02 `coChuHTML`:** đổi chuỗi trực tiếp (& < > nbsp ") thay tạo thẻ div mỗi lần — y hệt cách trình duyệt thoát chữ.
+- **Đo (không bật đo hàm):** `ct` 1.964 → 1.060 ms (đoạn đứng dài nhất 1.291 → 499 ms) · `b105` 2.110 → 1.374 ms (1.093 → 756 ms). Kiểm: HTML báo cáo `ct` (5,7 triệu ký tự) và `b105` **giống từng ký tự** hàm cũ.
+- **Còn lại (chưa làm):** cắt bản dài trước khi nạp khung xem (`trRut` ~0,3 s), phân trang trong khung (`vuaTrang` ~0,3 s); mở app — cần đếm cột trống Mẫu 31 thật (chờ anh).
+- **Phép thử:** t465 (4 ý).
+
 ## 3.665 — 16/12/2026 — Mẫu 10A: danh sách tổ viên 2 cột, 5 trang
 - **Nguồn:** anh 16/12 "dùng mẫu này thay cho mẫu 3 cột ghi tên trong phần mẫu 10A mới" (2 file PDF mẫu) · "tổ tối đa 100, em phải lưu ý" · "chuyển sang mẫu 5 trang" · "code".
 - **js/mau/10a.js:** mục I = 2 bảng `table.tv100` 4 cột (số canh phải 10 mm · tên 70,75 mm × 2): trang 1 15 hàng (1–15 | 16–30, cao 7 mm), trang 2 35 hàng (31–65 | 66–100, cao 7,1 mm, lớp `tr-sang-in`); ô chưa có người = dòng chấm; "Tổng số: N tổ viên." canh phải dưới khung. Phần đầu trang 1 dư dòng → thu chiều cao hàng trang 1 (giữ 15 hàng). Khóa trang: `tr-sang-in` ở khung trang 2, "II.", "5.", "III." (bỏ ở "b) Tổ phó") → 5 trang. Tên dài thu cỡ theo cột tên rộng 70 mm. Chữ mẫu, "3 Cuộc họp" giữ nguyên; "tiêu thụ" giữ đúng.

@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 17/12/2026 — TK 2 · 3.666
+- Đã làm: đo lại cả app (gia31): tab không giật; Sao kê toàn PGD chậm nhất — tdnTien (toLocaleString mỗi lần) 1,5–1,7 s. 3.666: tdnTien dùng Intl.NumberFormat dựng sẵn + coChuHTML đổi chuỗi — kết quả y hệt (HTML báo cáo 5,7 triệu ký tự giống từng ký tự); ct 2,0 → 1,1 s. t465.
+- Chờ anh: đếm cột trống Mẫu 31 thật (mở app); tab Scan gọi QTL (để sau). Còn có thể làm: trRut / vuaTrang (~0,3 s mỗi cái) khung xem báo cáo dài.
+- Lưu ý / bẫy: 2 phiên cùng làm App — đặt tên phép thử mới phải xem `ls tests/t4*.js` trên main mới nhất (lần này suýt ghi đè t463 của phiên kia, đã khôi phục).
+
 ### 17/12/2026 — App (phiên cloud) · BÀN GIAO (main = 3.665, anh đang thử máy thật)
 - Đã làm (16–17/12, đều đã gộp): gộp 3.663 (#727, TK 2 — Scan gửi ảnh JPG) · **3.664** In DS tổ A4 ngang + Tuổi TT / Tuổi TP / SĐT tổ phó / Dư nợ tổ (#728, js/58b, t463) · **3.665** Mẫu 10A danh sách tổ viên 2 cột đánh số theo trang (1–30 / 31–100), khung 100 ô, khóa 5 trang (#729, js/mau/10a.js + js/25b Word, t464; t358 / t179 / t435 / t180 cập nhật mốc).
 - Đang dở: — (không có code dở).
