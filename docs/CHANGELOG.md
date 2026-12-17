@@ -11,6 +11,7 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 - **Đo (không bật đo hàm):** `ct` 1.964 → 1.060 ms (đoạn đứng dài nhất 1.291 → 499 ms) · `b105` 2.110 → 1.374 ms (1.093 → 756 ms). Kiểm: HTML báo cáo `ct` (5,7 triệu ký tự) và `b105` **giống từng ký tự** hàm cũ.
 - **Còn lại (chưa làm):** cắt bản dài trước khi nạp khung xem (`trRut` ~0,3 s), phân trang trong khung (`vuaTrang` ~0,3 s); mở app — cần đếm cột trống Mẫu 31 thật (chờ anh).
 - **Phép thử:** t465 (4 ý).
+- **Hồi quy đủ phát hiện 2 phép cũ chưa theo 3.664 / 3.665 (lỗi có sẵn trên main, không do 3.666):** t386 còn kiểm In DS tổ A4 dọc → sửa kiểm A4 ngang (3.664, 8 cột cũ vẫn đủ); t364 còn kiểm 10A 4 trang → 5 trang (3.665). Chỉ sửa phép thử.
 
 ## 3.665 — 16/12/2026 — Mẫu 10A: danh sách tổ viên 2 cột, 5 trang
 - **Nguồn:** anh 16/12 "dùng mẫu này thay cho mẫu 3 cột ghi tên trong phần mẫu 10A mới" (2 file PDF mẫu) · "tổ tối đa 100, em phải lưu ý" · "chuyển sang mẫu 5 trang" · "code".

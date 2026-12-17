@@ -76,7 +76,7 @@ const fs=require('fs'), path=require('path');
    omDatCach('10a', 'thuKy', 'kb'); omDatKB('10a', 'thuKy', 'Lê Thư Ký Giả'); hsoVe(); await w(300);
    ok('3.459: Thư ký gõ tên → dưới chữ ký Thư ký in đúng tên', ky()[0]==='Lê Thư Ký Giả', ky().join('|'));
    omDatKB('10a', 'thuKy', ''); omDatCach('10a', 'thuKy', 'cham'); omDatCach('10a', 'truongAp', 'tu'); hsoVe(); await w(300);
-   hsoXem(); await w(2500); ok('vẫn 4 trang', document.getElementById('hso-xem-khung').contentDocument.querySelectorAll('.tr-tg').length===4);
+   hsoXem(); await w(2500); ok('vẫn 5 trang (3.665: 10A khóa 5 trang)', document.getElementById('hso-xem-khung').contentDocument.querySelectorAll('.tr-tg').length===5);
    /* 3.460: 10A về HST — tỷ lệ đã lưu ở chỗ cũ (tl10a / tl10aBq) chuyển sang tlHop['10a'] 1 lần */
    delete L.tl10aHST; if(L.tlHop) delete L.tlHop['10a']; L.tl10a = 80; L.tl10aBq = 90; hsoVe(); await w(400);
    ok('3.460: tỷ lệ cũ 80% / 90% chuyển sang chỗ chung, chỗ cũ xóa', L.tlHop['10a'].du===80 && L.tlHop['10a'].bq===90 && L.tl10a===undefined && L.tl10aBq===undefined, JSON.stringify(L.tlHop['10a']));
