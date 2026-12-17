@@ -224,6 +224,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.665) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Hồ sơ Tổ › chọn tổ ~90 người › 10A › 👁 Xem | 5 trang; trang 1: 1–30 hai cột; trang 2: 31–100, ô trống chấm, "Tổng số: N tổ viên." | |
+| 2 | Trang 3 / 4 / 5 | Bắt đầu lần lượt "II.", "5.", "III."; trang 5 còn chỗ UBND ký | |
+| 3 | 🖨 In / 📄 Word | Bản in và Word cùng 5 trang, đầu trang như xem | |
+| 4 | Tổ có Trưởng ấp / Thư ký tên dài | Vẫn 5 trang, trang 1 vẫn đủ 1–30 | |
+
+**Ghi chú kỹ thuật 3.665:** thứ tự tổ viên vẫn theo Mã KH (3.449) — mẫu anh gửi xếp Tổ trưởng, Tổ phó đầu rồi theo tên: chưa đổi, chờ anh quyết.
+
 ### Danh sách thử trên máy thật (3.664) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
