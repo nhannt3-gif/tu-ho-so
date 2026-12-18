@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.667', ds:[
+var CO_GI_MOI = {ban:'3.668', ds:[
+  ["📋 Mẫu 12/GDX in sẵn tên: chọn tổ (bật / tắt từng tổ) + quá số dòng tự in thêm tờ, STT mỗi tờ từ 1", "doiNgan(7)"],
   ["📝 Giao dịch xã › Mẫu 12/GDX: nút Word — tải file .docx y bản in, sửa được trên Word", "doiNgan(7)"],
   ["⚡ Sao kê toàn PGD nhanh gần gấp đôi (định dạng số tiền nhanh ~20 lần) — số liệu, bản in y như cũ", "doiNgan(7)"],
   ["📄 Mẫu 10A: danh sách tổ viên 2 cột (số · tên) như mẫu anh gửi — trang 1 số 1–30, trang 2 số 31–100, ô trống chấm, Tổng số dưới khung; cả mẫu 5 trang (II · 5. · III đầu trang)", ""],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.667', ds:[
   ["📄 Chụp ảnh ghi chú chế độ Tài liệu: tự cắt viền, nắn thẳng, lọc giấy trắng như Scan; khung xem ảnh có ✂ Cắt viền · ⌗ Kéo 4 góc · ↺ Ảnh gốc · 📤 Gửi / 📋 Chép ảnh cho Zalo", "doiNgan(0)"],
   ["🗄 Ma trận chốt tháng lưu máy cùng dạng gọn như kho số liệu; có sổ khóa lưu riêng máy (docs/SO_KHOA_MAY.md) — dùng y như cũ", "doiNgan(7)"],
   ["🧹 Ghi chú theo chuẩn mã chung của app (sự kiện qua bộ nghe chung, không còn gắn thẳng trong HTML) — dùng y như cũ", "doiNgan(0)"],
-  ["🔄 Lịch · ghi chú · cuộc họp đồng bộ Drive theo khuôn chung (từng mục, bản sau thắng) — 2 máy cùng ghi không còn mất ghi chú của nhau", "doiNgan(0)"],
-  ["⚡ Mở app nhanh hơn: ghi chú nhận Xã · Tổ ngay từ danh bạ (không chờ dựng số liệu); dựng sẵn các tháng phụ chỉ khi anh để yên máy", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🔄 Lịch · ghi chú · cuộc họp đồng bộ Drive theo khuôn chung (từng mục, bản sau thắng) — 2 máy cùng ghi không còn mất ghi chú của nhau", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.668 · Giao dịch xã › Mẫu 12 › In sẵn tên tổ trưởng: điểm 30 tổ, 15 dòng → 2 tờ; bỏ vài tổ → không in tên tổ đó; Word đủ các tờ",
     "3.667 · Số liệu › Giao dịch xã › Mẫu 12/GDX › 📝 Word: mở bằng Word, đối chiếu bản in (1 trang, bảng gộp ô, 3 ô ký)",
     "3.666 · Số liệu › Sao kê › theo chương trình / TK 105 toàn PGD: ra nhanh hơn, số y như cũ",
     "3.665 · Hồ sơ › Hồ sơ Tổ › chọn tổ › Mẫu 10A › 👁 Xem: trang 1 có 1–30 (2 cột), trang 2 có 31–100 + \"Tổng số: N tổ viên.\", trang 3 bắt đầu II, trang 4 bắt đầu 5., trang 5 bắt đầu III; Word cũng 5 trang",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.667', ds:[
     "3.653 · Mở app, đổi kỳ, vào Sao kê / Tổ → mượt hơn; số liệu các báo cáo y như trước",
     "3.652 · 📓 Họp: thêm việc giao có hạn → TO-DO → tick xong ở TO-DO → cuộc họp hiện ✓ xong; việc quá hạn hiện ⏰ và có ở Cần xử lý",
     "3.652 · ⚙ loại họp → sửa mẫu → 📋 Chèn mẫu; 🖨 In biên bản có ảnh + chỗ ký",
-    "3.651 · Đang gõ ghi chú trong lúc đồng bộ / đổi kỳ → không nháy, không mất chữ, con trỏ đứng yên",
-    "3.650 · Hôm nay › ghi chú › 📓 Họp › ＋ Ghi cuộc họp → ghi nội dung, chọn tổ / Tại PGD, thêm việc giao có hạn → TO-DO; 🖨 In biên bản; ⚙ sửa loại họp"],
+    "3.651 · Đang gõ ghi chú trong lúc đồng bộ / đổi kỳ → không nháy, không mất chữ, con trỏ đứng yên"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

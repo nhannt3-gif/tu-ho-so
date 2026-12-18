@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.668 — 18/12/2026 — Mẫu 12/GDX: chọn tổ in sẵn tên + tự chia tờ (TK 2)
+- **Nguồn:** anh 18/12: "xếp theo mã KH (10A), chức năng điền tên sẵn nên cho chọn tổ để add vào cho linh hoạt" · "do ds có 15 tổ, 30 nên phải in 2 ds cần chọn" · "đánh lại từ 1" · "ý 2 không cần nhớ" · "không cần ghi 1/2" → "code và gộp".
+- **js/26 Mẫu 12, "In sẵn tên tổ trưởng":** danh sách tổ của điểm (tên tổ trưởng · ấp, thứ tự như cũ), bấm bật / tắt từng tổ, **Chọn hết / Bỏ hết**; mặc định chọn hết, **không nhớ** (đổi điểm / mở lại app → chọn hết). Số tổ đã chọn > số dòng / tờ → **tự in thêm tờ**: mỗi tờ 1 Mẫu 12 trọn vẹn, **STT mỗi tờ từ 1**, không ghi số tờ. In · PDF · 📝 Word (mỗi tờ 1 trang) đủ các tờ; in lại từ nhật ký đúng các tổ lúc in. Nút "Theo số tổ" = số tổ đã chọn; bỏ cảnh báo "thiếu tổ" (đã tự chia tờ), thêm cảnh báo khi bỏ hết tổ. Để trống ghi tay → 1 tờ như cũ.
+- **C12 chốt:** Mẫu 10A giữ xếp tổ viên theo Mã KH (PHOI_HOP_CHUNG).
+- **Phép thử:** t467 (7 ý).
+
 ## 3.667 — 18/12/2026 — Mẫu 12/GDX xuất Word (TK 2)
 - **Nguồn:** anh 18/12: "Tab gdxa mẫu 12 em cho xuất ra word được luôn" → kế hoạch → "code và gộp".
 - **js/26:** nút **📝 Word** cạnh PDF / 🖨 IN khi đang chọn Mẫu 12/GDX → `Mau12GDX_<Điểm>_<ngày>.docx` (tên như PDF). `gdxHTML12Word`: cùng nội dung bản in (đơn vị + gạch, Mẫu số 12/GDX, tiêu đề, ngày, điểm / mã / xã, GDV, bảng đầu cột gộp ô, số dòng + tên tổ trưởng theo khai báo, Tổng cộng, Phần II, 3 ô ký có tên) dựng theo khuôn bộ chuyển Word chung `hsoDocx` — bản in `gdxHTML12` giữ nguyên. Tự co theo số dòng như bản in (cao dòng · cỡ chữ) → luôn 1 trang A4 (thử 5–40 dòng bằng LibreOffice).
