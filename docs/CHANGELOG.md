@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.667 — 18/12/2026 — Mẫu 12/GDX xuất Word (TK 2)
+- **Nguồn:** anh 18/12: "Tab gdxa mẫu 12 em cho xuất ra word được luôn" → kế hoạch → "code và gộp".
+- **js/26:** nút **📝 Word** cạnh PDF / 🖨 IN khi đang chọn Mẫu 12/GDX → `Mau12GDX_<Điểm>_<ngày>.docx` (tên như PDF). `gdxHTML12Word`: cùng nội dung bản in (đơn vị + gạch, Mẫu số 12/GDX, tiêu đề, ngày, điểm / mã / xã, GDV, bảng đầu cột gộp ô, số dòng + tên tổ trưởng theo khai báo, Tổng cộng, Phần II, 3 ô ký có tên) dựng theo khuôn bộ chuyển Word chung `hsoDocx` — bản in `gdxHTML12` giữ nguyên. Tự co theo số dòng như bản in (cao dòng · cỡ chữ) → luôn 1 trang A4 (thử 5–40 dòng bằng LibreOffice).
+- **js/25b `hsoDocx`:** thuộc tính mới `data-cao-than` (mm) — chỉ hàng thân bảng (không thead) cao cố định; bảng không khai báo → như cũ.
+- **Không làm:** Word cho mẫu khác của tab Giao dịch xã.
+- **Phép thử:** t466 (6 ý).
+
 ## 3.666 — 17/12/2026 — Sao kê toàn PGD nhanh gần gấp đôi (TK 2)
 - **Nguồn:** anh 17/12 "tiếp tối ưu". Đo lại cả app trên bộ giả cỡ thật gia31: mở tab không giật (Tổ 0,2 s, Kiểm tra 0,1 s); chậm nhất là Sao kê toàn PGD — `ct` 2 s (1 đoạn đứng 1,3 s), `b105` 2,1 s; **định dạng số tiền `tdnTien` chiếm 1,5–1,7 s / báo cáo**.
 - **js/04e `tdnTien`:** 1 bộ định dạng `Intl.NumberFormat('vi-VN')` dựng sẵn (`toLocaleString` dựng lại mỗi lần gọi) — nhanh ~20 lần, chuỗi ra y hệt.

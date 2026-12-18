@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 18/12/2026 — TK 2 · 3.667
+- Đã làm: 3.667 Mẫu 12/GDX nút 📝 Word (gdxHTML12Word theo khuôn hsoDocx; bản in giữ nguyên); hsoDocx thêm data-cao-than (hàng thân bảng cao cố định). t466.
+- Chờ anh: thử Word Mẫu 12 trên máy thật; C12 thứ tự tổ viên 10A.
+- Lưu ý / bẫy: hsoDocx chỉ đọc khuôn p / table (lớp c, b, i, sNN, ke, luoi, data-w) — mẫu dựng bằng flex / style riêng (GDX…) phải dựng bản Word riêng; ô trống trong Word cao theo cỡ chữ mặc định 13 pt → muốn hàng thấp dùng data-cao-than.
+
 ### 17/12/2026 — TK 2 · 3.666
 - Đã làm: đo lại cả app (gia31): tab không giật; Sao kê toàn PGD chậm nhất — tdnTien (toLocaleString mỗi lần) 1,5–1,7 s. 3.666: tdnTien dùng Intl.NumberFormat dựng sẵn + coChuHTML đổi chuỗi — kết quả y hệt (HTML báo cáo 5,7 triệu ký tự giống từng ký tự); ct 2,0 → 1,1 s. t465.
 - Chốt 17/12 (sau gộp #730): DỪNG tối ưu — bỏ "bỏ cột trống Mẫu 31" (167 chỗ liệt kê cột của dòng → dễ sai báo cáo; không đếm file thật nữa); không đụng vuaTrang (đổi cách ngắt trang → bản in khác) / trRut (lợi ~0,3 s, rủi ro). Anh báo chỗ chậm cụ thể trên máy thật thì đo + sửa đúng chỗ. Tab Scan gọi QTL: để sau.

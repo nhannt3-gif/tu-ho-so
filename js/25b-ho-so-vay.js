@@ -642,12 +642,12 @@ function hsoDocx(x){   /* HTML các mẫu → .docx: đoạn, bảng (gộp ô, 
       var nc = 0; [].forEach.call(tb.rows, function(r){ var k = 0; [].forEach.call(r.cells, function(c){ k += c.colSpan || 1; }); if(k>nc) nc = k; });
       dw = cols.length===nc && cols.every(function(x){ return x>0; }) ? cols.join(',') : nc>1 ? new Array(nc+1).join('1,').slice(0, -1) : '1'; }
     var W = f.w, w = String(dw||'1').split(',').map(Number), tong = w.reduce(function(a, b){ return a+b; }, 0) || 1, cw = w.map(function(v){ return Math.round(W*v/tong); });
-    var rong = function(i, n){ var s = 0; for(var j=i;j<i+n && j<cw.length;j++) s += cw[j]; return s; }, g = Object.assign({}, f, {sz:co(tb, f.sz), bang:1}, f.om ? omBangCo(tb) : {}), luoi = lop(tb, 'luoi'), keo = [], cao = omCaoW(tb, f);   /* 3.443: data-cao (mm) → dòng cao cố định (sửa chữ không đẩy trang) */
+    var rong = function(i, n){ var s = 0; for(var j=i;j<i+n && j<cw.length;j++) s += cw[j]; return s; }, g = Object.assign({}, f, {sz:co(tb, f.sz), bang:1}, f.om ? omBangCo(tb) : {}), luoi = lop(tb, 'luoi'), keo = [], cao = omCaoW(tb, f), caoThan = +tb.getAttribute('data-cao-than') || 0;   /* 3.667: data-cao-than (mm) — chỉ hàng thân bảng (không thead) cao cố định (Mẫu 12/GDX) */   /* 3.443: data-cao (mm) → dòng cao cố định (sửa chữ không đẩy trang) */
     var x = '<w:tbl><w:tblPr><w:tblW w:w="'+W+'" w:type="dxa"/>'+(lop(tb, 'giua') ? '<w:jc w:val="center"/>' : '')+(lop(tb, 'ngoai') ? '<w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:bottom w:val="single" '+
       'w:sz="4" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>' : vien(luoi,
       lop(tb, 'cham')))+'<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="57" w:type="dxa"/><w:right w:w="57" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+cw.map(function(v){ return '<w:gridCol w:w="'+v+'"/>'; }).join('')+'</w:tblGrid>';
     Array.prototype.forEach.call(tb.rows, function(row){
-      var cot = 0, dau = row.parentNode.tagName==='THEAD', h = '<w:tr><w:trPr><w:cantSplit/>'+(cao ? '<w:trHeight w:val="'+tw(cao)+'" w:hRule="exact"/>' : '')+(dau ? '<w:tblHeader/>' : '')+'</w:trPr>';
+      var cot = 0, dau = row.parentNode.tagName==='THEAD', hc = cao || (!dau && caoThan), h = '<w:tr><w:trPr><w:cantSplit/>'+(hc ? '<w:trHeight w:val="'+tw(hc)+'" w:hRule="exact"/>' : '')+(dau ? '<w:tblHeader/>' : '')+'</w:trPr>';
       var noi = function(){ while(keo[cot] && keo[cot].n>0){ var k = keo[cot]; k.n--; h += '<w:tc><w:tcPr><w:tcW w:w="'+rong(cot, k.s)+'" w:type="dxa"/>'+(k.s>1 ? '<w:gridSpan w:val="'+k.s+'"/>' : '')+'<w:vMerge/></w:tcPr><w:p/></w:tc>'; cot += k.s; } };
       noi();
       Array.prototype.forEach.call(row.cells, function(c){
