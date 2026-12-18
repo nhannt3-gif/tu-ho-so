@@ -234,7 +234,7 @@ Luật làm chung:
 | C9 | ~~Văn bản về gia hạn nợ~~ — ✓ 15/11: anh chỉ QĐ 54 trên Drive (kèm VB 7442) → **QT-C-20 chốt** (sổ luật 1.12), app 3.540 | TK 1, TK 2 | mục 5, `QUY_TAC_SO_LIEU.md` |
 | C10 | Duyệt **quy tắc dùng số cho văn bản tháng 11** (`KE_HOACH_KY_DOI_CHIEU.md` mục 6) | TK 1, TK 2 | kỳ đối chiếu 31/10 |
 | ~~C11~~ | **Màn Biến động tổ — làm lại từ đầu, đơn giản** (3.410 đã gỡ 📉 Diễn biến tổ, 📅 Biến động cả năm, cột Mới vào / 105 tăng giảm): anh 31/10 "sẽ bàn lại làm sau" — cần: mục đích dùng, mẫu biểu (vd KH 958 củng cố tổ), mốc so; số so sánh theo QT-C-21 (vị trí hiện nay của khế ước), cùng 1 ngày | TK 2 | ✗ bỏ — anh 28/11 "Phần này em không làm" |
-| C12 | **Thứ tự tổ viên Mẫu 10A:** mẫu anh gửi 16/12 xếp Tổ trưởng, Tổ phó đầu rồi theo tên; app đang theo Mã KH (anh chốt 3.449). Giữ Mã KH hay đổi theo mẫu? | App | 3.665 (#729), `docs/nhat_ky/APP.md` 17/12 |
+| C12 | ~~Thứ tự tổ viên Mẫu 10A~~ — ✓ 18/12 anh chốt: **giữ xếp theo Mã KH** (như 3.449), không đổi theo mẫu 16/12 | App | 3.665 (#729), `docs/nhat_ky/APP.md` 17/12 |
 
 ## 14. Hộp thư chung (chỉ thêm dòng ở cuối · trạng thái: mở / ✓ xong — **bên nhận làm xong sửa riêng ô trạng thái thành "✓ ngày — ghi chú"**, không sửa nội dung dòng; TK 2 áp 31/10)
 

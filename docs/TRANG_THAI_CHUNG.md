@@ -1,10 +1,10 @@
 # Bảng trạng thái chung — App · Giao ban (tự sinh — không sửa tay)
 
-> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 19/12/2026 04:11 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
+> Sinh bởi `python3 tools/trang_thai_chung.py` lúc 19/12/2026 04:58 từ `QUY_TAC_SO_LIEU.md` + `PHOI_HOP_CHUNG.md`. Sửa nguồn rồi chạy lại.
 
 | Mục | Hiện trạng |
 |---|---|
-| App | **3.667** |
+| App | **3.668** |
 | Sổ luật | bản 1.13 · ✅ 18 · 🔧 8 · ⏳ 0 luật · 5 luật chờ chốt (mục 2) |
 | Phép thử chung | `tests/chung/truong_hop_mau.json` bản 1.4 · 12 luật có trường hợp mẫu · 0 luật chưa đạt / chưa chạy ở một bên |
 | Chờ anh quyết | 10 việc (mục 13) |
@@ -35,7 +35,7 @@
 - **C8** Ngày khách chuyển khoản vào TK 105: cần file sao kê giao dịch chi tiết _(cần: TK 2)_
 - **C9** Văn bản về gia hạn nợ — ✓ 15/11: anh chỉ QĐ 54 trên Drive (kèm VB 7442) → QT-C-20 chốt (sổ luật 1.12), app 3.540 _(cần: TK 1, TK 2)_
 - **C10** Duyệt quy tắc dùng số cho văn bản tháng 11 (KE_HOACH_KY_DOI_CHIEU.md mục 6) _(cần: TK 1, TK 2)_
-- **C12** Thứ tự tổ viên Mẫu 10A: mẫu anh gửi 16/12 xếp Tổ trưởng, Tổ phó đầu rồi theo tên; app đang theo Mã KH (anh chốt 3.449). … _(cần: App)_
+- **C12** Thứ tự tổ viên Mẫu 10A — ✓ 18/12 anh chốt: giữ xếp theo Mã KH (như 3.449), không đổi theo mẫu 16/12 _(cần: App)_
 
 ## Hộp thư còn mở — theo bên nhận
 

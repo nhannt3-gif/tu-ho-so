@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 18/12/2026 — TK 2 · 3.668
+- Đã làm: gộp 3.667 (#731); 3.668 Mẫu 12 chọn tổ in sẵn tên (không nhớ) + tự chia tờ (STT từ 1, không ghi số tờ), In / PDF / Word đủ tờ. C12 chốt: 10A giữ Mã KH. t467.
+- Chờ anh: thử máy thật 3.667 (Word Mẫu 12) + 3.668.
+- Lưu ý / bẫy: X.d của Mẫu 12 trong gdxChup đã lọc tổ đã chọn — đếm theo danh sách gốc dùng gdxDiem(C.m12SelectedDiem).
+
 ### 18/12/2026 — TK 2 · 3.667
 - Đã làm: 3.667 Mẫu 12/GDX nút 📝 Word (gdxHTML12Word theo khuôn hsoDocx; bản in giữ nguyên); hsoDocx thêm data-cao-than (hàng thân bảng cao cố định). t466.
 - Chờ anh: thử Word Mẫu 12 trên máy thật; C12 thứ tự tổ viên 10A.
