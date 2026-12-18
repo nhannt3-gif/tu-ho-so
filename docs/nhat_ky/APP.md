@@ -14,7 +14,7 @@
 
 ### 17/12/2026 — TK 2 · 3.666
 - Đã làm: đo lại cả app (gia31): tab không giật; Sao kê toàn PGD chậm nhất — tdnTien (toLocaleString mỗi lần) 1,5–1,7 s. 3.666: tdnTien dùng Intl.NumberFormat dựng sẵn + coChuHTML đổi chuỗi — kết quả y hệt (HTML báo cáo 5,7 triệu ký tự giống từng ký tự); ct 2,0 → 1,1 s. t465.
-- Chờ anh: đếm cột trống Mẫu 31 thật (mở app); tab Scan gọi QTL (để sau). Còn có thể làm: trRut / vuaTrang (~0,3 s mỗi cái) khung xem báo cáo dài.
+- Chốt 17/12 (sau gộp #730): DỪNG tối ưu — bỏ "bỏ cột trống Mẫu 31" (167 chỗ liệt kê cột của dòng → dễ sai báo cáo; không đếm file thật nữa); không đụng vuaTrang (đổi cách ngắt trang → bản in khác) / trRut (lợi ~0,3 s, rủi ro). Anh báo chỗ chậm cụ thể trên máy thật thì đo + sửa đúng chỗ. Tab Scan gọi QTL: để sau.
 - Lưu ý / bẫy: 2 phiên cùng làm App — đặt tên phép thử mới phải xem `ls tests/t4*.js` trên main mới nhất (lần này suýt ghi đè t463 của phiên kia, đã khôi phục).
 
 ### 17/12/2026 — App (phiên cloud) · BÀN GIAO (main = 3.665, anh đang thử máy thật)
