@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.670', ds:[
+var CO_GI_MOI = {ban:'3.671', ds:[
+  ["♻ Scan: sửa gốc lỗi bản khôi phục trống tên — máy kia xóa hẳn bản trong Thùng rác thì máy này bỏ luôn ảnh; Bảng hiện tên tạm, nút lọc ♻ Bản khôi phục, dấu ⧉ trùng bản đã có, Sắp xếp không tự xếp bản trùng", "doiNgan(4)"],
   ["💵 Giấy lĩnh: dòng Tại Ngân hàng ghi sẵn \"Chính sách xã hội Gò Dầu\"; ⚙ chọn Để chấm khi cần", "doiNgan(7)"],
   ["💵 Giấy lĩnh: dòng tên PGD mặc định ghi sẵn (PHÒNG GIAO DỊCH GÒ DẦU); ⚙ chọn Để chấm khi cần ghi tay", "doiNgan(7)"],
   ["📋 Mẫu 12/GDX in sẵn tên: chọn tổ (bật / tắt từng tổ) + quá số dòng tự in thêm tờ, STT mỗi tờ từ 1", "doiNgan(7)"],
@@ -1071,9 +1072,10 @@ var CO_GI_MOI = {ban:'3.670', ds:[
   ["📅 Biên bản họp: ô ngày hiện kiểu Việt 16/12/2026 (gõ 16/12 cũng được, 📅 mở lịch), giờ 24 giờ", "doiNgan(0)"],
   ["⚡ Scan: lọc Giấy trắng nhanh ~10 lần, ảnh ra y như cũ", "doiNgan(4)"],
   ["🖼 Ảnh kèm ghi chú gọn lại: chỉ còn chip nhỏ 🖼 / 📄 (số ảnh) cùng hàng chữ — bấm mới mở xem; gỡ ảnh ở trong khung xem", "doiNgan(0)"],
-  ["📄 Chụp ảnh ghi chú chế độ Tài liệu: tự cắt viền, nắn thẳng, lọc giấy trắng như Scan; khung xem ảnh có ✂ Cắt viền · ⌗ Kéo 4 góc · ↺ Ảnh gốc · 📤 Gửi / 📋 Chép ảnh cho Zalo", "doiNgan(0)"],
-  ["🗄 Ma trận chốt tháng lưu máy cùng dạng gọn như kho số liệu; có sổ khóa lưu riêng máy (docs/SO_KHOA_MAY.md) — dùng y như cũ", "doiNgan(7)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📄 Chụp ảnh ghi chú chế độ Tài liệu: tự cắt viền, nắn thẳng, lọc giấy trắng như Scan; khung xem ảnh có ✂ Cắt viền · ⌗ Kéo 4 góc · ↺ Ảnh gốc · 📤 Gửi / 📋 Chép ảnh cho Zalo", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.671 · Scan › thanh Chờ sắp xếp › ♻ Bản khôi phục (n · ⧉ trùng): bấm → chỉ còn bản khôi phục; cột Tên trống hiện ♻ Khôi phục · ngày; ⧉ ở Trạng thái = trùng CCCD bản đã có → tích ☐ › 🗑 Xóa",
+    "3.671 · Scan › 🗂 Quản lý › ⏳ Chờ sắp xếp: khối ⧉ Bản khôi phục trùng bản đã có — không tự xếp, không đẩy Drive",
     "3.670 · Giao dịch xã › Giấy lĩnh: dòng Tại Ngân hàng in Chính sách xã hội Gò Dầu; ⚙ › Để chấm → dòng chấm",
     "3.669 · Giao dịch xã › Giấy lĩnh: dưới CHI NHÁNH TỈNH TÂY NINH có PHÒNG GIAO DỊCH GÒ DẦU; ⚙ › Dòng dưới tên chi nhánh › Để chấm → dòng chấm",
     "3.668 · Giao dịch xã › Mẫu 12 › In sẵn tên tổ trưởng: điểm 30 tổ, 15 dòng → 2 tờ; bỏ vài tổ → không in tên tổ đó; Word đủ các tờ",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.670', ds:[
     "3.657 · Số liệu › ma trận chốt: tháng đã chốt mở / xem lịch sử năm khách như cũ; máy cũ mở app vẫn đọc được bản chốt cũ",
     "3.656 · Ghi chú: Enter thêm dòng, Backspace dòng rỗng xóa, Gõ việc + Enter, kéo thả Note màu, 📎 xem / gỡ / chụp, vuốt ảnh trên điện thoại — như cũ",
     "3.655 · Mở app ở 2 máy, ghi TO-DO ở cả 2 → khoảng 1 phút sau mỗi máy thấy đủ dòng của máy kia; sửa / xóa 1 dòng ở máy này → máy kia theo",
-    "3.654 · Mở app ở Hôm nay → cột Xã · Tổ và dòng chọn tổ hiện ngay; trong lúc rê chuột / gõ, app không dựng thêm tháng cũ",
-    "3.653 · Mở app, đổi kỳ, vào Sao kê / Tổ → mượt hơn; số liệu các báo cáo y như trước",
-    "3.652 · 📓 Họp: thêm việc giao có hạn → TO-DO → tick xong ở TO-DO → cuộc họp hiện ✓ xong; việc quá hạn hiện ⏰ và có ở Cần xử lý"],
+    "3.654 · Mở app ở Hôm nay → cột Xã · Tổ và dòng chọn tổ hiện ngay; trong lúc rê chuột / gõ, app không dựng thêm tháng cũ"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",
