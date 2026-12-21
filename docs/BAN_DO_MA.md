@@ -185,7 +185,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 | `js/99k-ma-tran-thang.js` | 202 | 0 | /*   3.612 b1 (anh 04/12/2026: "cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như Mẫu 31 dạng dễ đọc, app có |
 | `js/99l-ho-nam.js` | 99 | 0 | /*   99l. THEO DÕI 1 HỘ VAY CẢ NĂM (HNAM) — 3.638 (anh 08/12: "theo dõi của 1 hộ vay trong năm, số tiền CK vào |
 | `js/99m-scan-khoi-phuc.js` | 130 | 0 | /*   3.671 (anh 21/12 "lỗi bị mất thông tin tài liệu scan" → "sửa từ gốc" · "các file đã lưu tên đúng chuẩn"): |
-| `js/99n0-quet-chung.js` | 72 | 0 | /*   3.674 (anh 21/12/2026 "anh muốn scan cccd này sẽ gọi tab scan khi cần scan" · "Scan CCCD chỉ là nghiệp vụ |
+| `js/99mq-quet-chung.js` | 72 | 0 | /*   3.674 (anh 21/12/2026 "anh muốn scan cccd này sẽ gọi tab scan khi cần scan" · "Scan CCCD chỉ là nghiệp vụ |
 | `js/99n-scan-cccd.js` | 759 | 0 | /*   3.673 (anh 21/12/2026 — làm mới tab Scan cho CCCD: "anh sẽ scan 1 cccd lên, app sẽ tự đọc số cccd và so v |
 | `js/mau/0hst.js` | 149 | 0 | /*   3.452 (anh 02/11 "làm tiếp 10B, 10C theo đúng quy chuẩn 10A") — PHẦN CHUNG mẫu Hồ sơ Tổ làm lại theo QUY_ |
 | `js/mau/10c.js` | 148 | 0 | /*   3.223 M6 — MẪU 10C/TD MỚI (QĐ 70, từ 01/10/2026) Biên bản họp kết nạp, cho ra khỏi Tổ — trên nền ô, dựng  |

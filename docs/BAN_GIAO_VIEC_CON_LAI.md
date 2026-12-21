@@ -236,7 +236,7 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 | 7 | ▣ Khung xem · phím ↑ ↓ | Ảnh 2 mặt + số CCCD, chuyển người nhanh | |
 | 8 | 🌳 Cây địa bàn → bấm tổ | Về Bảng, lọc đúng tổ | |
 
-**Ghi chú kỹ thuật 3.674:** `QUET` (js/99n0) chỉ gom hàm sẵn có (QTL.anh, XLN.lam, sxChiaDoi, moManCG, moCamera, qcTrangPDF). Lọc địa bàn dùng `PV_DUNG.scc` + `pvGan` (phạm vi chung các tab) — bản chỉ lọc được khi có mã tổ khớp Danh sách tổ kỳ đang dùng. Khóa máy mới: `tuhoso_scc_xem`, `tuhoso_quet_chon`.
+**Ghi chú kỹ thuật 3.674:** `QUET` (js/99mq) chỉ gom hàm sẵn có (QTL.anh, XLN.lam, sxChiaDoi, moManCG, moCamera, qcTrangPDF). Lọc địa bàn dùng `PV_DUNG.scc` + `pvGan` (phạm vi chung các tab) — bản chỉ lọc được khi có mã tổ khớp Danh sách tổ kỳ đang dùng. Khóa máy mới: `tuhoso_scc_xem`, `tuhoso_quet_chon`.
 
 ### Danh sách thử trên máy thật (3.673) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |

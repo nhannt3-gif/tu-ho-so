@@ -15,7 +15,7 @@
       máy này định gửi > 10 lệnh xóa như vậy trong 1 lượt → dừng, báo. ⑥ KIỂM KHI MỞ: số bản CCCD (cả Thùng rác) giảm > 10 so với lần trước → báo, gợi ý Dựng lại.
    ⑦ ✓ CCCD ở Tra cứu KH (danh sách + thẻ khách): có bản CCCD theo mã KH / số CCCD — xanh đã lên Drive, vàng chỉ trong máy; bấm xem ảnh.
    3.674 (anh 21/12 "bố cục lại như tab cũ" … "Scan CCCD chỉ là nghiệp vụ quản lý, lưu trữ cccd" → "em code và gộp luôn"):
-      ② quét gọi dịch vụ quét chung QUET (js/99n0) — ở đây chỉ đọc số / ghép / tra; tab: thanh nút bố cục tab Scan cũ (mã riêng) · chip Tất cả / Tổ trưởng / Hộ vay /
+      ② quét gọi dịch vụ quét chung QUET (js/99mq) — ở đây chỉ đọc số / ghép / tra; tab: thanh nút bố cục tab Scan cũ (mã riêng) · chip Tất cả / Tổ trưởng / Hộ vay /
       Chưa xác định / TT còn thiếu CCCD / ⚠ Cần khai · LỌC ĐỊA BÀN dùng chung (pvVeCay 'scc') · ▦ Bảng (Họ tên + huy hiệu gọn · Mã KH · Tổ trưởng · Ấp · Ngày · Lưu ✏) /
       ☰ Danh sách / 🌳 Cây · ▣ Khung xem (↑ ↓) · ✏ Sửa / khai báo + Khai chung tổ (ô khai tay k.tay: không ghi đè, khác số liệu → ⚠) · Xóa / Chép / In ghép dùng hàm sẵn có.
    ES5, 1 không gian tên; cắm rút: bỏ dòng <script> → mất tab Scan CCCD, chốt chặn, dấu ✓ — phần khác như cũ. ===== */
@@ -87,7 +87,7 @@ var SCC = (function(){
     return h; };
   M.noiHTML = function(r){ return M.h([r.maTo ? 'Tổ '+r.maTo+(r.tenTo ? ' · '+r.tenTo : '') : '', r.ap, r.xa].filter(Boolean).join(' · ')); };
 
-  /* ---------- ② QUÉT — 3.674: gọi dịch vụ quét chung QUET (js/99n0: Quét gì?, camera / ảnh có sẵn, cắt thẻ, tách tờ photo, chỉnh 4 góc);
+  /* ---------- ② QUÉT — 3.674: gọi dịch vụ quét chung QUET (js/99mq: Quét gì?, camera / ảnh có sẵn, cắt thẻ, tách tờ photo, chỉnh 4 góc);
      ở đây chỉ nghiệp vụ: đọc số CCCD, ghép 2 mặt, tra Mẫu 31 + Danh sách tổ ---------- */
   M.uAnh = function(it){ if(it && it.b && !it.u) it.u = URL.createObjectURL(it.b); return it ? it.u || '' : ''; };
   M.boU = function(it){ if(it && it.u){ try{ URL.revokeObjectURL(it.u); }catch(e){} it.u = ''; } };
@@ -97,7 +97,7 @@ var SCC = (function(){
     var t = document.getElementById('scc-dang'); if(t) t.textContent = M.dang; else M.veLai(); };
   /* cho = người đang quét cho (từ dòng "Tổ trưởng còn thiếu CCCD" / 🔄 Thay bản mới) — ảnh không đọc ra số thì gán người này */
   M.quet = function(cho){
-    if(typeof QUET==='undefined') return baoLoi('Thiếu dịch vụ quét chung (js/99n0-quet-chung.js).');
+    if(typeof QUET==='undefined') return baoLoi('Thiếu dịch vụ quét chung (js/99mq-quet-chung.js).');
     M.CHO_NG = cho || null;
     QUET.mo({loai:['cccd', 'photo', 'ky'], tieuDe:cho ? 'Quét CCCD cho '+(cho.ten || cho.ma || cho.so) : 'Quét gì?', tienDo:M.tienDo, xong:function(ds){ return M.nhanQuet(ds); }}); };
   M.nhan = function(files){ files = [].slice.call(files || []); if(!files.length || typeof QUET==='undefined') return Promise.resolve();
@@ -431,7 +431,7 @@ var SCC = (function(){
   M.K = function(){ return (typeof KHO!=='undefined' && KHO.kyDung && KHO.kyDung()) || null; };
   M.T = function(){ var K = M.K(); return (K && K.to) || {}; };
   M.moc = function(k){ return String(k.gioQuet || k.taoLuc || k.ngay || ''); };
-  M.coPV = function(){ var P = M.PV; return !!(P.xa || P.diem || P.hoi || P.ap || P.to); };
+  M.coPV = function(){ var P = M.PV; return !!(P.xa || P.diem || P.hoi || P.ap || P.to) && !!M.K(); };   /* chưa có số liệu kỳ đang dùng → không lọc địa bàn (khỏi trống danh sách) */
   M.soPV = function(){ var P = M.PV; return ['xa', 'diem', 'hoi', 'ap', 'to'].filter(function(f){ return P[f]; }).length; };
   M.hoiTen = function(dv){ return String(dv)==='99' ? 'Vay trực tiếp' : (typeof tdnHoi==='function' ? tdnHoi(dv) : '') || (dv ? 'Hội '+dv : ''); };
   /* thông tin 1 bản: số liệu (Mẫu 31 + Danh sách tổ) → trường cũ trên bản → ô anh khai tay (k.tay — nạp số liệu mới không ghi đè, khác thì báo) */
