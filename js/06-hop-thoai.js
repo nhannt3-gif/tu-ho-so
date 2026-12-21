@@ -1057,7 +1057,10 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.673', ds:[
+var CO_GI_MOI = {ban:'3.674', ds:[
+  ["🪪 Scan CCCD giao diện mới: thanh nút như tab Scan (Quét bản mới · Xóa · Chép · Lọc · Ngày · Danh sách · Cây địa bàn · Bảng · Khung xem), Bảng gọn Họ tên + huy hiệu TT / • vay / hết vay · Mã KH · Tổ trưởng · Ấp", "dhSL('scc')"],
+  ["🪪 Scan CCCD: chip TT còn thiếu CCCD (bấm 📷 Quét cho đúng người) + ⚠ Cần khai; Lọc địa bàn Xã › Điểm GD › Hội › Ấp › Tổ; ✏ Sửa / khai báo cuối mỗi dòng, Khai chung tổ nhiều bản", "dhSL('scc')"],
+  ["📷 Dịch vụ quét chung: hộp Quét gì? (CCCD · Bản photo CCCD tách 2 thẻ) × Camera / Ảnh có sẵn — Scan CCCD gọi để quét, nơi khác dùng chung sau này", "dhSL('scc')"],
   ["🪪 Tab mới Scan CCCD (Tủ tài liệu): chọn nhiều ảnh có sẵn / webcam, tự đọc số CCCD → tra Mẫu 31 (cả kỳ 31/12 năm trước) + Danh sách tổ, nhận ra Tổ trưởng / Hộ vay; ô nhập tay số + tên; chọn giữ bản cũ hay dùng bản mới", "dhSL('scc')"],
   ["☁ Scan CCCD: Dựng lại từ Drive — đọc tên file trong thư mục CCCD + Scan chờ sắp xếp (chỉ đọc), xem trước rồi bổ sung tên / mã KH / số CCCD cho bản trên máy, thêm bản còn thiếu", "dhSL('scc')"],
   ["🛡 Chốt chặn xóa scan: lệnh xóa bản scan không qua Thùng rác từ máy khác bị giữ lại và ghi nhật ký; tự kiểm số bản CCCD khi mở app; ✓ CCCD ở Tra cứu KH", "dhSL('scc')"],
@@ -1069,11 +1072,12 @@ var CO_GI_MOI = {ban:'3.673', ds:[
   ["📝 Giao dịch xã › Mẫu 12/GDX: nút Word — tải file .docx y bản in, sửa được trên Word", "doiNgan(7)"],
   ["⚡ Sao kê toàn PGD nhanh gần gấp đôi (định dạng số tiền nhanh ~20 lần) — số liệu, bản in y như cũ", "doiNgan(7)"],
   ["📄 Mẫu 10A: danh sách tổ viên 2 cột (số · tên) như mẫu anh gửi — trang 1 số 1–30, trang 2 số 31–100, ô trống chấm, Tổng số dưới khung; cả mẫu 5 trang (II · 5. · III đầu trang)", ""],
-  ["🖨 In DS tổ (Tra cứu KH › danh sách tổ): in A4 ngang, thêm cột Tuổi tổ trưởng · Tuổi tổ phó · SĐT tổ phó · Dư nợ tổ; dòng Cộng điểm / xã / tổng có dư nợ", ""],
-  ["🖼 Scan: gửi bản quét dạng ảnh JPG cho Zalo (tài liệu mỗi trang 1 ảnh, CCCD mỗi người 1 ảnh 2 mặt); máy tính có 📋 Chép ảnh dán thẳng Zalo", "doiNgan(4)"],
-  ["⚡ Scan: cả bước lọc màu (Văn bản rõ, Photo rõ, Giấy trắng…) cũng chạy nền — quét nhiều trang màn hình hầu như không đứng", "doiNgan(4)"],
-  ["⚡ Scan: cắt, nắn, xoay ảnh chạy ở luồng nền — quét nhiều trang màn hình không đứng (ảnh ra y như cũ)", "doiNgan(4)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🖨 In DS tổ (Tra cứu KH › danh sách tổ): in A4 ngang, thêm cột Tuổi tổ trưởng · Tuổi tổ phó · SĐT tổ phó · Dư nợ tổ; dòng Cộng điểm / xã / tổng có dư nợ", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.674 · Scan CCCD › chip TT còn thiếu CCCD → dòng mờ → 📷 Quét → Quét gì? → ảnh → dòng mới đã gán đúng tổ trưởng → 💾 Lưu",
+    "3.674 · Scan CCCD › ⚲ Lọc → chọn Xã / Hội / Tổ → danh sách + số trên chip đổi theo",
+    "3.674 · Scan CCCD › ✏ cuối dòng ⚠ → tìm tổ / gõ tay → 💾 Lưu → hết ⚠",
+    "3.674 · Scan CCCD › ▣ Khung xem → bấm dòng, phím ↑ ↓ chuyển người",
     "3.673 · Tủ tài liệu › 🪪 Scan CCCD › 🖼 Chọn ảnh có sẵn (chọn nhiều) → bảng: mặt trước / sau, số CCCD, kết quả tra (Tổ trưởng / Hộ vay) → 💾 Lưu",
     "3.673 · Scan CCCD › ☁ Dựng lại từ Drive → hộp xem trước (Bổ sung / Thêm / Khớp / Trùng) → Áp dụng",
     "3.673 · Tra cứu KH › người có CCCD đã lưu hiện chip ✓ CCCD",
@@ -1089,11 +1093,7 @@ var CO_GI_MOI = {ban:'3.673', ds:[
     "3.664 · Tra cứu KH › danh sách tổ › 🖨 In DS tổ: bản in A4 ngang 12 cột — Tuổi TT, Tuổi TP, SĐT tổ phó, Dư nợ tổ (đồng); dòng Cộng có tổng dư nợ",
     "3.663 · Scan › quét xong › 🖼 Gửi ảnh JPG (điện thoại: chọn Zalo; máy tính: kéo ảnh tải về vào Zalo) · 📋 Chép ảnh rồi Ctrl+V vào Zalo PC",
     "3.662 · Scan › quét 5–10 trang: bấm / cuộn được ngay trong lúc app cắt lọc; ảnh như cũ",
-    "3.661 · Scan › quét 5–10 trang tài liệu / CCCD: màn hình vẫn bấm được trong lúc xử lý, ảnh như cũ",
-    "3.660 · Họp › ô Ngày / Giờ / Hạn: gõ 16/12, 8h30; bấm 📅 chọn trên lịch",
-    "3.660 · Scan › quét nhiều trang tài liệu: máy đỡ đứng khi cắt lọc",
-    "3.659 · Ghi chú: dòng có ảnh chỉ hiện chip 🖼 2 cùng hàng; bấm chip mở xem, ‹ › lật ảnh, 🗑 Gỡ ảnh (Hoàn tác được)",
-    "3.658 · Ghi chú › 📷 Chụp ảnh bằng camera laptop: chế độ 📄 Tài liệu ra ảnh đã cắt, nền trắng; mở ảnh cũ bấm ✂ Cắt viền; 📋 Chép ảnh rồi Ctrl+V vào Zalo PC"],
+    "3.661 · Scan › quét 5–10 trang tài liệu / CCCD: màn hình vẫn bấm được trong lúc xử lý, ảnh như cũ"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

@@ -224,6 +224,20 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.674) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tủ tài liệu › 🪪 Scan CCCD | Thanh nút như tab Scan; chip đủ số; Bảng Họ tên · Mã KH · Tổ trưởng · Ấp · Ngày · Lưu | |
+| 2 | + Quét bản mới | Hộp Quét gì? (CCCD · Bản photo CCCD · Chữ ký mờ) × Camera / Ảnh có sẵn; nhớ lần trước | |
+| 3 | Bản photo CCCD → ảnh tờ photo | 1 tờ ra 1 người đủ 2 mặt | |
+| 4 | Chip TT còn thiếu CCCD → 📷 Quét | Dòng mới gán đúng tổ trưởng đó | |
+| 5 | ⚲ Lọc → Xã / Hội / Tổ | Danh sách + số chip theo địa bàn; 📍 ✕ bỏ lọc | |
+| 6 | ✏ trên dòng ⚠ → khai tổ / tên → 💾 | Hết ⚠; nạp Mẫu 31 lại không mất ô đã khai | |
+| 7 | ▣ Khung xem · phím ↑ ↓ | Ảnh 2 mặt + số CCCD, chuyển người nhanh | |
+| 8 | 🌳 Cây địa bàn → bấm tổ | Về Bảng, lọc đúng tổ | |
+
+**Ghi chú kỹ thuật 3.674:** `QUET` (js/99mq) chỉ gom hàm sẵn có (QTL.anh, XLN.lam, sxChiaDoi, moManCG, moCamera, qcTrangPDF). Lọc địa bàn dùng `PV_DUNG.scc` + `pvGan` (phạm vi chung các tab) — bản chỉ lọc được khi có mã tổ khớp Danh sách tổ kỳ đang dùng. Khóa máy mới: `tuhoso_scc_xem`, `tuhoso_quet_chon`.
+
 ### Danh sách thử trên máy thật (3.673) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
