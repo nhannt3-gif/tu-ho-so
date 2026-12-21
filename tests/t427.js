@@ -162,7 +162,7 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
  ok('3.592 ☁ Lấy từ hộp đến trong ma trận: file chọn trên Drive đi vào xem trước ma trận (không sang Nạp & KT), xong trả nơi nhận mặc định', r.n===1 && r.ten==='KQGD_hopden.pdf' && r.conDich && r.nut, JSON.stringify(r));
  /* 5. rút js/99i */
  const q = await mo(true); r = await q.evaluate(()=>({k:typeof MTP, muc:!!dhMuc('mtp'), nhom:DH_NHOM.find(n=>n.g==='tu').con.join(), kq:typeof KQPDF}));
- ok('rút js/99i: mất mục Ma trận PDF, nhóm Tủ tài liệu như cũ, KQGD PDF vẫn chạy', r.k==='undefined' && !r.muc && r.nhom==='1,5,4,3' && r.kq==='object', JSON.stringify(r));
+ ok('rút js/99i: mất mục Ma trận PDF, nhóm Tủ tài liệu như cũ (3.673: có scc), KQGD PDF vẫn chạy', r.k==='undefined' && !r.muc && r.nhom==='1,5,4,scc,3' && r.kq==='object', JSON.stringify(r));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t427 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0);
