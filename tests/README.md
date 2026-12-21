@@ -312,6 +312,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t464.js` | 3.665 Mẫu 10A 2 cột 5 trang: khung 100 ô đánh số theo trang (1–30 / 31–100), ô trống chấm, Tổng số; 5 trang (II · 5. · III đầu trang) với tổ 0 / 30 / 90 / 100 / 105 người, không tràn; Word 2 bảng 4 cột + 4 ngắt trang. |
 | `node tests/t470.js` | 3.671 Scan bản khôi phục: đồng bộ xóa hẳn ở máy kia bỏ ảnh trong máy (2 thứ tự), khôi phục ở máy kia giữ ảnh, tên tạm cột Tên, lọc ♻ Bản khôi phục, ⧉ trùng CCCD + Sắp xếp không tự xếp, nút trên thanh Chờ sắp xếp. |
 | `node tests/t471.js` | 3.672 ☁ Nối lại bản khôi phục từ Drive: đọc tên file (mặt, (n), PDF), kế hoạch ghép theo số CCCD (nối / nhiều bộ / không file / không số / Tài liệu / file đã thuộc bản khác), hộp xem trước + Nối (tên Drive, PDF + 2 mặt, bỏ ♻, không đẩy lại), chỉ đọc Drive, nút trên thanh. |
+| `node tests/t473.js` | 3.673 🪪 Scan CCCD: sổ tra (mã KH / CCCD / tên, tổ trưởng mới / cũ), ghép 2 mặt, lưu (giữ cũ / dùng mới → Thùng rác, tên file theo số CCCD), Dựng lại từ Drive (bổ sung / thêm / khớp / trùng / đã xóa, chỉ đọc), chốt chặn nhận / gửi, kiểm khi mở, ✓ Tra cứu KH, tab + nhóm Tủ tài liệu. |
 
 
 

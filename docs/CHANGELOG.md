@@ -4,6 +4,17 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.673 — 21/12/2026 — 🪪 Tab mới Scan CCCD + Dựng lại từ Drive + chốt chặn xóa
+- **Nguồn:** anh 21/12 "anh scan 1 cccd lên, app tự đọc số cccd và so với mẫu 31 mới nhất và mẫu 31 đầu năm … nếu là tổ trưởng thì ghi nhận thêm" · "lấy kỳ 31/12 năm trước" · "có Mã KH rồi thì dùng mã KH, chưa có dùng số cccd" · "tổ, ấp lấy theo Mau 31 và ds tổ" · "mỗi người chỉ 1 bản nhưng cho chọn bản nào đẹp" · "quét từ ảnh có sẵn chọn nhiều" · "web cam rời" · "ô nhập tay số + tên" · "em gom code 1 lần".
+- **Gói mới js/99n `SCC` (cắm rút):** tab con 🪪 Scan CCCD ở nhóm Tủ tài liệu (sau Scan). Sổ tra: mã KH (CIF) 10 số / số CCCD 12 (9) số / tên → Mẫu 31 các kỳ đã nạp (`KHO.dsKhach`) + Danh sách tổ (kỳ mới nhất = Tổ trưởng; kỳ cũ = Tổ trưởng cũ, vẫn lưu). Tổ, ấp theo Danh sách tổ (tổ trưởng) / Mẫu 31 (hộ vay). Báo khi chưa có Mẫu 31 kỳ 31/12 năm trước hoặc chưa nạp Danh sách tổ.
+- **Quét:** chọn nhiều ảnh / PDF hoặc webcam (`moCamera`, nhớ camera) → cắt thẻ (XLN, chế độ thẻ) → đọc QR / MRZ → ghép 2 mặt theo số, ảnh không đọc được ghép theo thứ tự (gắn cờ kiểm lại). Mỗi dòng: ✏ sửa 4 góc (bộ chỉnh ảnh của Scan), ⟳ xoay, ⇄ đổi mặt; ô số / tên nhập tay tra ngay. Người đã có bản: chọn **Giữ bản cũ** / **Dùng bản mới** (bản cũ vào Thùng rác).
+- **Lưu:** bản ghi Scan `che:'the'` như cũ (đồng bộ / đẩy Drive không đổi). Có mã KH → tên file theo mã KH như cũ; chưa có mã KH → `Số CCCD - Tên - CCCD.pdf` trong thư mục CCCD.
+- **☁ Dựng lại từ Drive:** đọc tên file thư mục CCCD + Scan chờ sắp xếp (chỉ GET) → bổ sung tên / mã KH / số / file cho bản trên máy (bản ♻ khôi phục hoặc chưa có ảnh), thêm bản còn thiếu; bỏ qua file của bản đã vào Thùng rác / xóa hẳn. Xem trước rồi mới áp dụng.
+- **🛡 Chốt chặn xóa:** lệnh xóa bản scan / chữ ký nhận qua nhật ký đồng bộ mà không có lý do (Thùng rác / xóa hẳn) → giữ lại, ghi nhật ký; gửi đi > 10 lệnh như vậy → chặn và báo. Khi mở app so số bản CCCD với lần trước, giảm > 10 → báo.
+- **Tra cứu KH:** chip ✓ CCCD (xanh = đã lên Drive, vàng 💻 = mới trên máy), bấm xem ảnh.
+- **Chưa làm (bản sau):** chữ ký gắn theo người, tổ phó, bỏ chức năng CCCD ở tab Scan cũ.
+- **Phép thử:** t473 (9 ý, dữ liệu giả).
+
 ## 3.672 — 21/12/2026 — Scan: ☁ Nối lại bản khôi phục từ Drive
 - **Nguồn:** anh 21/12 gửi ảnh thư mục Drive *Tủ hồ sơ / Scan chờ sắp xếp* (453 file: PDF `cccd-<số>` + `- Mặt trước / Mặt sau`) → "em chỉ cần đọc chỉ mục lại thư mục chứa" → "code".
 - **Đính chính 3.671:** file trên Drive không vào thùng rác → 146 bản không mất qua đường "xóa hẳn trong Thùng rác" (3.671 vá đường đó — vẫn đúng); bản ghi mất theo đường khác (nghi: máy có danh sách Scan thiếu đồng bộ "xóa" sang máy kia) — chưa kiểm chứng, chờ anh trả lời số máy / máy bị xóa dữ liệu.

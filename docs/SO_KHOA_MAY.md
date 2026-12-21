@@ -34,5 +34,7 @@
 | `tuhoso_loi` | local | 2 | 67-nhat-ky-loi.js | Nhật ký lỗi trên máy (100 lỗi gần nhất) |
 | `tuhoso_luu` | local | 3 | 34-luu-ngan.js | Công tắc quay lại cách lưu cũ ("cu") |
 | `tuhoso_may` | local | 2 | 17-dong-bo-cai-dat.js | Mã máy (sinh 1 lần, phân biệt máy khi đồng bộ) |
+| `tuhoso_scc_chan` | local | 2 | 99n-scan-cccd.js | Scan CCCD (js/99n): nhật ký lần giữ lại bản scan khi máy khác gửi lệnh xóa không qua Thùng rác (20 lần gần nhất) |
+| `tuhoso_scc_dem` | local | 2 | 99n-scan-cccd.js | Scan CCCD (js/99n): số bản CCCD (cả Thùng rác, dấu xóa hẳn) lần trước — giảm > 10 thì báo |
 | `tuhoso_thu_may` | local | 2 | 94-may-that.js | Thử máy thật: kết quả trên máy |
 | `tuhoso_v1` | local | 12 | 02-nen.js · 06b-xoa-nhieu.js · 34-luu-ngan.js | Bản đọc nhanh kho chung D lúc mở app (dữ liệu chính ở IndexedDB) |

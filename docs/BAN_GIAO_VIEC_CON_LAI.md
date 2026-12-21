@@ -224,6 +224,19 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.673) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tủ tài liệu › 🪪 Scan CCCD | Tab mở; báo nếu chưa nạp Danh sách tổ / Mẫu 31 kỳ 31/12 năm trước; danh sách bản CCCD đã lưu hiện đủ | |
+| 2 | 🖼 Chọn ảnh có sẵn → chọn 2–6 ảnh CCCD | Mỗi người 1 dòng, 2 mặt ghép đúng, số CCCD đọc được, Kết quả: Tổ trưởng / Hộ vay + tổ, ấp | |
+| 3 | Ảnh không đọc được số → gõ số / tên | Tra ra người ngay | |
+| 4 | Người đã có bản → Giữ bản cũ / Dùng bản mới → 💾 Lưu | Dùng bản mới: bản cũ vào Thùng rác; file Drive đúng tên | |
+| 5 | 📷 Webcam / camera | Chọn được webcam rời, chụp ra dòng mới | |
+| 6 | ☁ Dựng lại từ Drive | Hộp xem trước số Bổ sung / Thêm / Khớp / Trùng; Áp dụng → bản ♻ có lại tên, mã KH | |
+| 7 | Tra cứu KH › người có CCCD | Chip ✓ CCCD, bấm xem ảnh | |
+
+**Ghi chú kỹ thuật 3.673:** chốt chặn bọc `kdDbnAp` / `DBN.SO.kd.ap` (nhận) và `DBN.day` (gửi) — lệnh null cho `scan|id` / `kyAnh|id` không có trong `D.rac` / `daXoaHan` / ngăn khác thì hoãn 1 vi tác vụ rồi xét lại; nhật ký ở khóa máy `tuhoso_scc_chan`. Đếm bản CCCD ở `tuhoso_scc_dem`.
+
 ### Danh sách thử trên máy thật (3.672) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

@@ -45,7 +45,7 @@
 | `dbMoApp` | 06c-drive.js | 1 | 06c-drive.js | 3.46: mở app → đẩy bản còn chờ |
 | `dbnTat` | 36b-dong-bo-nhat-ky.js | 3 | 36b-dong-bo-nhat-ky.js | 3.630 công tắc chung đồng bộ theo thứ tự (js/36b DBN): true = tắt cho mọi máy; đi đường file cài đặt kiểu cũ (không vào nhật ký) |
 | `dbRoiApp` | 12c-scan-camera-drive.js | 1 | 12c-scan-camera-drive.js |  |
-| `dbSauLuu` | 12b-scan-dien-thoai.js | 3 | 12b-scan-dien-thoai.js · 41-scan-sap-xep.js · 44-quet-cccd-form.js | 3.46: lưu tạm xong đưa lên Drive liền (có mạng) |
+| `dbSauLuu` | 12b-scan-dien-thoai.js | 4 | 12b-scan-dien-thoai.js · 41-scan-sap-xep.js · 44-quet-cccd-form.js · 99n-scan-cccd.js | 3.46: lưu tạm xong đưa lên Drive liền (có mạng) |
 | `demDung` | 06-hop-thoai.js | 3 | 06-hop-thoai.js |  |
 | `dhCT` | 99e-o-no.js | 2 | 99e-o-no.js | 3.570: chỉ tiêu thu nợ gốc đến hạn ô Nợ đến hạn (js/99e) — {tl: %, mặc định 99 theo CV 180} |
 | `diaBan` | 04b-hom-nay.js | 41 | 04b-hom-nay.js · 04b3-hom-nay-lich-viec.js · 04c-van-ban-thang.js · 04d-bo-ho-so.js · 08-dia-ban.js · 11-khung-tab.js …+6 | số liệu hệ thống trước, danh mục Cài đặt sau (QT-C-10) |
@@ -165,7 +165,7 @@
 | `slMt` | 22-so-lieu.js | 6 | 22-so-lieu.js | gon · tq (tổng quan) · thu (thu gọn 1 dòng) |
 | `slMtTruoc` | 22-so-lieu.js | 2 | 22-so-lieu.js |  |
 | `slNdtTen` | 74-sk-ndt.js | 5 | 74-sk-ndt.js |  |
-| `slTab` | 04-giao-dien.js | 57 | 04-giao-dien.js · 17-dong-bo-cai-dat.js · 22b-ktgs.js · 22f-tra-cuu.js · 22g-to.js · 22gb-to-giao-dien.js …+14 | 3.163: mở tab Nạp & KT → ⦿ Gần nhất |
+| `slTab` | 04-giao-dien.js | 59 | 04-giao-dien.js · 17-dong-bo-cai-dat.js · 22b-ktgs.js · 22f-tra-cuu.js · 22g-to.js · 22gb-to-giao-dien.js …+15 | 3.163: mở tab Nạp & KT → ⦿ Gần nhất |
 | `slTabBC` | 04-giao-dien.js | 2 | 04-giao-dien.js · 22f-tra-cuu.js |  |
 | `slTQ` | 22f-tra-cuu.js | 1 | 22f-tra-cuu.js |  |
 | `soKyBang` | 04c-van-ban-thang.js | 1 | 04c-van-ban-thang.js |  |
