@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.669 — 21/12/2026 — Giấy lĩnh: tên PGD ghi sẵn / để chấm (TK 2)
+- **Nguồn:** anh 21/12: "(Giấy lĩnh) không hiện tên PGD Gò Dầu" → "em để chức năng ghi sẵn, và có thể để chấm" · "chỗ khai báo riêng mặc định ghi, cho chọn chấm chấm khi cần".
+- **js/26:** ⚙ Khai báo riêng › *Dòng dưới tên chi nhánh*: **Ghi sẵn** (mặc định — ô tên + Đậm / Thường) · **Để chấm** (dòng chấm ghi tay). Máy cũ ô tên trống → mở app tự điền 1 lần theo tên PGD của Bảng kê (Gò Dầu); sau đó xóa trống ô thì không tự điền lại. Phiếu trắng đúng form vẫn để chấm. Khóa mới `glPGDCach` (đồng bộ cửa sổ mini — js/27; nhãn Khai báo — js/30).
+- **Phép thử:** t468 (6 ý).
+
 ## 3.668 — 18/12/2026 — Mẫu 12/GDX: chọn tổ in sẵn tên + tự chia tờ (TK 2)
 - **Nguồn:** anh 18/12: "xếp theo mã KH (10A), chức năng điền tên sẵn nên cho chọn tổ để add vào cho linh hoạt" · "do ds có 15 tổ, 30 nên phải in 2 ds cần chọn" · "đánh lại từ 1" · "ý 2 không cần nhớ" · "không cần ghi 1/2" → "code và gộp".
 - **js/26 Mẫu 12, "In sẵn tên tổ trưởng":** danh sách tổ của điểm (tên tổ trưởng · ấp, thứ tự như cũ), bấm bật / tắt từng tổ, **Chọn hết / Bỏ hết**; mặc định chọn hết, **không nhớ** (đổi điểm / mở lại app → chọn hết). Số tổ đã chọn > số dòng / tờ → **tự in thêm tờ**: mỗi tờ 1 Mẫu 12 trọn vẹn, **STT mỗi tờ từ 1**, không ghi số tờ. In · PDF · 📝 Word (mỗi tờ 1 trang) đủ các tờ; in lại từ nhật ký đúng các tổ lúc in. Nút "Theo số tổ" = số tổ đã chọn; bỏ cảnh báo "thiếu tổ" (đã tự chia tờ), thêm cảnh báo khi bỏ hết tổ. Để trống ghi tay → 1 tờ như cũ.
