@@ -4216,3 +4216,7 @@ td.s,td.so,td.r,.tien{font-variant-numeric:tabular-nums}
 /* 3.555: nút 🗑 trên tiêu đề cột ngày cũ (Nạp & KT) */
 .sl-xoa-cot{border:1px solid var(--vien);background:var(--the,#fff);border-radius:6px;padding:0 4px;margin-left:4px;font-size:12px;line-height:18px;cursor:pointer}
 .sl-xoa-cot:hover{background:var(--do-nen);border-color:var(--do)}
+/* 3.671: bản scan khôi phục — tên tạm (cột Tên trống) · nút lọc đang bật · dấu ⧉ trùng bản đã có */
+.bang-tab td.bt-ten .bt-tam{color:var(--chu-phu,#888);font-style:italic}
+.sx-thanh button[data-lenh="skp.loc"].bat{background:var(--xanh);color:#fff}
+.bang-tab .bt-tt.skp-trung{color:var(--vang)}

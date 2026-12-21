@@ -1,6 +1,6 @@
 # BẢN ĐỒ MÃ (tự sinh bởi `tests/bando.py`, đừng sửa tay)
 
-Bản 3.670 · 21/12/2026 09:36 · 183 file · 51661 dòng · 3827 hàm cấp ngoài · 701 biến toàn cục.
+Bản 3.671 · 21/12/2026 15:21 · 184 file · 51745 dòng · 3828 hàm cấp ngoài · 708 biến toàn cục.
 
 Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" js/*.js` hoặc đọc đúng khoảng dòng (Read offset/limit). Thứ tự nạp = thứ tự bảng 1 (đúng như các khối <script> trước khi tách). `python3 tests/ghep.py ra.html` ghép lại 1 file. Số dòng đổi theo bản — chạy lại script khi cần.
 
@@ -9,8 +9,8 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 
 | File | Số dòng | Số hàm | Mở đầu |
 |---|---|---|---|
-| `index.html` | 372 | 0 | Khung trang (thẻ HTML tĩnh) + thẻ nạp css / js |
-| `css/app.css` | 4218 | 0 | :root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); |
+| `index.html` | 373 | 0 | Khung trang (thẻ HTML tĩnh) + thẻ nạp css / js |
+| `css/app.css` | 4222 | 0 | :root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); |
 | `css/dt-may.css` | 177 | 0 | /*   3.361 (docs/KE_HOACH_DIEN_THOAI_MAY.md — đợt Đ1: khung chung) — BẢN MÁY TÍNH TRÊN ĐIỆN THOẠI   Cắm rút: c |
 | `css/dt-may-vbsc.css` | 37 | 0 | /*   3.371 (TK 3 — PHOI_HOP mục 6 G3; anh 25/10 "làm tiếp văn bản và scan", "giao diện tương tự máy tính nhưng |
 | `js/01-thu-vien.js` | 94 | 8 | /*   BỘ NẠP THƯ VIỆN — có bộ nhớ đệm để offline vẫn dùng được Lần đầu có mạng: tải về và cất vào máy. |
@@ -82,7 +82,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 | `js/33-so-ho-them.js` | 48 | 7 | /*   3.223 M2 (anh chốt 16/10/2026 — KE_HOACH_BAN_LON mục 0.8): SỔ HỘ VAY ĐỦ CỘT   - Rà ngược các ô của mẫu gố |
 | `js/34-luu-ngan.js` | 181 | 3 | /*   3.223 M8 (anh chốt 16/10/2026 — KE_HOACH_BAN_LON, QUY_CHUAN mục 9.5): LƯU THEO NGĂN TRONG IndexedDB (bước |
 | `js/35-scan.js` | 179 | 15 | /*   3.224 (anh chốt 17/10/2026 — docs/KE_HOACH_3224_SCAN.md): QUY TRÌNH SCAN MỚI — 1 luồng chuẩn, cắm / rút   |
-| `js/36-dong-bo-khoi.js` | 256 | 38 | /*   3.225 (anh chốt 17/10/2026 — docs/KE_HOACH_3225_LUU.md): ĐỒNG BỘ DRIVE THEO KHỐI   Khối (danh sách): vanb |
+| `js/36-dong-bo-khoi.js` | 270 | 39 | /*   3.225 (anh chốt 17/10/2026 — docs/KE_HOACH_3225_LUU.md): ĐỒNG BỘ DRIVE THEO KHỐI   Khối (danh sách): vanb |
 | `js/36b-dong-bo-nhat-ky.js` | 139 | 0 | /*   36b. ĐỒNG BỘ NHẬT KÝ THAY ĐỔI (DBN) — 3.625 (anh 05/12 "máy nào ghi trước và được xác nhận thì máy mở sau |
 | `js/36c-tien-do.js` | 35 | 0 | /*   36c. TIẾN ĐỘ VIỆC CHẠY NGẦM (TIEN) — 3.634 (anh 06/12 "khi chạy ngầm hay gì cũng có thanh chạy để biết ch |
 | `js/36d-drive-doi.js` | 34 | 0 | /*   36d. SỔ THAY ĐỔI CỦA DRIVE (DDOI) — 3.635 T3 (KY_THUAT_MOI_0512 mục 4; anh 08/12 "code tiếp"). - Trước: m |
@@ -184,6 +184,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 | `js/99j-so-pdf.js` | 73 | 0 | /*   3.610 (anh 04/12/2026: bước a "đưa KQGD vào ma trận món chuẩn" → "code và gộp và ghi lại để khi truy vấn  |
 | `js/99k-ma-tran-thang.js` | 202 | 0 | /*   3.612 b1 (anh 04/12/2026: "cuối mỗi tháng sẽ chốt 1 ma trận số liệu đầy đủ như Mẫu 31 dạng dễ đọc, app có |
 | `js/99l-ho-nam.js` | 99 | 0 | /*   99l. THEO DÕI 1 HỘ VAY CẢ NĂM (HNAM) — 3.638 (anh 08/12: "theo dõi của 1 hộ vay trong năm, số tiền CK vào |
+| `js/99m-scan-khoi-phuc.js` | 65 | 0 | /*   3.671 (anh 21/12 "lỗi bị mất thông tin tài liệu scan" → "sửa từ gốc" · "các file đã lưu tên đúng chuẩn"): |
 | `js/mau/0hst.js` | 149 | 0 | /*   3.452 (anh 02/11 "làm tiếp 10B, 10C theo đúng quy chuẩn 10A") — PHẦN CHUNG mẫu Hồ sơ Tổ làm lại theo QUY_ |
 | `js/mau/10c.js` | 148 | 0 | /*   3.223 M6 — MẪU 10C/TD MỚI (QĐ 70, từ 01/10/2026) Biên bản họp kết nạp, cho ra khỏi Tổ — trên nền ô, dựng  |
 | `js/mau/10ccu.js` | 84 | 0 | /*   3.223 M6 — MẪU 10C/TD CŨ (vào tổ đến 30/09/2026) Biên bản họp kết nạp bổ sung, cho ra khỏi Tổ — trên nền  |
@@ -486,8 +487,8 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 - `js/34-luu-ngan.js:177` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f34.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng h
 - `js/35-scan.js:168` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f35.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng h
 - `js/36-dong-bo-khoi.js:82` · 3.627: đồng bộ nhật ký thay đổi (js/36b DBN) — sổ 'kd': <ngăn>|<id> = 1 mục danh sách (rac = thùng rác), xh|<id> = dấu x
-- `js/36-dong-bo-khoi.js:220` · 3.627: đồng bộ nhật ký thay đổi (js/36b DBN) — sổ 'ch': mỗi khóa cài đặt (không gồm khóa riêng từng máy CH_RIENG) = 1 mụ
-- `js/36-dong-bo-khoi.js:253` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f36.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng h
+- `js/36-dong-bo-khoi.js:234` · 3.627: đồng bộ nhật ký thay đổi (js/36b DBN) — sổ 'ch': mỗi khóa cài đặt (không gồm khóa riêng từng máy CH_RIENG) = 1 mụ
+- `js/36-dong-bo-khoi.js:267` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f36.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng h
 - `js/36b-dong-bo-nhat-ky.js:1` · 36b. ĐỒNG BỘ NHẬT KÝ THAY ĐỔI (DBN) — 3.625 (anh 05/12 "máy nào ghi trước và được xác nhận thì máy mở sau đó phải đồng b
 - `js/36c-tien-do.js:1` · 36c. TIẾN ĐỘ VIỆC CHẠY NGẦM (TIEN) — 3.634 (anh 06/12 "khi chạy ngầm hay gì cũng có thanh chạy để biết chạy tới đâu").
 - `js/36d-drive-doi.js:1` · 36d. SỔ THAY ĐỔI CỦA DRIVE (DDOI) — 3.635 T3 (KY_THUAT_MOI_0512 mục 4; anh 08/12 "code tiếp").
@@ -593,6 +594,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 - `js/83-ap-cu.js:1` · 3.407 (anh 30/10 qua TK 1 — docs/AP_KP_CU.md 1.0): GHI CHÚ ẤP / KHU PHỐ CŨ — chỉ để tham khảo, nhớ dần; KHÔNG dùng tính 
 - `js/84-cccd-to-truong.js:15` · ② màn kiểm
 - `js/99l-ho-nam.js:1` · 99l. THEO DÕI 1 HỘ VAY CẢ NĂM (HNAM) — 3.638 (anh 08/12: "theo dõi của 1 hộ vay trong năm, số tiền CK vào và số tiền CK 
+- `js/99m-scan-khoi-phuc.js:1` · 3.671 (anh 21/12 "lỗi bị mất thông tin tài liệu scan" → "sửa từ gốc" · "các file đã lưu tên đúng chuẩn"):
 
 ## 3. Nhóm hàm theo tiền tố (khối chức năng)
 

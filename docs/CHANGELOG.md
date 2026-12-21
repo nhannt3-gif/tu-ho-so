@@ -4,6 +4,15 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.671 — 21/12/2026 — Scan: sửa gốc bản khôi phục trống tên + lọc / dấu trùng
+- **Nguồn:** anh 21/12 "lỗi bị mất thông tin tài liệu scan" (146 bản trống tên sau ♻ Khôi phục) → "sửa từ gốc vì đây là phần quan trọng" → "code"; "các file đã lưu với tên đúng chuẩn".
+- **Gốc lỗi (js/36 `kdDbnAp`, đồng bộ nhật ký 3.627):** máy kia **xóa hẳn** bản scan đang ở Thùng rác (bấm tay / tự xóa 30 ngày) → máy này nhận `rac|id = null` chỉ bỏ bản ghi, dấu `xh|id` chỉ dò D.scan → **ảnh trong máy thành mồ côi** → thanh đỏ "còn n bản scan có ảnh…" → ♻ Khôi phục dựng bản trống tên (bản thừa của bản đã xóa). Đường cũ (js/17 gopChiMuc) có xóa ảnh, đường mới thiếu.
+- **Sửa:** `xh|id` dò cả Thùng rác + bản vừa bỏ khỏi Thùng rác (`KD_RAC_BO`) → `kdXoaAnhScan` (chỉ ảnh trong máy, không gọi Drive); `rac|id = null` có dấu xh → bỏ ảnh, chưa có (xh tới sau / khôi phục) → nhớ tạm; bản đã có lại trong danh sách Scan (khôi phục) → không đụng ảnh.
+- **Bảng Scan (js/11):** cột Tên trống → *♻ Khôi phục · ngày* / *(chưa đặt tên)* (sắp xếp vẫn theo tên thật).
+- **Gói mới js/99m `SKP` (cắm rút):** nút lọc **♻ Bản khôi phục (n · ⧉ trùng)** trên thanh Chờ sắp xếp (mọi kiểu xem); **⧉** ở cột Trạng thái khi bản khôi phục cùng số CCCD với bản đã có (tên chuẩn / đã gắn khách); 🧹 Sắp xếp **không tự xếp** bản trùng (khối riêng `kpTrung`) — tránh lưu thêm "(2)" + đẩy trùng lên Drive. Không tự xóa, không sửa dữ liệu.
+- **Chưa làm:** dọn ảnh mồ côi đã có sẵn trong máy (bản khôi phục đã tạo xóa bằng 🗑 vào Thùng rác như thường); bản Tài liệu khôi phục chưa so trùng (không có số CCCD).
+- **Phép thử:** t470 (7 ý; ①–③ trượt với mã cũ).
+
 ## 3.670 — 21/12/2026 — Giấy lĩnh: Tại Ngân hàng ghi sẵn / để chấm (TK 2)
 - **Nguồn:** anh 21/12: "dòng tại ngân hàng cũng điền tên PGD Gò Dầu 'Chính sách xã hội Gò Dầu'".
 - **js/26:** ⚙ Khai báo riêng › Tại Ngân hàng: **Ghi sẵn** (mặc định, ô sửa tên) / **Để chấm** — như dòng tên PGD (3.669). Máy cũ ô trống → mở app tự điền 1 lần "Chính sách xã hội <tên PGD>" (Gò Dầu); xóa trống sau đó → in chấm. Phiếu trắng vẫn chấm. Khóa mới `glTaiNHCach` (js/27 đồng bộ cửa sổ mini).

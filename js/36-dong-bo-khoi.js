@@ -90,11 +90,25 @@ function kdDbnAp(k, v){ var i = k.indexOf('|'), ng = k.slice(0, i), id = k.slice
     if(v===null){ if(j>=0) arr.splice(j, 1); return; } if(j>=0) arr[j] = v; else arr.push(v);
     (D.scan || []).forEach(function(x){ if(x && x.id===id && typeof xoaScanIm==='function') xoaScanIm(id); });   /* như gopTuRemote: xóa hẳn → bỏ ảnh trong máy */
     ['scan', 'kyAnh'].forEach(function(n){ var a = D[n] || [], q = a.findIndex(function(x){ return x && x.id===id; }); if(q>=0){ a.splice(q, 1); if(n==='kyAnh') xoaFile('hs_'+id); } });
+    /* 3.671 (sửa gốc "bản scan khôi phục trống tên"): máy kia xóa hẳn bản đang ở Thùng rác (bấm tay / tự xóa 30 ngày) → máy này cũng bỏ ảnh trong máy;
+       trước chỉ dò D.scan, ảnh của bản trong Thùng rác thành ảnh mồ côi → ♻ Khôi phục dựng lại bản trống tên */
+    var r = D.rac || [], qr = r.findIndex(function(x){ return x && x.id===id; });
+    if(qr>=0) kdXoaAnhScan(r.splice(qr, 1)[0]);
+    if(KD_RAC_BO[id]){ kdXoaAnhScan(KD_RAC_BO[id]); delete KD_RAC_BO[id]; }
     return; }
   if(kdDbnNgan().indexOf(ng)<0) return;
   arr = D[ng] = D[ng] || []; j = arr.findIndex(function(x){ return x && x.id===id; });   /* sửa tại chỗ — HS.ds trỏ cùng mảng D.scan */
-  if(v===null){ if(j>=0) arr.splice(j, 1); return; }
+  if(v===null){ if(j>=0){ var bo = arr.splice(j, 1)[0];
+      if(ng==='rac' && bo){ if((D.daXoaHan || []).some(function(t){ return t && t.id===id; })) kdXoaAnhScan(bo); else KD_RAC_BO[id] = bo; } }   /* 3.671: bỏ khỏi Thùng rác — xóa hẳn (có dấu xh) thì bỏ ảnh; chưa rõ (dấu xh tới sau / khôi phục) thì nhớ tạm */
+    return; }
   if(j>=0) arr[j] = v; else arr.push(v); }
+/* 3.671: ảnh trong máy của 1 bản scan đã xóa hẳn — chỉ ảnh trong máy (Drive máy kia đã lo); bản đang có trong danh sách Scan (đã khôi phục) thì không đụng */
+var KD_RAC_BO = {};
+function kdXoaAnhScan(m){
+  if(!m || !(m.khoCu==='scan' || m.che) || (D.scan || []).some(function(x){ return x && x.id===m.id; })) return;
+  (m.trang || []).forEach(function(t){ xoaFile('hs_'+(laTrangPDF(t) ? tachTrangPDF(t).nguon : t)); });
+  xoaFile('hs_'+m.id+'_matTruoc'); xoaFile('hs_'+m.id+'_matSau');
+}
 function kdDbnDangKy(){ if(typeof DBN==='undefined' || DBN.SO.kd) return; DBN.dangKy('kd', {chup:kdDbnChup, ap:kdDbnAp}); }
 /* lọc bản từ nơi khác (khối, chimuc.json máy cũ) trước khi gộp kiểu cũ (giờ máy): mục đã theo nhật ký (có tem) → bỏ, để không đè bản Drive xác nhận sau */
 function kdDbnLoc(r){ if(!r || !kdDbnBat() || !DBN.TT.kd || !DBN.TT.kd.goc) return r; var co = function(k){ return DBN.laTem('kd', k); };

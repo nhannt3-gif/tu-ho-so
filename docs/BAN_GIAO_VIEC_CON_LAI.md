@@ -224,6 +224,18 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.671) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Scan › Bảng | Dòng trống tên hiện *♻ Khôi phục · ngày* (chữ nghiêng xám) | |
+| 2 | Thanh Chờ sắp xếp › ♻ Bản khôi phục | Chỉ còn bản khôi phục; bấm lại → đủ danh sách | |
+| 3 | Bản khôi phục đã đọc được số CCCD trùng khách đã có bản | Cột Trạng thái có ⧉ (rê chuột: tên bản đã có) | |
+| 4 | 🗂 Quản lý › ⏳ Chờ sắp xếp | Khối ⧉ Bản khôi phục trùng — không nằm ở ✓ Xác định chắc | |
+| 5 | Tích các bản ⧉ › 🗑 Xóa | Vào Thùng rác, khôi phục được | |
+| 6 | 2 máy: máy A xóa hẳn 1 bản scan trong Thùng rác → máy B đồng bộ | Máy B không hiện thanh đỏ "còn n bản scan có ảnh…" | |
+
+**Ghi chú kỹ thuật 3.671:** `kdXoaAnhScan` chỉ xóa ảnh trong máy (hs_<id>_matTruoc / _matSau / trang), không gọi Drive; `KD_RAC_BO` chỉ trong phiên (xh tới ở phiên sau → ảnh còn mồ côi, ít gặp vì 2 khóa cùng 1 file thay đổi). SKP.trung so số CCCD (cccd / khoaCCCD / cccdDoc / CCCD Mẫu 31 theo mã KH).
+
 ### Danh sách thử trên máy thật (3.670)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
