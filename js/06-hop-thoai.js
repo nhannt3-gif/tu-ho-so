@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.669', ds:[
+var CO_GI_MOI = {ban:'3.670', ds:[
+  ["💵 Giấy lĩnh: dòng Tại Ngân hàng ghi sẵn \"Chính sách xã hội Gò Dầu\"; ⚙ chọn Để chấm khi cần", "doiNgan(7)"],
   ["💵 Giấy lĩnh: dòng tên PGD mặc định ghi sẵn (PHÒNG GIAO DỊCH GÒ DẦU); ⚙ chọn Để chấm khi cần ghi tay", "doiNgan(7)"],
   ["📋 Mẫu 12/GDX in sẵn tên: chọn tổ (bật / tắt từng tổ) + quá số dòng tự in thêm tờ, STT mỗi tờ từ 1", "doiNgan(7)"],
   ["📝 Giao dịch xã › Mẫu 12/GDX: nút Word — tải file .docx y bản in, sửa được trên Word", "doiNgan(7)"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.669', ds:[
   ["⚡ Scan: lọc Giấy trắng nhanh ~10 lần, ảnh ra y như cũ", "doiNgan(4)"],
   ["🖼 Ảnh kèm ghi chú gọn lại: chỉ còn chip nhỏ 🖼 / 📄 (số ảnh) cùng hàng chữ — bấm mới mở xem; gỡ ảnh ở trong khung xem", "doiNgan(0)"],
   ["📄 Chụp ảnh ghi chú chế độ Tài liệu: tự cắt viền, nắn thẳng, lọc giấy trắng như Scan; khung xem ảnh có ✂ Cắt viền · ⌗ Kéo 4 góc · ↺ Ảnh gốc · 📤 Gửi / 📋 Chép ảnh cho Zalo", "doiNgan(0)"],
-  ["🗄 Ma trận chốt tháng lưu máy cùng dạng gọn như kho số liệu; có sổ khóa lưu riêng máy (docs/SO_KHOA_MAY.md) — dùng y như cũ", "doiNgan(7)"],
-  ["🧹 Ghi chú theo chuẩn mã chung của app (sự kiện qua bộ nghe chung, không còn gắn thẳng trong HTML) — dùng y như cũ", "doiNgan(0)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🗄 Ma trận chốt tháng lưu máy cùng dạng gọn như kho số liệu; có sổ khóa lưu riêng máy (docs/SO_KHOA_MAY.md) — dùng y như cũ", "doiNgan(7)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.670 · Giao dịch xã › Giấy lĩnh: dòng Tại Ngân hàng in Chính sách xã hội Gò Dầu; ⚙ › Để chấm → dòng chấm",
     "3.669 · Giao dịch xã › Giấy lĩnh: dưới CHI NHÁNH TỈNH TÂY NINH có PHÒNG GIAO DỊCH GÒ DẦU; ⚙ › Dòng dưới tên chi nhánh › Để chấm → dòng chấm",
     "3.668 · Giao dịch xã › Mẫu 12 › In sẵn tên tổ trưởng: điểm 30 tổ, 15 dòng → 2 tờ; bỏ vài tổ → không in tên tổ đó; Word đủ các tờ",
     "3.667 · Số liệu › Giao dịch xã › Mẫu 12/GDX › 📝 Word: mở bằng Word, đối chiếu bản in (1 trang, bảng gộp ô, 3 ô ký)",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.669', ds:[
     "3.655 · Mở app ở 2 máy, ghi TO-DO ở cả 2 → khoảng 1 phút sau mỗi máy thấy đủ dòng của máy kia; sửa / xóa 1 dòng ở máy này → máy kia theo",
     "3.654 · Mở app ở Hôm nay → cột Xã · Tổ và dòng chọn tổ hiện ngay; trong lúc rê chuột / gõ, app không dựng thêm tháng cũ",
     "3.653 · Mở app, đổi kỳ, vào Sao kê / Tổ → mượt hơn; số liệu các báo cáo y như trước",
-    "3.652 · 📓 Họp: thêm việc giao có hạn → TO-DO → tick xong ở TO-DO → cuộc họp hiện ✓ xong; việc quá hạn hiện ⏰ và có ở Cần xử lý",
-    "3.652 · ⚙ loại họp → sửa mẫu → 📋 Chèn mẫu; 🖨 In biên bản có ảnh + chỗ ký"],
+    "3.652 · 📓 Họp: thêm việc giao có hạn → TO-DO → tick xong ở TO-DO → cuộc họp hiện ✓ xong; việc quá hạn hiện ⏰ và có ở Cần xử lý"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

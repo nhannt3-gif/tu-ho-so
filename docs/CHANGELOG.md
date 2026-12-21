@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.670 — 21/12/2026 — Giấy lĩnh: Tại Ngân hàng ghi sẵn / để chấm (TK 2)
+- **Nguồn:** anh 21/12: "dòng tại ngân hàng cũng điền tên PGD Gò Dầu 'Chính sách xã hội Gò Dầu'".
+- **js/26:** ⚙ Khai báo riêng › Tại Ngân hàng: **Ghi sẵn** (mặc định, ô sửa tên) / **Để chấm** — như dòng tên PGD (3.669). Máy cũ ô trống → mở app tự điền 1 lần "Chính sách xã hội <tên PGD>" (Gò Dầu); xóa trống sau đó → in chấm. Phiếu trắng vẫn chấm. Khóa mới `glTaiNHCach` (js/27 đồng bộ cửa sổ mini).
+- **Chuẩn bản in:** ghi lại `gdx_gl_104`, `gdx_gl_105` (t179 + t435) — dòng Tại Ngân hàng có chữ (anh yêu cầu); mẫu khác không đổi.
+- **Phép thử:** t469 (6 ý).
+
 ## 3.669 — 21/12/2026 — Giấy lĩnh: tên PGD ghi sẵn / để chấm (TK 2)
 - **Nguồn:** anh 21/12: "(Giấy lĩnh) không hiện tên PGD Gò Dầu" → "em để chức năng ghi sẵn, và có thể để chấm" · "chỗ khai báo riêng mặc định ghi, cho chọn chấm chấm khi cần".
 - **js/26:** ⚙ Khai báo riêng › *Dòng dưới tên chi nhánh*: **Ghi sẵn** (mặc định — ô tên + Đậm / Thường) · **Để chấm** (dòng chấm ghi tay). Máy cũ ô tên trống → mở app tự điền 1 lần theo tên PGD của Bảng kê (Gò Dầu); sau đó xóa trống ô thì không tự điền lại. Phiếu trắng đúng form vẫn để chấm. Khóa mới `glPGDCach` (đồng bộ cửa sổ mini — js/27; nhãn Khai báo — js/30).
