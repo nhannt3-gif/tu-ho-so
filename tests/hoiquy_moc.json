@@ -32,7 +32,7 @@
 }
 },
 "hoiquy2": {
-"ban": "3.674",
+"ban": "3.675",
 "ngay": "2026-12-21",
 "kq": "✓ [iPhone] không lỗi đỏ trong Console",
 "dau": {
@@ -60,7 +60,7 @@
 "js/36e-dong-bo-lich.js": "6dbf179b11e8",
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
-"tests/hoiquy2.js": "b48f65b2e1d0",
+"tests/hoiquy2.js": "8d430000a7d3",
 "tests/tv.js": "c3c66a54ff6d"
 }
 },
@@ -12750,7 +12750,7 @@
 }
 },
 "t473": {
-"ban": "3.674",
+"ban": "3.675",
 "ngay": "2026-12-21",
 "kq": "✓ t473 đạt hết",
 "dau": {
@@ -12785,16 +12785,17 @@
 "js/43-scan-anh-drive.js": "721c551a4592",
 "js/69-bo-cuc-a.js": "c908dabd7872",
 "js/73-kho-chuan.js": "8e0c13f7f303",
-"js/99n-scan-cccd.js": "70d78026b6bd",
+"js/99n-scan-cccd.js": "40bbd7b638f3",
 "tests/t473.js": "6b3726a8b0cf",
 "tests/tv.js": "c3c66a54ff6d"
 }
 },
 "t474": {
-"ban": "3.674",
+"ban": "3.675",
 "ngay": "2026-12-21",
 "kq": "✓ t474 đạt hết",
 "dau": {
+"css/app.css": "ff158fefb24b",
 "index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
@@ -12825,8 +12826,8 @@
 "js/41-scan-sap-xep.js": "e22072804775",
 "js/69-bo-cuc-a.js": "c908dabd7872",
 "js/73-kho-chuan.js": "8e0c13f7f303",
-"js/99n-scan-cccd.js": "70d78026b6bd",
-"tests/t474.js": "5a27905897d9",
+"js/99n-scan-cccd.js": "40bbd7b638f3",
+"tests/t474.js": "a4619e4aff7f",
 "tests/tv.js": "c3c66a54ff6d"
 }
 }
