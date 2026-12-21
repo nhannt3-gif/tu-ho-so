@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 21/12/2026 — TK 2 · 3.669
+- Đã làm: gộp 3.668 (#732); 3.669 Giấy lĩnh dòng tên PGD: Ghi sẵn (mặc định, máy cũ tự điền 1 lần theo Bảng kê) / Để chấm. t468.
+- Chờ anh: "gộp" 3.669; thử máy thật 3.667–3.669.
+- Lưu ý / bẫy: cờ gl669 — chỉ tự điền tên PGD 1 lần; anh xóa trống thì in chấm.
+
 ### 18/12/2026 — TK 2 · 3.668
 - Đã làm: gộp 3.667 (#731); 3.668 Mẫu 12 chọn tổ in sẵn tên (không nhớ) + tự chia tờ (STT từ 1, không ghi số tờ), In / PDF / Word đủ tờ. C12 chốt: 10A giữ Mã KH. t467.
 - Chờ anh: thử máy thật 3.667 (Word Mẫu 12) + 3.668.

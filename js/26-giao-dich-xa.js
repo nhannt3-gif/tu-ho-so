@@ -18,7 +18,7 @@ var GDX_MD = {
   m12TimeMode:'blank', m12PrefillGio:'11 giờ 30 phút', m12PrefillNgay:'', m12NumRows:12,
   form:'m04', tab04:'don', soNguoi:'1', soTien:'80.000.000',
   /* 3.174 */ ky04Hom:true, ngayPhatTay:false, kyPGD:false, chucPGD:'KT. GIÁM ĐỐC|PHÓ GIÁM ĐỐC', soBan:2, gach04:'hien', m12GioHuy:'cham', m12NgayHuy:'cham', nhanh:{}, xem:true,
-  glLoai:'104', glKho:'a5', glIn:'gl', glChim:'nhat', glNgayCach:'hom', glNgayTay:'', glND:'Rút tiền', glPGD:'', glPGDDam:'dam', glNDNghieng:'nghieng', glTaiNH:'', glSo:'', glKHTK:'', glTKNo:'cham', glMaNH:'',
+  glLoai:'104', glKho:'a5', glIn:'gl', glChim:'nhat', glNgayCach:'hom', glNgayTay:'', glND:'Rút tiền', glPGD:'', glPGDCach:'san', glPGDDam:'dam', glNDNghieng:'nghieng', glTaiNH:'', glSo:'', glKHTK:'', glTKNo:'cham', glMaNH:'',
     bkChim:'nhat', bkCQ1:'NGÂN HÀNG CHÍNH SÁCH XÃ HỘI', bkCQ2:'CHI NHÁNH TỈNH TÂY NINH', bkPGD:'Gò Dầu', bkNgay:'cham', bkLoai:'chi', bkTen:'', bkDC:'', bkND:'', glMuc:[500000, 1000000, 2000000, 5000000]
 };
 var GDX = {zoom:0, daHoi:'', glQ:'', glKH:'', glTien:'', glHet:0, glTo:''};   /* lần làm việc: zoom (0 = vừa khung), đã hỏi cảnh báo của bản nào, Giấy lĩnh đang chọn */
@@ -31,6 +31,7 @@ function gdxC(){
   if(!c.glLoai104){ c.glLoai104 = 1; c.glLoai = '104'; }
   if(c.glKho==='a4bk') c.glKho = 'a4';   /* 3.193 (anh): Bảng kê tách thành mẫu riêng — Giấy lĩnh không còn in kèm */
   if(!c.bk193){ c.bk193 = 1; if(!c.bkPGD) c.bkPGD = c.diaDanh || GDX_MD.diaDanh; delete c.bkChia; }
+  if(!c.gl669){ c.gl669 = 1; if(!String(c.glPGD||'').trim()) c.glPGD = c.bkPGD || c.diaDanh || GDX_MD.diaDanh; c.glPGDCach = 'san'; }   /* 3.669 (anh 21/12 "không hiện tên PGD Gò Dầu" → "để chức năng ghi sẵn, và có thể để chấm"): mặc định ghi sẵn tên PGD (lấy theo Bảng kê) */
   if(c.glNgayCach==='gd' || !c.glNgayCach) c.glNgayCach = 'hom';   /* 3.182 (anh chốt): bỏ "ngày GD điểm" — ngày lĩnh chỉ Hôm nay · nhập ngày · để chấm */   /* 3.179 (anh chốt): Giấy lĩnh mặc định TK 104 tổ trưởng — chuyển 1 lần, sau đó giữ lựa chọn của anh */   /* 3.174: khai báo cũ "ghi sẵn giờ, ngày" → 2 lựa chọn riêng */
   return c;
 }
@@ -856,7 +857,8 @@ function gdxGLDuLieu(){
 /* 3.187 (anh: "CCCD tổ trưởng có trong các file về tổ"): Thông tin tổ trưởng (t.tt) → DSTO (t.ds) → danh mục tổ anh nạp */
 function gdxGLMuc(k, kb){
   var C = gdxC(), h = '';
-  if(k==='gldau') h = '<span class="gdx-1dong">'+gdxIn1('glPGD', 'tên PGD, vd: Gò Dầu — in “PHÒNG GIAO DỊCH GÒ DẦU”; trống = chấm')+gdxChip('<b>Đậm</b>', C.glPGDDam!=='thuong', 'gdxDat(\'glPGDDam\', \'dam\', 1)')+gdxChip('Thường', C.glPGDDam==='thuong', 'gdxDat(\'glPGDDam\', \'thuong\', 1)')+'</span>';   /* 3.200 (anh): dòng PGD in đậm hoặc không */
+  if(k==='gldau') h = '<span class="gdx-1dong">'+gdxChip('Ghi sẵn', C.glPGDCach!=='cham', 'gdxDat(\'glPGDCach\', \'san\', 1)', '', 'In tên PGD')+gdxChip('Để chấm', C.glPGDCach==='cham', 'gdxDat(\'glPGDCach\', \'cham\', 1)', '', 'Dòng chấm để ghi tay')+   /* 3.669 */
+    (C.glPGDCach==='cham' ? '' : gdxIn1('glPGD', 'tên PGD, vd: Gò Dầu — in “PHÒNG GIAO DỊCH GÒ DẦU”')+gdxChip('<b>Đậm</b>', C.glPGDDam!=='thuong', 'gdxDat(\'glPGDDam\', \'dam\', 1)')+gdxChip('Thường', C.glPGDDam==='thuong', 'gdxDat(\'glPGDDam\', \'thuong\', 1)'))+'</span>';   /* 3.200 (anh): dòng PGD in đậm hoặc không */   /* 3.200 (anh): dòng PGD in đậm hoặc không */
   else if(k==='glngay'){ var cach = C.glNgayCach || 'hom';   /* 3.182: 1 dòng — Hôm nay · ô nhập ngày · Để chấm */
     h = '<span class="gdx-1dong">'+gdxChip('Hôm nay', cach==='hom', 'gdxDat(\'glNgayCach\', \'hom\', 1)')+
       gdxNgayChon('gdxC().glNgayTay=this.value;gdxDat(\'glNgayCach\', this.value ? \'tay\' : \'hom\', 1)', cach==='tay' ? C.glNgayTay : '')+
@@ -985,7 +987,7 @@ function gdxGLTrang(g, c, trang){
   var tien = g.tien ? gdxTien(g.tien) : '', chu = g.tien ? gdxDocTien(g.tien) : '';
   var r = function(nhan, gt){ return '<div class="gl-r"><span class="gl-n">'+nhan+'</span>'+gt+'</div>'; };
   var hop = function(tit, gt){ return '<div class="gl-hop"><div class="gl-hop-t">'+tit+'</div><div class="gl-r gl-hop-g">'+gt+'</div></div>'; };
-  var pgd = gdxTenPGD(kb('glPGD')), chim = trang ? (c.glChim==='tat' ? 'tat' : 'vua') : (c.glChim || 'nhat');   /* 3.176: chữ chìm Tắt · Nhạt · Vừa · Đậm — phiếu điền sẵn mặc định Nhạt, phiếu trắng Vừa */
+  var pgd = c.glPGDCach==='cham' ? '' : gdxTenPGD(kb('glPGD')), chim = trang ? (c.glChim==='tat' ? 'tat' : 'vua') : (c.glChim || 'nhat');   /* 3.176: chữ chìm Tắt · Nhạt · Vừa · Đậm — phiếu điền sẵn mặc định Nhạt, phiếu trắng Vừa */
   return '<div class="gl-trang">'+(chim==='tat' ? '' : '<div class="gl-chim chim-'+chim+'">VBSP</div>')+
     '<div class="gl-dau"><div class="gl-nh"><div>NGÂN HÀNG CSXH</div><div>CHI NHÁNH TỈNH TÂY NINH</div>'+(pgd ? '<div class="gl-pgdv'+(c.glPGDDam==='thuong' ? ' gl-thuong' : '')+'">'+gdxE(pgd)+'</div>' : '<div class="gl-r gl-pgd">'+gdxGLO('')+'</div>')+'</div>'+
       '<div class="gl-giua2"><div class="gl-tit">GIẤY LĨNH TIỀN MẶT</div><div class="gl-ngay">'+gdxGLNgayO(g.ngay, 'Ngày')+'</div></div>'+
