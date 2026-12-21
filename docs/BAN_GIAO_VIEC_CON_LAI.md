@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.675) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Điện thoại › Scan CCCD › ▦ Bảng | Họ tên · Mã KH · Tổ trưởng · Ấp · ✏ vừa màn; ⋯ ❓ thấy được | |
+| 2 | Điện thoại › ✏ trên 1 dòng | Hộp Sửa / khai báo các ô 1 cột, không tràn | |
+| 3 | Máy tính 1024px | ❓ không bị cắt mép phải | |
+
+**Ghi chú kỹ thuật 3.675:** chỉ thêm CSS cuối `SCC.CSS` (js/99n-scan-cccd.js); cột ẩn theo `nth-child(6/7)` của `.scc-ds` — đổi thứ tự cột Bảng phải sửa theo.
+
 ### Danh sách thử trên máy thật (3.674) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

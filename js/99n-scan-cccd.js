@@ -385,7 +385,11 @@ var SCC = (function(){
     '.scc-cay-n{min-width:120px;color:var(--chu-phu)}.scc-ok{color:var(--luc,#2e9d5b)}.scc-thieu{color:#e08a2c}'+
     '.scc-quet{border:1px solid var(--vien);border-radius:10px;padding:6px 10px;margin:6px 0 10px}.scc-quet-dau{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}'+
     '.scc-sua .scc-s-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0}.scc-s-o{display:flex;flex-direction:column;gap:2px;text-align:left}.scc-sua .nhan-nhom,.scc-sua .scc-s-kq{text-align:left}.scc-s-o span{font-size:calc(12px*var(--co));color:var(--chu-phu)}'+
-    '.scc-s-kq{margin:6px 0;min-height:1.4em}.scc-sua #scc-s-tim{width:100%;margin-top:4px}.scc-s-tay{margin:8px 0}.scc-s-tay summary{cursor:pointer;color:var(--chu-phu)}';
+    '.scc-s-kq{margin:6px 0;min-height:1.4em}.scc-sua #scc-s-tim{width:100%;margin-top:4px}.scc-s-tay{margin:8px 0}.scc-s-tay summary{cursor:pointer;color:var(--chu-phu)}'+
+    /* 3.675: màn hẹp — bảng cuộn ngang trong khung, điện thoại ẩn cột Ngày / Lưu (xem ở ☰ Danh sách), hộp sửa 1 cột, ẩn đếm bản cho thanh nút không đè */
+    '#scc-ds-o{min-width:0;overflow-x:auto}.scc-sua input,.scc-sua select{min-width:0;max-width:100%;box-sizing:border-box}'+
+    '@media (max-width:1199px){.scc-thanh .dau-phai{position:sticky;right:0;background:var(--nen);padding-left:6px;box-shadow:-8px 0 8px -6px rgba(0,0,0,.12);z-index:1}}@media (max-width:899px){.scc-thanh .scc-dem{display:none}}'+
+    '@media (max-width:599px){.scc-ds th:nth-child(6),.scc-ds td:nth-child(6),.scc-ds th:nth-child(7),.scc-ds td:nth-child(7){display:none}.scc-sua .scc-s-luoi{grid-template-columns:minmax(0,1fr)}}';
   M.anhHTML = function(d, mat){ var it = d[mat];
     if(!it) return '<td class="scc-anh"><div class="scc-trong-o">chưa có '+(mat==='sau' ? 'mặt sau' : 'mặt trước')+'</div>'+(mat==='sau' && d.truoc ? '<div class="scc-nho">'+GD.nut({chu:'⇄', lenh:'scc.doiMat', du:{id:d.id}, tit:'Đổi mặt trước / mặt sau'})+'</div>' : '')+'</td>';
     var canh = it.q && it.q.tin!=null && it.q.tin<0.5;

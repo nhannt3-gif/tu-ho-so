@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.675 — 22/12/2026 — 🪪 Scan CCCD gọn trên màn nhỏ
+- **Nguồn:** anh 21/12 "nếu xong sớm em có thể tiếp tục tối ưu và tự gộp" — rà 3.674 trên điện thoại 390px và màn 1024px.
+- **Sửa (chỉ CSS của tab Scan CCCD):** điện thoại (<600px) Bảng ẩn cột Ngày · Lưu, hộp ✏ Sửa các ô 1 cột, ô nhập không tràn; <1200px cụm ⋯ ❓ dính mép phải thanh nút (như các tab khác <900px), <900px ẩn chữ "n bản · TT a/b" để không đè nút; bảng cuộn ngang trong khung nếu vẫn chật.
+- **Không đổi:** chức năng, dữ liệu, máy tính rộng ≥1200px giữ nguyên.
+- **Phép thử:** t474 thêm ⑬ màn hẹp.
+
 ## 3.674 — 22/12/2026 — 🪪 Scan CCCD giao diện mới + 📷 dịch vụ quét chung
 - **Nguồn:** anh 21/12 "em nên bố trí các kiểu xem kế thừa như tab cũ, có cột tổ trưởng, ấp, mã kh, tên" · "tab scan cũ đã quá rối nên anh muốn dựng lại gọn" · "nên làm lại theo bố cục này" (thanh nút) · "nút lọc cũ anh chưa hài lòng… lọc tổ và lọc theo xã, điểm, hội" · "chip lọc như vậy cũng hay" · "nên hiện họ tên rồi đến mã kh, số cccd ẩn" · "vai trò theo cách gọn" · "cứ ghi tên tổ trưởng để còn lọc, ghi ấp thôi" · "duy trì nút sửa / khai báo cuối mỗi dòng" · "scan cccd sẽ gọi tab scan khi cần scan" · "Scan CCCD chỉ là nghiệp vụ quản lý, lưu trữ cccd" → "em code và gộp luôn".
 - **Gói mới js/99mq `QUET` — dịch vụ quét chung:** hộp *Quét gì?* (🪪 CCCD · 🗎 Bản photo CCCD — tách 2 thẻ bằng hàm sẵn có, lọc Photo rõ · ✍ Chữ ký mờ, bản sau) × *Lấy từ đâu?* (📷 Camera / webcam rời · 🖼 Ảnh có sẵn nhiều ảnh / PDF), nhớ lựa chọn trên máy; cắt thẻ, chỉnh 4 góc, xoay → trả ảnh cho nơi gọi. Gom hàm Scan đang chạy, không sửa. Luật mới QUY_CHUAN mục 20.

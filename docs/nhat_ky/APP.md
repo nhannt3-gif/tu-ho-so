@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.675
+- Đã làm: 3.675 Scan CCCD gọn màn nhỏ (chỉ CSS: điện thoại ẩn cột Ngày / Lưu, hộp ✏ 1 cột; <1200px ⋯ ❓ dính phải; <900px ẩn đếm bản). t474 ⑬. Anh cho "tự tối ưu và tự gộp".
+- Chờ anh: thử máy thật bảng 3.674 + 3.675.
+- Lưu ý / bẫy: cột ẩn theo `nth-child(6/7)` của `.scc-ds` — đổi thứ tự cột Bảng phải sửa CSS theo.
+
 ### 22/12/2026 — App (phiên cloud) · 3.674
 - Đã làm: gộp 3.673 (#738); 3.674 Scan CCCD giao diện mới (thanh nút bố cục tab Scan, chip + TT còn thiếu CCCD + ⚠ Cần khai, LỌC ĐỊA BÀN dùng chung `PV_DUNG.scc`, Bảng / Danh sách / Cây, Khung xem ↑ ↓, ✏ Sửa / khai báo `k.tay`, Khai chung tổ) + gói mới js/99mq `QUET` (dịch vụ quét chung). QUY_CHUAN mục 20. t474, t473 sửa theo.
 - Chờ anh: thử máy thật bảng 3.674 (anh duyệt "code và gộp luôn" — đã tự gộp).
