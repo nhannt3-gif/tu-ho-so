@@ -12,6 +12,12 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.674
+- Đã làm: gộp 3.673 (#738); 3.674 Scan CCCD giao diện mới (thanh nút bố cục tab Scan, chip + TT còn thiếu CCCD + ⚠ Cần khai, LỌC ĐỊA BÀN dùng chung `PV_DUNG.scc`, Bảng / Danh sách / Cây, Khung xem ↑ ↓, ✏ Sửa / khai báo `k.tay`, Khai chung tổ) + gói mới js/99n0 `QUET` (dịch vụ quét chung). QUY_CHUAN mục 20. t474, t473 sửa theo.
+- Chờ anh: thử máy thật bảng 3.674 (anh duyệt "code và gộp luôn" — đã tự gộp).
+- Bước tiếp (chưa duyệt code): chữ ký gắn theo người vào Scan CCCD; tổ phó; bản dựng lại tab Scan = giao diện `QUET` + lưu vào thư mục chọn (lập danh sách gỡ CCCD / quản lý hồ sơ → anh duyệt).
+- Lưu ý / bẫy: lớp CSS `.cu` toàn app có gạch ngang — huy hiệu dùng `scc-b-*`. Lọc địa bàn chỉ lọc được bản có mã tổ khớp Danh sách tổ kỳ đang dùng (`KHO.kyDung().to`). `pvGan` → đổi địa bàn ở Scan CCCD đổi luôn phạm vi chung các tab (đúng luật mục 17).
+
 ### 21/12/2026 — App (phiên cloud) · 3.673
 - Đã làm: 3.673 tab mới 🪪 Scan CCCD — gói js/99n `SCC` (sổ tra Mẫu 31 + DS tổ, quét chọn nhiều ảnh / webcam, ghép 2 mặt, giữ cũ / dùng mới, ☁ Dựng lại từ Drive theo tên file, chốt chặn xóa nhận / gửi, kiểm khi mở, ✓ CCCD ở Tra cứu KH). Bỏ ý 3.673 cũ (truy vết nhật ký). t473.
 - Chờ anh: thử máy thật bảng 3.673 (nhất là ☁ Dựng lại trên dữ liệu thật); "gộp".

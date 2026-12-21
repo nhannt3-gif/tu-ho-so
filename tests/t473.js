@@ -99,11 +99,11 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    /* ⑨ tab + thanh bên + cắt ảnh */
    SCC.HANG = []; dhSL('scc'); await ngu(500);
    const tr = document.getElementById('tr7');
-   out.r9 = {tab:!!(tr && tr.querySelector('.scc-trang [data-lenh="scc.chonAnh"]') && tr.querySelector('[data-lenh="scc.cam"]') && tr.querySelector('[data-lenh="scc.dung"]')),
+   out.r9 = {tab:!!(tr && tr.querySelector('.scc-trang [data-lenh="scc.quet"]') && tr.querySelector('[data-lenh="scc.them"]') && typeof SCC.dung==='function'),   /* 3.674: Quét bản mới (QUET) · ⋯ › Dựng lại */
      ds:!!(tr && tr.querySelector('.scc-bang')), nhom:DH_NHOM.find(n=>n.g==='tu').con.join(','), ben:!!document.querySelector('#thanh-ben [data-k="scc"], #thanh-ben [data-lenh*="scc"], #thanh-ben')};
    const c = document.createElement('canvas'); c.width = 900; c.height = 600; const x = c.getContext('2d'); x.fillStyle = '#334'; x.fillRect(0, 0, 900, 600); x.fillStyle = '#e8eef4'; x.fillRect(150, 120, 600, 378);
    const bl = await new Promise(k=>c.toBlob(k, 'image/jpeg', 0.9)); window.docCCCD = ()=>Promise.resolve(null);
-   const itm = await SCC.xuLy1(new File([bl], 'the.jpg', {type:'image/jpeg'}));
+   const itm = (await QUET.mot(new File([bl], 'the.jpg', {type:'image/jpeg'}), 'cccd', 0))[0];   /* 3.674: cắt ảnh ở dịch vụ quét chung */
    const im = await new Promise(k=>{ const i = new Image(); i.onload = ()=>k(i); i.onerror = ()=>k(null); i.src = URL.createObjectURL(itm.b); });
    out.r9b = {co:!!itm.b, mat:itm.mat, ti:im ? Math.round(im.width/im.height*100)/100 : 0};
    return out; });
@@ -120,7 +120,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  ok('⑥ chốt chặn gửi: 12 lệnh xóa không lý do → dừng; có Thùng rác → cho gửi', /Chặn xóa bản scan/.test(r.r6.chan) && !/Chặn xóa bản scan/.test(r.r6.chan2), JSON.stringify(r.r6));
  ok('⑦ kiểm khi mở: số bản CCCD giảm > 10 → báo', r.r7);
  ok('⑧ Tra cứu KH: ✓ CCCD khi có bản (xanh lên Drive, vàng trong máy) · không có thì không hiện', r.r8.co && r.r8.khong && r.r8.vang, JSON.stringify(r.r8));
- ok('⑨ tab Scan CCCD (Chọn ảnh · Webcam · Dựng lại · danh sách) · thanh bên sau Scan · bộ cắt thẻ của Scan (khổ thẻ)', r.r9.tab && r.r9.ds && r.r9.nhom==='mtp,1,5,4,scc,3' && r.r9b.co && /truoc|sau/.test(r.r9b.mat) && Math.abs(r.r9b.ti-1.59)<0.05, JSON.stringify([r.r9, r.r9b]));
+ ok('⑨ tab Scan CCCD (Quét bản mới · ⋯ · danh sách) · thanh bên sau Scan · bộ cắt thẻ của Scan (khổ thẻ)', r.r9.tab && r.r9.ds && r.r9.nhom==='mtp,1,5,4,scc,3' && r.r9b.co && /truoc|sau/.test(r.r9b.mat) && Math.abs(r.r9b.ti-1.59)<0.05, JSON.stringify([r.r9, r.r9b]));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t473 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();

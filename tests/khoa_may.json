@@ -32,6 +32,8 @@
 "tuhoso_scc_chan": "Scan CCCD (js/99n): nhật ký lần giữ lại bản scan khi máy khác gửi lệnh xóa không qua Thùng rác (20 lần gần nhất)",
 "tuhoso_scc_dem": "Scan CCCD (js/99n): số bản CCCD (cả Thùng rác, dấu xóa hẳn) lần trước — giảm > 10 thì báo",
 "tuhoso_thu_may": "Thử máy thật: kết quả trên máy",
-"tuhoso_v1": "Bản đọc nhanh kho chung D lúc mở app (dữ liệu chính ở IndexedDB)"
+"tuhoso_v1": "Bản đọc nhanh kho chung D lúc mở app (dữ liệu chính ở IndexedDB)",
+"tuhoso_scc_xem": "3.674 Scan CCCD: kiểu xem (Bảng / Danh sách / Cây), nhóm ngày, khung xem, cột sắp — riêng máy này",
+"tuhoso_quet_chon": "3.674 dịch vụ quét chung QUET: loại + nguồn chọn lần trước ở hộp Quét gì? — riêng máy này"
 }
 }
