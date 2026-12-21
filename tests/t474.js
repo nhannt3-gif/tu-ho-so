@@ -157,6 +157,10 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    r.r10ds==='5|5' && /Xã Hai/.test(r.r10cay) && /T02✓/.test(r.r10cay) && r.r10to==='bang|X2|T02|s3', JSON.stringify([r.r10ds, r.r10cay, r.r10to]));
  ok('⑪ 🗑 Xóa bản đã tích → vào Thùng rác, bỏ tích', r.r11==='true|true|0', r.r11);
  ok('⑫ bấm tiêu đề cột sắp ▲ (Họ tên A→Z) · nhớ kiểu xem / cột sắp trên máy', /^Đỗ,Lê,Nguyễn,Võ\|ten\|bang$/.test(r.r12), r.r12);
+ await p.setViewportSize({width:390, height:844}); await p.waitForTimeout(300);
+ const r13 = await p.evaluate(()=>{ const tb=document.querySelector('#tr7 .scc-ds'), td=tb && tb.querySelector('tbody tr td:nth-child(6)'), dp=document.querySelector('#tr7 .scc-thanh .dau-phai'), dem=document.querySelector('#tr7 .scc-dem');
+   return [td ? getComputedStyle(td).display : 'x', dp ? getComputedStyle(dp).position : 'x', dem ? getComputedStyle(dem).display : 'x'].join('|'); });
+ ok('⑬ màn hẹp (điện thoại): ẩn cột Ngày / Lưu, ⋯ ❓ dính phải không bị cắt, ẩn đếm bản', r13==='none|sticky|none', r13);
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t474 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();
