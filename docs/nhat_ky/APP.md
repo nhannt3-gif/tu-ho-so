@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 21/12/2026 — App (phiên cloud) · 3.671
+- Đã làm: 3.671 Scan — sửa gốc "bản khôi phục trống tên": js/36 `kdDbnAp` xóa hẳn ở máy kia (xh / rac=null) nay bỏ ảnh trong máy (`kdXoaAnhScan`, `KD_RAC_BO`); js/11 tên tạm cột Tên; gói mới js/99m `SKP` (lọc ♻ Bản khôi phục, ⧉ trùng CCCD, Sắp xếp không tự xếp bản trùng). t470 (①–③ trượt với mã cũ).
+- Chờ anh: thử máy thật bảng 3.671; "gộp".
+- Lưu ý / bẫy: anh đã bấm ♻ Khôi phục (146 bản) + đang chạy đọc CCCD — bản trùng bản đã có KHÔNG xếp bằng 🧹 (lưu thêm "(2)" + đẩy Drive). Ảnh mồ côi đã có sẵn chưa dọn (ngoài phạm vi). Bản Tài liệu khôi phục chưa so trùng.
+
 ### 21/12/2026 — TK 2 · 3.670
 - Đã làm: gộp 3.669 (#733); 3.670 Giấy lĩnh "Tại Ngân hàng" ghi sẵn "Chính sách xã hội Gò Dầu" / để chấm (gl670 tự điền 1 lần). Ghi lại chuẩn gdx_gl_104 / 105. t469.
 - Chờ anh: "gộp" 3.670.
