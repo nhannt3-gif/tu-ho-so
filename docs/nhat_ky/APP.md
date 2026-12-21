@@ -12,6 +12,12 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 21/12/2026 — App (phiên cloud) · 3.672
+- Đã làm: 3.672 ☁ Nối lại bản khôi phục từ Drive (js/99m SKP.moNoi / keHoach / apNoi — chỉ GET Drive, ghép theo số CCCD, xem trước). t471.
+- Đính chính 3.671: file trên Drive không vào thùng rác → 146 bản mất theo đường khác (nghi: máy danh sách Scan thiếu đồng bộ "xóa" sang máy kia qua DBN choDay null) — CHƯA kiểm chứng.
+- Chờ anh: thử ☁ Nối trên máy thật; trả lời dùng mấy máy / máy nào bị xóa dữ liệu → tìm đường mất thật; "gộp".
+- Lưu ý / bẫy: nhiều bộ cùng số (hậu tố (n)) giữ nguyên — anh xem tay.
+
 ### 21/12/2026 — App (phiên cloud) · 3.671
 - Đã làm: 3.671 Scan — sửa gốc "bản khôi phục trống tên": js/36 `kdDbnAp` xóa hẳn ở máy kia (xh / rac=null) nay bỏ ảnh trong máy (`kdXoaAnhScan`, `KD_RAC_BO`); js/11 tên tạm cột Tên; gói mới js/99m `SKP` (lọc ♻ Bản khôi phục, ⧉ trùng CCCD, Sắp xếp không tự xếp bản trùng). t470 (①–③ trượt với mã cũ).
 - Chờ anh: thử máy thật bảng 3.671; "gộp".
