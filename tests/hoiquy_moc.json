@@ -4,7 +4,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ [máy có dữ liệu cũ] không phát sinh lỗi trong",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -36,7 +36,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ [iPhone] không lỗi đỏ trong Console",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -70,7 +70,7 @@
 "kq": "6/6 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -107,7 +107,7 @@
 "ngay": "2026-12-21",
 "kq": "lỗi []",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -140,7 +140,7 @@
 "kq": "15/15 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -178,7 +178,7 @@
 "kq": "4/4 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -216,7 +216,7 @@
 "kq": "9/9 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -252,7 +252,7 @@
 "kq": "8/8 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -300,7 +300,7 @@
 "kq": "lỗi []",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -345,7 +345,7 @@
 "kq": "lỗi []",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -382,7 +382,7 @@
 "kq": "lỗi []",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -426,7 +426,7 @@
 "kq": "lỗi []",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -467,7 +467,7 @@
 "kq": "lỗi []",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -512,7 +512,7 @@
 "kq": "lỗi []",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -560,7 +560,7 @@
 "ngay": "2026-12-21",
 "kq": "22/22 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -598,7 +598,7 @@
 "ngay": "2026-12-21",
 "kq": "36/36 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -639,7 +639,7 @@
 "ngay": "2026-12-21",
 "kq": "18/18 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -679,7 +679,7 @@
 "ngay": "2026-12-21",
 "kq": "21/21 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -717,7 +717,7 @@
 "ngay": "2026-12-21",
 "kq": "12/12 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -757,7 +757,7 @@
 "ngay": "2026-12-21",
 "kq": "10/10 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -788,7 +788,7 @@
 "ngay": "2026-12-21",
 "kq": "22/22 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -826,7 +826,7 @@
 "ngay": "2026-12-21",
 "kq": "22/22 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -868,7 +868,7 @@
 "ngay": "2026-12-21",
 "kq": "13/13 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -905,7 +905,7 @@
 "ngay": "2026-12-21",
 "kq": "22/22 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -942,7 +942,7 @@
 "ngay": "2026-12-21",
 "kq": "27/27 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -980,7 +980,7 @@
 "ngay": "2026-12-21",
 "kq": "19/19 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1017,7 +1017,7 @@
 "ngay": "2026-12-21",
 "kq": "10/10 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1052,7 +1052,7 @@
 "ngay": "2026-12-21",
 "kq": "51/51 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1094,7 +1094,7 @@
 "ngay": "2026-12-21",
 "kq": "19/19 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1133,7 +1133,7 @@
 "ngay": "2026-12-21",
 "kq": "13/13 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1169,7 +1169,7 @@
 "kq": "38/38 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1208,7 +1208,7 @@
 "ngay": "2026-12-21",
 "kq": "19/19 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1247,7 +1247,7 @@
 "ngay": "2026-12-21",
 "kq": "29/29 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1286,7 +1286,7 @@
 "ngay": "2026-12-21",
 "kq": "26/26 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1326,7 +1326,7 @@
 "ngay": "2026-12-21",
 "kq": "31/31 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1365,7 +1365,7 @@
 "ngay": "2026-12-21",
 "kq": "12/12 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1402,7 +1402,7 @@
 "ngay": "2026-12-21",
 "kq": "31/31 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1441,7 +1441,7 @@
 "ngay": "2026-12-21",
 "kq": "16/16 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1478,7 +1478,7 @@
 "ngay": "2026-12-21",
 "kq": "6/6 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1508,7 +1508,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1541,12 +1541,41 @@
 "tests/tv.js": "c3c66a54ff6d"
 }
 },
+"t138": {
+"ban": "3.674",
+"ngay": "2026-12-21",
+"kq": "9/9 đạt",
+"dau": {
+"css/app.css": "ff158fefb24b",
+"index.html": "d481570e601c",
+"js/01-thu-vien.js": "0d6ced343e59",
+"js/02-nen.js": "b82d30be534b",
+"js/04-giao-dien.js": "9e14a7455042",
+"js/04b-hom-nay.js": "bfa672670ac5",
+"js/06-hop-thoai.js": "f9d2dbc77bff",
+"js/06a-dong-bo-cai-dat.js": "f45f340002f9",
+"js/11-khung-tab.js": "d024089b5a91",
+"js/17-dong-bo-cai-dat.js": "2428b663686f",
+"js/20-khoi-dong.js": "eb98ccca93d9",
+"js/23-dieu-huong.js": "50153a26bfb1",
+"js/34-luu-ngan.js": "f89bc1a098e1",
+"js/36-dong-bo-khoi.js": "7170ce829bc7",
+"js/36b-dong-bo-nhat-ky.js": "7e4bbaf9402f",
+"js/36c-tien-do.js": "ef2d64d6d3b2",
+"js/36d-drive-doi.js": "74934fa35958",
+"js/36e-dong-bo-lich.js": "6dbf179b11e8",
+"js/39-gd.js": "89398f5cf42b",
+"js/69-bo-cuc-a.js": "c908dabd7872",
+"tests/t138.js": "0788f3e82bbc",
+"tests/tv.js": "c3c66a54ff6d"
+}
+},
 "t139": {
 "ban": "3.674",
 "ngay": "2026-12-21",
 "kq": "15/15 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1580,7 +1609,7 @@
 "ngay": "2026-12-21",
 "kq": "20/20 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1617,7 +1646,7 @@
 "ngay": "2026-12-21",
 "kq": "35/35 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1658,7 +1687,7 @@
 "ngay": "2026-12-21",
 "kq": "17/17 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1692,7 +1721,7 @@
 "kq": "17/17 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1727,7 +1756,7 @@
 "kq": "14/14 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1762,7 +1791,7 @@
 "kq": "12/12 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1801,7 +1830,7 @@
 "kq": "12/12 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1836,7 +1865,7 @@
 "kq": "26/26 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1869,7 +1898,7 @@
 "kq": "16/16 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1912,7 +1941,7 @@
 "ngay": "2026-12-21",
 "kq": "12/12 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1945,7 +1974,7 @@
 "kq": "22/22 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -1981,7 +2010,7 @@
 "ngay": "2026-12-21",
 "kq": "15/15 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2018,7 +2047,7 @@
 "kq": "18/18 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2053,7 +2082,7 @@
 "kq": "18/18 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2092,7 +2121,7 @@
 "kq": "17/17 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2130,7 +2159,7 @@
 "kq": "10/10 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2166,7 +2195,7 @@
 "kq": "13/13 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2202,7 +2231,7 @@
 "kq": "20/20 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2240,7 +2269,7 @@
 "kq": "22/22 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2278,7 +2307,7 @@
 "kq": "14/14 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2313,7 +2342,7 @@
 "ngay": "2026-12-21",
 "kq": "10/10 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2347,7 +2376,7 @@
 "ngay": "2026-12-21",
 "kq": "6/6 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2386,7 +2415,7 @@
 "kq": "9/9 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2420,7 +2449,7 @@
 "ngay": "2026-12-21",
 "kq": "26/26 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2461,7 +2490,7 @@
 "ngay": "2026-12-21",
 "kq": "26/26 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2502,7 +2531,7 @@
 "kq": "57/57 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2537,7 +2566,7 @@
 "ngay": "2026-12-21",
 "kq": "18/18 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2573,7 +2602,7 @@
 "kq": "85/85 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2618,7 +2647,7 @@
 "kq": "32/32 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2657,7 +2686,7 @@
 "ngay": "2026-12-21",
 "kq": "10/10 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2684,7 +2713,7 @@
 "ngay": "2026-12-21",
 "kq": "23/23 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2725,7 +2754,7 @@
 "ngay": "2026-12-21",
 "kq": "13/13 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2764,7 +2793,7 @@
 "kq": "21/21 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2804,7 +2833,7 @@
 "ngay": "2026-12-21",
 "kq": "20/20 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2842,7 +2871,7 @@
 "ngay": "2026-12-21",
 "kq": "19/19 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2880,7 +2909,7 @@
 "ngay": "2026-12-21",
 "kq": "23/23 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2917,7 +2946,7 @@
 "ngay": "2026-12-21",
 "kq": "29/29 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2956,7 +2985,7 @@
 "ngay": "2026-12-21",
 "kq": "14/14 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -2997,7 +3026,7 @@
 "ngay": "2026-12-21",
 "kq": "22/22 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3037,7 +3066,7 @@
 "ngay": "2026-12-21",
 "kq": "45/45 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3083,7 +3112,7 @@
 "kq": "15/15 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3120,7 +3149,7 @@
 "kq": "52/52 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3158,7 +3187,7 @@
 "ngay": "2026-12-21",
 "kq": "18/18 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3195,7 +3224,7 @@
 "ngay": "2026-12-21",
 "kq": "15/15 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3234,7 +3263,7 @@
 "ngay": "2026-12-21",
 "kq": "26/26 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3272,7 +3301,7 @@
 "ngay": "2026-12-21",
 "kq": "19/19 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3312,7 +3341,7 @@
 "ngay": "2026-12-21",
 "kq": "14/14 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3350,7 +3379,7 @@
 "ngay": "2026-12-21",
 "kq": "12/12 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3386,7 +3415,7 @@
 "ngay": "2026-12-21",
 "kq": "13/13 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3416,7 +3445,7 @@
 "ngay": "2026-12-21",
 "kq": "29/29 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3454,7 +3483,7 @@
 "ngay": "2026-12-21",
 "kq": "42/42 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3494,7 +3523,7 @@
 "ngay": "2026-12-21",
 "kq": "17/17 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3533,7 +3562,7 @@
 "kq": "9/9 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3569,7 +3598,7 @@
 "kq": "20/20 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3608,7 +3637,7 @@
 "dau": {
 "dt-sw.js": "ce787d98da2c",
 "dt.html": "f5f9aeaf8d61",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3639,7 +3668,7 @@
 "css/dt.css": "2c9b1ba81e27",
 "dt-sw.js": "ce787d98da2c",
 "dt.html": "f5f9aeaf8d61",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3677,7 +3706,7 @@
 "kq": "23/23 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3716,7 +3745,7 @@
 "ngay": "2026-12-21",
 "kq": "5/5 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3746,7 +3775,7 @@
 "ngay": "2026-12-21",
 "kq": "9/9 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3777,7 +3806,7 @@
 "ngay": "2026-12-21",
 "kq": "17/17 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3816,7 +3845,7 @@
 "ngay": "2026-12-21",
 "kq": "23/23 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3858,7 +3887,7 @@
 "ngay": "2026-12-21",
 "kq": "16/16 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3896,7 +3925,7 @@
 "ngay": "2026-12-21",
 "kq": "12/12 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3935,7 +3964,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -3972,7 +4001,7 @@
 "ngay": "2026-12-21",
 "kq": "13/13 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4009,7 +4038,7 @@
 "ngay": "2026-12-21",
 "kq": "37/37 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4049,7 +4078,7 @@
 "ngay": "2026-12-21",
 "kq": "5/5 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4078,7 +4107,7 @@
 "ngay": "2026-12-21",
 "kq": "39/39 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4114,7 +4143,7 @@
 "ngay": "2026-12-21",
 "kq": "28/28 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4151,7 +4180,7 @@
 "ngay": "2026-12-21",
 "kq": "17/17 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4187,7 +4216,7 @@
 "ngay": "2026-12-21",
 "kq": "15/15 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4230,7 +4259,7 @@
 "kq": "5/5 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4267,7 +4296,7 @@
 "ngay": "2026-12-21",
 "kq": "16/16 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4307,7 +4336,7 @@
 "kq": "9/9 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4339,7 +4368,7 @@
 "ngay": "2026-12-21",
 "kq": "14/14 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4380,7 +4409,7 @@
 "ngay": "2026-12-21",
 "kq": "6/6 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4418,7 +4447,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4457,7 +4486,7 @@
 "kq": "21/21 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4500,7 +4529,7 @@
 "kq": "9/9 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4537,7 +4566,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4568,7 +4597,7 @@
 "ngay": "2026-12-21",
 "kq": "4/4 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4599,7 +4628,7 @@
 "ngay": "2026-12-21",
 "kq": "6/6 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4629,7 +4658,7 @@
 "kq": "3/3 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4665,7 +4694,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4704,7 +4733,7 @@
 "ngay": "2026-12-21",
 "kq": "6/6 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4743,7 +4772,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4776,7 +4805,7 @@
 "ngay": "2026-12-21",
 "kq": "9/9 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4807,7 +4836,7 @@
 "ngay": "2026-12-21",
 "kq": "14/14 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4842,7 +4871,7 @@
 "ngay": "2026-12-21",
 "kq": "7/7 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4873,7 +4902,7 @@
 "ngay": "2026-12-21",
 "kq": "9/9 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4907,7 +4936,7 @@
 "ngay": "2026-12-21",
 "kq": "15/15 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4946,7 +4975,7 @@
 "kq": "6/6 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -4974,7 +5003,7 @@
 "ngay": "2026-12-21",
 "kq": "14/14 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5009,7 +5038,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5038,7 +5067,7 @@
 "ngay": "2026-12-21",
 "kq": "24/24 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5075,7 +5104,7 @@
 "ngay": "2026-12-21",
 "kq": "9/9 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5111,7 +5140,7 @@
 "ngay": "2026-12-21",
 "kq": "27/27 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5152,7 +5181,7 @@
 "ngay": "2026-12-21",
 "kq": "16/16 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5192,7 +5221,7 @@
 "ngay": "2026-12-21",
 "kq": "17/17 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5230,7 +5259,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t240 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5269,7 +5298,7 @@
 "kq": "✓ t241 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5303,7 +5332,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t242 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5342,7 +5371,7 @@
 "kq": "✓ t243 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5371,7 +5400,7 @@
 "kq": "✓ t244 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5412,7 +5441,7 @@
 "kq": "✓ t245 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5449,7 +5478,7 @@
 "kq": "✓ t246 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5489,7 +5518,7 @@
 "kq": "✓ t247 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5525,7 +5554,7 @@
 "kq": "✓ t248 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5555,7 +5584,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t249 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5582,7 +5611,7 @@
 "ngay": "2026-12-21",
 "kq": "69/69 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5617,7 +5646,7 @@
 "ngay": "2026-12-21",
 "kq": "at node:internal/main/run_main_module:36:49",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5651,7 +5680,7 @@
 "ngay": "2026-12-21",
 "kq": "21/21 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5690,7 +5719,7 @@
 "ngay": "2026-12-21",
 "kq": "36/36 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5731,7 +5760,7 @@
 "ngay": "2026-12-21",
 "kq": "19/19 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5768,7 +5797,7 @@
 "ngay": "2026-12-21",
 "kq": "29/29 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5809,7 +5838,7 @@
 "kq": "17/17 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5849,7 +5878,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t257 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5885,7 +5914,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t258 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5925,7 +5954,7 @@
 "kq": "✓ t259 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -5968,7 +5997,7 @@
 "css/app.css": "ff158fefb24b",
 "dt-sw.js": "ce787d98da2c",
 "dt.html": "f5f9aeaf8d61",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6006,7 +6035,7 @@
 "css/app.css": "ff158fefb24b",
 "dt-sw.js": "ce787d98da2c",
 "dt.html": "f5f9aeaf8d61",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6042,7 +6071,7 @@
 "dau": {
 "dt-sw.js": "ce787d98da2c",
 "dt.html": "f5f9aeaf8d61",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6079,7 +6108,7 @@
 "css/app.css": "ff158fefb24b",
 "dt-sw.js": "ce787d98da2c",
 "dt.html": "f5f9aeaf8d61",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6116,7 +6145,7 @@
 "css/app.css": "ff158fefb24b",
 "dt-sw.js": "ce787d98da2c",
 "dt.html": "f5f9aeaf8d61",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6148,7 +6177,7 @@
 "dau": {
 "dt-sw.js": "ce787d98da2c",
 "dt.html": "f5f9aeaf8d61",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6184,7 +6213,7 @@
 "kq": "6/6 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6220,7 +6249,7 @@
 "kq": "7/7 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6257,7 +6286,7 @@
 "kq": "9/9 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6288,7 +6317,7 @@
 "kq": "5/5 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6319,7 +6348,7 @@
 "kq": "8/8 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6351,7 +6380,7 @@
 "ngay": "2026-12-21",
 "kq": "14/14 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6389,7 +6418,7 @@
 "kq": "15/15 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6430,7 +6459,7 @@
 "kq": "17/17 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6467,7 +6496,7 @@
 "ngay": "2026-12-21",
 "kq": "9/9 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6503,7 +6532,7 @@
 "ngay": "2026-12-21",
 "kq": "4/4 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6542,7 +6571,7 @@
 "kq": "17/17 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6581,7 +6610,7 @@
 "kq": "9/9 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6617,7 +6646,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6653,7 +6682,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t300 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6690,7 +6719,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t301 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6727,7 +6756,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t302 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6765,7 +6794,7 @@
 "kq": "✓ t303 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6799,7 +6828,7 @@
 "kq": "✓ t304 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6835,7 +6864,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t305 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6864,7 +6893,7 @@
 "kq": "✓ t306 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6892,7 +6921,7 @@
 "kq": "✓ t307 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6927,7 +6956,7 @@
 "kq": "✓ t308 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6963,7 +6992,7 @@
 "kq": "✓ t309 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -6997,7 +7026,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t310 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7027,7 +7056,7 @@
 "kq": "✓ t311 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7062,7 +7091,7 @@
 "kq": "✓ t312 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7098,7 +7127,7 @@
 "kq": "✓ t313 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7134,7 +7163,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t314 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7170,7 +7199,7 @@
 "kq": "✓ t315 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7205,7 +7234,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t316 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7235,7 +7264,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t317 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7270,7 +7299,7 @@
 "kq": "✓ t318 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7305,7 +7334,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t319 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7343,7 +7372,7 @@
 "ngay": "2026-12-21",
 "kq": "23/23 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7379,7 +7408,7 @@
 "ngay": "2026-12-21",
 "kq": "12/12 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7414,7 +7443,7 @@
 "ngay": "2026-12-21",
 "kq": "11/11 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7450,7 +7479,7 @@
 "ngay": "2026-12-21",
 "kq": "11/11 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7485,7 +7514,7 @@
 "ngay": "2026-12-21",
 "kq": "23/23 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7521,7 +7550,7 @@
 "ngay": "2026-12-21",
 "kq": "11/11 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7559,7 +7588,7 @@
 "kq": "12/12 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7597,7 +7626,7 @@
 "ngay": "2026-12-21",
 "kq": "40/41 đạt · 1 chờ chốt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7635,7 +7664,7 @@
 "ngay": "2026-12-21",
 "kq": "5/5 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7670,7 +7699,7 @@
 "ngay": "2026-12-21",
 "kq": "14/14 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7708,7 +7737,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7745,7 +7774,7 @@
 "ngay": "2026-12-21",
 "kq": "4/4 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7778,7 +7807,7 @@
 "ngay": "2026-12-21",
 "kq": "5/5 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7806,7 +7835,7 @@
 "ngay": "2026-12-21",
 "kq": "5/5 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7842,7 +7871,7 @@
 "ngay": "2026-12-21",
 "kq": "9/9 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7880,7 +7909,7 @@
 "ngay": "2026-12-21",
 "kq": "7/7 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7916,7 +7945,7 @@
 "ngay": "2026-12-21",
 "kq": "15/15 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7956,7 +7985,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -7986,7 +8015,7 @@
 "ngay": "2026-12-21",
 "kq": "5/5 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8021,7 +8050,7 @@
 "ngay": "2026-12-21",
 "kq": "5/5 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8055,7 +8084,7 @@
 "ngay": "2026-12-21",
 "kq": "3/3 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8082,7 +8111,7 @@
 "ngay": "2026-12-21",
 "kq": "6/6 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8116,7 +8145,7 @@
 "ngay": "2026-12-21",
 "kq": "5/5 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8151,7 +8180,7 @@
 "ngay": "2026-12-21",
 "kq": "16/16 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8188,7 +8217,7 @@
 "ngay": "2026-12-21",
 "kq": "10/10 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8224,7 +8253,7 @@
 "ngay": "2026-12-21",
 "kq": "10/10 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8262,7 +8291,7 @@
 "ngay": "2026-12-21",
 "kq": "10/10 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8297,7 +8326,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t348 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8332,7 +8361,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t349 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8372,7 +8401,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t350 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8407,7 +8436,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t351 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8444,7 +8473,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t352 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8473,7 +8502,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t353 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8506,7 +8535,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t354 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/03-doc-pdf.js": "f6e65720f38e",
@@ -8542,7 +8571,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t355 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8580,7 +8609,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t356 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8615,7 +8644,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t357 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8651,7 +8680,7 @@
 "kq": "✓ t358 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8689,7 +8718,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t359 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8726,7 +8755,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t360 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8759,7 +8788,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t361 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8796,7 +8825,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t362 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8836,7 +8865,7 @@
 "kq": "✓ t363 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8873,7 +8902,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t364 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8910,7 +8939,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t365 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8948,7 +8977,7 @@
 "kq": "✓ t366 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -8987,7 +9016,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t367 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9024,7 +9053,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t368 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9064,7 +9093,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t369 đạt 15",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9098,7 +9127,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t370 đạt 13",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9136,7 +9165,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t371 đạt 15",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9172,7 +9201,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t372 đạt 24",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9211,7 +9240,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t373 đạt 10",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9250,7 +9279,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t374 đạt 10",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/03-doc-pdf.js": "f6e65720f38e",
@@ -9292,7 +9321,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t375 đạt 2",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9326,7 +9355,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t376 đạt 14",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9365,7 +9394,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t377 đạt 21",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9404,7 +9433,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t378 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9439,7 +9468,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t379 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9476,7 +9505,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ in trọn trang: 03/GDX 2 tờ, các mẫu khác 1 trang",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9511,7 +9540,7 @@
 "ngay": "2026-12-21",
 "kq": "25/25 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9552,7 +9581,7 @@
 "ngay": "2026-12-21",
 "kq": "33/33 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9590,7 +9619,7 @@
 "ngay": "2026-12-21",
 "kq": "20/20 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9633,7 +9662,7 @@
 "ngay": "2026-12-21",
 "kq": "11/11 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9662,7 +9691,7 @@
 "ngay": "2026-12-21",
 "kq": "9/9 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9703,7 +9732,7 @@
 "kq": "9/9 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9740,7 +9769,7 @@
 "ngay": "2026-12-21",
 "kq": "8/8 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9775,7 +9804,7 @@
 "ngay": "2026-12-21",
 "kq": "10/10 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9811,7 +9840,7 @@
 "ngay": "2026-12-21",
 "kq": "19/19 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9852,7 +9881,7 @@
 "ngay": "2026-12-21",
 "kq": "27/27 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9895,7 +9924,7 @@
 "kq": "10/10 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9933,7 +9962,7 @@
 "ngay": "2026-12-21",
 "kq": "15/15 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -9971,7 +10000,7 @@
 "ngay": "2026-12-21",
 "kq": "9/9 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10010,7 +10039,7 @@
 "kq": "10/10 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10044,7 +10073,7 @@
 "kq": "12/12 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10080,7 +10109,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t396 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10116,7 +10145,7 @@
 "kq": "✓ t397 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10152,7 +10181,7 @@
 "kq": "✓ t398 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10186,7 +10215,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t399 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10220,7 +10249,7 @@
 "kq": "✓ t400 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10248,7 +10277,7 @@
 "kq": "✓ t401 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10286,7 +10315,7 @@
 "kq": "✓ t402 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10315,7 +10344,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t403 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10350,7 +10379,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t404 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10381,7 +10410,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t405 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10422,7 +10451,7 @@
 "kq": "✓ t406 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10449,7 +10478,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t407 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10483,7 +10512,7 @@
 "kq": "✓ t408 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10510,7 +10539,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t409 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10543,7 +10572,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t410 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10581,7 +10610,7 @@
 "ngay": "2026-12-21",
 "kq": "12/12 đạt",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/03-doc-pdf.js": "f6e65720f38e",
@@ -10623,7 +10652,7 @@
 "kq": "✓ t412 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10657,7 +10686,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t413 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10696,7 +10725,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t414 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10731,7 +10760,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t415 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10768,7 +10797,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t416 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10807,7 +10836,7 @@
 "kq": "✓ t417 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10847,7 +10876,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t418 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10893,7 +10922,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t419 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10929,7 +10958,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t420 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10964,7 +10993,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t421 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -10999,7 +11028,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t422 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11035,7 +11064,7 @@
 "kq": "✓ t423 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11071,7 +11100,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t424 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11106,7 +11135,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t425 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11143,7 +11172,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t426 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11177,7 +11206,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t427 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11222,7 +11251,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t428 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11258,7 +11287,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t429 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11293,7 +11322,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t430 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11327,7 +11356,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t431 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11364,7 +11393,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t432 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11399,7 +11428,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t433 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11438,7 +11467,7 @@
 "kq": "✓ t434 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11482,7 +11511,7 @@
 "kq": "45/45 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11528,7 +11557,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t436 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11557,7 +11586,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t437 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11586,7 +11615,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t438 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11621,7 +11650,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t439 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11656,7 +11685,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t440 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11692,7 +11721,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t441 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11727,7 +11756,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t442 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11757,7 +11786,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t443 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11788,7 +11817,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t444 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11816,7 +11845,7 @@
 "kq": "✓ t445 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11854,7 +11883,7 @@
 "kq": "✓ t446 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11889,7 +11918,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t447 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11918,7 +11947,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t448 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11951,7 +11980,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t449 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -11980,7 +12009,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t450 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12019,7 +12048,7 @@
 "kq": "✓ t451 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/03-doc-pdf.js": "f6e65720f38e",
@@ -12059,7 +12088,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t452 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12098,7 +12127,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t453 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12128,7 +12157,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t454 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12161,7 +12190,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t455 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12192,7 +12221,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t456 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12222,7 +12251,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t457 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12256,7 +12285,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t458 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12289,7 +12318,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t459 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12319,7 +12348,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t460 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12352,7 +12381,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t461 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12382,7 +12411,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t462 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12415,7 +12444,7 @@
 "kq": "✓ t463 đạt hết",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12454,7 +12483,7 @@
 "kq": "✓ t464 đạt",
 "dau": {
 "css/app.css": "ff158fefb24b",
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12492,7 +12521,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t465 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12527,7 +12556,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t466 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12561,7 +12590,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t467 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12595,7 +12624,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t468 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12628,7 +12657,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t469 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12656,7 +12685,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t470 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12693,7 +12722,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t471 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12725,7 +12754,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t473 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12756,7 +12785,7 @@
 "js/43-scan-anh-drive.js": "721c551a4592",
 "js/69-bo-cuc-a.js": "c908dabd7872",
 "js/73-kho-chuan.js": "8e0c13f7f303",
-"js/99n-scan-cccd.js": "80d008e721ee",
+"js/99n-scan-cccd.js": "70d78026b6bd",
 "tests/t473.js": "6b3726a8b0cf",
 "tests/tv.js": "c3c66a54ff6d"
 }
@@ -12766,7 +12795,7 @@
 "ngay": "2026-12-21",
 "kq": "✓ t474 đạt hết",
 "dau": {
-"index.html": "33142ec93bd2",
+"index.html": "d481570e601c",
 "js/01-thu-vien.js": "0d6ced343e59",
 "js/02-nen.js": "b82d30be534b",
 "js/04-giao-dien.js": "9e14a7455042",
@@ -12796,7 +12825,7 @@
 "js/41-scan-sap-xep.js": "e22072804775",
 "js/69-bo-cuc-a.js": "c908dabd7872",
 "js/73-kho-chuan.js": "8e0c13f7f303",
-"js/99n-scan-cccd.js": "80d008e721ee",
+"js/99n-scan-cccd.js": "70d78026b6bd",
 "tests/t474.js": "5a27905897d9",
 "tests/tv.js": "c3c66a54ff6d"
 }
