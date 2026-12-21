@@ -32,7 +32,7 @@
 }
 },
 "hoiquy2": {
-"ban": "3.671",
+"ban": "3.672",
 "ngay": "2026-12-21",
 "kq": "✓ [iPhone] không lỗi đỏ trong Console",
 "dau": {
@@ -60,7 +60,7 @@
 "js/36e-dong-bo-lich.js": "6dbf179b11e8",
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
-"tests/hoiquy2.js": "d87d072e7242",
+"tests/hoiquy2.js": "26480175da8b",
 "tests/tv.js": "c3c66a54ff6d"
 }
 },
@@ -12681,7 +12681,7 @@
 }
 },
 "t470": {
-"ban": "3.671",
+"ban": "3.672",
 "ngay": "2026-12-21",
 "kq": "✓ t470 đạt hết",
 "dau": {
@@ -12711,9 +12711,41 @@
 "js/41-scan-sap-xep.js": "e22072804775",
 "js/69-bo-cuc-a.js": "c908dabd7872",
 "js/73-kho-chuan.js": "8e0c13f7f303",
-"js/99m-scan-khoi-phuc.js": "345e54e42296",
+"js/99m-scan-khoi-phuc.js": "decaaed1c665",
 "tests/t470.js": "5847eb969123",
 "tests/taogia.py": "1158f2034dc7",
+"tests/tv.js": "c3c66a54ff6d"
+}
+},
+"t471": {
+"ban": "3.672",
+"ngay": "2026-12-21",
+"kq": "✓ t471 đạt hết",
+"dau": {
+"index.html": "729aecadff29",
+"js/01-thu-vien.js": "0d6ced343e59",
+"js/02-nen.js": "b82d30be534b",
+"js/04-giao-dien.js": "9e14a7455042",
+"js/06-hop-thoai.js": "f9d2dbc77bff",
+"js/06a-dong-bo-cai-dat.js": "f45f340002f9",
+"js/06c-drive.js": "19a24913a4be",
+"js/07-cccd.js": "ff8f286b2af2",
+"js/11-khung-tab.js": "d024089b5a91",
+"js/12-scan.js": "0a837e436c3d",
+"js/12c-scan-camera-drive.js": "04ce307bb47f",
+"js/17-dong-bo-cai-dat.js": "2428b663686f",
+"js/20-khoi-dong.js": "eb98ccca93d9",
+"js/23-dieu-huong.js": "50153a26bfb1",
+"js/34-luu-ngan.js": "f89bc1a098e1",
+"js/36-dong-bo-khoi.js": "7170ce829bc7",
+"js/36b-dong-bo-nhat-ky.js": "7e4bbaf9402f",
+"js/36c-tien-do.js": "ef2d64d6d3b2",
+"js/36d-drive-doi.js": "74934fa35958",
+"js/36e-dong-bo-lich.js": "6dbf179b11e8",
+"js/39-gd.js": "89398f5cf42b",
+"js/69-bo-cuc-a.js": "c908dabd7872",
+"js/99m-scan-khoi-phuc.js": "decaaed1c665",
+"tests/t471.js": "9ab10ae731c9",
 "tests/tv.js": "c3c66a54ff6d"
 }
 }
