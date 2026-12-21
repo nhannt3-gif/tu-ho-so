@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 21/12/2026 — TK 2 · 3.670
+- Đã làm: gộp 3.669 (#733); 3.670 Giấy lĩnh "Tại Ngân hàng" ghi sẵn "Chính sách xã hội Gò Dầu" / để chấm (gl670 tự điền 1 lần). Ghi lại chuẩn gdx_gl_104 / 105. t469.
+- Chờ anh: "gộp" 3.670.
+
 ### 21/12/2026 — TK 2 · 3.669
 - Đã làm: gộp 3.668 (#732); 3.669 Giấy lĩnh dòng tên PGD: Ghi sẵn (mặc định, máy cũ tự điền 1 lần theo Bảng kê) / Để chấm. t468.
 - Chờ anh: "gộp" 3.669; thử máy thật 3.667–3.669.

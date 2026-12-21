@@ -18,7 +18,7 @@ var GDX_MD = {
   m12TimeMode:'blank', m12PrefillGio:'11 giờ 30 phút', m12PrefillNgay:'', m12NumRows:12,
   form:'m04', tab04:'don', soNguoi:'1', soTien:'80.000.000',
   /* 3.174 */ ky04Hom:true, ngayPhatTay:false, kyPGD:false, chucPGD:'KT. GIÁM ĐỐC|PHÓ GIÁM ĐỐC', soBan:2, gach04:'hien', m12GioHuy:'cham', m12NgayHuy:'cham', nhanh:{}, xem:true,
-  glLoai:'104', glKho:'a5', glIn:'gl', glChim:'nhat', glNgayCach:'hom', glNgayTay:'', glND:'Rút tiền', glPGD:'', glPGDCach:'san', glPGDDam:'dam', glNDNghieng:'nghieng', glTaiNH:'', glSo:'', glKHTK:'', glTKNo:'cham', glMaNH:'',
+  glLoai:'104', glKho:'a5', glIn:'gl', glChim:'nhat', glNgayCach:'hom', glNgayTay:'', glND:'Rút tiền', glPGD:'', glPGDCach:'san', glPGDDam:'dam', glNDNghieng:'nghieng', glTaiNH:'', glTaiNHCach:'san', glSo:'', glKHTK:'', glTKNo:'cham', glMaNH:'',
     bkChim:'nhat', bkCQ1:'NGÂN HÀNG CHÍNH SÁCH XÃ HỘI', bkCQ2:'CHI NHÁNH TỈNH TÂY NINH', bkPGD:'Gò Dầu', bkNgay:'cham', bkLoai:'chi', bkTen:'', bkDC:'', bkND:'', glMuc:[500000, 1000000, 2000000, 5000000]
 };
 var GDX = {zoom:0, daHoi:'', glQ:'', glKH:'', glTien:'', glHet:0, glTo:''};   /* lần làm việc: zoom (0 = vừa khung), đã hỏi cảnh báo của bản nào, Giấy lĩnh đang chọn */
@@ -31,6 +31,7 @@ function gdxC(){
   if(!c.glLoai104){ c.glLoai104 = 1; c.glLoai = '104'; }
   if(c.glKho==='a4bk') c.glKho = 'a4';   /* 3.193 (anh): Bảng kê tách thành mẫu riêng — Giấy lĩnh không còn in kèm */
   if(!c.bk193){ c.bk193 = 1; if(!c.bkPGD) c.bkPGD = c.diaDanh || GDX_MD.diaDanh; delete c.bkChia; }
+  if(!c.gl670){ c.gl670 = 1; if(!String(c.glTaiNH||'').trim()) c.glTaiNH = 'Chính sách xã hội '+(String(c.glPGD||'').trim() || c.bkPGD || c.diaDanh || GDX_MD.diaDanh); c.glTaiNHCach = 'san'; }   /* 3.670 (anh 21/12 "dòng tại ngân hàng cũng điền tên PGD Gò Dầu 'Chính sách xã hội Gò Dầu'") */
   if(!c.gl669){ c.gl669 = 1; if(!String(c.glPGD||'').trim()) c.glPGD = c.bkPGD || c.diaDanh || GDX_MD.diaDanh; c.glPGDCach = 'san'; }   /* 3.669 (anh 21/12 "không hiện tên PGD Gò Dầu" → "để chức năng ghi sẵn, và có thể để chấm"): mặc định ghi sẵn tên PGD (lấy theo Bảng kê) */
   if(c.glNgayCach==='gd' || !c.glNgayCach) c.glNgayCach = 'hom';   /* 3.182 (anh chốt): bỏ "ngày GD điểm" — ngày lĩnh chỉ Hôm nay · nhập ngày · để chấm */   /* 3.179 (anh chốt): Giấy lĩnh mặc định TK 104 tổ trưởng — chuyển 1 lần, sau đó giữ lựa chọn của anh */   /* 3.174: khai báo cũ "ghi sẵn giờ, ngày" → 2 lựa chọn riêng */
   return c;
@@ -866,7 +867,8 @@ function gdxGLMuc(k, kb){
   else if(k==='glso') h = '<div class="gdx-luoi"><label><span>Số</span>'+gdxIn1('glSo', 'trống = chấm')+'</label><label><span>KHTK</span>'+gdxIn1('glKHTK', 'trống = chấm')+'</label></div>';
   else if(k==='glphieu') h = gdxGLPhieuHTML(kb);
   else if(k==='glchim') h = gdxRadio('glChim', [['tat','Tắt'],['nhat','Nhạt'],['vua','Vừa'],['dam','Đậm']])+'<small class="gdx-ghi">Phiếu đã điền in theo mức chọn; phiếu trắng in mức Vừa (chọn Tắt thì cũng tắt).</small>';
-  else if(k==='gltai') h = gdxIn1('glTaiNH', 'trống = chấm (vd: NHCSXH PGD Gò Dầu)');
+  else if(k==='gltai') h = '<span class="gdx-1dong">'+gdxChip('Ghi sẵn', C.glTaiNHCach!=='cham', 'gdxDat(\'glTaiNHCach\', \'san\', 1)', '', 'In tên ngân hàng')+gdxChip('Để chấm', C.glTaiNHCach==='cham', 'gdxDat(\'glTaiNHCach\', \'cham\', 1)', '', 'Dòng chấm để ghi tay')+
+    (C.glTaiNHCach==='cham' ? '' : gdxIn1('glTaiNH', 'vd: Chính sách xã hội Gò Dầu'))+'</span>';   /* 3.670: ghi sẵn / để chấm */
   else if(k==='glnd') h = '<span class="gdx-1dong">'+gdxIn1('glND', 'Rút tiền')+gdxChip('<i>Nghiêng</i>', C.glNDNghieng!=='thuong', 'gdxDat(\'glNDNghieng\', \'nghieng\', 1)')+gdxChip('Thường', C.glNDNghieng==='thuong', 'gdxDat(\'glNDNghieng\', \'thuong\', 1)')+'</span>';
   else if(k==='glnh') h = '<div class="gdx-luoi"><label><span>Tài khoản ghi Nợ</span><select class="gdx-i" data-lenh="f26.gdxDat_svn" data-su="change" data-a1="glTKNo" data-a2="1"><option value="cham"'+(C.glTKNo!=='tk' ? ' selected' : '')+'>Để chấm (ngân hàng ghi)</option><option value="tk"'+(C.glTKNo==='tk' ? ' selected' : '')+'>= Tài khoản số của khách</option></select></label>'+
     '<label><span>Mã - Ngân hàng</span>'+gdxIn1('glMaNH', 'trống = chấm')+'</label></div>';
@@ -995,7 +997,7 @@ function gdxGLTrang(g, c, trang){
     '<div class="gl-than"><div class="gl-trai">'+
       r('Họ, tên khách hàng:', gdxGLO(g.ten, 'gl-dam'))+r('Địa chỉ:', gdxGLO(g.diaChi))+
       '<div class="gl-r"><span class="gl-n">CMT (Hộ chiếu) số:</span>'+gdxGLO(g.cccd)+'<span class="gl-n gl-n2">Ngày</span><span class="gl-ns">'+gdxGLNgayO(g.ncap ? String(g.ncap).slice(0, 10) : '')+'</span></div>'+
-      r('Nơi cấp:', gdxGLO(g.noiCap))+r('Tài khoản số:', gdxGLO(g.tk, 'gl-dam'))+r('Tại Ngân hàng:', gdxGLO(kb('glTaiNH')))+
+      r('Nơi cấp:', gdxGLO(g.noiCap))+r('Tài khoản số:', gdxGLO(g.tk, 'gl-dam'))+r('Tại Ngân hàng:', gdxGLO(c.glTaiNHCach==='cham' ? '' : kb('glTaiNH')))+
       '<div class="gl-len"><div class="gl-bcd">'+r('Yêu cầu cho rút tiền <i>(bằng chữ)</i>:', chu ? '<span class="gl-v gl-bc1">'+gdxE(chu)+'</span>' : gdxGLO(''))+'<div class="gl-r">'+(chu ? '<span class="gl-c gl-bc2"></span>' : gdxGLO(''))+'</div></div>'+
       r('Nội dung:', gdxGLO(kb('glND', 'Rút tiền'), c.glNDNghieng==='thuong' ? '' : 'gl-ng'))+'</div>'+   /* 3.201 (anh): chữ nội dung in nghiêng (mặc định) hoặc thường */
     '</div><div class="gl-phai"><div class="gl-phan">PHẦN DO NGÂN HÀNG GHI</div><div class="gl-hop2">'+hop('Tài khoản ghi Nợ', gdxGLO(!trang && c.glTKNo==='tk' ? g.tk : ''))+hop('Mã - Ngân hàng', gdxGLO(kb('glMaNH')))+'</div>'+
