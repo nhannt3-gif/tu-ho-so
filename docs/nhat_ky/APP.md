@@ -12,6 +12,12 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 21/12/2026 — App (phiên cloud) · 3.673
+- Đã làm: 3.673 tab mới 🪪 Scan CCCD — gói js/99n `SCC` (sổ tra Mẫu 31 + DS tổ, quét chọn nhiều ảnh / webcam, ghép 2 mặt, giữ cũ / dùng mới, ☁ Dựng lại từ Drive theo tên file, chốt chặn xóa nhận / gửi, kiểm khi mở, ✓ CCCD ở Tra cứu KH). Bỏ ý 3.673 cũ (truy vết nhật ký). t473.
+- Chờ anh: thử máy thật bảng 3.673 (nhất là ☁ Dựng lại trên dữ liệu thật); "gộp".
+- Bước tiếp (chưa duyệt code): chữ ký gắn theo người; tổ phó (cờ `SCC.TP`); ✓ ở danh sách tổ + màn thiếu CCCD TT/TP; bản 4 bỏ CCCD khỏi tab Scan cũ.
+- Lưu ý / bẫy: chốt chặn bọc `kdDbnAp` / `DBN.day` — đụng đồng bộ thì chạy t473 ⑤⑥. CSS chung `td:first-child` sticky 150px — bảng SCC đã ghi đè.
+
 ### 21/12/2026 — App (phiên cloud) · 3.672
 - Đã làm: 3.672 ☁ Nối lại bản khôi phục từ Drive (js/99m SKP.moNoi / keHoach / apNoi — chỉ GET Drive, ghép theo số CCCD, xem trước). t471.
 - Đính chính 3.671: file trên Drive không vào thùng rác → 146 bản mất theo đường khác (nghi: máy danh sách Scan thiếu đồng bộ "xóa" sang máy kia qua DBN choDay null) — CHƯA kiểm chứng.
