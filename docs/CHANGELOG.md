@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.672 — 21/12/2026 — Scan: ☁ Nối lại bản khôi phục từ Drive
+- **Nguồn:** anh 21/12 gửi ảnh thư mục Drive *Tủ hồ sơ / Scan chờ sắp xếp* (453 file: PDF `cccd-<số>` + `- Mặt trước / Mặt sau`) → "em chỉ cần đọc chỉ mục lại thư mục chứa" → "code".
+- **Đính chính 3.671:** file trên Drive không vào thùng rác → 146 bản không mất qua đường "xóa hẳn trong Thùng rác" (3.671 vá đường đó — vẫn đúng); bản ghi mất theo đường khác (nghi: máy có danh sách Scan thiếu đồng bộ "xóa" sang máy kia) — chưa kiểm chứng, chờ anh trả lời số máy / máy bị xóa dữ liệu.
+- **Gói js/99m `SKP` thêm:** nút **☁ Nối lại từ Drive** (thanh Chờ sắp xếp, khi đã cài Drive) → đọc thư mục chờ (`SKP.moNoi`, phân trang, **chỉ GET**) → `SKP.keHoach`: gom file theo tên (`SKP.boc`: PDF / mặt trước / mặt sau, hậu tố `(n)`), bỏ file đã thuộc bản trong app; ghép bản ♻ CCCD theo số (số đọc từ thẻ hoặc trong tên) — đúng 1 bộ + 1 bản → nối; nhiều bộ / nhiều bản cùng số, không thấy file, chưa đọc ra số, bản Tài liệu → giữ nguyên. Hộp xem trước → **☁ Nối n bản** (`SKP.apNoi`): `ten` = tên file Drive, `driveId` / `driveCha` / `anhDrive`, bỏ `khoiPhuc` / `chuaKhai`, không đặt `canDay` (không đẩy lại, không tạo trùng trên Drive).
+- **Phép thử:** t471 (5 ý, Drive giả).
+
 ## 3.671 — 21/12/2026 — Scan: sửa gốc bản khôi phục trống tên + lọc / dấu trùng
 - **Nguồn:** anh 21/12 "lỗi bị mất thông tin tài liệu scan" (146 bản trống tên sau ♻ Khôi phục) → "sửa từ gốc vì đây là phần quan trọng" → "code"; "các file đã lưu với tên đúng chuẩn".
 - **Gốc lỗi (js/36 `kdDbnAp`, đồng bộ nhật ký 3.627):** máy kia **xóa hẳn** bản scan đang ở Thùng rác (bấm tay / tự xóa 30 ngày) → máy này nhận `rac|id = null` chỉ bỏ bản ghi, dấu `xh|id` chỉ dò D.scan → **ảnh trong máy thành mồ côi** → thanh đỏ "còn n bản scan có ảnh…" → ♻ Khôi phục dựng bản trống tên (bản thừa của bản đã xóa). Đường cũ (js/17 gopChiMuc) có xóa ảnh, đường mới thiếu.
