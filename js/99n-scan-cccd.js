@@ -92,7 +92,7 @@ var SCC = (function(){
     if(!r.ap && d.tenThon) r.ap = d.tenThon;
     return r; };
   /* còn vay = có món vay ở Mẫu 31 MỚI NHẤT đã nạp (danh bạ giữ kỳ cũ của người đã tất toán → không tính) */
-  M.conVay = function(c){ if(!c || !(c.mon>0)) return false; var m = typeof slMau31Moi==='function' && typeof SLM!=='undefined' && SLM && SLM.bang ? slMau31Moi() : '';
+  M.conVay = function(c){ if(!c || !(c.mon>0)) return false; var m = (KHO.dsKyHS ? KHO.dsKyHS() : [])[0] || '';   /* kỳ Mẫu 31 mới nhất (qua KHO) */
     return !m || !c.ky || typeof slThuTu!=='function' || slThuTu(c.ky)>=slThuTu(m); };
   /* tra theo ô Số (12 / 9 số CCCD · 10 số mã KH) hoặc Họ tên → người | {ds:[ứng viên]} | {khong, ly} */
   M.tra = function(o){
@@ -394,7 +394,7 @@ var SCC = (function(){
   M.veLai = function(){ var e = document.getElementById('tr7'); if(e && M.dangTab()) M.veTab(e); };
   M.mo = function(){ if(typeof dhSL==='function') dhSL('scc'); };
   M.css = function(){ if(document.getElementById('scc-css')) return; var s = document.createElement('style'); s.id = 'scc-css'; s.textContent = M.CSS; document.head.appendChild(s); };
-  M.CSS = '.scc-trang{max-width:1180px;padding:10px 12px 40px}.scc-trang h3{margin:4px 0 8px;font-size:calc(17px*var(--co))}'+
+  M.CSS = '.scc-trang{max-width:none;padding:10px 12px 40px}.scc-trang h3{margin:4px 0 8px;font-size:calc(17px*var(--co))}'+
     '.scc-bao{margin:6px 0;padding:6px 10px;border-radius:8px;border:1px solid var(--vang);background:var(--vang-nen)}.scc-bao.do{border-color:var(--do);background:var(--do-nen)}'+
     '.scc-bang{width:100%;border-collapse:collapse;margin-top:8px}.scc-bang th,.scc-bang td{border-bottom:1px solid var(--vien);padding:5px 6px;vertical-align:top;text-align:left}'+
     '.scc-bang td:first-child,.scc-bang th:first-child{min-width:0;position:static;border-right:0;background:inherit}.scc-hang td:first-child{width:1%}.scc-bang th{font-size:calc(12px*var(--co));color:var(--chu-phu);font-weight:600}.scc-anh{width:150px}.scc-anh img{width:140px;height:88px;object-fit:contain;background:#0002;border-radius:6px;display:block}'+
@@ -625,6 +625,7 @@ var SCC = (function(){
       '<button class="nut-them" data-lenh="scc.quet" title="Quét CCCD: chọn nhiều ảnh có sẵn hoặc webcam / máy quét"><span class="cong">+</span> Quét bản mới</button>'+
       '<button class="nut-bot" data-lenh="scc.xoa" title="Xóa các bản đã tích (vào Thùng rác)">🗑 Xóa</button>'+
       '<button class="phu nut-chep" data-lenh="scc.chep" title="Chép file CCCD các bản đã tích (Ctrl+V vào thư mục / Zalo — cần cầu nối máy tính)">📋 Chép</button>'+
+      '<button class="phu nut-in" data-lenh="scc.inGhep" title="In các bản đã tích — 4 người / trang A4 (chưa tích: in người đang xem ở khung xem)">🖨 In</button>'+   /* 3.678 (anh 22/12 "cho hiện nút in ra luôn") */
       '<button class="phu tl-loc'+(so ? ' co' : '')+(M.V.locMo ? ' bat' : '')+'" data-lenh="scc.locMo" title="Lọc địa bàn: Xã › Điểm GD › Hội › Ấp › Tổ">⚲ Lọc'+(so ? ' ('+so+')' : '')+' ▾</button>'+
       '<button class="phu tl-sap" data-lenh="scc.ngay" title="Nhóm danh sách theo ngày / tuần / tháng">⇅ '+({ngay:'Ngày', tuan:'Tuần', thang:'Tháng'}[M.V.nhom] || 'Ngày')+' ▾</button>'+
       '<span class="tl-kx">'+kx('ds', '☰', 'Danh sách')+kx('cay', '🌳', 'Cây địa bàn')+kx('bang', '▦', 'Bảng')+'</span>'+
@@ -943,7 +944,7 @@ var SCC = (function(){
     chonHetBan:function(){ (M.R ? M.R.ds : []).forEach(function(o){ if(!o.thieu) M.V.chon[o.id] = 1; }); M.veDs(); },
     boChon:function(){ M.V.chon = {}; M.veDs(); },
     xoa:function(){ M.xoaIds(Object.keys(M.V.chon)); }, xoa1:function(el){ M.xoaIds([M.id(el)]); }, chep:function(){ M.chep(); },
-    inGhep:function(){ var ds = M.chonDs(); if(!ds.length) return bao('Tích ☐ các dòng cần in rồi bấm 🖨 In ghép.', 4); if(typeof inGhep==='function') inGhep(ds.map(function(k){ return k.id; })); },
+    inGhep:function(){ var ds = M.chonDs(); if(!ds.length && M.V.id) ds = (D.scan || []).filter(function(k){ return k.id===M.V.id; }); if(!ds.length) return bao('Tích ☐ các dòng cần in (hoặc chọn 1 người ở khung xem) rồi bấm 🖨 In.', 4); if(typeof inGhep==='function') inGhep(ds.map(function(k){ return k.id; })); },
     khaiChung:function(){ var ds = M.chonDs(); if(!ds.length) return bao('Tích ☐ các dòng cần khai.', 3); M.sua(ds.map(function(k){ return k.id; })); },
     sua:function(el){ M.sua(M.id(el)); }, luuSua:function(){ M.luuSua(); },
     sTim:function(el){ M.sTim(el.value); }, sTra:function(){ M.sTra(); }, sDien:function(){ M.sDien(); },
