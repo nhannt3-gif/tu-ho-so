@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.681
+- Đã làm: gộp PR 743–745 (3.678–3.680). 3.681 thanh bên vẽ 1 lần sau DOMContentLoaded (anh "em cho vẽ 1 lần đồng bộ") — Scan CCCD / Ma trận PDF không hiện chậm. t481.
+- Bước tiếp: 3.682 ✍ Chữ ký trong Scan CCCD → tab Scan mới → gỡ CCCD khỏi tab Scan cũ.
+- Lưu ý / bẫy: mục thanh bên do file 99* thêm vào DH_MUC — giờ vẽ sau khi nạp hết file, không cần tự gọi dhVe.
+
 ### 22/12/2026 — App (phiên cloud) · 3.680
 - Đã làm: 3.680 Scan CCCD quét theo luồng tab Scan cũ ① Chỉnh › ② Xem › ③ Lưu & gửi; ảnh vẫn do QUET cắt (anh: bộ mới nhận viền tốt hơn). t480. Nhánh tách từ 3.679 (PR 743 → 744 → bản này, gộp theo thứ tự).
 - Bước tiếp: 3.681 ✍ Chữ ký trong Scan CCCD → tab Scan mới → gỡ CCCD khỏi tab Scan cũ.

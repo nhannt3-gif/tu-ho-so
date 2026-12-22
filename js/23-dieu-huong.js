@@ -183,7 +183,9 @@ function ttDung(){
 window.addEventListener('resize', function(){ clearTimeout(TTB.rz); TTB.rz = setTimeout(ttDung, 150); });
 /* khởi động (cuối file: mọi biến đã khai) */
 document.body.classList.add('co-tb');
-dhVe(); dtVe();
+/* 3.681 (anh 22/12 "mục scan cccd thường dựng chậm sau các mục khác" → "em cho vẽ 1 lần đồng bộ"): trước vẽ thanh bên ngay khi nạp file này — các mục do file nạp sau
+   thêm vào (🪪 Scan CCCD js/99n, 🗂 Ma trận PDF js/99i) chưa có, tới lần vẽ lại mới hiện. Nay chờ nạp xong mọi file (DOMContentLoaded) rồi vẽ 1 lần đủ mục. */
+(function(){ var ve = function(){ dhVe(); dtVe(); }; if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', ve); else ve(); })();
 setTimeout(function(){ if(typeof slNap==='function' && typeof SL_SAN!=='undefined'){ if(SL_SAN) kyChungVe(); else slNap(); } }, 2500);   /* 3.149: ô Kỳ chung có ngay ở đầu trang */
 
 /* ---------- 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f23.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng hàm cũ, tham số ở data-a1…, data-dong="1" = đóng hộp trước ---------- */

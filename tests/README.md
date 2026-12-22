@@ -320,6 +320,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t477.js` | 3.678 🪪 Scan CCCD luật gán tổ (TT → tổ mình · còn vay Mẫu 31 mới nhất → tổ · hết vay / TT cũ → chỉ ấp) + ✏ Sửa cây LỌC ĐỊA BÀN 'sccs' (chọn sẵn, không đổi lọc tab) + 💡 gợi ý (tổ cũ, ấp theo địa chỉ thẻ) + chọn tổ / tới ấp / Bỏ. |
 | `node tests/t478.js` | 3.679 🪪 Scan CCCD bản trùng: nhóm theo mã KH ⇄ số CCCD (Mẫu 31, DS tổ), người khác không gộp, chip ⧉ + huy hiệu + lọc cạnh nhau, Gộp giữ bản có ảnh + bổ sung tên / mã KH / file Drive, lúc quét nhận bản theo mã KH, Dựng lại Drive không thêm trùng. |
 | `node tests/t480.js` | 3.680 🪪 Scan CCCD quét theo luồng tab Scan cũ: ① Chỉnh (người × 2 mặt, ảnh gốc khung, chạm đổi chỗ giữa 2 người → tra lại, ▲▼ người, ⇄) · ② Xem PDF thẻ · ③ 5 việc (In / Lưu máy / Gửi / JPG / Lưu) · Lưu: đủ người rõ lưu luôn + dọn ảnh tạm, chưa rõ giữ hàng. |
+| `node tests/t481.js` | 3.681 Thanh bên vẽ 1 lần đủ mục: không lần vẽ nào thiếu 🪪 Scan CCCD / 🗂 Ma trận PDF, Scan CCCD sau Scan, bấm mở tab. |
 
 
 
