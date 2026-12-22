@@ -224,6 +224,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.683) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Quét CCCD từ PDF nhiều trang (thẻ trên nền trắng) | Đủ thẻ các trang ở ① Chỉnh | |
+| 2 | Quét Bản photo từ PDF nhiều trang | Mỗi trang tách 2 mặt | |
+| 3 | Tích vài bản → 💾 Lưu PDF | Ra file PDF 4 người / A4 | |
+| 4 | ☁ Lên Drive | Các bản lên Drive ngay | |
+
+**Ghi chú kỹ thuật 3.683:** `QUET.trangPDF(f, loai, to)` → [{goc, to}] (scDoThe js/81 cho CCCD); `to` bản photo nhiều trang = `tệp-trang`. SCC lệnh `luuPDF` / `lenDrive` (nạp HS.ds = D.scan trước).
+
 ### Danh sách thử trên máy thật (3.682) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

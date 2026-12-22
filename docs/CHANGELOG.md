@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.683 — 22/12/2026 — 🪪 Scan CCCD: quét PDF nhiều trang · Lưu PDF / Lên Drive bản đã chọn
+- **Nguồn:** anh duyệt rà soát Scan cũ ↔ Scan CCCD ("em code và gộp theo đề xuất") — mục A1, A4.
+- **PDF nhiều trang (A1):** dịch vụ quét chung QUET đọc mọi trang (tối đa 40). 🪪 CCCD: mỗi trang dò 1–2 thẻ trên nền trắng (bộ dò của tab Scan cũ, js/81), không dò được → lấy nguyên trang; 🗎 Bản photo: mỗi trang 1 tờ (tách 2 thẻ). Trước: chỉ trang 1.
+- **Thanh chọn (A4):** + 💾 Lưu PDF (ghép 4 người / A4, lưu vào máy) · ☁ Lên Drive (đưa ngay, không chờ đồng bộ) — dùng hàm tab Scan cũ luuTheRaMay / lenDriveThe.
+- **Phép thử:** t483 (4 ý, dữ liệu giả) — code cũ trượt ①②.
+
 ## 3.682 — 22/12/2026 — 🪪 Scan CCCD: tra ra 1 dòng cho người vừa vay vừa là tổ trưởng
 - **Nguồn:** anh 22/12 "vừa vay, vừa tt cũ chỉ cần hiện 1 dòng".
 - **Trước:** 🔎 Tra trong hộp Sửa nối kết quả Mẫu 31 và Danh sách tổ trưởng → 1 người 2 dòng.

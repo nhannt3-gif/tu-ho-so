@@ -322,6 +322,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t480.js` | 3.680 🪪 Scan CCCD quét theo luồng tab Scan cũ: ① Chỉnh (người × 2 mặt, ảnh gốc khung, chạm đổi chỗ giữa 2 người → tra lại, ▲▼ người, ⇄) · ② Xem PDF thẻ · ③ 5 việc (In / Lưu máy / Gửi / JPG / Lưu) · Lưu: đủ người rõ lưu luôn + dọn ảnh tạm, chưa rõ giữ hàng. |
 | `node tests/t481.js` | 3.681 Thanh bên vẽ 1 lần đủ mục: không lần vẽ nào thiếu 🪪 Scan CCCD / 🗂 Ma trận PDF, Scan CCCD sau Scan, bấm mở tab. |
 | `node tests/t482.js` | 3.682 🪪 Scan CCCD Tra trong hộp Sửa: vay + TT cũ / TT hiện tại cùng số / mã → 1 dòng đủ nhãn; Chọn đúng tổ / vai; TT không có Mẫu 31 vẫn dòng riêng. |
+| `node tests/t483.js` | 3.683 QUET đọc PDF nhiều trang (CCCD 2 thẻ / trang → 4 ảnh; photo mỗi trang 1 tờ) · ảnh thường 1 ảnh · Scan CCCD thanh chọn 💾 Lưu PDF / ☁ Lên Drive. |
 
 
 

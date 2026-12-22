@@ -28,6 +28,7 @@
    3.680 (anh 22/12 "hiện phần chỉnh… các bước chọn in hay lưu" · "đọc lại quy trình scan cũ"): quét xong → ① Chỉnh › ② Xem › ③ Lưu & gửi như tab Scan cũ,
       ảnh vẫn do QUET cắt (anh: bản mới nhận viền tốt hơn) — M.buoc1 / buoc2 / buoc3.
    3.682 (anh 22/12 "vừa vay, vừa tt cũ chỉ cần hiện 1 dòng"): 🔎 Tra trong hộp Sửa — người có ở Mẫu 31 và Danh sách tổ trưởng (cùng mã KH / số) hiện 1 dòng, đủ nhãn — M.gopKQ.
+   3.683 (anh duyệt rà soát Scan cũ ↔ mới, A1 · A4): quét PDF nhiều trang (QUET.trangPDF) · thanh chọn + 💾 Lưu PDF · ☁ Lên Drive (luuTheRaMay / lenDriveThe như tab Scan cũ).
    ES5, 1 không gian tên; cắm rút: bỏ dòng <script> → mất tab Scan CCCD, chốt chặn, dấu ✓ — phần khác như cũ. ===== */
 var SCC = (function(){
   var M = {TP:false, SO:null, HANG:[], loc:'tat', tim:'', CHAN:10, KH:null, canhBao:null};
@@ -701,7 +702,8 @@ var SCC = (function(){
   M.chonDs = function(){ return Object.keys(M.V.chon).map(function(id){ return (D.scan || []).filter(function(k){ return k.id===id; })[0]; }).filter(Boolean); };
   M.thanhChonHTML = function(){ var n = M.chonDs().length; if(!n) return '';
     return '<div class="thanh-chon scc-chon"><span>Đã chọn <b>'+n+'</b> bản</span>'+
-      GD.nut({chu:'🖨 In ghép ('+Math.ceil(n/4)+' trang A4)', lenh:'scc.inGhep', tit:'In 4 người / trang A4'})+GD.nut({chu:'✏ Khai chung tổ', lenh:'scc.khaiChung', tit:'Gán cùng tổ / ấp cho các bản đã chọn'})+
+      GD.nut({chu:'🖨 In ghép ('+Math.ceil(n/4)+' trang A4)', lenh:'scc.inGhep', tit:'In 4 người / trang A4'})+GD.nut({chu:'💾 Lưu PDF', lenh:'scc.luuPDF', tit:'Ghép các bản đã chọn thành 1 file PDF (4 người / A4) lưu vào máy'})+GD.nut({chu:'☁ Lên Drive', lenh:'scc.lenDrive', tit:'Đưa ngay các bản đã chọn lên Drive (bình thường app tự đưa khi đồng bộ)'})+
+      GD.nut({chu:'✏ Khai chung tổ', lenh:'scc.khaiChung', tit:'Gán cùng tổ / ấp cho các bản đã chọn'})+
       GD.nut({chu:'📋 Chép', lenh:'scc.chep'})+GD.nut({chu:'🗑 Xóa', lenh:'scc.xoa'})+GD.nut({chu:'Bỏ chọn', lenh:'scc.boChon'})+'</div>'; };
   M.thanHTML = function(R){ var MAX = 400, ds = R.ds.slice(0, MAX), rong = M.rongKX() && M.V.xem!=='cay';
     var than = !R.ds.length ? '<div class="rong">'+(M.loc==='thieu' ? 'Tổ trưởng nào cũng đã có CCCD'+(M.coPV() ? ' (trong địa bàn đang lọc)' : '')+'.' : 'Chưa có bản CCCD nào'+(M.loc!=='tat' || M.tim || M.coPV() ? ' khớp bộ lọc' : '')+'.')+'</div>' :
@@ -1012,7 +1014,9 @@ var SCC = (function(){
     chonHetBan:function(){ (M.R ? M.R.ds : []).forEach(function(o){ if(!o.thieu) M.V.chon[o.id] = 1; }); M.veDs(); },
     boChon:function(){ M.V.chon = {}; M.veDs(); },
     xoa:function(){ M.xoaIds(Object.keys(M.V.chon)); }, xoa1:function(el){ M.xoaIds([M.id(el)]); }, chep:function(){ M.chep(); },
-    inGhep:function(){ var ds = M.chonDs(); if(!ds.length && M.V.id) ds = (D.scan || []).filter(function(k){ return k.id===M.V.id; }); if(!ds.length) return bao('Tích ☐ các dòng cần in (hoặc chọn 1 người ở khung xem) rồi bấm 🖨 In.', 4); if(typeof inGhep==='function') inGhep(ds.map(function(k){ return k.id; })); },
+    luuPDF:function(){ if(typeof HS!=='undefined') HS.ds = D.scan; var ds = M.chonDs(); if(!ds.length) return bao('Tích ☐ các dòng cần lưu PDF.', 3); if(typeof luuTheRaMay==='function') luuTheRaMay(ds.map(function(k){ return k.id; })); },   /* 3.683: như thanh chọn tab Scan cũ */
+    lenDrive:function(){ if(typeof HS!=='undefined') HS.ds = D.scan; var ds = M.chonDs(); if(!ds.length) return bao('Tích ☐ các dòng cần đưa lên Drive.', 3); if(typeof lenDriveThe==='function') lenDriveThe(ds.map(function(k){ return k.id; })); },
+    inGhep:function(){ if(typeof HS!=='undefined') HS.ds = D.scan; var ds = M.chonDs(); if(!ds.length && M.V.id) ds = (D.scan || []).filter(function(k){ return k.id===M.V.id; }); if(!ds.length) return bao('Tích ☐ các dòng cần in (hoặc chọn 1 người ở khung xem) rồi bấm 🖨 In.', 4); if(typeof inGhep==='function') inGhep(ds.map(function(k){ return k.id; })); },
     khaiChung:function(){ var ds = M.chonDs(); if(!ds.length) return bao('Tích ☐ các dòng cần khai.', 3); M.sua(ds.map(function(k){ return k.id; })); },
     sua:function(el){ M.sua(M.id(el)); }, luuSua:function(){ M.luuSua(); },
     sTim:function(el){ M.sTim(el.value); }, sTra:function(){ M.sTra(); }, sDien:function(){ M.sDien(); },

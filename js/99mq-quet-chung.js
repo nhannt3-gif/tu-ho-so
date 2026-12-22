@@ -38,14 +38,26 @@ var QUET = (function(){
   M.cv = function(it){ return typeof QTL!=='undefined' ? QTL.anh(it.goc, it.id) : anhTuBlob(it.goc).then(function(im){ var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); return c; }); };
   M.cat = function(cv, x, tuDong){ return typeof XLN!=='undefined' ? XLN.lam(cv, x, tuDong, 0.9) : canvasRaBlob(xuLyTuAnh(cv, x, tuDong), 0.9); };
   M.ghiQ = function(it, x){ it.q = {khung:x.khung, tin:x.tin, xoay:x.xoay || 0, mat:x.mat, loc:x.loc}; };
-  /* 1 file → [phần tử]: PDF lấy trang 1; bản photo → tách 2 thẻ (sxChiaDoi js/51), lọc Photo rõ */
+  /* 3.683 (anh 22/12 duyệt rà soát Scan cũ ↔ mới, mục A1): PDF đọc MỌI trang (tối đa 40) — 🪪 CCCD: mỗi trang dò 1–2 thẻ trên nền trắng (scDoThe js/81,
+     như tab Scan cũ), không dò được → nguyên trang; 🗎 Bản photo: mỗi trang 1 tờ. Trước: chỉ trang 1. → [{goc, to}] */
+  M.trangPDF = function(f, loai, to){
+    if(typeof PDFA==='undefined' || typeof sanSangPDF!=='function') return (typeof qcTrangPDF==='function' ? qcTrangPDF(f) : Promise.resolve(null)).then(function(g){ return g ? [{goc:g, to:to}] : []; });
+    return xongTV.then(function(){ if(!sanSangPDF()) throw new Error('Chưa tải được bộ đọc PDF'); return f.arrayBuffer(); }).then(function(ab){ return PDFA.mo(ab); }).then(function(doc){
+      var n = Math.min(doc.numPages || 1, 40), ra = [], p = Promise.resolve();
+      for(var so = 1; so<=n; so++) p = p.then(function(so){ return PDFA.veTrang(doc, so, {rong:2000, toiDa:4}).then(function(c){
+        var the = loai==='cccd' && typeof scDoThe==='function' ? scDoThe(c) : null, ds = the && the.length ? the : [c];
+        return ds.reduce(function(p2, x){ return p2.then(function(){ return canvasRaBlob(x, 0.92).then(function(b){ ra.push({goc:b, to:n>1 ? to+'-'+so : to}); }); }); }, Promise.resolve()); }); }.bind(null, so));
+      return p.then(function(){ return ra; }); }); };
+  /* 1 file → [phần tử]; bản photo → tách 2 thẻ (sxChiaDoi js/51), lọc Photo rõ */
   M.mot = function(f, loai, to){
     var laPdf = /pdf$/i.test(f.type || '') || /\.pdf$/i.test(f.name || '');
-    return (laPdf ? (typeof qcTrangPDF==='function' ? qcTrangPDF(f) : Promise.resolve(null)) : Promise.resolve(f)).then(function(goc){
-      if(!goc) throw new Error('Không mở được file '+(f.name || ''));
-      return loai==='photo' && typeof sxChiaDoi==='function' ? sxChiaDoi(goc).catch(function(){ return [goc]; }) : [goc]; })
-      .then(function(ds){ return ds.reduce(function(p, goc, j){ return p.then(function(ra){
-        var it = {id:idMoi(), ten:f.name || '', loai:loai, goc:goc, to:to, viTri:j};
+    return (laPdf ? M.trangPDF(f, loai, to) : Promise.resolve([{goc:f, to:to}])).then(function(tr){
+      if(!tr.length) throw new Error('Không mở được file '+(f.name || ''));
+      return tr.reduce(function(p, t){ return p.then(function(ra){
+        return (loai==='photo' && typeof sxChiaDoi==='function' ? sxChiaDoi(t.goc).catch(function(){ return [t.goc]; }) : Promise.resolve([t.goc]))
+          .then(function(g){ return ra.concat(g.map(function(x, j){ return {goc:x, to:t.to, j:j}; })); }); }); }, Promise.resolve([])); })
+      .then(function(ds){ return ds.reduce(function(p, o, j){ var goc = o.goc; j = o.j; return p.then(function(ra){
+        var it = {id:idMoi(), ten:f.name || '', loai:loai, goc:goc, to:o.to, viTri:j};
         return M.cv(it).then(function(cv){ var x = {che:'the'}; if(loai==='photo') x.loc = 'photo';
           return M.cat(cv, x, true).then(function(b){ it.b = b; M.ghiQ(it, x); it.mat = x.mat || (loai==='photo' ? (j ? 'sau' : 'truoc') : 'truoc'); ra.push(it); return ra; }); }); }); }, Promise.resolve([])); }); };
   M.xuLy = function(files, loai, tienDo){
