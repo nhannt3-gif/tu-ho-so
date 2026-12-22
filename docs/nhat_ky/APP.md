@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.683
+- Đã làm: gộp 3.682 (PR 747, hồi quy 360/360). 3.683 QUET đọc PDF nhiều trang + thanh chọn Lưu PDF / Lên Drive. t483.
+- Bước tiếp: 3.684 Rà hàng loạt + hạn thẻ → Quét CCCD ở form lưu kiểu mới → gỡ dần code Scan cũ.
+
 ### 22/12/2026 — App (phiên cloud) · 3.682
 - Đã làm: 3.682 Tra trong hộp Sửa gộp 1 dòng vay + tổ trưởng (M.gopKQ, t482). Rà soát Scan cũ ↔ Scan CCCD; anh duyệt "code và gộp theo đề xuất".
 - Bước tiếp (đề xuất đã duyệt): PDF nhiều trang + Lưu PDF / Lên Drive chọn nhiều → Rà hàng loạt + hạn thẻ → Quét CCCD ở form lưu kiểu mới → gỡ dần code Scan cũ. Chữ ký: anh yêu cầu sau khi CCCD ổn.
