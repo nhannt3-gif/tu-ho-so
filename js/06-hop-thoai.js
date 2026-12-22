@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.683', ds:[
+var CO_GI_MOI = {ban:'3.684', ds:[
+  ["🪪 Scan CCCD ⋯ › 🔎 Rà đọc lại: đọc số trên ảnh hàng loạt (bản chưa đọc / tất cả), có nút Dừng", "dhSL('scc')"],
+  ["🪪 Scan CCCD chip 🔎 Cần rà: ⏰ thẻ hết hạn · số trên thẻ lệch bản lưu / Mẫu 31 · Mẫu 31 còn CMND cũ", "dhSL('scc')"],
   ["🪪 Scan CCCD quét từ PDF nhiều trang: mỗi trang dò 1–2 thẻ trên nền trắng (trước chỉ đọc trang 1); bản photo PDF mỗi trang 1 tờ", "dhSL('scc')"],
   ["🪪 Scan CCCD tích chọn nhiều bản: thêm 💾 Lưu PDF · ☁ Lên Drive (như tab Scan cũ)", "dhSL('scc')"],
   ["🪪 Scan CCCD › ✏ Sửa › 🔎 Tra: người vừa vay vừa là tổ trưởng (cũ / hiện tại) chỉ hiện 1 dòng, đủ nhãn", "dhSL('scc')"],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.683', ds:[
   ["🪪 Scan CCCD ✏ Sửa: chọn tổ / ấp trên cây LỌC ĐỊA BÀN + 💡 Máy gợi ý (tổ cũ, ấp theo địa chỉ trên thẻ, tổ trưởng nghi)", "dhSL('scc')"],
   ["🪪 Scan CCCD nhận tổ trưởng kỹ hơn: tổ trưởng không vay / đã tất toán (Danh sách tổ trống Mã TT), file ghi CMND cũ, mất số 0 đầu, khớp họ tên + ngày sinh", "dhSL('scc')"],
   ["🪪 Scan CCCD: chỉ trùng họ tên + cùng tổ → ⚠ Có thể là tổ trưởng (anh xác nhận ở ✏ › 👑); khung xem ghi Nhận TT theo gì", "dhSL('scc')"],
-  ["🪪 Scan CCCD › ✏ Sửa bản quét làm lại theo hộp cũ: trái ô nhập, phải ảnh 2 mặt thẻ; khung App đọc từ thẻ (số, họ tên, ngày sinh) + 🪪 Đọc lại", "dhSL('scc')"],
-  ["🪪 Scan CCCD › ✏: 🔎 Tra Mẫu 31 các kỳ · 👑 Tra DS tổ trưởng các kỳ → bảng kết quả, bấm Chọn mới điền; địa bàn Xã › Điểm › Ấp → bấm tổ", "dhSL('scc')"],
-  ["🪪 Scan CCCD: bản chưa có tổ vẫn hiện khi lọc Xã / Ấp · 💾 Xuất file (CCCD 2 mặt · Ảnh khách = mặt trước · Chữ ký) ở khung xem", "dhSL('scc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🪪 Scan CCCD › ✏ Sửa bản quét làm lại theo hộp cũ: trái ô nhập, phải ảnh 2 mặt thẻ; khung App đọc từ thẻ (số, họ tên, ngày sinh) + 🪪 Đọc lại", "dhSL('scc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.684 · Scan CCCD › ⋯ › 🔎 Rà đọc lại bản chưa đọc",
+    "3.684 · Scan CCCD › chip 🔎 Cần rà — rê chuột lên ⏰ / 🔎 xem lý do",
     "3.683 · Scan CCCD › Quét bản mới › Ảnh có sẵn › chọn PDF nhiều trang → đủ các thẻ",
     "3.683 · Scan CCCD › tích vài bản → 💾 Lưu PDF / ☁ Lên Drive",
     "3.682 · Scan CCCD › ✏ Sửa bản của tổ trưởng cũ còn vay → 🔎 Tra: 1 dòng M31 • vay TT cũ",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.683', ds:[
     "3.677 · Scan CCCD › ⚠ Cần khai: dòng \"Có thể là tổ trưởng …\" → ✏ › 👑 Tra DS tổ trưởng → Chọn → Lưu → thành TT",
     "3.677 · Scan CCCD › chip TT còn thiếu CCCD giảm đúng",
     "3.676 · Scan CCCD › ✏ 1 dòng → thấy ảnh 2 mặt bên phải, khung App đọc từ thẻ, bảng tra; bấm Chọn 1 dòng → điền đủ tên / mã KH / CCCD / tổ → Ctrl+Enter lưu",
-    "3.676 · Scan CCCD › ✏ → 👑 Tra DS tổ trưởng → tổ trưởng cũ hiện TT cũ kèm các kỳ",
-    "3.676 · Scan CCCD › ⚲ Lọc chọn Xã → bản khai tay xã / ấp (chưa có tổ) vẫn hiện",
-    "3.676 · Scan CCCD › ▣ Khung xem → 💾 Xuất file → 3 file JPG nhẹ"],
+    "3.676 · Scan CCCD › ✏ → 👑 Tra DS tổ trưởng → tổ trưởng cũ hiện TT cũ kèm các kỳ"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

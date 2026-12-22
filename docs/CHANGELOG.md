@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.684 — 22/12/2026 — 🪪 Scan CCCD: 🔎 Rà đọc lại hàng loạt · ⏰ thẻ hết hạn
+- **Nguồn:** anh duyệt rà soát Scan cũ ↔ Scan CCCD ("em code và gộp theo đề xuất") — mục A2 (bản gọn của 🔎 Rà CCCD đã lưu, tab Scan cũ js/42).
+- **⋯ › 🔎 Rà đọc lại** bản chưa đọc / tất cả: đọc QR / mã máy đọc trên ảnh 2 mặt, ghi kết quả vào bản lưu; có nút Dừng; xong tự lọc chip Cần rà.
+- **Cảnh báo mỗi bản** (huy hiệu ⏰ / 🔎 sau họ tên, rê chuột xem lý do; chip **🔎 Cần rà (n)**): thẻ hết hạn (hạn in trên thẻ hoặc mốc tuổi 14/25/40/60; CMND 9 số hết hiệu lực 01/01/2025) · số đọc trên thẻ khác số đã lưu · số trên thẻ là của mã KH khác · Mẫu 31 còn số CMND cũ · Mẫu 31 ghi số khác thẻ. Chỉ báo, không tự sửa.
+- **Kỹ thuật:** file mới `js/99n3-scan-cccd-ra.js` (gắn vào SCC, cắm rút).
+- **Phép thử:** t484 (7 ý, dữ liệu giả).
+
 ## 3.683 — 22/12/2026 — 🪪 Scan CCCD: quét PDF nhiều trang · Lưu PDF / Lên Drive bản đã chọn
 - **Nguồn:** anh duyệt rà soát Scan cũ ↔ Scan CCCD ("em code và gộp theo đề xuất") — mục A1, A4.
 - **PDF nhiều trang (A1):** dịch vụ quét chung QUET đọc mọi trang (tối đa 40). 🪪 CCCD: mỗi trang dò 1–2 thẻ trên nền trắng (bộ dò của tab Scan cũ, js/81), không dò được → lấy nguyên trang; 🗎 Bản photo: mỗi trang 1 tờ (tách 2 thẻ). Trước: chỉ trang 1.
