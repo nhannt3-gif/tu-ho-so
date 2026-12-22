@@ -1,6 +1,6 @@
 // 3.271 — CCCD lưu 3 file lên Drive (PDF + Mặt trước.jpg + Mặt sau.jpg, chung thư mục), đổi tên / dời / thùng rác đi theo PDF,
 // bản cũ còn ảnh → đưa ảnh lên (không dựng lại PDF); máy B không có ảnh → tải ảnh từ Drive; bản chỉ có PDF → cắt 2 thẻ (PDF gốc giữ nguyên),
-// 🔎 Rà "Ảnh cắt từ PDF" (Bỏ ảnh cắt); bảng đối chiếu đọc được ↔ Mẫu 31; CMND 9 số. Drive giả (tests/fakedrive.js), ảnh thẻ GIẢ.
+// bảng đối chiếu đọc được ↔ Mẫu 31; CMND 9 số. Drive giả (tests/fakedrive.js), ảnh thẻ GIẢ.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const fs=require('fs'), path=require('path'); const drive=require('./fakedrive.js')();
 (async()=>{ const b=await chromium.launch(); const loi=[], o=[];
@@ -63,15 +63,7 @@ const fs=require('fs'), path=require('path'); const drive=require('./fakedrive.j
  const nd1 = drive.F[rP.pdf].nhanNoiDung||0;
  await B.evaluate(async()=>{ const k = D.scan.find(x=>x.id==='t210p'); k.canDay = true; k.ghi = 'sửa'; await dayMotScan(k); });
  ok('bản cắt từ PDF đồng bộ lại → không dựng lại PDF từ ảnh cắt (PDF gốc không bị ghi đè)', (drive.F[rP.pdf].nhanNoiDung||0)===nd1);
- /* 🔎 Rà: khối "Ảnh cắt từ PDF — anh xem lại" → Bỏ ảnh cắt */
- const rR = await B.evaluate(async()=>{ const w=t=>new Promise(r=>setTimeout(r,t)); D.scan.forEach(k=>{ if(k.id!=='t210p') k.raDoc = {khong:1, ban:9}; });
-   RS = null; moRaSoat(false); for(let i=0;i<80 && !(RS && RS.nhom);i++) await w(250); await w(300);
-   const ht = document.getElementById('hop-in').textContent, co = (RS.catDs||[]).some(k=>k.id==='t210p');
-   const el = document.querySelector('#hop-in [data-lenh="rs.cat"][data-k="t210p"][data-v="bo"]'); if(el) el.click(); await w(100);
-   const nut = document.querySelector('#hop-in [data-lenh="rs.apDung"]').textContent; document.querySelector('#hop-in [data-lenh="rs.apDung"]').click(); await w(800);
-   const k = D.scan.find(x=>x.id==='t210p'); return {co, ht:/Ảnh cắt từ PDF — anh xem lại/.test(ht), nut, bo:!!k.catBo && !k.catTuPDF && !k.anhDrive, local:!!(await SX_DOC_ANH_CU('t210p_matTruoc'))}; });
- ok('🔎 Rà: khối "Ảnh cắt từ PDF — anh xem lại" có bản vừa cắt', rR.co && rR.ht, JSON.stringify(rR));
- ok('chọn "Bỏ ảnh cắt" → xóa ảnh cắt (máy + Drive), lần sau dùng PDF, không cắt lại tự động', rR.bo && !rR.local && xoa(rP.anh.truoc.id), rR.nut);
+ /* 3.687: gỡ 🔎 Rà cũ — bỏ ý "Ảnh cắt từ PDF / Bỏ ảnh cắt" (Scan CCCD › ✎ Sửa thay) */
  /* bảng đối chiếu + CMND 9 số */
  const rD = await A.evaluate(async(ma)=>{ const DB = KHO.dsKhach(), c = DB[ma];
    const r = {cccd:c.cccd && String(c.cccd).length===12 ? c.cccd : '079000000111', cmnd:'111222333', ten:boDau(c.ten).toUpperCase(), ns:c.ns||'1980-01-01', gt:'Nam', dc:'Ấp Giả', nguon:'QR'};

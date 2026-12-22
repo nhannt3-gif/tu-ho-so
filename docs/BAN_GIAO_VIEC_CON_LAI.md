@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.687) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tab Scan › 🗂 Quản lý hồ sơ scan | Không còn 🔎 Rà CCCD đã lưu | |
+| 2 | Scan CCCD › ⋯ | Có 🔎 Rà đọc lại; có 🧹 Dọn ảnh tải về khi máy có ảnh tải từ Drive | |
+
+**Ghi chú kỹ thuật 3.687:** xóa js/42; rsSo + sxHanCCCD ở đầu js/43; bỏ sxCatXuLy; lệnh scc.donAnh ở js/99n3.
+
 ### Danh sách thử trên máy thật (3.686) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

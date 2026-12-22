@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.687 — 22/12/2026 — Gỡ 🔎 Rà CCCD cũ
+- **Nguồn:** anh 22/12 "Gỡ Rà cũ luôn".
+- **Gỡ:** js/42 (🔎 Rà CCCD đã lưu): đọc lại ảnh đối chiếu Mẫu 31, bản trùng, Rà Drive (nhận file thả tay, sai thư mục, file trùng md5), khối Ảnh cắt từ PDF. Bỏ thẻ / nút Rà ở Quản lý hồ sơ scan và thanh Sắp xếp, CSS rs-*.
+- **Thay bằng:** Scan CCCD › 🔎 Cần rà + Rà đọc lại (3.684); ✎ Sửa thay cho Cắt lại ảnh (bấm ảnh cắt từ PDF ở Sắp xếp → mở Sửa ở Scan CCCD).
+- **Chuyển:** 🧹 Dọn ảnh tải về → ⋯ Scan CCCD. rsSo, sxHanCCCD giữ (dùng chung) — dời sang js/43.
+- **Không còn:** nhận file anh thả tay lên Drive vào app (thả tay thì quét lại / thả vào Scan CCCD).
+- **Phép thử:** t487 (3 ý); bỏ ý Rà ở t208 (còn 2 ý hạn thẻ), t210, t217, t223 (còn ý tải / dọn ảnh).
+
 ## 3.686 — 22/12/2026 — Gỡ bước 1: tab Scan cũ không quét CCCD nữa
 - **Nguồn:** anh 22/12 "Gỡ theo danh sách" (rà soát Scan cũ ↔ Scan CCCD, mục tiêu bỏ code thừa).
 - **Nay:** hộp "Quét gì?" tab Scan bỏ 🪪 CCCD và 🗎 Bản photo CCCD, thay bằng 1 nút sang 🪪 Scan CCCD (mở tab + hộp quét). Máy từng nhớ loại CCCD / chế độ Thẻ → mặc định 📄 Tài liệu. Dán ảnh (Ctrl+V) ở tab Scan → Scan CCCD nhận. PDF tài liệu trông giống CCCD → nút "🪪 Quét ở Scan CCCD để cắt". Bỏ ô tích "photo 2 mặt" và bộ bọc Bản photo ở js/41, js/51.

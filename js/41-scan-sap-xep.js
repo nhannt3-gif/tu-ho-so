@@ -578,6 +578,6 @@ veScan = function(){
   /* 3.277: gộp thanh vàng "n bản lưu tạm chưa khai" (3.224) vào thanh Chờ sắp xếp — cùng là bản chưa gắn khách */
   Array.prototype.forEach.call(e.querySelectorAll('.thanh-chon'), function(t){ if(/bản lưu tạm chưa khai/.test(t.textContent)) t.remove(); });
   e.firstElementChild.insertAdjacentHTML('afterend', '<div class="thanh-chon sx-thanh"><span>'+(n ? '⏳ <b>'+n+'</b> bản chờ sắp xếp (chưa gắn khách)' : '✓ Mọi bản đã gắn khách')+'</span>'+
-    '<button data-lenh="sx.sapXep">🧹 Sắp xếp</button><button data-lenh="sx.kiem">📊 Kiểm tra</button><button data-lenh="rs.mo">🔎 Rà CCCD đã lưu</button>'+
+    '<button data-lenh="sx.sapXep">🧹 Sắp xếp</button><button data-lenh="sx.kiem">📊 Kiểm tra</button>'+
     (nk ? '<button data-lenh="sx.khaiHL" title="Gõ tên + chọn địa bàn cho nhiều bản cùng lúc">✎ Khai hàng loạt ('+nk+')</button>' : '')+'</div>');
 };

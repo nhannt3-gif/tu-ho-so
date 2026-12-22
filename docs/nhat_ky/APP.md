@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.687
+- Đã làm: gộp 3.686 (PR 751). 3.687 gỡ 🔎 Rà CCCD cũ (js/42) theo anh "Gỡ Rà cũ luôn" (t487; bỏ ý Rà ở t208/t210/t217/t223).
+- Bước tiếp: gỡ tiếp code CCCD trong hàng quét tab Scan cũ (chế độ Thẻ) — báo anh danh sách trước.
+
 ### 22/12/2026 — App (phiên cloud) · 3.686
 - Đã làm: gộp 3.685 (PR 750). 3.686 gỡ bước 1 — tab Scan cũ không quét CCCD, sang Scan CCCD (t486; sửa ý cũ ở 7 phép thử).
 - Đang dở: 🔎 Rà CCCD cũ (js/42) GIỮ — gỡ thì mất Rà Drive (file thả tay, sai thư mục) và 4 phép thử t208/t210/t217/t223; chờ anh xác nhận.

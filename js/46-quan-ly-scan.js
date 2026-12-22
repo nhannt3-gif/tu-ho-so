@@ -7,13 +7,12 @@
    ========================================================== */
 function qlThe(dang){
   var n = sxDemCho(), c = function(k, chu, lenh){ return '<button type="button" class="gdx-c gd-chip'+(dang===k ? ' bat' : '')+'" data-lenh="'+lenh+'">'+chu+'</button>'; };
-  return '<div class="ql-the">'+c('sx', '⏳ Chờ sắp xếp'+(n ? ' ('+n+')' : ''), 'sx.sapXep')+c('rs', '🔎 Rà CCCD đã lưu', 'rs.mo')+c('kt', '📊 Kiểm tra theo tổ', 'sx.kiem')+'</div>';
+  return '<div class="ql-the">'+c('sx', '⏳ Chờ sắp xếp'+(n ? ' ('+n+')' : ''), 'sx.sapXep')+c('kt', '📊 Kiểm tra theo tổ', 'sx.kiem')+'</div>';
 }
 function qlGanThe(dang){ var h = document.getElementById('hop-in'); if(h && !h.querySelector('.ql-the')) h.insertAdjacentHTML('afterbegin', qlThe(dang)); }
 var QL_VE_SX = sxVeSapXep; sxVeSapXep = function(){ QL_VE_SX(); qlGanThe('sx');
   var nk = (D.scan||[]).filter(function(k){ return k.chuaKhai; }).length, ch = document.querySelector('#hop-in .sx-chan .gd-hang');
   if(nk && ch) ch.insertAdjacentHTML('afterbegin', GD.nut({chu:'✎ Khai hàng loạt ('+nk+')', lenh:'sx.khaiHL', tit:'Gõ tên + chọn địa bàn cho nhiều bản chưa khai cùng lúc'})); };
-var QL_VE_RS = rsVe; rsVe = function(){ QL_VE_RS(); qlGanThe('rs'); };
 var QL_VE_KT = sxKiemVe; sxKiemVe = function(m){ QL_VE_KT(m); qlGanThe('kt'); };
 function qlMo(){ if(sxDemCho()) return moSapXep(); moKiemScan(); }
 /* thanh tab Scan: 1 nút */
