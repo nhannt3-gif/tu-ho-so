@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.686 — 22/12/2026 — Gỡ bước 1: tab Scan cũ không quét CCCD nữa
+- **Nguồn:** anh 22/12 "Gỡ theo danh sách" (rà soát Scan cũ ↔ Scan CCCD, mục tiêu bỏ code thừa).
+- **Nay:** hộp "Quét gì?" tab Scan bỏ 🪪 CCCD và 🗎 Bản photo CCCD, thay bằng 1 nút sang 🪪 Scan CCCD (mở tab + hộp quét). Máy từng nhớ loại CCCD / chế độ Thẻ → mặc định 📄 Tài liệu. Dán ảnh (Ctrl+V) ở tab Scan → Scan CCCD nhận. PDF tài liệu trông giống CCCD → nút "🪪 Quét ở Scan CCCD để cắt". Bỏ ô tích "photo 2 mặt" và bộ bọc Bản photo ở js/41, js/51.
+- **Giữ:** 🔎 Rà CCCD đã lưu (js/42) — còn phần Rà Drive (nhận file thả tay, sai thư mục) và Ảnh cắt từ PDF; gỡ ở bước sau khi anh xác nhận.
+- **Phép thử:** t486 (4 ý, dữ liệu giả); sửa ý cũ theo hành vi mới ở t186, t207, t212, t213, t219, t227, t323.
+
 ## 3.685 — 22/12/2026 — 🪪 Quét CCCD ở form lưu như bản Scan CCCD
 - **Nguồn:** anh duyệt rà soát Scan cũ ↔ Scan CCCD ("em code và gộp theo đề xuất") — bước chuyển Quét CCCD ở form sang cách lưu mới (điều kiện để gỡ dần code tab Scan cũ).
 - **Trước:** Sổ hộ vay / 01/TD › 🪪 Quét CCCD › ☑ Lưu ảnh vào tủ — người chưa có mã KH lưu "cccd-Họ tên - số" ở thư mục Scan chờ sắp xếp.

@@ -86,14 +86,15 @@ function scNhacThe(){   /* ② dòng nhắc ở hàng chờ Tài liệu */
   var S = SC_PDF_THE, h = document.getElementById('hop-in'); if(!S || SC.che==='the' || !h || h.querySelector('.sc-nhac-the')) return;
   if(!HANG.length || HANG.some(function(x){ return !(x.kieu==='trang' && S.nguon.indexOf(x.nguon)>=0); })) return;   /* hàng chờ chỉ có các trang PDF này */
   var tit = h.querySelector('.hop-tit'); if(!tit) return; scDK();
-  tit.insertAdjacentHTML('afterend', '<div class="sl-bao vang sc-nhac-the">🪪 PDF này giống <b>CCCD</b> (mỗi trang chỉ có thẻ trên nền trắng). <button class="nho chinh" data-lenh="scpdf.the">🪪 Chuyển sang Quét CCCD để cắt</button> <small>Không bấm thì giữ nguyên trang PDF như cũ.</small></div>');
+  tit.insertAdjacentHTML('afterend', '<div class="sl-bao vang sc-nhac-the">🪪 PDF này giống <b>CCCD</b> (mỗi trang chỉ có thẻ trên nền trắng). <button class="nho chinh" data-lenh="scpdf.the">🪪 Quét ở Scan CCCD để cắt</button> <small>Không bấm thì giữ nguyên trang PDF như cũ.</small></div>');
 }
 function scSangThe(){
   var S = SC_PDF_THE; if(!S) return; SC_PDF_THE = null;
   HANG = HANG.filter(function(x){ return !(x.kieu==='trang' && S.nguon.indexOf(x.nguon)>=0); });
   S.nguon.forEach(function(n){ xoaFile('hs_'+n); if(typeof PDF_NHO!=='undefined') delete PDF_NHO[n]; });
-  SC.che = 'the'; ghiHang(); dongHop();
-  nhanVaoScan(S.files, 'file', 1);
+  ghiHang(); dongHop();
+  if(typeof SCC!=='undefined' && SCC.nhanFile) return SCC.nhanFile(S.files);   /* 3.686: cắt ở 🪪 Scan CCCD */
+  SC.che = 'the'; nhanVaoScan(S.files, 'file', 1);
 }
 /* ③ bản CCCD lưu PDF trên Drive: trang 1 không cắt được 2 mặt → thử mỗi trang 1 mặt (trang 1 + trang 2) */
 var SC81_CAT = typeof sxCatTuPDF==='function' ? sxCatTuPDF : null;

@@ -322,14 +322,6 @@ kaXong = function(k){   /* chạy ngay sau khi lưu, trước khi đưa lên Dri
 };
 
 /* ---------- 5. bản photo 2 mặt trên 1 tờ → chia đôi tờ ---------- */
-var SX_BDS_CU = batDauScan;
-batDauScan = function(loai){
-  SX_BDS_CU(loai);
-  SC.photo2 = false;   /* 3.274 (anh: "bản mới up đọc CCCD bị lỗi cắt không chuẩn"): mỗi lần quét mới bỏ tích — trước nhớ cả phiên, ảnh 1 mặt thẻ bị chia đôi */
-  if((SC.loai || scLoaiNho())!=='cccd') return;
-  var e = document.querySelector('#hop-in .nguon'); if(!e) return;
-  e.insertAdjacentHTML('afterend', '<label class="sx-photo2"><input type="checkbox"'+(SC.photo2 ? ' checked' : '')+' data-lenh="sx.photo2" data-su="change"> 🗎 <b>Bản photo 2 mặt trên 1 tờ</b> — chụp 1 lần cả tờ, app tự chia ra mặt trước / mặt sau</label>');
-};
 /* ảnh chỉ có 1 thẻ chiếm phần lớn ảnh (chụp 1 mặt) → không chia; tờ photo 2 thẻ (thẻ nhỏ so với tờ / bản photo đen trắng) → chia */
 function sxMotTheLon(im){
   var k = null; try{ k = timKhungThe(im); }catch(e){} if(!k || !k.goc) return false;

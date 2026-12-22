@@ -150,10 +150,10 @@
 | `rongTab` | 10-danh-sach.js | 9 | 10-danh-sach.js | 3.304: bỏ độ rộng Scan đã kéo 1 lần → mặc định gọn mới |
 | `rongTrai` | 10-danh-sach.js | 5 | 10-danh-sach.js · 20-khoi-dong.js |  |
 | `saoLuuNgay` | 17-dong-bo-cai-dat.js | 4 | 17-dong-bo-cai-dat.js · 59-suc-khoe.js |  |
-| `scanChe` | 12-scan.js | 4 | 12-scan.js · 35-scan.js · 51-chu-ky.js | loại quyết định cách xử lý — không theo chế độ nhớ cũ |
-| `scanLoai` | 35-scan.js | 3 | 35-scan.js · 51-chu-ky.js |  |
+| `scanChe` | 35-scan.js | 1 | 35-scan.js | loại quyết định cách xử lý — không theo chế độ nhớ cũ |
+| `scanLoai` | 35-scan.js | 2 | 35-scan.js |  |
 | `scanLoc` | 19-danh-muc.js | 2 | 19-danh-muc.js · 35-scan.js |  |
-| `scanNguon` | 12-scan.js | 5 | 12-scan.js · 35-scan.js · 51-chu-ky.js · 81b-scan-pdf-photo.js |  |
+| `scanNguon` | 12-scan.js | 4 | 12-scan.js · 35-scan.js · 81b-scan-pdf-photo.js |  |
 | `scanNhom` | 11-khung-tab.js | 3 | 11-khung-tab.js · 12-scan.js |  |
 | `scanXem` | 11-khung-tab.js | 3 | 11-khung-tab.js · 12-scan.js |  |
 | `skTK` | 22h-cap-hoi-sao-ke.js | 2 | 22h-cap-hoi-sao-ke.js |  |

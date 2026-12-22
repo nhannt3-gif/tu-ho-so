@@ -64,7 +64,7 @@ const fs=require('fs'), path=require('path');
    const kt = await Promise.all(hai.map(f=>anhTuBlob(f).then(im=>[im.naturalWidth||im.width, im.naturalHeight||im.height])));
    ok('tờ photo ngang → 2 mảnh, mỗi mảnh đúng 1 khung thẻ (3.306: dò khung thẻ + lề 4%, trước là chia đôi tờ)', hai.length===2 && kt.every(x=>x[0]/x[1]>1.4 && x[0]/x[1]<1.8 && x[0]<1000), JSON.stringify(kt));
    HS.mo = true; batDauScan('cccd'); await w(200);
-   ok('hộp "Quét gì?" có nút 🗎 Bản photo CCCD (3.306: thay ô tích dưới CCCD)', /Bản photo CCCD/.test(document.getElementById('hop-in').textContent));
+   ok('hộp "Quét gì?" có nút 🗎 Bản photo → Scan CCCD (3.686: CCCD / bản photo quét ở Scan CCCD)', /Bản photo/.test(document.getElementById('hop-in').textContent) && !!document.querySelector('#hop-in [data-lenh="f35.sangSCC"]'));
    dongHop();
    /* 5. 🧹 Sắp xếp: bản chờ (tên anh gõ) → khớp Mẫu 31 → tên chuẩn + thư mục CCCD; trùng tên → anh chọn; chưa có → giữ chờ */
    D.scan = D.scan || []; D.kyAnh = D.kyAnh || []; const bay = new Date().toISOString();

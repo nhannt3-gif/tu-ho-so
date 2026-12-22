@@ -224,6 +224,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.686) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tab Scan › Quét | Hộp Quét gì? chỉ Tài liệu · Chữ ký + nút sang Scan CCCD | |
+| 2 | Bấm nút sang Scan CCCD | Mở tab Scan CCCD + hộp quét | |
+| 3 | Tab Scan, Ctrl+V ảnh CCCD | Ảnh vào Scan CCCD | |
+| 4 | Quét tài liệu, chữ ký như cũ | Không đổi | |
+
+**Ghi chú kỹ thuật 3.686:** js/35 SC_LOAI bỏ cccd, lệnh f35.sangSCC; js/12 napCheScan → tailieu; js/46 dán → SCC.nhanFile; js/81 scSangThe → SCC.nhanFile; js/99n2 thêm M.nhanFile.
+
 ### Danh sách thử trên máy thật (3.685) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

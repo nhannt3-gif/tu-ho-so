@@ -72,7 +72,7 @@ function danFile(fs){
   if(nganHienTai===7 && fs.some(function(f){ return laFileExcel(f.name||''); })) return gioiThieuFile(fs.filter(function(f){ return laFileExcel(f.name||''); }));
   if(nganHienTai===4) return anh().then(function(a){
     if(!a.length) return bao('Tab Scan: dán ảnh hoặc PDF CCCD (văn bản thì dán ở tab 📄 Văn bản).', 5);
-    if(SC.che!=='the'){ SC.che = 'the'; bao('Chuyển chế độ quét sang Thẻ (CCCD) để nhận ảnh dán.', 4); }
+    if(typeof SCC!=='undefined' && SCC.nhanFile) return SCC.nhanFile(a);   /* 3.686: ảnh CCCD dán → 🪪 Scan CCCD */
     nhanVaoScan(a, 'dan'); });
   bao('Dán file: văn bản dán ở tab 📄 Văn bản, ảnh CCCD dán ở tab Scan.', 5);
 }

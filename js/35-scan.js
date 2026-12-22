@@ -4,16 +4,18 @@
    ⑤ bộ nút chuẩn: 🖨 In · 💾 Lưu vào máy (chỉ ra file) · 🗂 Lưu vào app (⏳ Chờ khai báo — khai cây địa bàn xong mới lên Drive) · 📤 Gửi Zalo · ✕ Bỏ.
    Bỏ: tự đưa lên Drive bản chưa khai. Chữ ký: giữ nguyên mẫu chụp (JPG), chỉ khử bóng mờ nhẹ + nén ≤ 200 KB. Tài liệu: lọc "Văn bản rõ".
    Mã cũ js/12 giữ nguyên (chỉ thay các hàm dưới đây) — rút file này là app về luồng 3.223. */
-var SC_LOAI = {cccd:{ic:'🪪', ten:'CCCD', mo:'2 mặt, đúng khổ thẻ'}, tailieu:{ic:'📄', ten:'Tài liệu', mo:'văn bản, giấy A4 — mỗi trang 1 mặt'},
+/* 3.686 (anh 22/12 "Gỡ theo danh sách" — rà soát Scan cũ ↔ Scan CCCD): tab Scan không quét CCCD nữa — 🪪 CCCD / 🗎 Bản photo quét ở tab 🪪 Scan CCCD (nút trong hộp Quét gì?). */
+var SC_LOAI = {tailieu:{ic:'📄', ten:'Tài liệu', mo:'văn bản, giấy A4 — mỗi trang 1 mặt'},
   ky:{ic:'✍', ten:'Chữ ký', mo:'1 ảnh, JPG dưới 200 KB'}, anhkh:{ic:'🧑', ten:'Ảnh khách', mo:'1 mặt CCCD, JPG dưới 200 KB'}};
-function scLoaiNho(){ var l = D.cauHinh.scanLoai; return SC_LOAI[l] ? l : (SC.che==='the' ? 'cccd' : 'tailieu'); }
+function scLoaiNho(){ var l = D.cauHinh.scanLoai; return SC_LOAI[l] ? l : 'tailieu'; }
 /* ① chọn loại + nguồn — 1 hộp, loại lần trước sáng sẵn */
 batDauScan = function(loai){
   if(!HS.mo) return moHoSo();
   loai = SC_LOAI[loai] ? loai : scLoaiNho(); SC.loai = loai;
   var n = D.cauHinh.scanNguon || 'camera', nut = function(k, ic, tn, mt){ return '<button class="'+(n===k ? 'bat' : '')+'" data-lenh="f35.scChonNguon" data-a1="'+k+'"><span class="ic">'+ic+'</span><span class="tn">'+tn+'</span><span class="mo-ta">'+mt+'</span></button>'; };
   moHop('<div class="hop-tit">Quét gì?</div><div class="sc-loai">'+Object.keys(SC_LOAI).map(function(k){ var x = SC_LOAI[k];
-      return '<button class="'+(k===loai ? 'bat' : '')+'" data-lenh="f35.batDauScan" data-a1="'+k+'"><b>'+x.ic+' '+x.ten+'</b><small>'+x.mo+'</small></button>'; }).join('')+'</div>'+
+      return '<button class="'+(k===loai ? 'bat' : '')+'" data-lenh="f35.batDauScan" data-a1="'+k+'"><b>'+x.ic+' '+x.ten+'</b><small>'+x.mo+'</small></button>'; }).join('')+
+      (typeof SCC!=='undefined' ? '<button class="sc-sang-scc" data-lenh="f35.sangSCC" data-dong="1"><b>🪪 CCCD · 🗎 Bản photo ›</b><small>quét ở tab Scan CCCD</small></button>' : '')+'</div>'+
     '<div class="hop-tit" style="margin-top:10px">Lấy từ đâu?</div><div class="nguon">'+nut('camera', '📷', 'Camera / máy quét', 'Chụp trực tiếp')+nut('photo', '🖼', 'Ảnh có sẵn', 'Ảnh trong máy')+
       (loai==='tailieu' ? nut('file', '📄', 'File', 'PDF hoặc Word') : '')+'</div>'+
     '<div class="hang-nut" style="margin-top:12px"><button class="nho" data-lenh="hop.dong">Thôi</button></div>');
@@ -21,7 +23,7 @@ batDauScan = function(loai){
 function scChonNguon(n){
   var l = SC.loai || scLoaiNho(); D.cauHinh.scanLoai = l; D.cauHinh.scanNguon = n;
   if(l==='ky' || l==='anhkh'){ luu(); dongHop(); return chupKA(l==='ky' ? 'ky' : 'anh', n==='file' ? 'photo' : n); }
-  SC.che = l==='cccd' ? 'the' : 'tailieu'; D.cauHinh.scanChe = SC.che;   /* loại quyết định cách xử lý — không theo chế độ nhớ cũ */
+  SC.che = 'tailieu'; D.cauHinh.scanChe = SC.che;   /* 3.686: tab Scan chỉ còn Tài liệu (CCCD ở Scan CCCD) */
   chonNguon(n);
 }
 quetNhanh = function(nguon){ if(!HS.mo) return moHoSo(); if(nguon==='photo'){ SC.loai = scLoaiNho(); return scChonNguon('photo'); } batDauScan(); };
@@ -168,6 +170,7 @@ function kaGuiMoi(){ if(!KA.bl) return; var ten = kaTenMoi(), f = new File([KA.b
 /* ---------- 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f35.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng hàm cũ, tham số ở data-a1…, data-dong="1" = đóng hộp trước ---------- */
 gdDangKy('f35', gdLenh({
   batDauScan:function(el, ev){ batDauScan(gdA(el, 1)); },
+  sangSCC:function(){ if(typeof SCC!=='undefined'){ SCC.mo(); SCC.quet(); } },   /* 3.686 */
   scanGuiJPG:function(){ scanGuiJPG(); }, scanChepAnh:function(){ scanChepAnh(); },   /* 3.663 */
   kaGuiMoi:function(el, ev){ kaGuiMoi(); },
   kaLuuMay:function(el, ev){ kaLuuMay(); },
