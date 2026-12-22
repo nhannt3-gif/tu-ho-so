@@ -224,6 +224,17 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.677) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Chip Tổ trưởng | Tổ trưởng không vay / đã tất toán (đã có CCCD) nay có nhãn TT | |
+| 2 | ▣ Khung xem 1 tổ trưởng | Dòng "Nhận TT theo" (mã KH / số CCCD / CMND cũ / họ tên + ngày sinh) | |
+| 3 | ⚠ Cần khai "Có thể là tổ trưởng …" → ✏ › 👑 → Chọn → Lưu | Thành TT, số CCCD trên thẻ giữ nguyên | |
+| 4 | Chip TT còn thiếu CCCD | Giảm đúng, chỉ còn tổ thật sự chưa có | |
+| 5 | Tổ trưởng vẫn chưa nhận | Anh báo em dòng Danh sách tổ ghi gì (Mã TT / số / ngày sinh) — không gửi số thật | |
+
+**Ghi chú kỹ thuật 3.677:** `SCC.timTT` (js/99n) + chỉ mục `ttSo0` (số 11 / 8 chữ số → thêm 0), `ttTen` (họ tên → các dòng, kèm `ns` yyyymmdd). `M.nguoi` nhận thêm theo số CCCD khi Mã TT trống (`ttTheoSo`, bỏ khi Mã TT khác mã KH). Ngày sinh: QR / Mẫu 31 (`M.ngay8`). Chip thiếu: tổ có bản vai `tt` cùng mã tổ coi là đã có.
+
 ### Danh sách thử trên máy thật (3.676) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

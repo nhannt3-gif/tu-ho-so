@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.676', ds:[
+var CO_GI_MOI = {ban:'3.677', ds:[
+  ["🪪 Scan CCCD nhận tổ trưởng kỹ hơn: tổ trưởng không vay / đã tất toán (Danh sách tổ trống Mã TT), file ghi CMND cũ, mất số 0 đầu, khớp họ tên + ngày sinh", "dhSL('scc')"],
+  ["🪪 Scan CCCD: chỉ trùng họ tên + cùng tổ → ⚠ Có thể là tổ trưởng (anh xác nhận ở ✏ › 👑); khung xem ghi Nhận TT theo gì", "dhSL('scc')"],
   ["🪪 Scan CCCD › ✏ Sửa bản quét làm lại theo hộp cũ: trái ô nhập, phải ảnh 2 mặt thẻ; khung App đọc từ thẻ (số, họ tên, ngày sinh) + 🪪 Đọc lại", "dhSL('scc')"],
   ["🪪 Scan CCCD › ✏: 🔎 Tra Mẫu 31 các kỳ · 👑 Tra DS tổ trưởng các kỳ → bảng kết quả, bấm Chọn mới điền; địa bàn Xã › Điểm › Ấp → bấm tổ", "dhSL('scc')"],
   ["🪪 Scan CCCD: bản chưa có tổ vẫn hiện khi lọc Xã / Ấp · 💾 Xuất file (CCCD 2 mặt · Ảnh khách = mặt trước · Chữ ký) ở khung xem", "dhSL('scc')"],
@@ -1070,10 +1072,11 @@ var CO_GI_MOI = {ban:'3.676', ds:[
   ["🛡 Chốt chặn xóa scan: lệnh xóa bản scan không qua Thùng rác từ máy khác bị giữ lại và ghi nhật ký; tự kiểm số bản CCCD khi mở app; ✓ CCCD ở Tra cứu KH", "dhSL('scc')"],
   ["☁ Scan: nút Nối lại từ Drive — đọc thư mục Scan chờ sắp xếp (chỉ đọc), ghép bản ♻ khôi phục với file cùng số CCCD, xem trước rồi Nối: lấy lại tên file Drive + PDF + 2 mặt", "doiNgan(4)"],
   ["♻ Scan: sửa gốc lỗi bản khôi phục trống tên — máy kia xóa hẳn bản trong Thùng rác thì máy này bỏ luôn ảnh; Bảng hiện tên tạm, nút lọc ♻ Bản khôi phục, dấu ⧉ trùng bản đã có, Sắp xếp không tự xếp bản trùng", "doiNgan(4)"],
-  ["💵 Giấy lĩnh: dòng Tại Ngân hàng ghi sẵn \"Chính sách xã hội Gò Dầu\"; ⚙ chọn Để chấm khi cần", "doiNgan(7)"],
-  ["💵 Giấy lĩnh: dòng tên PGD mặc định ghi sẵn (PHÒNG GIAO DỊCH GÒ DẦU); ⚙ chọn Để chấm khi cần ghi tay", "doiNgan(7)"],
-  ["📋 Mẫu 12/GDX in sẵn tên: chọn tổ (bật / tắt từng tổ) + quá số dòng tự in thêm tờ, STT mỗi tờ từ 1", "doiNgan(7)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["💵 Giấy lĩnh: dòng Tại Ngân hàng ghi sẵn \"Chính sách xã hội Gò Dầu\"; ⚙ chọn Để chấm khi cần", "doiNgan(7)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.677 · Scan CCCD › chip Tổ trưởng: tổ trưởng không vay / đã tất toán đã có CCCD nay hiện TT",
+    "3.677 · Scan CCCD › ⚠ Cần khai: dòng \"Có thể là tổ trưởng …\" → ✏ › 👑 Tra DS tổ trưởng → Chọn → Lưu → thành TT",
+    "3.677 · Scan CCCD › chip TT còn thiếu CCCD giảm đúng",
     "3.676 · Scan CCCD › ✏ 1 dòng → thấy ảnh 2 mặt bên phải, khung App đọc từ thẻ, bảng tra; bấm Chọn 1 dòng → điền đủ tên / mã KH / CCCD / tổ → Ctrl+Enter lưu",
     "3.676 · Scan CCCD › ✏ → 👑 Tra DS tổ trưởng → tổ trưởng cũ hiện TT cũ kèm các kỳ",
     "3.676 · Scan CCCD › ⚲ Lọc chọn Xã → bản khai tay xã / ấp (chưa có tổ) vẫn hiện",
@@ -1090,10 +1093,7 @@ var CO_GI_MOI = {ban:'3.676', ds:[
     "3.672 · Scan › thanh Chờ sắp xếp › ☁ Nối lại từ Drive: hộp xem trước (Nối được / nhiều bộ cùng số / không thấy file / chưa đọc ra số) → ☁ Nối n bản → bản lấy tên cccd-<số> như trên Drive, hết dấu ♻",
     "3.671 · Scan › thanh Chờ sắp xếp › ♻ Bản khôi phục (n · ⧉ trùng): bấm → chỉ còn bản khôi phục; cột Tên trống hiện ♻ Khôi phục · ngày; ⧉ ở Trạng thái = trùng CCCD bản đã có → tích ☐ › 🗑 Xóa",
     "3.671 · Scan › 🗂 Quản lý › ⏳ Chờ sắp xếp: khối ⧉ Bản khôi phục trùng bản đã có — không tự xếp, không đẩy Drive",
-    "3.670 · Giao dịch xã › Giấy lĩnh: dòng Tại Ngân hàng in Chính sách xã hội Gò Dầu; ⚙ › Để chấm → dòng chấm",
-    "3.669 · Giao dịch xã › Giấy lĩnh: dưới CHI NHÁNH TỈNH TÂY NINH có PHÒNG GIAO DỊCH GÒ DẦU; ⚙ › Dòng dưới tên chi nhánh › Để chấm → dòng chấm",
-    "3.668 · Giao dịch xã › Mẫu 12 › In sẵn tên tổ trưởng: điểm 30 tổ, 15 dòng → 2 tờ; bỏ vài tổ → không in tên tổ đó; Word đủ các tờ",
-    "3.667 · Số liệu › Giao dịch xã › Mẫu 12/GDX › 📝 Word: mở bằng Word, đối chiếu bản in (1 trang, bảng gộp ô, 3 ô ký)"],
+    "3.670 · Giao dịch xã › Giấy lĩnh: dòng Tại Ngân hàng in Chính sách xã hội Gò Dầu; ⚙ › Để chấm → dòng chấm"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

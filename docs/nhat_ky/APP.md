@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.677
+- Đã làm: 3.677 Scan CCCD nhận tổ trưởng kỹ hơn (SCC.timTT: mã KH · số CCCD kể cả khi có mã KH mà Mã TT trống · CMND cũ trên thẻ · mất 0 đầu · họ tên + ngày sinh; trùng tên cùng tổ / Mã TT khác → ⚠ không tự gán). t476. Anh chốt 3 câu tab Scan theo đề xuất ("em"): người chưa có CCCD vẫn lưu chữ ký · bản tài liệu cũ xem ở "Bản cũ" · PDF nhiều trang / JPG 1 trang; lưu cả máy + Drive; Chữ ký làm mới trong Scan CCCD.
+- Bước tiếp: 3.678 ✍ Chữ ký trong Scan CCCD (dùng D.kyAnh + đồng bộ sẵn) → 3.679 tab Scan mới → gỡ CCCD khỏi tab Scan cũ (danh sách anh duyệt).
+- Lưu ý / bẫy: Drive app chỉ có quyền drive.file → thư mục Drive "chọn được" = thư mục con app tạo trong Tủ hồ sơ.
+
 ### 22/12/2026 — App (phiên cloud) · 3.676
 - Đã làm: 3.676 Scan CCCD — hộp ✏ Sửa bản quét làm lại theo hộp cũ (ảnh 2 mặt phải; App đọc từ thẻ; tra Mẫu 31 / DS tổ trưởng các kỳ → bảng Chọn; Xã › Điểm › Ấp → tổ; thay mặt thẻ; Ctrl+Enter) + bản chưa có tổ lọc theo tên xã / ấp + 💾 Xuất file (js/50) ở khung xem. t475. Anh 22/12 "làm như vậy và cải tiến thêm" · "em làm tối ưu trong thời gian anh đi làm".
 - Chờ anh: thử bảng 3.676; chốt 4 câu tab Scan mới (thư mục máy / Drive · Chữ ký chuyển sang Scan CCCD · bản tài liệu cũ để mục "Bản cũ" · PDF / JPG mặc định) trước khi code 3.677.

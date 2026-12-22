@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.677 — 22/12/2026 — 🪪 Scan CCCD: nhận tổ trưởng kỹ hơn (không vay / đã tất toán)
+- **Nguồn:** anh 22/12 "có t/h cccd của tổ trưởng luôn nhưng app ko tự nhận dc" · "1 số tổ đã tất nợ hoặc ko vay sẽ sót em làm kỹ chổ này".
+- **Nguyên nhân (đọc code):** app chỉ nhận khi mã KH = Mã TT hoặc số CCCD 12 số khớp; bản đã có mã KH thì không so số CCCD — Danh sách tổ bỏ trống Mã TT (tổ trưởng không vay / đã tất toán) là sót. Chưa so CMND cũ trên thẻ, số bị mất 0 đầu (Excel), họ tên + ngày sinh.
+- **Sửa:** nhận theo thứ tự ① mã KH = Mã TT ② số CCCD (kể cả bản có mã KH) ③ CMND cũ 9 số đọc từ QR thẻ ④ số mất 0 đầu ⑤ họ tên + ngày sinh (chỉ 1 người). Chỉ trùng họ tên + cùng tổ, hoặc Mã TT khác mã KH của bản → **không tự gán**, ⚠ "Có thể là tổ trưởng …" để anh xác nhận ở ✏ › 👑. Áp dụng cả lúc quét. Khung xem ghi "Nhận TT theo". Chip TT còn thiếu CCCD tính cả tổ đã nhận theo cách mới / anh khai. ✏ › 👑 Chọn dòng tổ trưởng: không đè số CCCD / mã KH đã có, đặt vai Tổ trưởng.
+- **Không đổi:** cách lưu, tên file, dữ liệu nạp.
+- **Phép thử:** t476 (10 ý, dữ liệu giả); t473–t475 đạt.
+
 ## 3.676 — 22/12/2026 — 🪪 Scan CCCD: hộp ✏ Sửa bản quét làm lại + lọc xã / ấp cho bản chưa có tổ + 💾 Xuất file
 - **Nguồn:** anh 22/12 (ảnh hộp Sửa bản quét CCCD của tab Scan cũ) "làm như vậy và cải tiến thêm" · "chỗ sửa nên lấy cơ bản từ scan qua… hiện những gì app tự đọc 1 khung, có nút tra Mẫu 31 các kỳ, DS tổ trưởng mới các kỳ, hiện các kết quả tra để chọn, có ô điền tay họ tên, CCCD… khung kèm hình CCCD để nhìn bằng mắt" · "cccd chưa có tổ thì hiện theo xã, ấp" · "ảnh khách mặc định là mặt trước cccd" · "em làm tối ưu trong thời gian anh đi làm".
 - **✏ Sửa bản quét CCCD:** trái — khung 🪪 App đọc từ thẻ (số, họ tên, ngày sinh, giới tính, thường trú, nguồn QR / mã máy đọc; số khác ô Số CCCD → ⚠) + ↓ Dùng số này + 🪪 Đọc lại; ô Họ tên · Số CCCD · Mã KH; 🔎 Tra Mẫu 31 (các kỳ — danh bạ gộp, ghi kỳ) · 👑 Tra DS tổ trưởng (mọi File Danh sách tổ: TT / TT cũ, gom kỳ) → bảng kết quả, **bấm Chọn mới điền** (tên, mã KH, CCCD, tổ); mở hộp có số / gõ đủ 12 số / 10 số → tự tra; Vai trò; Tổ / ấp: Xã › Điểm GD › Ấp (kỳ đang dùng) → bấm nút tổ, tìm nhanh, gõ tay; Ghi chú. Phải — ảnh 2 mặt (bấm phóng to, máy chưa có ảnh → lấy từ Drive), 📷 Chụp / 🖼 Ảnh thay từng mặt (2 ảnh → tự nhận mặt; lưu ngay, đánh dấu đồng bộ lại, giữ ô đang gõ, tự đọc lại số). Ctrl+Enter = Lưu. Điện thoại: ảnh 2 mặt nhỏ cạnh nhau trên đầu.
