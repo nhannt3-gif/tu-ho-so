@@ -327,6 +327,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t485.js` | 3.685 Quét CCCD ở form lưu như Scan CCCD: chưa có mã KH → khóa số, tên thật, tên Drive "số - Họ tên - CCCD"; có mã KH như cũ; dòng nhắc nơi lưu. |
 | `node tests/t486.js` | 3.686 Tab Scan không quét CCCD: Quét gì? có nút sang Scan CCCD; nhớ cũ → Tài liệu; dán ảnh → Scan CCCD. |
 | `node tests/t487.js` | 3.687 Gỡ 🔎 Rà CCCD cũ: không nạp js/42, hàm dùng chung còn, Quản lý không còn Rà, 🧹 Dọn ảnh ở ⋯ Scan CCCD. |
+| `node tests/t488.js` | 3.688 Lập chỉ mục bỏ qua kho riêng; khay chờ bỏ nhanh (kho riêng / đang hiện); Sao lưu nhận lại thông tin văn bản dựng lại, không trùng. |
 
 
 

@@ -506,6 +506,10 @@ function phanTheoDuong(duong, ten){
   if(a==='_Chờ xử lý') return {tab:'cho'};
   return {tab:'khac'};
 }
+/* 3.688 (anh 22/12 "lập chỉ mục báo hết các file hệ thống, anh muốn bỏ nhanh"): thư mục KHO RIÊNG của app — file trong đó do kho đó quản (Ma trận PDF, Số liệu, _Hệ thống),
+   Lập chỉ mục bỏ qua, không đưa vào khay chờ (trước: thành "chưa rõ phần", Duyệt còn dời file ra khỏi kho) */
+var KHO_RIENG_TM = ['Ma trận PDF', 'Số liệu', '_Hệ thống'];
+function laKhoRieng(duong){ var a = String(duong||'').split(' / ')[0].trim(); return KHO_RIENG_TM.indexOf(a)>=0; }
 var TEN_PHAN = {vanBan:'Văn bản', duLieu:'Dữ liệu tháng', bieuMau:'Biểu mẫu', ghiChu:'Thư viện · Ghi chú', scan:'Scan', kyAnh:'Chữ ký · CCCD', rac:'Thùng rác', cho:'Khay chờ', khac:'Chưa rõ phần'};
 function tenKhachTuFile(ten){
   var t = String(ten||'').replace(/\.[^.]+$/,'');
@@ -519,7 +523,7 @@ function lapChiMuc(){
   QUET = {chay:true, dung:false, xong:0, tong:0, them:0, bo:0, dang:''};
   batChay(true, 'Đang lập chỉ mục — đi qua thư mục Tủ hồ sơ…', true);
   var now = new Date().toISOString();
-  var kq = {luc:now, xem:0, daCo:0, moi:{}, khay:[], canKhai:[], lech:[], mat:[], saiCho:[], boQua:[]};
+  var kq = {luc:now, xem:0, daCo:0, moi:{}, khay:[], canKhai:[], lech:[], mat:[], saiCho:[], boQua:[], khoRieng:0};
   Object.keys(TEN_PHAN).forEach(function(k){ kq.moi[k] = []; });
   var tu = function(){ return D.vanBan.concat(D.duLieu, D.ghiChu, D.bieuMau||[]); };
   var biet = {};
@@ -539,6 +543,7 @@ function lapChiMuc(){
       if(QUET.dung) return;
       if(i%25===0){ dangLamChu('Lập chỉ mục · '+(i+1)+'/'+g.files.length+' file'); tienChay(Math.round(i/g.files.length*100)); }
       if(laFileHeThong({tenCu:f.name})) return;
+      if(laKhoRieng(f.duong)){ kq.khoRieng++; return; }   /* 3.688 */
       var phan = phanTheoDuong(f.duong, f.name), m = biet[f.id];
       if(m){
         kq.daCo++;
@@ -562,7 +567,7 @@ function lapChiMuc(){
     DK.lcm = kq; QUET.chay = false; tatChay(); luu(); ve();
     var tongMoi = Object.keys(kq.moi).reduce(function(a,k){ return a+kq.moi[k].length; }, 0);
     if(kq.khay.length){ bao('Đã lập chỉ mục '+tongMoi+' file · đang đưa '+kq.khay.length+' file chưa rõ phần vào khay chờ…', 6); lapChiMucQD(kq.khay, true); }
-    else bao('Lập chỉ mục xong: xem '+kq.xem+' file · '+tongMoi+' file mới vào tủ'+(kq.canKhai.length?' · '+kq.canKhai.length+' cần khai':'')+'.', 7);
+    else bao('Lập chỉ mục xong: xem '+kq.xem+' file · '+tongMoi+' file mới vào tủ'+(kq.canKhai.length?' · '+kq.canKhai.length+' cần khai':'')+(kq.khoRieng?' · bỏ qua '+kq.khoRieng+' file của kho riêng (Ma trận PDF, Số liệu, _Hệ thống)':'')+'.', 7);
   }).catch(function(e){ QUET.chay = false; tatChay(); baoLoi('Lập chỉ mục dừng: '+(e&&e.message||e)); });
 }
 /* dựng bản ghi cho một file Drive chưa có chỉ mục — theo dấu app hoặc theo thư mục */
