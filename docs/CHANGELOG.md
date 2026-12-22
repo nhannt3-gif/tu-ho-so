@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.681 — 22/12/2026 — Thanh bên vẽ 1 lần, đủ mục
+- **Nguồn:** anh 22/12 "mục scan cccd thường dựng chậm sau các mục khác" → "em cho vẽ 1 lần đồng bộ".
+- **Nguyên nhân:** thanh bên vẽ ngay khi nạp js/23 — mục do file nạp sau thêm vào (🪪 Scan CCCD js/99n, 🗂 Ma trận PDF js/99i) chưa có; tới lần vẽ lại (chuyển tab…) mới hiện.
+- **Sửa:** chờ nạp xong mọi file (DOMContentLoaded) rồi vẽ thanh bên + thanh dưới 1 lần, đủ mục.
+- **Phép thử:** t481 (3 ý) — code cũ trượt (thiếu 2 mục), code mới đạt.
+
 ## 3.680 — 22/12/2026 — 🪪 Scan CCCD: quét theo luồng tab Scan cũ ① Chỉnh › ② Xem › ③ Lưu & gửi
 - **Nguồn:** anh 22/12 "em hiện phần chỉnh để có thể chỉnh khi cần, có các bước có thể chọn in hay lưu" · "em đọc lại nguyên quy trình scan cũ" · "bản mới này em tự nhận viền cccd tốt hơn bản cũ".
 - **Giữ bộ cắt mới:** ảnh vẫn do dịch vụ quét chung QUET cắt / nhận viền; chỉnh viền = màn kéo 4 góc của QUET, lật = QUET.xoay. Chỉ lấy GIAO DIỆN 3 bước của tab Scan (thanh bước, ô ảnh .hc-*, PDF thẻ dungPDFThe, bộ nút sx-o).
