@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.676 — 22/12/2026 — 🪪 Scan CCCD: hộp ✏ Sửa bản quét làm lại + lọc xã / ấp cho bản chưa có tổ + 💾 Xuất file
+- **Nguồn:** anh 22/12 (ảnh hộp Sửa bản quét CCCD của tab Scan cũ) "làm như vậy và cải tiến thêm" · "chỗ sửa nên lấy cơ bản từ scan qua… hiện những gì app tự đọc 1 khung, có nút tra Mẫu 31 các kỳ, DS tổ trưởng mới các kỳ, hiện các kết quả tra để chọn, có ô điền tay họ tên, CCCD… khung kèm hình CCCD để nhìn bằng mắt" · "cccd chưa có tổ thì hiện theo xã, ấp" · "ảnh khách mặc định là mặt trước cccd" · "em làm tối ưu trong thời gian anh đi làm".
+- **✏ Sửa bản quét CCCD:** trái — khung 🪪 App đọc từ thẻ (số, họ tên, ngày sinh, giới tính, thường trú, nguồn QR / mã máy đọc; số khác ô Số CCCD → ⚠) + ↓ Dùng số này + 🪪 Đọc lại; ô Họ tên · Số CCCD · Mã KH; 🔎 Tra Mẫu 31 (các kỳ — danh bạ gộp, ghi kỳ) · 👑 Tra DS tổ trưởng (mọi File Danh sách tổ: TT / TT cũ, gom kỳ) → bảng kết quả, **bấm Chọn mới điền** (tên, mã KH, CCCD, tổ); mở hộp có số / gõ đủ 12 số / 10 số → tự tra; Vai trò; Tổ / ấp: Xã › Điểm GD › Ấp (kỳ đang dùng) → bấm nút tổ, tìm nhanh, gõ tay; Ghi chú. Phải — ảnh 2 mặt (bấm phóng to, máy chưa có ảnh → lấy từ Drive), 📷 Chụp / 🖼 Ảnh thay từng mặt (2 ảnh → tự nhận mặt; lưu ngay, đánh dấu đồng bộ lại, giữ ô đang gõ, tự đọc lại số). Ctrl+Enter = Lưu. Điện thoại: ảnh 2 mặt nhỏ cạnh nhau trên đầu.
+- **Lọc địa bàn:** bản không có tổ ở Danh sách tổ kỳ đang dùng → lọc Xã / Ấp theo tên xã / ấp của bản (Mẫu 31 theo mã KH hoặc anh khai); lọc Điểm / Hội / Tổ thì vẫn ẩn.
+- **💾 Xuất file** (hộp có sẵn js/50): ở ▣ Khung xem và hộp xem — CCCD 2 mặt ghép · Ảnh khách = mặt trước CCCD · Chữ ký, JPG < 200 KB tên chuẩn.
+- **Không đổi:** cách lưu / tên file / đồng bộ, tab Scan cũ, Khai chung tổ (vẫn hộp chỉ tổ / ấp, thêm Xã › Điểm › Ấp).
+- **Phép thử:** t475 (7 ý, dữ liệu giả); t473, t474 đạt.
+
 ## 3.675 — 22/12/2026 — 🪪 Scan CCCD gọn trên màn nhỏ
 - **Nguồn:** anh 21/12 "nếu xong sớm em có thể tiếp tục tối ưu và tự gộp" — rà 3.674 trên điện thoại 390px và màn 1024px.
 - **Sửa (chỉ CSS của tab Scan CCCD):** điện thoại (<600px) Bảng ẩn cột Ngày · Lưu, hộp ✏ Sửa các ô 1 cột, ô nhập không tràn; <1200px cụm ⋯ ❓ dính mép phải thanh nút (như các tab khác <900px), <900px ẩn chữ "n bản · TT a/b" để không đè nút; bảng cuộn ngang trong khung nếu vẫn chật.

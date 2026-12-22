@@ -224,6 +224,20 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.676) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Scan CCCD › ✏ một dòng | Trái ô nhập, phải ảnh 2 mặt; khung App đọc từ thẻ | |
+| 2 | Bản chưa đọc ra tên → 🪪 Đọc lại → ↓ Dùng số này | Điền số, tự tra, bảng kết quả hiện | |
+| 3 | 🔎 Tra Mẫu 31 / 👑 Tra DS tổ trưởng theo họ tên | Đủ người trùng tên, có kỳ; tổ trưởng cũ ghi TT cũ | |
+| 4 | Bấm Chọn 1 dòng → 💾 Lưu (Ctrl+Enter) | Đủ tên / mã KH / CCCD / tổ; hết ⚠ | |
+| 5 | Xã › Điểm › Ấp → bấm tổ | Tổ đúng, lưu giữ khi nạp Mẫu 31 mới | |
+| 6 | 📷 / 🖼 thay mặt sau | Ảnh mới hiện, ô đang gõ không mất | |
+| 7 | ⚲ Lọc Xã → bản khai tay xã / ấp | Vẫn hiện trong danh sách | |
+| 8 | ▣ Khung xem → 💾 Xuất file | 3 file JPG nhẹ đúng tên | |
+
+**Ghi chú kỹ thuật 3.676:** "Mẫu 31 các kỳ" = danh bạ gộp `KHO.dsKhach()` (mỗi khách giữ bản kỳ mới nhất có mặt, trường `ky`) — chưa có bảng riêng từng kỳ; DS tổ trưởng các kỳ = `dsTTDs()`. Kết quả đọc thẻ lưu `k.cccdDoc` (`sxGhiDoc`). Thay mặt thẻ: `chuanAnhCT` + `luuAnhHS`, đặt `canDay` nếu đã lên Drive. Hộp không dùng `window.__k` / `veDiaBan` của hộp cũ (tránh sửa thẳng bản ghi trước khi Lưu).
+
 ### Danh sách thử trên máy thật (3.675) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

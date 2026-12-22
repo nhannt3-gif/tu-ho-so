@@ -315,6 +315,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t473.js` | 3.673 🪪 Scan CCCD: sổ tra (mã KH / CCCD / tên, tổ trưởng mới / cũ), ghép 2 mặt, lưu (giữ cũ / dùng mới → Thùng rác, tên file theo số CCCD), Dựng lại từ Drive (bổ sung / thêm / khớp / trùng / đã xóa, chỉ đọc), chốt chặn nhận / gửi, kiểm khi mở, ✓ Tra cứu KH, tab + nhóm Tủ tài liệu. |
 | `node tests/t474.js` | 3.674 🪪 Scan CCCD giao diện mới + QUET: thanh nút, Bảng 6 cột + huy hiệu gọn, chip đếm, LỌC ĐỊA BÀN dùng chung, TT còn thiếu CCCD → Quét gán đúng người, tờ photo → 1 người, ✏ Sửa / khai báo (k.tay giữ, khác ⚠, đổi tên → canDay), Khai chung tổ, Khung xem ↑ ↓, Danh sách / Cây, Xóa → Thùng rác, sắp cột + nhớ kiểu xem. |
 | `node tests/t474.js` | 3.674–3.675 🪪 Scan CCCD giao diện mới + QUET: thanh nút, Bảng 6 cột + huy hiệu gọn, chip đếm, LỌC ĐỊA BÀN dùng chung, TT còn thiếu CCCD → Quét gán đúng người, tờ photo → 1 người, ✏ Sửa / khai báo (k.tay giữ, khác ⚠, đổi tên → canDay), Khai chung tổ, Khung xem ↑ ↓, Danh sách / Cây, Xóa → Thùng rác, sắp cột + nhớ kiểu xem · ⑬ màn hẹp. |
+| `node tests/t475.js` | 3.676 🪪 Scan CCCD ✏ Sửa bản quét: 2 cột + ảnh 2 mặt, khung App đọc từ thẻ, tra Mẫu 31 / DS tổ trưởng các kỳ → Chọn, Xã › Điểm › Ấp → tổ, Ctrl+Enter, thay mặt thẻ giữ ô đang gõ, lọc xã / ấp bản chưa có tổ, 💾 Xuất file. |
 
 
 
