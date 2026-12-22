@@ -10,6 +10,7 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 - **✏ Sửa:** thay 3 ô Xã / Điểm / Ấp bằng cây **LỌC ĐỊA BÀN** dùng chung (Xã › Điểm GD › Hội › Ấp › Tổ) — trạng thái riêng của hộp, không đổi lọc các tab, ẩn 📌 ghim. Tự chọn sẵn theo luật; chọn tổ = khai tổ; chỉ chọn tới ấp = khai xã / ấp; "Bỏ — theo số liệu" về luật. Dòng chữ ghi luật đang áp dụng.
 - **💡 Máy gợi ý:** tổ trưởng nghi (3.677) · tổ cũ theo Mẫu 31 / DS tổ (người hết vay, ghi kỳ) · ấp theo địa chỉ thường trú đọc từ QR thẻ. Bấm → cây nhảy tới; app không tự gán.
 - **Ảnh hưởng:** người hết vay mất cột Tổ trưởng, vẫn lọc được theo Xã / Ấp; lọc Hội / Tổ không thấy. Ô anh đã khai giữ nguyên.
+- **Thêm (anh 22/12):** tab Scan CCCD giãn hết màn hình (bỏ giới hạn 1180px — laptop / máy bàn 17") · nút **🖨 In** hiện sẵn trên thanh nút (in các bản đã tích, chưa tích thì in người đang xem).
 - **Phép thử:** t477 (11 ý, dữ liệu giả); t474 ②④ và t475 ④ sửa theo luật / cây mới; t473, t476 đạt.
 
 ## 3.677 — 22/12/2026 — 🪪 Scan CCCD: nhận tổ trưởng kỹ hơn (không vay / đã tất toán)
