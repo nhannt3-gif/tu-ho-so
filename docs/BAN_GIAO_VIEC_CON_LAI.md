@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.684) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | ⋯ › 🔎 Rà đọc lại bản chưa đọc | Chạy lần lượt, có Dừng; xong báo số đọc được | |
+| 2 | Chip 🔎 Cần rà | Các bản có ⏰ / 🔎, rê chuột thấy lý do | |
+| 3 | Bản tổ trưởng / khách thẻ cũ | ⏰ thẻ hết hạn từ … | |
+
+**Ghi chú kỹ thuật 3.684:** `SCC.raCua(k)` → {ds, het} từ k.cccdDoc; `raHan` dùng toCCCDHan0 (js/22g, ngày ISO); thongTin bọc thêm o.ra / o.raHet; `raChay(tat)` dùng sxAnhDoc + docCCCD, Dừng = nút chung (QUET.dung).
+
 ### Danh sách thử trên máy thật (3.683) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

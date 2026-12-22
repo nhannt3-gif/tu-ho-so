@@ -29,6 +29,7 @@
       ảnh vẫn do QUET cắt (anh: bản mới nhận viền tốt hơn) — M.buoc1 / buoc2 / buoc3.
    3.682 (anh 22/12 "vừa vay, vừa tt cũ chỉ cần hiện 1 dòng"): 🔎 Tra trong hộp Sửa — người có ở Mẫu 31 và Danh sách tổ trưởng (cùng mã KH / số) hiện 1 dòng, đủ nhãn — M.gopKQ.
    3.683 (anh duyệt rà soát Scan cũ ↔ mới, A1 · A4): quét PDF nhiều trang (QUET.trangPDF) · thanh chọn + 💾 Lưu PDF · ☁ Lên Drive (luuTheRaMay / lenDriveThe như tab Scan cũ).
+   3.684 (A2): 🔎 Rà đọc lại hàng loạt + ⏰ thẻ hết hạn / lệch số / Mẫu 31 còn CMND cũ → js/99n3-scan-cccd-ra.js (chip 🔎 Cần rà, huy hiệu ⏰ / 🔎).
    ES5, 1 không gian tên; cắm rút: bỏ dòng <script> → mất tab Scan CCCD, chốt chặn, dấu ✓ — phần khác như cũ. ===== */
 var SCC = (function(){
   var M = {TP:false, SO:null, HANG:[], loc:'tat', tim:'', CHAN:10, KH:null, canhBao:null};
@@ -560,14 +561,14 @@ var SCC = (function(){
     M.TIM_C = sxChuan(M.tim || '');
     var S = M.soRong(), TR = M.trung(), moi = M.ds().map(function(k){ var o = M.thongTin(k); o.trung = TR.cua[k.id] || ''; return o; }), tat = moi.filter(M.locHop), dem = {tat:tat.length, tt:0, vay:0, cxd:0, thieu:0, khai:0, trung:0}, coTT = 0, daTo = {};
     moi.forEach(function(o){ if(o.vai==='tt' && o.maTo) daTo[o.maTo] = 1; });   /* 3.677: tổ trưởng nhận theo CMND cũ / họ tên + ngày sinh / anh khai → tổ đó đã có CCCD */
-    tat.forEach(function(o){ if(dem[o.nhom]!==undefined) dem[o.nhom]++; if(o.khai.length) dem.khai++; if(o.trung) dem.trung++; });
+    tat.forEach(function(o){ if(dem[o.nhom]!==undefined) dem[o.nhom]++; if(o.khai.length) dem.khai++; if(o.trung) dem.trung++; if(o.ra && o.ra.length) dem.ra = (dem.ra || 0)+1; });
     var thieu = [];
     S.dsTT.forEach(function(x){ if(M.cua(x.ma, x.so) || (x.maTo && daTo[x.maTo])){ coTT++; return; }
       var o = {thieu:1, id:'tt-'+(x.ma || x.so || x.maTo), ten:x.ten, ma:x.ma, so:x.so, maTo:x.maTo, ap:x.ap, xa:x.xa, tenTT:x.ten, vai:'tt', nhom:'tt', khai:[], khac:[], moc:'', x:x};
       var t = M.T()[x.maTo]; if(t){ o.t = t; o.ap = t.tenThon || o.ap; }
       if(M.locHop(o)) thieu.push(o); });
     dem.thieu = thieu.length;
-    var ds = M.loc==='thieu' ? thieu : tat.filter(function(o){ return M.loc==='tat' || (M.loc==='khai' ? o.khai.length : M.loc==='trung' ? o.trung : o.nhom===M.loc); });
+    var ds = M.loc==='thieu' ? thieu : tat.filter(function(o){ return M.loc==='tat' || (M.loc==='khai' ? o.khai.length : M.loc==='trung' ? o.trung : M.loc==='ra' ? o.ra && o.ra.length : o.nhom===M.loc); });
     var s = M.V.sap || {cot:'ngay', xuoi:false}, kh = function(o){ return s.cot==='ten' ? sxChuan(o.ten) : s.cot==='ma' ? o.ma || 'zz' : s.cot==='tt' ? sxChuan(o.tenTT) || 'zz' : s.cot==='ap' ? sxChuan(o.ap) || 'zz' : s.cot==='luu' ? (o.len ? '1' : '0') : o.moc; };
     ds.sort(function(a, b){ var x = kh(a), y = kh(b), c = x<y ? -1 : x>y ? 1 : 0; if(!c && s.cot!=='ten') c = sxChuan(a.ten)<sxChuan(b.ten) ? -1 : 1; return s.xuoi ? c : -c; });
     if(M.loc==='trung'){ var vt = {}; ds.forEach(function(o, i){ if(vt[o.trung]===undefined) vt[o.trung] = i; }); ds.sort(function(a, b){ return vt[a.trung]-vt[b.trung] || (a.moc<b.moc ? 1 : -1); }); }   /* bản trùng đứng cạnh nhau */
@@ -580,6 +581,7 @@ var SCC = (function(){
     else if(o.vai==='khac') h += '<span class="scc-b scc-b-xam" title="Anh khai: không phải tổ trưởng / hộ vay">Khác</span>';
     if(o.coKH && o.coVay && o.nhom==='tt') h += '<span class="scc-b scc-b-vay" title="Có món vay ở Mẫu 31">• vay</span>';
     if(o.coKH && !o.coVay) h += '<span class="scc-b scc-b-xam" title="Không còn dư nợ ở Mẫu 31">hết vay</span>';
+    if(o.ra && o.ra.length) h += '<span class="scc-b scc-b-canh" title="'+M.h(o.ra.join(' · '))+'">'+(o.raHet ? '⏰' : '🔎')+'</span>';   /* 3.684 */
     if(o.khai && o.khai.length) h += '<span class="scc-b scc-b-canh" title="'+M.h(o.khai.join(' · '))+'">⚠</span>';
     if(o.trung && o.k) h += '<span class="scc-b scc-b-trung" data-lenh="scc.gop" data-v="'+M.h(o.id)+'" title="Người này có '+((M.trung().nhom[o.trung] || []).length)+' bản — bấm để gộp, giữ bản đẹp">⧉</span>';
     return h; };
@@ -696,7 +698,7 @@ var SCC = (function(){
   M.chipHTML = function(R){ var d = R.dem, c = function(v, chu, n, lop, tit){ return '<span class="scc-chip '+(lop || '')+'">'+GD.chip(chu+' ('+n+')', M.loc===v, 'scc.loc', {v:v}, tit)+'</span>'; };
     var K = M.K();
     return '<div class="scc-loc">'+c('tat', 'Tất cả', d.tat)+c('tt', 'Tổ trưởng', d.tt)+c('vay', 'Hộ vay', d.vay)+c('cxd', 'Chưa xác định', d.cxd)+
-      (R.nTT ? c('thieu', 'TT còn thiếu CCCD', d.thieu, 'cam', 'Tổ trưởng trong Danh sách tổ mới nhất chưa có bản CCCD') : '')+c('khai', '⚠ Cần khai', d.khai, 'vang', 'Bản app chưa gán đủ — bấm ✏ để khai')+(d.trung || M.loc==='trung' ? c('trung', '⧉ Trùng', d.trung, 'cam', 'Cùng 1 người có từ 2 bản (cùng mã KH / số CCCD) — bấm ⧉ ở dòng để gộp, giữ bản đẹp') : '')+
+      (R.nTT ? c('thieu', 'TT còn thiếu CCCD', d.thieu, 'cam', 'Tổ trưởng trong Danh sách tổ mới nhất chưa có bản CCCD') : '')+c('khai', '⚠ Cần khai', d.khai, 'vang', 'Bản app chưa gán đủ — bấm ✏ để khai')+(d.trung || M.loc==='trung' ? c('trung', '⧉ Trùng', d.trung, 'cam', 'Cùng 1 người có từ 2 bản (cùng mã KH / số CCCD) — bấm ⧉ ở dòng để gộp, giữ bản đẹp') : '')+(M.chipRa ? M.chipRa(c, d) : '')+
       GD.o({loai:'tim', gt:M.tim, ph:'Tìm tên, mã KH, CCCD, tổ trưởng, ấp…', lenh:'scc.tim', su:'input', id:'scc-tim'})+
       (M.coPV() && typeof pvChu==='function' ? '<span class="nh nh-lam scc-pv">📍 '+M.h(pvChu(M.PV, K))+' '+GD.nut({chu:'✕', lenh:'scc.boPV', tit:'Bỏ lọc địa bàn'})+'</span>' : '')+'</div>'; };
   M.chonDs = function(){ return Object.keys(M.V.chon).map(function(id){ return (D.scan || []).filter(function(k){ return k.id===id; })[0]; }).filter(Boolean); };
@@ -974,7 +976,7 @@ var SCC = (function(){
   M.menuNgay = function(ev){ if(typeof moMenuTL!=='function') return; moMenuTL(ev, [['ngay', 'Ngày'], ['tuan', 'Tuần'], ['thang', 'Tháng']].map(function(x){
     return '<button data-lenh="scc.nhom" data-v="'+x[0]+'">'+(M.V.nhom===x[0] ? '✓ ' : '')+'Nhóm theo '+x[1]+'</button>'; }).join('')); };
   M.menuThem = function(ev){ if(typeof moMenuTL!=='function') return; moMenuTL(ev, '<button data-lenh="scc.dung">☁ Dựng lại từ Drive</button>'+
-    '<button data-lenh="scc.inGhep">🖨 In ghép các bản đã chọn</button><button data-lenh="scc.chonHetBan">☑ Chọn hết đang hiện</button>'); };
+    '<button data-lenh="scc.inGhep">🖨 In ghép các bản đã chọn</button><button data-lenh="scc.chonHetBan">☑ Chọn hết đang hiện</button>'+(M.menuRa ? M.menuRa() : '')); };
   M.hd = function(){ moHop('<div class="hop-tit">❓ Scan CCCD</div><div class="hop-phu">'+
     '<p><b>+ Quét bản mới</b> → Quét gì? (CCCD / Bản photo CCCD) × Camera / Ảnh có sẵn (chọn nhiều) → app cắt thẻ, đọc số, ghép 2 mặt, tra Mẫu 31 + Danh sách tổ → kiểm → 💾 Lưu.</p>'+
     '<p><b>Chip</b>: Tất cả · Tổ trưởng · Hộ vay · Chưa xác định · <b>TT còn thiếu CCCD</b> (theo Danh sách tổ mới nhất — bấm 📷 Quét) · <b>⚠ Cần khai</b> (app chưa gán đủ — bấm ✏).</p>'+

@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.684
+- Đã làm: gộp 3.683 (PR 748). 3.684 Rà đọc lại hàng loạt + cảnh báo từ thẻ (js/99n3, t484).
+- Bước tiếp: Quét CCCD ở form (js/44) lưu kiểu Scan CCCD → gỡ dần code Scan cũ (99m, 70 trước).
+
 ### 22/12/2026 — App (phiên cloud) · 3.683
 - Đã làm: gộp 3.682 (PR 747, hồi quy 360/360). 3.683 QUET đọc PDF nhiều trang + thanh chọn Lưu PDF / Lên Drive. t483.
 - Bước tiếp: 3.684 Rà hàng loạt + hạn thẻ → Quét CCCD ở form lưu kiểu mới → gỡ dần code Scan cũ.
