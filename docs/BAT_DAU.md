@@ -25,7 +25,7 @@
 - Gộp xong: `git fetch -q origin main && git checkout -q -B <nhánh> origin/main && git push -q -f -u origin <nhánh>`.
 
 ## 3. Trạng thái — BẮT ĐẦU Ở ĐÂY (cập nhật 15/10/2026)
-- **`main` = 3.677** — 🪪 Scan CCCD nhận tổ trưởng kỹ hơn (không vay / đã tất toán, CMND cũ, mất số 0, họ tên + ngày sinh; trùng tên → ⚠ xác nhận). Trước: 3.676.
+- **`main` = 3.678** — 🪪 Scan CCCD luật gán tổ (TT → tổ mình · còn vay → tổ Mẫu 31 · hết vay → ấp) + cây địa bàn và 💡 gợi ý trong ✏ Sửa. Trước: 3.677.
 - **Sổ chung App ↔ Giao ban** (tên cũ "Tèo" bỏ 01/11; vai + nhật ký vai `docs/nhat_ky/`): đọc `docs/PHOI_HOP_CHUNG.md` trước khi đụng nạp file / luật số liệu chung / điểm GD từ 11/2026.
 - **20/10 — 2 tài khoản làm song song:** TK chính làm **🎯 Phân bổ KH** (`docs/KE_HOACH_PHAN_BO_KH.md` — đọc **mục 7 phân công file** trước khi sửa chỗ chung); TK phụ làm tiếp các việc dưới.
 - **Việc tiếp (thứ tự):**

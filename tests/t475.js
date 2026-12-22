@@ -53,12 +53,11 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    out.r4a = [document.getElementById('scc-s-ten').value, /072000000103/.test(hq('#scc-s-doc').textContent), !!hq('[data-lenh="scc.sDung"]')].join('|');
    hq('[data-lenh="scc.sDung"]').click(); await ngu(300);
    out.r4b = [document.getElementById('scc-s-so').value, hq('#scc-s-kq tbody tr') ? hq('#scc-s-kq tbody tr').children[1].textContent.trim() : ''].join('|');
-   const sel = cap=>hq('select[data-lenh="scc.sDB"][data-v="'+cap+'"]');
-   sel('xa').value = 'X1'; sel('xa').dispatchEvent(new Event('change', {bubbles:true})); await ngu(30);
-   sel('diem').value = 'D1'; sel('diem').dispatchEvent(new Event('change', {bubbles:true})); await ngu(30);
-   out.r4c = [...sel('ap').options].map(x=>x.textContent).join(',')+'|'+[...hq('.scc-s-tods').querySelectorAll('button')].map(x=>x.getAttribute('data-v')).join(',');
-   sel('ap').value = [...sel('ap').options].find(x=>/Ba/.test(x.textContent)).value; sel('ap').dispatchEvent(new Event('change', {bubbles:true})); await ngu(30);
-   hq('.scc-s-tods [data-v="T03"]').click(); await ngu(30);
+   /* 3.678: cây LỌC ĐỊA BÀN dùng chung trong hộp (pvVeCay 'sccs') */
+   pvChon('sccs', 'xa', 'X1'); await ngu(30); pvChon('sccs', 'diem', 'D1'); await ngu(30);
+   out.r4c = [...hq('#sccs-ap').options].map(x=>x.textContent).join(',')+'|'+[...hq('#sccs-to').options].map(x=>x.value).filter(Boolean).join(',');
+   pvChon('sccs', 'ap', [...hq('#sccs-ap').options].find(x=>/Ba/.test(x.textContent)).value); await ngu(30);
+   pvChon('sccs', 'to', 'T03'); await ngu(30);
    go('scc-s-ten', 'Lê Văn Cường'); document.getElementById('scc-s-ten').dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', ctrlKey:true, bubbles:true})); await ngu(100);
    const k5 = D.scan.find(k=>k.id==='s5');
    out.r4d = [k5.ten, k5.cccd, k5.maTo, !!(k5.tay && k5.tay.to), document.getElementById('hop').classList.contains('hien')].join('|');
@@ -89,8 +88,8 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  ok('② mở hộp có số → tự tra Mẫu 31 + DS tổ trưởng, bảng kết quả để chọn', /M31/.test(r.r2) && /4800000001/.test(r.r2), r.r2);
  ok('③ tra họ tên: Mẫu 31 các kỳ (ghi kỳ) · DS tổ trưởng các kỳ (TT / TT cũ, gom kỳ) · Chọn → điền tên, CCCD, mã KH + tổ',
    /4800000003@/.test(r.r3a) && /4800000009@.*2025/.test(r.r3a) && /^TT:Lê Văn Cường@.*2026/.test(r.r3b) && r.r3b.split(';').length===1 && /,/.test(r.r3b.split('@')[1]) && r.r3c==='Lê Văn Cường|072000000103|4800000003;T02;true', JSON.stringify([r.r3a, r.r3b, r.r3c]));
- ok('④ bản chưa tên: ↓ Dùng số đọc từ thẻ → tự tra · Xã › Điểm › Ấp → nút tổ → chọn · Ctrl+Enter lưu (giữ ô khai tay)',
-   r.r4a==='|true|true' && /^072000000103\|/.test(r.r4b) && /Ấp Ba/.test(r.r4c) && /T01,T03/.test(r.r4c) && r.r4d==='Lê Văn Cường|072000000103|T03|true|false', JSON.stringify([r.r4a, r.r4b, r.r4c, r.r4d]));
+ ok('④ bản chưa tên: ↓ Dùng số đọc từ thẻ → tự tra · cây địa bàn Xã › Điểm › Ấp › Tổ → chọn · Ctrl+Enter lưu (giữ ô khai tay)',
+   r.r4a==='|true|true' && /^072000000103\|/.test(r.r4b) && /Ấp Ba/.test(r.r4c) && /T03/.test(r.r4c) && /T01/.test(r.r4c) && r.r4d==='Lê Văn Cường|072000000103|T03|true|false', JSON.stringify([r.r4a, r.r4b, r.r4c, r.r4d]));
  ok('⑤ 📷 thay mặt thẻ → lưu ảnh ngay, cần đồng bộ lại Drive, giữ ô đang gõ, tự đọc lại số', r.r5==='đang gõ dở|true|true|true', r.r5);
  ok('⑥ lọc địa bàn: bản chưa có tổ hiện theo TÊN xã / ấp; lọc Tổ / Hội thì ẩn', /s6/.test(r.r6.split(' / ')[0]) && !/s6/.test(r.r6.split(' / ')[1]) && !/s6/.test(r.r6.split(' / ')[2]) && !/s6/.test(r.r6.split(' / ')[3]), r.r6);
  ok('⑦ 💾 Xuất file (CCCD 2 mặt · Ảnh khách = mặt trước · Chữ ký) ở khung xem và hộp xem', r.r7==='s1|true', r.r7);
