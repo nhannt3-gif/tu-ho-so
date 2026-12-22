@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.680
+- Đã làm: 3.680 Scan CCCD quét theo luồng tab Scan cũ ① Chỉnh › ② Xem › ③ Lưu & gửi; ảnh vẫn do QUET cắt (anh: bộ mới nhận viền tốt hơn). t480. Nhánh tách từ 3.679 (PR 743 → 744 → bản này, gộp theo thứ tự).
+- Bước tiếp: 3.681 ✍ Chữ ký trong Scan CCCD → tab Scan mới → gỡ CCCD khỏi tab Scan cũ.
+- Lưu ý / bẫy: "Quét gì?" giữ hộp QUET (anh nói "chỗ này làm như cũ" — em hiểu là luồng các bước; nếu anh muốn hộp Quét gì? kiểu cũ 4 loại thì làm thêm).
+
 ### 22/12/2026 — App (phiên cloud) · 3.679
 - Đã làm: 3.679 Scan CCCD gộp bản trùng (khóa người mã KH ⇄ số CCCD, chip ⧉ Trùng, hộp Gộp) + đã có số CCCD thì không tự gán theo họ tên. t478. Nhánh tách từ 3.678 (chưa gộp).
 - Bước tiếp: 3.680 quét theo luồng cũ ① Chỉnh › ② Xem › ③ Lưu & gửi (giữ bộ nhận viền QUET mới — anh: "bản mới tự nhận viền cccd tốt hơn bản cũ") → 3.681 ✍ Chữ ký.

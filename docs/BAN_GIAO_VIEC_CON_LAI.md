@@ -224,6 +224,19 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.680) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Quét bản mới (ảnh có sẵn, 2–4 người) | Tự mở ① Chỉnh, mỗi người Mặt trước \| Mặt sau, có ảnh gốc khung xanh | |
+| 2 | Chạm mặt sau người 1 rồi mặt trước người 2 | 2 ảnh đổi chỗ, dòng Người n ghi lại người | |
+| 3 | ✂ Chỉnh viền / bấm ảnh gốc | Màn kéo 4 góc; xong quay lại ① với ảnh mới | |
+| 4 | 🔄 Lật | Ảnh xoay 180° | |
+| 5 | Xem trước › | PDF thẻ 4 người / A4 | |
+| 6 | ③ 🖨 In / 💾 Lưu vào máy / 📤 Gửi Zalo / 🖼 JPG | Chạy, nút có ✓ | |
+| 7 | ③ 🗄 Lưu vào Scan CCCD | Người rõ lưu luôn; người chưa rõ → danh sách để kiểm | |
+
+**Ghi chú kỹ thuật 3.680:** `SCC.buoc1/2/3`, `SCC.B` (bước, ô chọn, PDF), `oList/oDat` (ô ảnh phẳng [trước, sau, …] → hàng người; đổi ô → traDong lại), `veGoc` (ảnh gốc + khung từ it.q.khung qua QUET.cv), `pdf()` lưu ảnh tạm `sccq_…` → dungPDFThe → `boTam` dọn. buocHTML dùng onclick SCC.buoc*().
+
 ### Danh sách thử trên máy thật (3.679) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

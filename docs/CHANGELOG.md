@@ -4,6 +4,15 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.680 — 22/12/2026 — 🪪 Scan CCCD: quét theo luồng tab Scan cũ ① Chỉnh › ② Xem › ③ Lưu & gửi
+- **Nguồn:** anh 22/12 "em hiện phần chỉnh để có thể chỉnh khi cần, có các bước có thể chọn in hay lưu" · "em đọc lại nguyên quy trình scan cũ" · "bản mới này em tự nhận viền cccd tốt hơn bản cũ".
+- **Giữ bộ cắt mới:** ảnh vẫn do dịch vụ quét chung QUET cắt / nhận viền; chỉnh viền = màn kéo 4 góc của QUET, lật = QUET.xoay. Chỉ lấy GIAO DIỆN 3 bước của tab Scan (thanh bước, ô ảnh .hc-*, PDF thẻ dungPDFThe, bộ nút sx-o).
+- **① Chỉnh** (tự mở sau khi quét): mỗi người 1 hàng Mặt trước | Mặt sau — ảnh kết quả (chạm 1 ảnh rồi chạm ảnh khác = đổi chỗ, kể cả giữa 2 người) + ảnh gốc có khung xanh (bấm = kéo viền); ◀ ▶ ▲ ▼ dời 4 chiều, ⇄ đổi mặt, 🔄 Lật, ✕ bỏ; ▲▼ cạnh "Người n" dời cả người; dòng "Người n" ghi người app nhận. Đổi chỗ ảnh → app đọc / tra lại người. + Quét thêm · 🗑 Bỏ hết.
+- **② Xem:** PDF thẻ đúng khổ như khi in (4 người / A4).
+- **③ Lưu & gửi:** 🗄 Lưu vào Scan CCCD (đủ người rõ → lưu luôn; còn người chưa đọc được số / chưa có trong số liệu / đã có bản → mở danh sách để anh kiểm rồi 💾 Lưu) · 🖨 In · 💾 Lưu vào máy · 📤 Gửi Zalo · 🖼 Gửi ảnh JPG. Tên file sửa được.
+- **Không đổi:** hộp Quét gì?, cách lưu / đặt tên, danh sách kiểm sau quét.
+- **Phép thử:** t480 (7 ý, dữ liệu giả).
+
 ## 3.679 — 22/12/2026 — 🪪 Scan CCCD: gộp bản trùng, có số CCCD thì chỉ theo số
 - **Nguồn:** anh 22/12 "1 số tổ trưởng bị lưu trùng 2 lần, khi đã đọc ra dc số cccd rồi thì sẽ chọn dc 1 KH thôi ko còn theo tên hay thứ khác nữa".
 - **Nguyên nhân (đọc code):** lúc quét và lúc Dựng lại từ Drive, app so mã KH và số CCCD riêng rẽ — bản chỉ có số CCCD và file / bản chỉ có mã KH của cùng người không nhận ra là 1 → thêm bản thứ 2.
