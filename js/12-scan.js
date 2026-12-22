@@ -6,7 +6,7 @@
    Ảnh xử lý tại chỗ, không gửi tới AI.
    ========================================================== */
 var SC = {che:'the', dang:null, buoc:0};
-function napCheScan(){ if(D.cauHinh.scanChe) SC.che = D.cauHinh.scanChe; }
+function napCheScan(){ SC.che = 'tailieu'; }   /* 3.686: tab Scan chỉ còn Tài liệu — CCCD quét ở 🪪 Scan CCCD */
 
 function veScan(){
   var e = document.getElementById('tr4'); if(!e) return;

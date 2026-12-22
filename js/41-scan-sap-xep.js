@@ -322,14 +322,6 @@ kaXong = function(k){   /* chạy ngay sau khi lưu, trước khi đưa lên Dri
 };
 
 /* ---------- 5. bản photo 2 mặt trên 1 tờ → chia đôi tờ ---------- */
-var SX_BDS_CU = batDauScan;
-batDauScan = function(loai){
-  SX_BDS_CU(loai);
-  SC.photo2 = false;   /* 3.274 (anh: "bản mới up đọc CCCD bị lỗi cắt không chuẩn"): mỗi lần quét mới bỏ tích — trước nhớ cả phiên, ảnh 1 mặt thẻ bị chia đôi */
-  if((SC.loai || scLoaiNho())!=='cccd') return;
-  var e = document.querySelector('#hop-in .nguon'); if(!e) return;
-  e.insertAdjacentHTML('afterend', '<label class="sx-photo2"><input type="checkbox"'+(SC.photo2 ? ' checked' : '')+' data-lenh="sx.photo2" data-su="change"> 🗎 <b>Bản photo 2 mặt trên 1 tờ</b> — chụp 1 lần cả tờ, app tự chia ra mặt trước / mặt sau</label>');
-};
 /* ảnh chỉ có 1 thẻ chiếm phần lớn ảnh (chụp 1 mặt) → không chia; tờ photo 2 thẻ (thẻ nhỏ so với tờ / bản photo đen trắng) → chia */
 function sxMotTheLon(im){
   var k = null; try{ k = timKhungThe(im); }catch(e){} if(!k || !k.goc) return false;
@@ -586,6 +578,6 @@ veScan = function(){
   /* 3.277: gộp thanh vàng "n bản lưu tạm chưa khai" (3.224) vào thanh Chờ sắp xếp — cùng là bản chưa gắn khách */
   Array.prototype.forEach.call(e.querySelectorAll('.thanh-chon'), function(t){ if(/bản lưu tạm chưa khai/.test(t.textContent)) t.remove(); });
   e.firstElementChild.insertAdjacentHTML('afterend', '<div class="thanh-chon sx-thanh"><span>'+(n ? '⏳ <b>'+n+'</b> bản chờ sắp xếp (chưa gắn khách)' : '✓ Mọi bản đã gắn khách')+'</span>'+
-    '<button data-lenh="sx.sapXep">🧹 Sắp xếp</button><button data-lenh="sx.kiem">📊 Kiểm tra</button><button data-lenh="rs.mo">🔎 Rà CCCD đã lưu</button>'+
+    '<button data-lenh="sx.sapXep">🧹 Sắp xếp</button><button data-lenh="sx.kiem">📊 Kiểm tra</button>'+
     (nk ? '<button data-lenh="sx.khaiHL" title="Gõ tên + chọn địa bàn cho nhiều bản cùng lúc">✎ Khai hàng loạt ('+nk+')</button>' : '')+'</div>');
 };

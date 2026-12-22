@@ -8,6 +8,9 @@
      ① mỗi người 1 hàng Mặt trước | Mặt sau: ảnh kết quả (chạm 1 ảnh rồi chạm ảnh khác = đổi chỗ, kể cả giữa 2 người) + ảnh gốc có khung xanh (bấm = kéo viền),
         ◀ ▶ ▲ ▼ dời 4 chiều, ⇄ đổi mặt, 🔄 lật, ✕ bỏ, ▲▼ cạnh "Người n" dời cả người · + Quét thêm · 🗑 Bỏ hết
      ② PDF thẻ đúng như in (dungPDFThe — 4 người / A4) · ③ 🗄 Lưu vào Scan CCCD · 🖨 In · 💾 Lưu vào máy · 📤 Gửi Zalo · 🖼 Ảnh JPG. Đổi chỗ ảnh → đọc / tra lại người. ---- */
+  /* 3.686: ảnh / PDF CCCD từ tab Scan cũ (dán ảnh, "Quét ở Scan CCCD để cắt") → mở Scan CCCD, xử lý như 🖼 Ảnh có sẵn */
+  M.nhanFile = function(fs){ fs = [].slice.call(fs || []); if(!fs.length || typeof QUET==='undefined') return; M.mo();
+    return QUET.xuLy(fs, 'cccd', M.tienDo).then(function(ds){ return M.nhanQuet(ds, fs.length); }); };
   M.B = null;
   M.oList = function(){ var L = []; M.HANG.forEach(function(d){ L.push(d.truoc || null, d.sau || null); }); return L; };
   M.oDat = function(L){ M.HANG.forEach(function(d, i){ var a = L[2*i] || null, b = L[2*i+1] || null; if(a!==d.truoc || b!==d.sau){ d.truoc = a; d.sau = b; d.doiO = 1; } });

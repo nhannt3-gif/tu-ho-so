@@ -146,19 +146,7 @@ veScan = function(){
 
 /* ---------- "Quét gì?": 🧑 Ảnh khách → 🗎 Bản photo CCCD (2 mặt trên 1 tờ) ---------- */
 delete SC_LOAI.anhkh;
-SC_LOAI.photo = {ic:'🗎', ten:'Bản photo CCCD', mo:'2 mặt trên 1 tờ — app tách ra'};
-var KY_BDS = batDauScan;
-batDauScan = function(loai){
-  KY_BDS(loai);
-  Array.prototype.forEach.call(document.querySelectorAll('#hop-in .sx-photo2'), function(x){ x.remove(); });   /* ô tích cũ dưới CCCD → nay là nút riêng */
-};
-var KY_CHON_NGUON = scChonNguon;
-scChonNguon = function(n){
-  var l = SC.loai || scLoaiNho();
-  if(l!=='photo') return KY_CHON_NGUON(n);
-  D.cauHinh.scanLoai = 'photo'; D.cauHinh.scanNguon = n; SC.che = 'the'; D.cauHinh.scanChe = 'the'; SC.photo2 = true; luu();
-  chonNguon(n === 'file' ? 'photo' : n);
-};
+/* 3.686: 🗎 Bản photo CCCD chuyển sang 🪪 Scan CCCD (QUET) — bỏ loại này ở tab Scan */
 /* tờ photo: dò đúng 2 khung thẻ (cách dò của bản CCCD cũ 3.284) + chừa lề; không dò được → chia đôi tờ như cũ */
 var KY_CHIA_DOI = sxChiaDoi;
 sxChiaDoi = function(f){

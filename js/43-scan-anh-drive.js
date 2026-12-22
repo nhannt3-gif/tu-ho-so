@@ -10,6 +10,9 @@
    ========================================================== */
 function sxTenAnh(k, mat){ var m = mat==='sau' ? 'Mặt sau' : 'Mặt trước'; return k.maKH ? sxTenChuan(k.maKH, k.ten, m+sxSoThu(k), '.jpg') : (sachTen((k.ten||'Scan')+' - '+m) || 'Scan')+'.jpg'; }
 function sxMaAnh(k, mat){ return k.id+(mat==='sau' ? '_matSau' : '_matTruoc'); }
+/* 3.686: 2 hàm dùng chung chuyển từ js/42 (🔎 Rà CCCD cũ — đã gỡ, Rà nay ở 🪪 Scan CCCD) */
+function rsSo(s){ return String(s||'').replace(/\D/g, ''); }
+function sxHanCCCD(ns, ncap){ if(!ns || !ncap) return ''; var h = toCCCDHan('000000000000', ns, ncap); return h.den || ''; }   /* hạn thẻ theo mốc tuổi — dùng chung quy tắc tab Tổ (toCCCDHan) */
 /* tải 1 file lên Drive (multipart) → id */
 function sxTaiLen(bl, ten, idTM, kieu){
   var bien = '----tuhoso'+Date.now(), dau = '--'+bien+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:ten, parents:[idTM]})+'\r\n--'+bien+'\r\nContent-Type: '+(kieu||'image/jpeg')+'\r\n\r\n';
@@ -162,17 +165,6 @@ sxAnhDoc = function(k){
     return sxCatTuPDF(k, k.catLan||0).then(function(r){ return r || [null, null]; });
   });
 };
-/* anh chọn ở 🔎 Rà: Đúng / Cắt lại / Bỏ ảnh cắt */
-function sxCatXuLy(k, viec){
-  if(viec==='ok'){ k.catDuyet = true; luu(); return Promise.resolve(); }
-  var bo = function(){ xoaFile('hs_'+k.id+'_matTruoc'); xoaFile('hs_'+k.id+'_matSau'); if(typeof CO_ANH!=='undefined') delete CO_ANH[k.id];
-    if(k.anhDrive && coTheNoiDrive()) Object.keys(k.anhDrive).forEach(function(mat){ var a = k.anhDrive[mat]; if(a && a.id) xoaFileDrive(a.id).catch(function(){}); });
-    delete k.anhDrive; delete k.raDoc; delete k.catDuyet; };
-  if(viec==='bo'){ bo(); k.catBo = true; delete k.catTuPDF; luu(); return Promise.resolve(); }
-  bo(); var lan = (k.catLan||0)+1; delete k.catTuPDF;
-  return sxCatTuPDF(k, lan).then(function(){ luu(); });
-}
-
 /* ---------- bảng đối chiếu: thông tin đọc được trên thẻ ↔ Mẫu 31 ---------- */
 function sxGT(v){ v = String(v||''); return {'01':'Nam', '02':'Nữ', 'M':'Nam', 'F':'Nữ', '1':'Nam', '0':'Nữ'}[v] || v; }
 function sxBangDoc(r, ma){
@@ -304,7 +296,7 @@ function sxVeTTCat(k, n){
 var SX_VE_ND_CU = veNoiDung;
 veNoiDung = function(m, noi){ Array.prototype.forEach.call(document.querySelectorAll('.sx-cat-khung'), function(x){ if(!noi || x.nextElementSibling && x.nextElementSibling.id===XEM[noi].id) x.remove(); }); return SX_VE_ND_CU(m, noi); };
 GD.dangKy('sx', {catLai:function(el){ var k = timScan(el.getAttribute('data-k')); if(!k) return;
-  if(k.catTuPDF || k.catBo) return moRaSoat(false);   /* đã có ảnh cắt / anh đã bỏ → làm ở 🔎 Rà (Cắt lại / Đúng) */
+  if((k.catTuPDF || k.catBo) && typeof SCC!=='undefined'){ SCC.mo(); return setTimeout(function(){ SCC.sua(k.id); }, 300); }   /* 3.686: đã có ảnh cắt / anh đã bỏ → ✏ Sửa ở Scan CCCD (📷 Chụp / 🖼 Ảnh thay mặt thẻ) */
   docAnhHS(k.id+'_matTruoc').then(function(b){ if(!b){ delete k.anhDrive; delete k.matTruoc; delete k.matSau; }   /* 3.283: ảnh ghi có mà không lấy được → tách lại từ PDF */
     k.catLan = (k.catLan||0)+(k.catHong ? 1 : 0); delete k.catHong; delete k.catLoi; luu(); veNoiDung(k); }); }});
 
@@ -337,7 +329,6 @@ function sxDonAnhTai(){
   var ds = sxDsAnhTai(); if(!ds.length) return bao('Không có ảnh tải về nào cần dọn.', 3);
   ds.forEach(function(k){ xoaFile('hs_'+k.id+'_matTruoc'); xoaFile('hs_'+k.id+'_matSau'); if(typeof CO_ANH!=='undefined') delete CO_ANH[k.id]; delete k.anhTai; });
   luu(); bao('🧹 Đã dọn ảnh tải về của '+ds.length+' bản (Drive vẫn giữ — mở xem thì app tự tải lại).', 6);
-  if(typeof RS!=='undefined' && RS && document.querySelector('#hop-in .ql-the')) rsVe();
 }
 
 /* ---------- 3.300 (anh: "mở / scan CCCD xử lý lâu, load các PDF cũng vậy — rà soát tối ưu"): bộ nhớ tạm PDF trong phiên ----------
