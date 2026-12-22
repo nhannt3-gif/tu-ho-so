@@ -3466,7 +3466,11 @@ table.hm-so{min-width:1476px}
 .l01 .hso-o{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;align-items:center;margin:3px 0}.l01 .hso-o>span{color:var(--chu-phu);font-size:13px}.l01 .hso-o input,.l01 .hso-o select{max-width:420px}
 .l01 .hso-ho label{font-size:13px}.l01 .hang-nut .hso-o2{display:inline-block;margin:4px 12px 4px 0}
 @media (max-width:699px){.l01 .hso-o{grid-template-columns:1fr}}
-#hop-in .sx-bang td,#hop-in .sx-bang th{white-space:normal;overflow-wrap:anywhere}
+/* 3.268: 🔎 Rà CCCD đã lưu — bản trùng: ảnh nhỏ cạnh nhau */
+.rs-cap{border:1px solid var(--vien);border-radius:8px;padding:6px 8px;margin:6px 0}.rs-hang{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rs-ban{display:flex;flex-direction:column;gap:4px;width:170px;padding:6px;border:1px solid var(--vien);border-radius:8px;background:var(--the)}.rs-ban img{max-width:100%;max-height:110px;object-fit:contain;align-self:center}
+.rs-khong-anh{height:60px;display:flex;align-items:center;justify-content:center;color:var(--chu-phu);font-size:12px;border:1px dashed var(--vien);border-radius:6px}
+.sx-bang .rs-c1{width:26%}#hop-in .sx-bang td,#hop-in .sx-bang th{white-space:normal;overflow-wrap:anywhere}
 .sx-nho{max-width:200px;max-height:120px;margin:4px 6px 0 0;border:1px solid var(--vien);border-radius:6px;vertical-align:top}
 /* 3.271: bảng đối chiếu thông tin đọc được trên thẻ ↔ Mẫu 31 */
 .sx-doc-xem{margin:4px 0}.sx-doc-xem>summary{cursor:pointer;color:var(--xanh);font-size:calc(12px*var(--co))}.sx-doc-bang{margin-top:4px;font-size:calc(12px*var(--co))}.sx-doc-bang td.c{text-align:center;width:28px}.sx-doc-bang tr.sx-lech td{background:var(--do-nen)}
@@ -3489,8 +3493,8 @@ table.hm-so{min-width:1476px}
   #hop-in .sx-bang,#hop-in .sx-bang>tbody,#hop-in .sx-bang>tbody>tr,#hop-in .sx-bang>tbody>tr>td{display:block;width:auto !important}
   #hop-in .sx-bang>tbody>tr{border-bottom:2px solid var(--vien);padding:4px 0}
   #hop-in .sx-bang>tbody>tr>td{border:0;padding:2px 4px}
-  #hop-in .sx-bang>tbody>tr>td.sx-c1{font-weight:700}
-  .sx-nho{max-width:46%}
+  #hop-in .sx-bang>tbody>tr>td.sx-c1,#hop-in .sx-bang>tbody>tr>td.rs-c1{font-weight:700}
+  .rs-ban{width:calc(50% - 6px)}.sx-nho{max-width:46%}
   #hop-in .sx-doc-bang th:nth-child(1){width:30%}
 }
 /* 3.278: màn Quản lý hồ sơ scan — dải 3 thẻ */

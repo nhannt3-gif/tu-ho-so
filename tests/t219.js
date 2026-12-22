@@ -19,15 +19,16 @@ const heicB64 = fs.readFileSync(path.join(__dirname, 'mau_anh', 'the_gia.heic'))
    /* tab Văn bản → như cũ */
    doiNgan(1); await w(200); dan([new File(['x'], 'cong-van.pdf', {type:'application/pdf'})]); await w(200);
    ok('tab Văn bản: dán file → thêm văn bản như cũ', goi===1);
-   /* tab Scan → ảnh CCCD vào hàng quét chế độ Thẻ */
-   doiNgan(4); await w(300); SC.che = 'tailieu'; HANG.length = 0;
-   dan([new File([anh], 'cccd.jpg', {type:'image/jpeg'})]); for(let i=0;i<40 && !HANG.length;i++) await w(200); await w(300);
-   ok('tab Scan: dán ảnh → vào hàng quét chế độ Thẻ (CCCD), không thành văn bản', HANG.length>=1 && SC.che==='the' && goi===1 && D.vanBan.length===vb0, JSON.stringify({n:HANG.length, che:SC.che}));
-   try{ dongHop(); }catch(e){} HANG.length = 0;
+   /* tab Scan → ảnh CCCD sang 🪪 Scan CCCD (3.686) */
+   doiNgan(4); await w(300); SC.che = 'tailieu'; HANG.length = 0; SCC.HANG = [];
+   dan([new File([anh], 'cccd.jpg', {type:'image/jpeg'})]); for(let i=0;i<40 && !SCC.HANG.length;i++) await w(200); await w(300);
+   ok('tab Scan: dán ảnh → sang Scan CCCD (3.686), không thành văn bản', SCC.HANG.length>=1 && D.cauHinh.slTab==='scc' && goi===1 && D.vanBan.length===vb0, JSON.stringify({n:SCC.HANG.length, tab:D.cauHinh.slTab}));
+   try{ dongHop(); }catch(e){} SCC.HANG = []; doiNgan(4); await w(200);
    /* 3.288: 1 ảnh hỏng (vd HEIC iPhone) không làm hỏng cả lượt — ảnh tốt vẫn vào, báo tên + định dạng ảnh hỏng */
    let loiChu = ''; const gl = baoLoi; baoLoi = t=>{ loiChu = t; };
-   dan([new File(['khong-phai-anh'], 'IMG_0001.HEIC', {type:'image/heic'}), new File([anh], 'cccd2.jpg', {type:'image/jpeg'})]); for(let i=0;i<40 && !HANG.length;i++) await w(200); await w(900); baoLoi = gl;
-   ok('3.288 dán 1 ảnh hỏng + 1 ảnh tốt: ảnh tốt vẫn vào hàng, báo tên ảnh hỏng + hướng dẫn HEIC', HANG.length===1 && /IMG_0001\.HEIC/.test(loiChu) && /HEIC/.test(loiChu) && !/Không xử lý được/.test(loiChu), loiChu);
+   dan([new File(['khong-phai-anh'], 'IMG_0001.HEIC', {type:'image/heic'}), new File([anh], 'cccd2.jpg', {type:'image/jpeg'})]); for(let i=0;i<40 && !SCC.HANG.length;i++) await w(200); await w(900); baoLoi = gl;
+   ok('3.288 dán 1 ảnh hỏng + 1 ảnh tốt: ảnh tốt vẫn vào Scan CCCD, không báo lỗi chung', SCC.HANG.length===1 && !/Không xử lý được/.test(loiChu), loiChu+' '+SCC.HANG.length);
+   try{ dongHop(); }catch(e){} SCC.HANG = []; doiNgan(4); await w(200);
    try{ dongHop(); }catch(e){} HANG.length = 0;
    /* hộp Quét CCCD đang mở → ảnh vào hộp */
    qcMo({loai:'tra', o:'x'}); await w(200); let doc = 0; const gq = qcDoc; qcDoc = function(){ doc++; };
@@ -41,9 +42,9 @@ const heicB64 = fs.readFileSync(path.join(__dirname, 'mau_anh', 'the_gia.heic'))
    ok('3.289 nhận ra ảnh HEIC theo nhãn trong file, đổi sang JPG đọc được (đúng cỡ, đúng màu)', la && im && (im.naturalWidth||im.width)===1200 && (im.naturalHeight||im.height)===900, JSON.stringify({la, w:im && im.naturalWidth}));
    if(im){ const c = document.createElement('canvas'); c.width = 1200; c.height = 900; c.getContext('2d').drawImage(im, 0, 0); const d = c.getContext('2d').getImageData(600, 600, 1, 1).data;
      ok('3.289 ảnh HEIC đổi ra đúng màu (thẻ đỏ)', d[0]>150 && d[1]<90 && d[2]<90, JSON.stringify([d[0], d[1], d[2]])); }
-   doiNgan(4); await w(200); HANG.length = 0; let loi2 = ''; const gl2 = baoLoi; baoLoi = t=>{ loi2 = t; };
-   dan([fh]); for(let i=0;i<60 && !HANG.length;i++) await w(250); await w(500); baoLoi = gl2;
-   ok('3.289 tab Scan: dán ảnh HEIC iPhone → vào hàng quét (không còn "Không đọc được ảnh")', HANG.length===1 && !loi2, loi2);
+   doiNgan(4); await w(200); SCC.HANG = []; let loi2 = ''; const gl2 = baoLoi; baoLoi = t=>{ loi2 = t; };
+   dan([fh]); for(let i=0;i<60 && !SCC.HANG.length;i++) await w(250); await w(500); baoLoi = gl2;
+   ok('3.289 tab Scan: dán ảnh HEIC iPhone → vào Scan CCCD (không còn "Không đọc được ảnh")', SCC.HANG.length===1 && !loi2, loi2);
    try{ dongHop(); }catch(e){} HANG.length = 0;
    return o; }, heicB64);
  R.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,5).join(' | '));

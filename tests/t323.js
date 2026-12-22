@@ -42,8 +42,9 @@ const path=require('path');
    SC.che = 'tailieu';
    await nhanVaoScan([fThe], 'file', 1); for(let i=0;i<60 && !document.querySelector('.sc-nhac-the');i++) await w(200);
    ok('② Tài liệu: PDF toàn thẻ → giữ 2 trang PDF + nhắc chuyển sang Quét CCCD', HANG.filter(x=>x.kieu==='trang').length===2 && !!document.querySelector('.sc-nhac-the'), JSON.stringify(HANG.map(x=>x.kieu)));
-   document.querySelector('[data-lenh="scpdf.the"]').click(); for(let i=0;i<80 && HANG.filter(x=>x.kieu==='anh').length<2;i++) await w(200); await w(400);
-   ok('② bấm → chế độ Thẻ, 2 ảnh mặt thẻ, bỏ trang PDF', SC.che==='the' && HANG.filter(x=>x.kieu==='anh').length===2 && !HANG.some(x=>x.kieu==='trang'), SC.che+' '+JSON.stringify(HANG.map(x=>x.kieu)));
+   let nf = null; const nfCu = SCC.nhanFile; SCC.nhanFile = fs=>{ nf = fs; };
+   document.querySelector('[data-lenh="scpdf.the"]').click(); await w(300); SCC.nhanFile = nfCu;
+   ok('② bấm → bỏ trang PDF, gửi file sang Scan CCCD cắt (3.686)', nf && nf.length===1 && !HANG.some(x=>x.kieu==='trang'), JSON.stringify({n:nf && nf.length, hang:HANG.map(x=>x.kieu)}));
    HANG.forEach(x=>xoaFileHang(x, [])); HANG = []; ghiHang(); try{dongHop()}catch(e){}
    SC.che = 'tailieu'; await nhanVaoScan([fTL], 'file', 1); await w(2500);
    ok('② PDF tài liệu → giữ trang, không nhắc', HANG.filter(x=>x.kieu==='trang').length===1 && !document.querySelector('.sc-nhac-the'));

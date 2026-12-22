@@ -35,7 +35,7 @@ const fs=require('fs'), path=require('path');
    ok('✔ Điền → người 2: họ tên có dấu, ngày sinh, số CCCD, ngày cấp, nơi cấp; CMND 9 số lưu kèm', n1.ten==='Nguyễn Thị Giả Bốn' && n1.ns==='1985-03-02' && n1.cccd==='079000000456' && n1.ncap==='2021-08-20' && n1.noiCap==='Cục CS QLHC' && n1.cmnd==='123456789', JSON.stringify(n1));
    ok('đóng hộp con → về form Sổ hộ vay, ô hiện giá trị mới', document.querySelector('#hop-in input[data-hm="1:ten"]') && document.querySelector('#hop-in input[data-hm="1:ten"]').value==='Nguyễn Thị Giả Bốn');
    const kT = (D.scan||[]).slice(nScan0).find(k=>k.tuForm);
-   ok('lưu ảnh vào tủ: chưa có mã KH → "cccd-Họ tên - số", thư mục chờ sắp xếp, có ảnh + kết quả đọc', kT && kT.ten==='cccd-Nguyễn Thị Giả Bốn - 079000000456' && !kT.maKH && duongScan(kT)===D.cauHinh.thumuc+' / Scan chờ sắp xếp' && !!(await docAnhHS(kT.id+'_matTruoc')) && kT.cccdDoc.cccd==='079000000456', kT && kT.ten);
+   ok('lưu ảnh vào tủ: chưa có mã KH → lưu như Scan CCCD (3.685): khóa số CCCD, tên thật, thư mục CCCD, có ảnh + kết quả đọc', kT && kT.ten==='Nguyễn Thị Giả Bốn' && kT.khoaCCCD==='079000000456' && !kT.maKH && duongScan(kT)===tcDuong('cccd') && !!(await docAnhHS(kT.id+'_matTruoc')) && kT.cccdDoc.cccd==='079000000456', kT && kT.ten);
    /* 2. form đã có chữ khác → ô khác tô màu, không tích sẵn; lấy từ tủ */
    HM.tv[1].ten = 'Tên Khác Hẳn'; qcMo({loai:'hm', i:1}); await w(200);
    ok('🗂 Lấy từ tủ: có CCCD vừa lưu (khớp số CCCD trong form)', qcTuDs().some(k=>k===kT));

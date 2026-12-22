@@ -76,13 +76,10 @@ const fs=require('fs'), path=require('path');
    for(let i=0;i<40 && !Object.keys(ghi).length;i++) await w(100);
    const fa = ghi['9990002271 - Nguyễn Văn Giả - Ảnh.jpg'];
    ok('xuất Ảnh = mặt trước CCCD, JPG ≤ 200 KB, tên chuẩn', !!fa && fa.size<=200*1024, JSON.stringify(Object.keys(ghi)));
-   /* "Quét gì?": không còn Ảnh khách; có Bản photo CCCD → chế độ thẻ + tách tờ */
+   /* "Quét gì?": không còn Ảnh khách; 3.686: CCCD / Bản photo quét ở Scan CCCD */
    HS.mo = true; batDauScan('cccd'); await w(100);
    const nut = Array.prototype.map.call(document.querySelectorAll('#hop .sc-loai button b'), x=>x.textContent.trim());
-   ok('"Quét gì?": bỏ 🧑 Ảnh khách, có 🗎 Bản photo CCCD; bỏ ô tích photo cũ dưới CCCD', !nut.some(t=>/Ảnh khách/.test(t)) && nut.some(t=>/Bản photo CCCD/.test(t)) && !document.querySelector('#hop .sx-photo2'), JSON.stringify(nut));
-   let nguon = ''; const cnCu = chonNguon; window.chonNguon = n => { nguon = n; };
-   batDauScan('photo'); scChonNguon('photo'); window.chonNguon = cnCu;
-   ok('chọn Bản photo → chế độ thẻ + tách tờ 2 mặt', SC.che==='the' && SC.photo2===true && nguon==='photo', JSON.stringify({che:SC.che, p2:SC.photo2, nguon}));
+   ok('"Quét gì?": bỏ 🧑 Ảnh khách; CCCD · Bản photo → nút sang Scan CCCD; không còn ô tích photo cũ', !nut.some(t=>/Ảnh khách/.test(t)) && !!document.querySelector('#hop [data-lenh="f35.sangSCC"]') && !document.querySelector('#hop .sx-photo2'), JSON.stringify(nut));
    try{ dongHop(); }catch(e){}
    /* tờ photo A4 có 2 thẻ chồng dọc → tách đúng 2 khung (mỗi mảnh gần tỉ lệ thẻ) */
    const [cT, gT] = cv(1240, 1754, '#fafafa'); await theGia(190, 220, cT, gT); await theGia(190, 960, cT, gT);

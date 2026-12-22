@@ -27,8 +27,7 @@
   M.thongTin = function(k){ var o = cuTT.apply(this, arguments); if(o && k){ var x = M.raCua(k); o.ra = x.ds; o.raHet = x.het; } return o; };
   M.chipRa = function(c, d){ return d.ra || M.loc==='ra' ? c('ra', '🔎 Cần rà', d.ra || 0, 'cam', 'Đọc lại thẻ thấy: hết hạn · lệch số với bản lưu / Mẫu 31 · Mẫu 31 còn CMND cũ — rê chuột lên ⏰ / 🔎 ở dòng để xem') : ''; };
   M.menuRa = function(){ var n = M.ds().filter(function(k){ return !(k.cccdDoc && k.cccdDoc.cccd); }).length;
-    return '<button data-lenh="scc.raChay" data-v="">🔎 Rà đọc lại bản chưa đọc ('+n+')</button><button data-lenh="scc.raChay" data-v="1">🔎 Rà đọc lại tất cả ('+M.ds().length+')</button>'+
-      (typeof sxDonAnhTai==='function' && typeof sxDsAnhTai==='function' && sxDsAnhTai().length ? '<button data-lenh="scc.donAnh" title="Ảnh 2 mặt máy này tải từ Drive để xem / in → xóa bản trong máy cho nhẹ; Drive vẫn giữ">🧹 Dọn ảnh tải về ('+sxDsAnhTai().length+')</button>' : ''); };   /* 3.686: chuyển từ 🔎 Rà cũ (js/42 đã gỡ) */
+    return '<button data-lenh="scc.raChay" data-v="">🔎 Rà đọc lại bản chưa đọc ('+n+')</button><button data-lenh="scc.raChay" data-v="1">🔎 Rà đọc lại tất cả ('+M.ds().length+')</button>'; };
   /* đọc lại số trên ảnh — lần lượt, có nút Dừng */
   M.raChay = function(tat){
     if(typeof docCCCD!=='function' || typeof sxAnhDoc!=='function') return baoLoi('Thiếu bộ đọc CCCD.');
@@ -45,5 +44,5 @@
         var R = M.tinh(), can = R.dem.ra || 0; if(can) M.loc = 'ra'; M.veDs();
         bao((dung ? 'Đã dừng · ' : '')+'Rà '+i+'/'+n+' bản: đọc được '+doc+(khong ? ', chưa đọc được '+khong+' (ảnh mờ / chưa có ảnh trong máy)' : '')+' · '+(can ? can+' bản cần xem (chip 🔎 Cần rà).' : 'không thấy gì cần xem.'), 8); },
         function(er){ tatChay(); baoLoi('Rà lỗi: '+(er && er.message || er)); }); };
-  GD.dangKy('scc', {raChay:function(el){ M.raChay(!!el.getAttribute('data-v')); }, donAnh:function(){ if(typeof sxDonAnhTai==='function') sxDonAnhTai(); }});
+  GD.dangKy('scc', {raChay:function(el){ M.raChay(!!el.getAttribute('data-v')); }});
 })(typeof SCC!=='undefined' ? SCC : null);
