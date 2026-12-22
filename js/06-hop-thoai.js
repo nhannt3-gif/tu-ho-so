@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.678', ds:[
+var CO_GI_MOI = {ban:'3.679', ds:[
+  ["🪪 Scan CCCD: chip ⧉ Trùng + hộp Gộp — cùng 1 người có 2 bản (mã KH ⇄ số CCCD), anh chọn bản đẹp giữ, bản kia vào Thùng rác", "dhSL('scc')"],
+  ["🪪 Scan CCCD: đã đọc ra số CCCD thì chỉ nhận người theo số — không tự gán theo họ tên; quét / Dựng lại Drive không tạo bản trùng", "dhSL('scc')"],
   ["🪪 Scan CCCD gán tổ theo luật: tổ trưởng → tổ của mình · còn vay → tổ theo Mẫu 31 mới nhất · hết vay / không vay → chỉ đến ấp", "dhSL('scc')"],
   ["🪪 Scan CCCD ✏ Sửa: chọn tổ / ấp trên cây LỌC ĐỊA BÀN + 💡 Máy gợi ý (tổ cũ, ấp theo địa chỉ trên thẻ, tổ trưởng nghi)", "dhSL('scc')"],
   ["🪪 Scan CCCD nhận tổ trưởng kỹ hơn: tổ trưởng không vay / đã tất toán (Danh sách tổ trống Mã TT), file ghi CMND cũ, mất số 0 đầu, khớp họ tên + ngày sinh", "dhSL('scc')"],
@@ -1070,10 +1072,11 @@ var CO_GI_MOI = {ban:'3.678', ds:[
   ["🪪 Scan CCCD: chip TT còn thiếu CCCD (bấm 📷 Quét cho đúng người) + ⚠ Cần khai; Lọc địa bàn Xã › Điểm GD › Hội › Ấp › Tổ; ✏ Sửa / khai báo cuối mỗi dòng, Khai chung tổ nhiều bản", "dhSL('scc')"],
   ["📷 Dịch vụ quét chung: hộp Quét gì? (CCCD · Bản photo CCCD tách 2 thẻ) × Camera / Ảnh có sẵn — Scan CCCD gọi để quét, nơi khác dùng chung sau này", "dhSL('scc')"],
   ["🪪 Tab mới Scan CCCD (Tủ tài liệu): chọn nhiều ảnh có sẵn / webcam, tự đọc số CCCD → tra Mẫu 31 (cả kỳ 31/12 năm trước) + Danh sách tổ, nhận ra Tổ trưởng / Hộ vay; ô nhập tay số + tên; chọn giữ bản cũ hay dùng bản mới", "dhSL('scc')"],
-  ["☁ Scan CCCD: Dựng lại từ Drive — đọc tên file trong thư mục CCCD + Scan chờ sắp xếp (chỉ đọc), xem trước rồi bổ sung tên / mã KH / số CCCD cho bản trên máy, thêm bản còn thiếu", "dhSL('scc')"],
-  ["🛡 Chốt chặn xóa scan: lệnh xóa bản scan không qua Thùng rác từ máy khác bị giữ lại và ghi nhật ký; tự kiểm số bản CCCD khi mở app; ✓ CCCD ở Tra cứu KH", "dhSL('scc')"],
-  ["☁ Scan: nút Nối lại từ Drive — đọc thư mục Scan chờ sắp xếp (chỉ đọc), ghép bản ♻ khôi phục với file cùng số CCCD, xem trước rồi Nối: lấy lại tên file Drive + PDF + 2 mặt", "doiNgan(4)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["☁ Scan CCCD: Dựng lại từ Drive — đọc tên file trong thư mục CCCD + Scan chờ sắp xếp (chỉ đọc), xem trước rồi bổ sung tên / mã KH / số CCCD cho bản trên máy, thêm bản còn thiếu", "dhSL('scc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.679 · Scan CCCD › chip ⧉ Trùng → bấm ⧉ ở dòng → ✓ Giữ bản này",
+    "3.679 · Scan CCCD › Quét người đã có bản (theo mã KH) → hiện Giữ cũ / Dùng mới",
+    "3.679 · Scan CCCD › ⋯ › Dựng lại từ Drive: không thêm bản trùng",
     "3.678 · Scan CCCD › bảng: người hết vay chỉ còn ấp, cột Tổ trưởng trống",
     "3.678 · Scan CCCD › ✏ Sửa › cây địa bàn: chọn tổ / chỉ tới ấp → Lưu",
     "3.678 · Scan CCCD › ✏ Sửa › 💡 Máy gợi ý → bấm nhảy cây",
@@ -1090,10 +1093,7 @@ var CO_GI_MOI = {ban:'3.678', ds:[
     "3.674 · Scan CCCD › ⚲ Lọc → chọn Xã / Hội / Tổ → danh sách + số trên chip đổi theo",
     "3.674 · Scan CCCD › ✏ cuối dòng ⚠ → tìm tổ / gõ tay → 💾 Lưu → hết ⚠",
     "3.674 · Scan CCCD › ▣ Khung xem → bấm dòng, phím ↑ ↓ chuyển người",
-    "3.673 · Tủ tài liệu › 🪪 Scan CCCD › 🖼 Chọn ảnh có sẵn (chọn nhiều) → bảng: mặt trước / sau, số CCCD, kết quả tra (Tổ trưởng / Hộ vay) → 💾 Lưu",
-    "3.673 · Scan CCCD › ☁ Dựng lại từ Drive → hộp xem trước (Bổ sung / Thêm / Khớp / Trùng) → Áp dụng",
-    "3.673 · Tra cứu KH › người có CCCD đã lưu hiện chip ✓ CCCD",
-    "3.672 · Scan › thanh Chờ sắp xếp › ☁ Nối lại từ Drive: hộp xem trước (Nối được / nhiều bộ cùng số / không thấy file / chưa đọc ra số) → ☁ Nối n bản → bản lấy tên cccd-<số> như trên Drive, hết dấu ♻"],
+    "3.673 · Tủ tài liệu › 🪪 Scan CCCD › 🖼 Chọn ảnh có sẵn (chọn nhiều) → bảng: mặt trước / sau, số CCCD, kết quả tra (Tổ trưởng / Hộ vay) → 💾 Lưu"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

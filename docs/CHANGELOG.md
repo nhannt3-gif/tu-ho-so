@@ -4,6 +4,14 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.679 — 22/12/2026 — 🪪 Scan CCCD: gộp bản trùng, có số CCCD thì chỉ theo số
+- **Nguồn:** anh 22/12 "1 số tổ trưởng bị lưu trùng 2 lần, khi đã đọc ra dc số cccd rồi thì sẽ chọn dc 1 KH thôi ko còn theo tên hay thứ khác nữa".
+- **Nguyên nhân (đọc code):** lúc quét và lúc Dựng lại từ Drive, app so mã KH và số CCCD riêng rẽ — bản chỉ có số CCCD và file / bản chỉ có mã KH của cùng người không nhận ra là 1 → thêm bản thứ 2.
+- **Khóa người (`SCC.khoa`):** mã KH và số CCCD quy đổi qua lại (Mẫu 31: số ⇄ mã KH; Danh sách tổ: số → Mã TT). Dùng cho lúc quét (Giữ cũ / Dùng mới), Dựng lại từ Drive, nhận bản trùng.
+- **⧉ Trùng:** chip đếm + huy hiệu ⧉ ở dòng; lọc ⧉ thì các bản trùng đứng cạnh nhau. Bấm ⧉ → hộp **Gộp**: các bản cạnh nhau (ảnh mặt trước, mã KH, số, ngày quét, Drive / máy, khôi phục, khai tay) → **✓ Giữ bản này**: bổ sung chỗ thiếu từ bản kia (họ tên, mã KH, số, đọc từ thẻ, khai tay, ghi chú, ảnh, file Drive — file chuyển sang bản giữ, không bị đưa vào thùng rác Drive); bản kia vào 🗑 Thùng rác (↩ Hoàn tác).
+- **Có số thì chỉ theo số:** đã đọc ra số CCCD mà không khớp số / CMND nào ở Danh sách tổ → trùng họ tên + ngày sinh chỉ còn ⚠ "Có thể là tổ trưởng…" (3.677 tự gán). Chưa có số vẫn nhận theo họ tên + ngày sinh.
+- **Phép thử:** t478 (5 ý, dữ liệu giả); t476 ④⑧⑨⑩ sửa theo luật mới; t474 ① thêm nút 🖨 In (3.678).
+
 ## 3.678 — 22/12/2026 — 🪪 Scan CCCD: luật gán tổ + cây địa bàn trong ✏ Sửa
 - **Nguồn:** anh 22/12 "phần sửa nên đưa cây địa bàn vào để chọn luôn, app tự nhận còn thiếu anh sẽ chọn do máy gợi ý" · "nếu còn vay thì nhận tổ theo mẫu 31, còn ko còn thì nhận đến ấp, nếu là tổ trưởng mặc định đưa vào tổ đó".
 - **Luật gán tổ:** tổ trưởng (Danh sách tổ mới nhất) → tổ của mình · còn vay (có món ở **Mẫu 31 mới nhất**) → tổ theo Mẫu 31 · hết vay / không vay / tổ trưởng cũ không vay → **chỉ xã, ấp** (không lấy tổ cũ, không báo Chưa rõ tổ). Trước: người tất toán vẫn mang tổ cũ, "còn vay" tính theo kỳ cuối có mặt trong danh bạ.
