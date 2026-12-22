@@ -324,6 +324,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t482.js` | 3.682 🪪 Scan CCCD Tra trong hộp Sửa: vay + TT cũ / TT hiện tại cùng số / mã → 1 dòng đủ nhãn; Chọn đúng tổ / vai; TT không có Mẫu 31 vẫn dòng riêng. |
 | `node tests/t483.js` | 3.683 QUET đọc PDF nhiều trang (CCCD 2 thẻ / trang → 4 ảnh; photo mỗi trang 1 tờ) · ảnh thường 1 ảnh · Scan CCCD thanh chọn 💾 Lưu PDF / ☁ Lên Drive. |
 | `node tests/t484.js` | 3.684 Scan CCCD rà: thẻ hết hạn ⏰ · số lệch bản lưu · Mẫu 31 còn CMND cũ · bản khớp không báo · chip 🔎 Cần rà đếm / lọc · ⋯ Rà bản chưa đọc · Dừng. |
+| `node tests/t485.js` | 3.685 Quét CCCD ở form lưu như Scan CCCD: chưa có mã KH → khóa số, tên thật, tên Drive "số - Họ tên - CCCD"; có mã KH như cũ; dòng nhắc nơi lưu. |
 
 
 

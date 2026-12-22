@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.685
+- Đã làm: gộp 3.684 (PR 749, hồi quy 364/364). 3.685 Quét CCCD ở form lưu như Scan CCCD (t485).
+- Bước tiếp: gỡ code Scan cũ — CHỜ ANH DUYỆT danh sách đã sửa (70 báo trùng còn phục vụ form; 99m gắn với ☁ Nối lại bản khôi phục 3.672).
+
 ### 22/12/2026 — App (phiên cloud) · 3.684
 - Đã làm: gộp 3.683 (PR 748). 3.684 Rà đọc lại hàng loạt + cảnh báo từ thẻ (js/99n3, t484).
 - Bước tiếp: Quét CCCD ở form (js/44) lưu kiểu Scan CCCD → gỡ dần code Scan cũ (99m, 70 trước).

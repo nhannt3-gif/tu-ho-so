@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.685 — 22/12/2026 — 🪪 Quét CCCD ở form lưu như bản Scan CCCD
+- **Nguồn:** anh duyệt rà soát Scan cũ ↔ Scan CCCD ("em code và gộp theo đề xuất") — bước chuyển Quét CCCD ở form sang cách lưu mới (điều kiện để gỡ dần code tab Scan cũ).
+- **Trước:** Sổ hộ vay / 01/TD › 🪪 Quét CCCD › ☑ Lưu ảnh vào tủ — người chưa có mã KH lưu "cccd-Họ tên - số" ở thư mục Scan chờ sắp xếp.
+- **Nay:** đọc được số → lưu như bản 🪪 Scan CCCD: khóa theo số CCCD, tên thật, thư mục CCCD ("số - Họ tên - CCCD"), hiện ngay ở tab Scan CCCD (nhận tổ trưởng / hộ vay như bản quét). Có mã KH: như cũ. Không đọc được số: như cũ. Dòng nhắc trong hộp ghi đúng nơi lưu.
+- **Phép thử:** t485 (3 ý, dữ liệu giả); t271 (báo trùng ở form) vẫn đạt.
+
 ## 3.684 — 22/12/2026 — 🪪 Scan CCCD: 🔎 Rà đọc lại hàng loạt · ⏰ thẻ hết hạn
 - **Nguồn:** anh duyệt rà soát Scan cũ ↔ Scan CCCD ("em code và gộp theo đề xuất") — mục A2 (bản gọn của 🔎 Rà CCCD đã lưu, tab Scan cũ js/42).
 - **⋯ › 🔎 Rà đọc lại** bản chưa đọc / tất cả: đọc QR / mã máy đọc trên ảnh 2 mặt, ghi kết quả vào bản lưu; có nút Dừng; xong tự lọc chip Cần rà.
