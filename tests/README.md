@@ -318,6 +318,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t475.js` | 3.676 🪪 Scan CCCD ✏ Sửa bản quét: 2 cột + ảnh 2 mặt, khung App đọc từ thẻ, tra Mẫu 31 / DS tổ trưởng các kỳ → Chọn, Xã › Điểm › Ấp → tổ, Ctrl+Enter, thay mặt thẻ giữ ô đang gõ, lọc xã / ấp bản chưa có tổ, 💾 Xuất file. |
 | `node tests/t476.js` | 3.677 🪪 Scan CCCD nhận tổ trưởng: Mã TT trống (không vay / tất toán) theo số CCCD, mất số 0 đầu, CMND cũ trên thẻ, họ tên + ngày sinh, trùng tên cùng tổ → ⚠ không tự gán, Mã TT khác mã KH, TT cũ, chip thiếu, lúc quét, ✏ › 👑 Chọn giữ số. |
 | `node tests/t477.js` | 3.678 🪪 Scan CCCD luật gán tổ (TT → tổ mình · còn vay Mẫu 31 mới nhất → tổ · hết vay / TT cũ → chỉ ấp) + ✏ Sửa cây LỌC ĐỊA BÀN 'sccs' (chọn sẵn, không đổi lọc tab) + 💡 gợi ý (tổ cũ, ấp theo địa chỉ thẻ) + chọn tổ / tới ấp / Bỏ. |
+| `node tests/t478.js` | 3.679 🪪 Scan CCCD bản trùng: nhóm theo mã KH ⇄ số CCCD (Mẫu 31, DS tổ), người khác không gộp, chip ⧉ + huy hiệu + lọc cạnh nhau, Gộp giữ bản có ảnh + bổ sung tên / mã KH / file Drive, lúc quét nhận bản theo mã KH, Dựng lại Drive không thêm trùng. |
 
 
 

@@ -224,6 +224,18 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.679) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Chip ⧉ Trùng | Hiện các tổ trưởng bị lưu 2 lần, đứng cạnh nhau | |
+| 2 | Bấm ⧉ → ✓ Giữ bản đẹp | Còn 1 bản, đủ tên / mã KH / ảnh; bản kia ở Thùng rác | |
+| 3 | Bấm ↩ Hoàn tác ngay sau gộp | Bản kia về lại | |
+| 4 | Quét lại 1 tổ trưởng đã có bản | Hiện Giữ cũ / Dùng mới, không thêm dòng | |
+| 5 | ⋯ › Dựng lại từ Drive | Không thêm bản trùng | |
+| 6 | Vẫn còn trùng mà chip không nhận | Anh báo 2 dòng đó ghi mã KH / số gì (không gửi số thật) | |
+
+**Ghi chú kỹ thuật 3.679:** `SCC.khoa(ma, so)` → ['m…', 's…'] (+ quy đổi KHO.timCCCD / ttTheoSo / danh bạ cccd); `SCC.khoaK(k)`; `SCC.trung()` nối nhóm (cache theo D.scan + kỳ DS tổ); `SCC.gop(id)` / `SCC.gopGiu(id)`; keHoach Drive dùng chỉ mục theoK. timTT: có so / cmnd mà chỉ khớp họ tên + ns → nghi.
+
 ### Danh sách thử trên máy thật (3.678) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

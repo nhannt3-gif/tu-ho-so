@@ -54,14 +54,14 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  ok('① tổ trưởng đã tất toán (có mã KH) — Danh sách tổ bỏ trống Mã TT → nhận theo số CCCD', /^tt\|số CCCD\|$/.test(r.a), r.a);
  ok('② Danh sách tổ ghi số mất số 0 đầu (Excel) → vẫn nhận', /^tt\|.*mất số 0/.test(r.b), r.b);
  ok('③ Danh sách tổ còn ghi CMND cũ 9 số → nhận theo CMND đọc từ QR thẻ', /^tt\|số CMND cũ/.test(r.c), r.c);
- ok('④ tổ trưởng không vay, file không có số → họ tên + ngày sinh (chỉ 1 người)', /^tt\|họ tên \+ ngày sinh/.test(r.d), r.d);
+ ok('④ (3.679 anh: đã đọc ra số thì chỉ theo số) bản có số CCCD, DS tổ không ghi số → trùng họ tên + ngày sinh chỉ ⚠ gợi ý, không tự gán', /^\|\|.*Có thể là tổ trưởng Ngô Văn Bốn.*ngày sinh/.test(r.d), r.d);
  ok('⑤ chỉ trùng họ tên + cùng tổ → không tự gán, ⚠ "Có thể là tổ trưởng …"', /^vay\|\|.*Có thể là tổ trưởng/.test(r.e), r.e);
  ok('⑥ số CCCD trùng tổ trưởng nhưng Mã TT khác mã KH của bản → không tự gán, ⚠', /^vay\|\|.*khác mã KH/.test(r.f), r.f);
  ok('⑦ tổ trưởng cũ đã tất toán, Mã TT trống → TT cũ', /^ttCu\|số CCCD/.test(r.g), r.g);
- ok('⑧ chip TT còn thiếu CCCD: chỉ còn tổ chưa xác nhận (T05)', r.thieu==='1|5/6' && r.thieuDs==='T05', r.thieu+' '+r.thieuDs);
- ok('⑨ lúc quét: CMND cũ / họ tên + ngày sinh trên thẻ → nhận đúng tổ trưởng', r.quet==='tt|T03' && r.quet2==='tt|T04', r.quet+' '+r.quet2);
- ok('⑩ ✏ › 👑 Chọn dòng tổ trưởng: giữ số CCCD / mã KH đã có, đặt vai Tổ trưởng + tổ → lưu → hết ⚠, chip thiếu = 0',
-   r.chon==='072000000305|4800000305|tt|T05' && /^tt\|/.test(r.e2) && !/Có thể/.test(r.e2) && r.thieu2===0, JSON.stringify([r.chon, r.e2, r.thieu2]));
+ ok('⑧ chip TT còn thiếu CCCD: còn tổ chưa xác nhận (T04 gợi ý, T05)', r.thieu==='2|4/6' && r.thieuDs==='T04,T05', r.thieu+' '+r.thieuDs);
+ ok('⑨ lúc quét: CMND cũ trên thẻ → nhận tổ trưởng; đã có số mà chỉ trùng họ tên + ngày sinh → không tự gán', r.quet==='tt|T03' && r.quet2==='|', r.quet+' '+r.quet2);
+ ok('⑩ ✏ › 👑 Chọn dòng tổ trưởng: giữ số CCCD / mã KH đã có, đặt vai Tổ trưởng + tổ → lưu → hết ⚠, chip thiếu còn T04',
+   r.chon==='072000000305|4800000305|tt|T05' && /^tt\|/.test(r.e2) && !/Có thể/.test(r.e2) && r.thieu2===1, JSON.stringify([r.chon, r.e2, r.thieu2]));
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t476 đạt hết');
  await b.close(); process.exit(sai ? 1 : 0); })();

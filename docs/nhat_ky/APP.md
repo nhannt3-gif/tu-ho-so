@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.679
+- Đã làm: 3.679 Scan CCCD gộp bản trùng (khóa người mã KH ⇄ số CCCD, chip ⧉ Trùng, hộp Gộp) + đã có số CCCD thì không tự gán theo họ tên. t478. Nhánh tách từ 3.678 (chưa gộp).
+- Bước tiếp: 3.680 quét theo luồng cũ ① Chỉnh › ② Xem › ③ Lưu & gửi (giữ bộ nhận viền QUET mới — anh: "bản mới tự nhận viền cccd tốt hơn bản cũ") → 3.681 ✍ Chữ ký.
+- Lưu ý / bẫy: t473 ⑤ thỉnh thoảng trượt do DBN.SO.kd chưa đăng ký kịp (chạy lại thì đạt). Phép thử chỉ dùng tên / mã giả — không lấy từ ảnh anh gửi.
+
 ### 22/12/2026 — App (phiên cloud) · 3.678
 - Đã làm: 3.678 Scan CCCD — luật gán tổ anh chốt (TT → tổ mình · còn vay Mẫu 31 mới nhất → tổ · hết vay → chỉ ấp); ✏ Sửa dùng cây LỌC ĐỊA BÀN ('sccs', không đổi lọc tab) + 💡 Máy gợi ý. t477; t474 / t475 sửa theo luật mới. Hồi quy đủ.
 - Bước tiếp: 3.679 ✍ Chữ ký trong Scan CCCD → 3.680 tab Scan mới → gỡ CCCD khỏi tab Scan cũ.

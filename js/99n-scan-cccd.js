@@ -23,6 +23,8 @@
    3.677 (anh 22/12 "1 số tổ đã tất nợ hoặc ko vay sẽ sót"): nhận tổ trưởng M.timTT — mã KH · số CCCD (kể cả có mã KH mà Mã TT trống) · CMND cũ trên thẻ ·
       số mất 0 đầu · họ tên + ngày sinh; chỉ trùng tên + cùng tổ → ⚠ không tự gán.
    3.678 (anh 22/12): luật gán tổ — tổ trưởng → tổ của mình · còn vay (Mẫu 31 mới nhất) → tổ Mẫu 31 · hết vay → chỉ ấp; ✏ Sửa có cây LỌC ĐỊA BÀN ('sccs') + 💡 Máy gợi ý.
+   3.679 (anh 22/12 "1 số tổ trưởng bị lưu trùng 2 lần, đã đọc ra số cccd thì chỉ chọn 1 KH"): khóa người M.khoa (mã KH ⇄ số CCCD qua Mẫu 31 / DS tổ) cho
+      lúc quét, Dựng lại Drive, chip ⧉ Trùng + hộp Gộp (giữ bản đẹp, bổ sung chỗ thiếu, bản kia vào Thùng rác); đã có số thì họ tên + ngày sinh chỉ ⚠ gợi ý.
    ES5, 1 không gian tên; cắm rút: bỏ dòng <script> → mất tab Scan CCCD, chốt chặn, dấu ✓ — phần khác như cũ. ===== */
 var SCC = (function(){
   var M = {TP:false, SO:null, HANG:[], loc:'tat', tim:'', CHAN:10, KH:null, canhBao:null};
@@ -68,7 +70,10 @@ var SCC = (function(){
     var ten = sxChuan(q.ten || ''), ds = ten ? S.ttTen[ten] || [] : [];
     if(!ds.length) return {};
     if(q.ns){ var d = ds.filter(function(o){ return o.ns && o.ns===q.ns; }), ng = {}; d.forEach(function(o){ ng[nguoi(o)] = 1; });
-      if(d.length && Object.keys(ng).length===1) return nhan(d[0], 'họ tên + ngày sinh'); }
+      if(d.length && Object.keys(ng).length===1){
+        /* 3.679 (anh 22/12 "khi đã đọc ra số cccd rồi thì sẽ chọn dc 1 KH thôi, ko còn theo tên hay thứ khác nữa"): đã có số mà số không khớp → chỉ gợi ý */
+        if(so || cm) return {nghi:{tt:d[0], theo:'trùng họ tên + ngày sinh (số trên thẻ không khớp Danh sách tổ)'}};
+        return nhan(d[0], 'họ tên + ngày sinh'); } }
     var g = q.maTo ? ds.filter(function(o){ return o.maTo===q.maTo; }) : [];
     if(g.length) return {nghi:{tt:g[0], theo:'trùng họ tên, cùng tổ'}};
     return {}; };
@@ -174,9 +179,25 @@ var SCC = (function(){
       if(X.tt) d.tra = M.nguoi(t.ma || X.tt.ma || '', X.tt, d.so || X.tt.so, X.theo); }
     d.cu = M.cu(d); return d; };
   /* bản CCCD đã có của người này (khóa mã KH / số CCCD) */
+  /* ---- 3.679 (anh 22/12 "1 số tổ trưởng bị lưu trùng 2 lần"): KHÓA NGƯỜI — mã KH và số CCCD quy đổi qua lại (Mẫu 31: số → mã KH, mã KH → số; DS tổ: số → Mã TT)
+     → 2 bản cùng khóa = 1 người (bản chỉ có số + bản chỉ có mã KH trước đây không nhận ra là 1). Dùng cho: lúc quét (Giữ cũ / Dùng mới), dựng lại từ Drive, chip ⧉ Trùng. ---- */
+  M.khoa = function(ma, so){ ma = M.so(ma); so = M.so(so); var r = [], KH = M.kh();
+    if(ma) r.push('m'+ma); if(so) r.push('s'+so);
+    if(so && !ma){ var m2 = KHO.timCCCD ? KHO.timCCCD(so) || '' : ''; if(!m2){ var t = M.ttTheoSo(so); m2 = t && t.ma || ''; } if(m2) r.push('m'+m2); }
+    if(ma && !so && KH[ma] && M.so(KH[ma].cccd)) r.push('s'+M.so(KH[ma].cccd));
+    return r; };
+  M.khoaK = function(k){ var r = M.khoa(k.maKH, k.cccd); if(M.so(k.khoaCCCD) && M.so(k.khoaCCCD)!==M.so(k.cccd)) M.khoa('', k.khoaCCCD).forEach(function(x){ if(r.indexOf(x)<0) r.push(x); }); return r; };
   M.cu = function(d){ var t = d.tra || {}, ma = t.ma || '', so = d.so || t.so || '';
     if(!ma && !so) return [];
-    return M.ds().filter(function(k){ return (ma && k.maKH===ma) || (so && (M.so(k.cccd)===so || M.so(k.khoaCCCD)===so)); }); };
+    var kq = M.khoa(ma, so); return M.ds().filter(function(k){ return M.khoaK(k).some(function(x){ return kq.indexOf(x)>=0; }); }); };
+  /* nhóm bản trùng (nối các bản chung 1 khóa) → {cua:{id: mã nhóm}, nhom:{mã nhóm: [bản]}} */
+  M.trung = function(){ var ds = M.ds(), khoa = ds.length+'|'+(ds.length ? ds[ds.length-1].id+(ds[ds.length-1].suaLuc || '') : '')+'|'+(M.SO ? M.SO.kyDs || '' : '');
+    if(M.TR && M.TR.khoa===khoa) return M.TR;
+    var cha = {}, goc = function(x){ while(cha[x]!==x) x = cha[x] = cha[cha[x]]; return x; }, theo = {};
+    ds.forEach(function(k){ cha[k.id] = k.id; M.khoaK(k).forEach(function(x){ if(theo[x]) cha[goc(k.id)] = goc(theo[x]); else theo[x] = k.id; }); });
+    var nhom = {}; ds.forEach(function(k){ var g = goc(k.id); (nhom[g] = nhom[g] || []).push(k); });
+    var R = {khoa:khoa, cua:{}, nhom:{}}; Object.keys(nhom).forEach(function(g){ if(nhom[g].length>1){ R.nhom[g] = nhom[g]; nhom[g].forEach(function(k){ R.cua[k.id] = g; }); } });
+    return M.TR = R; };
   M.tenLuu = function(d){ var t = d.tra || {}; return (d.tenGo || '').trim() || t.ten || d.tenThe || ''; };
   /* ---- chỉnh ảnh: bộ chỉnh của dịch vụ quét (kéo 4 góc, xoay 180°), đổi mặt ---- */
   M.sauChinh = function(d, it){ M.boU(it);
@@ -256,18 +277,18 @@ var SCC = (function(){
       var key = f.__loai+'|'+b.khoa, g = nhom[key]; if(!g){ g = nhom[key] = {khoa:b.khoa, ma:b.ma, so:b.so, ho:b.ho, loai:f.__loai, tm:f.__tm, luc:f.createdTime || ''}; bo.push(g); }
       if(f.createdTime && (!g.luc || f.createdTime<g.luc)) g.luc = f.createdTime;
       if(b.pdf){ if(!g.pdf) g.pdf = f; } else if(b.mat){ if(!g[b.mat]) g[b.mat] = f; } else if(!g.truoc) g.truoc = f; });
-    var theoMa = {}, theoSo = {};
-    M.ds().forEach(function(k){ if(k.maKH) (theoMa[k.maKH] = theoMa[k.maKH] || []).push(k); [k.cccd, k.khoaCCCD].forEach(function(s){ s = M.so(s); if(s) (theoSo[s] = theoSo[s] || []).push(k); });
-      if(!k.cccd && !k.khoaCCCD){ var s2 = (String(k.ten || '').match(/\d{9,12}/g) || []).pop(); if(s2) (theoSo[s2] = theoSo[s2] || []).push(k); } });
+    var theoK = {}, dat = function(x, k){ (theoK[x] = theoK[x] || []).push(k); };   /* 3.679: theo khóa người (mã KH ⇄ số CCCD) */
+    M.ds().forEach(function(k){ M.khoaK(k).forEach(function(x){ dat(x, k); });
+      if(!k.cccd && !k.khoaCCCD){ var s2 = (String(k.ten || '').match(/\d{9,12}/g) || []).pop(); if(s2) dat('s'+s2, k); } });
     var R = {them:[], bosung:[], khop:0, trung:[], daXoa:0, dung:{}};
     bo.forEach(function(g){ var ids = [g.pdf, g.truoc, g.sau].filter(Boolean).map(function(f){ return f.id; });
       if(ids.some(function(id){ return xoa[id]; })) return R.daXoa++;
       var k = ids.map(function(id){ return biet[id]; }).filter(Boolean)[0];
-      if(!k){ var ung = []; if(g.ma) ung = (theoMa[g.ma] || []).slice(); if(g.so) (theoSo[g.so] || []).forEach(function(x){ if(ung.indexOf(x)<0) ung.push(x); });
+      if(!k){ var ung = [], kg = M.khoa(g.ma, g.so); kg.forEach(function(x){ (theoK[x] || []).forEach(function(y){ if(ung.indexOf(y)<0) ung.push(y); }); });
         var trong = ung.filter(function(x){ return !x.driveId && !R.dung[x.id] && (x.khoiPhuc || !x.matTruoc); });   /* bản mới quét chưa lên Drive (còn ảnh trong máy) → không gắn file cũ */
         if(trong.length===1) k = trong[0];
         else if(ung.length){ R.trung.push({g:g, n:ung.length}); return; }
-        else { R.them.push(g); var gia = {id:'moi'+R.them.length, driveId:'(mới)'}; if(g.ma) (theoMa[g.ma] = theoMa[g.ma] || []).push(gia); if(g.so) (theoSo[g.so] = theoSo[g.so] || []).push(gia); return; } }
+        else { R.them.push(g); var gia = {id:'moi'+R.them.length, driveId:'(mới)'}; kg.forEach(function(x){ dat(x, gia); }); return; } }
       R.dung[k.id] = 1;
       var doi = M.doiBoSung(k, g); if(doi) R.bosung.push({k:k, g:g, doi:doi}); else R.khop++; });
     var coFile = {}; fs.forEach(function(f){ coFile[f.id] = 1; });
@@ -435,6 +456,8 @@ var SCC = (function(){
     '.scc-s-anh img{width:100%;max-height:36vh;object-fit:contain;min-height:60px;border-radius:9px;border:1px solid var(--vien);background:#0002;cursor:zoom-in;display:block}.scc-s-anh.to{overflow:auto;max-height:72vh}.scc-s-anh.to img{width:220%;max-width:none;cursor:zoom-out}.scc-s-anh.scc-trong img{display:none}'+
     '.scc-s-doc{border:1px solid var(--xanh);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--xanh-nhat)}.scc-s-dtit{font-weight:600;margin-bottom:4px}.scc-s-dds{display:flex;flex-wrap:wrap;gap:4px 14px}.scc-s-dnut{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}'+
     '.scc-sua{text-align:left}.scc-sua .hop-tit,.scc-sua .hop-phu{text-align:center}.scc-s-o.dai{grid-column:1/-1}.scc-s-tra{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}.scc-s-bkq{margin-top:4px;font-size:calc(12.5px*var(--co))}.scc-s-bkq tr.dang td{background:var(--xanh-nhat)}'+
+    '.scc-b-trung{cursor:pointer;border-color:#e08a2c;color:#e08a2c}.scc-gop{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:8px 0;text-align:left}'+
+    '.scc-gop-o{border:1px solid var(--vien);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}.scc-gop-o img{width:100%;max-height:30vh;object-fit:contain;background:#0002;border-radius:8px;min-height:60px}'+
     '.scc-s-cay .pv-gh,.scc-s-cay .pv-ghim-nut,.scc-s-cay .pv-chip-o,.scc-s-cay .pv-tim-nut,.scc-s-cay .pv-tim{display:none}.scc-s-cay .loc-khoi{margin:4px 0}'+
     '.scc-s-gyy{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:4px 0}.scc-s-gyy small{opacity:.75}.scc-s-gyn{font-weight:600}'+
     '.scc-s-tods{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.scc-s-chan{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.scc-s-gian{flex:1}.scc-s-kq{overflow-x:auto}'+
@@ -530,18 +553,19 @@ var SCC = (function(){
   /* danh sách đang hiện + số đếm chip (đếm theo địa bàn + ô tìm đang lọc — cộng dồn) */
   M.tinh = function(){
     M.TIM_C = sxChuan(M.tim || '');
-    var S = M.soRong(), moi = M.ds().map(M.thongTin), tat = moi.filter(M.locHop), dem = {tat:tat.length, tt:0, vay:0, cxd:0, thieu:0, khai:0}, coTT = 0, daTo = {};
+    var S = M.soRong(), TR = M.trung(), moi = M.ds().map(function(k){ var o = M.thongTin(k); o.trung = TR.cua[k.id] || ''; return o; }), tat = moi.filter(M.locHop), dem = {tat:tat.length, tt:0, vay:0, cxd:0, thieu:0, khai:0, trung:0}, coTT = 0, daTo = {};
     moi.forEach(function(o){ if(o.vai==='tt' && o.maTo) daTo[o.maTo] = 1; });   /* 3.677: tổ trưởng nhận theo CMND cũ / họ tên + ngày sinh / anh khai → tổ đó đã có CCCD */
-    tat.forEach(function(o){ if(dem[o.nhom]!==undefined) dem[o.nhom]++; if(o.khai.length) dem.khai++; });
+    tat.forEach(function(o){ if(dem[o.nhom]!==undefined) dem[o.nhom]++; if(o.khai.length) dem.khai++; if(o.trung) dem.trung++; });
     var thieu = [];
     S.dsTT.forEach(function(x){ if(M.cua(x.ma, x.so) || (x.maTo && daTo[x.maTo])){ coTT++; return; }
       var o = {thieu:1, id:'tt-'+(x.ma || x.so || x.maTo), ten:x.ten, ma:x.ma, so:x.so, maTo:x.maTo, ap:x.ap, xa:x.xa, tenTT:x.ten, vai:'tt', nhom:'tt', khai:[], khac:[], moc:'', x:x};
       var t = M.T()[x.maTo]; if(t){ o.t = t; o.ap = t.tenThon || o.ap; }
       if(M.locHop(o)) thieu.push(o); });
     dem.thieu = thieu.length;
-    var ds = M.loc==='thieu' ? thieu : tat.filter(function(o){ return M.loc==='tat' || (M.loc==='khai' ? o.khai.length : o.nhom===M.loc); });
+    var ds = M.loc==='thieu' ? thieu : tat.filter(function(o){ return M.loc==='tat' || (M.loc==='khai' ? o.khai.length : M.loc==='trung' ? o.trung : o.nhom===M.loc); });
     var s = M.V.sap || {cot:'ngay', xuoi:false}, kh = function(o){ return s.cot==='ten' ? sxChuan(o.ten) : s.cot==='ma' ? o.ma || 'zz' : s.cot==='tt' ? sxChuan(o.tenTT) || 'zz' : s.cot==='ap' ? sxChuan(o.ap) || 'zz' : s.cot==='luu' ? (o.len ? '1' : '0') : o.moc; };
     ds.sort(function(a, b){ var x = kh(a), y = kh(b), c = x<y ? -1 : x>y ? 1 : 0; if(!c && s.cot!=='ten') c = sxChuan(a.ten)<sxChuan(b.ten) ? -1 : 1; return s.xuoi ? c : -c; });
+    if(M.loc==='trung'){ var vt = {}; ds.forEach(function(o, i){ if(vt[o.trung]===undefined) vt[o.trung] = i; }); ds.sort(function(a, b){ return vt[a.trung]-vt[b.trung] || (a.moc<b.moc ? 1 : -1); }); }   /* bản trùng đứng cạnh nhau */
     return {ds:ds, dem:dem, nTT:S.dsTT.length, coTT:coTT}; };
   /* ---- huy hiệu gọn sau họ tên: TT · TT cũ · • vay · hết vay · ⚠ (hộ vay đang vay không ghi gì) ---- */
   M.vaiGon = function(o){ var h = '';
@@ -552,7 +576,39 @@ var SCC = (function(){
     if(o.coKH && o.coVay && o.nhom==='tt') h += '<span class="scc-b scc-b-vay" title="Có món vay ở Mẫu 31">• vay</span>';
     if(o.coKH && !o.coVay) h += '<span class="scc-b scc-b-xam" title="Không còn dư nợ ở Mẫu 31">hết vay</span>';
     if(o.khai && o.khai.length) h += '<span class="scc-b scc-b-canh" title="'+M.h(o.khai.join(' · '))+'">⚠</span>';
+    if(o.trung && o.k) h += '<span class="scc-b scc-b-trung" data-lenh="scc.gop" data-v="'+M.h(o.id)+'" title="Người này có '+((M.trung().nhom[o.trung] || []).length)+' bản — bấm để gộp, giữ bản đẹp">⧉</span>';
     return h; };
+  /* ---- 3.679 ⧉ GỘP BẢN TRÙNG: các bản cùng 1 người cạnh nhau (ảnh mặt trước, thông tin) → anh bấm ✓ Giữ bản này;
+     bản giữ được bổ sung chỗ còn thiếu (họ tên, mã KH, số, đọc từ thẻ, khai tay, ghi chú, ảnh, file Drive), bản kia vào 🗑 Thùng rác (↩ Hoàn tác được) ---- */
+  M.gop = function(id){ var g = M.trung().cua[id], ds = g ? M.trung().nhom[g] : null; if(!ds) return bao('Bản này không còn trùng.', 3); M.GOP = ds.map(function(k){ return k.id; });
+    var the = function(k){ var o = M.thongTin(k), len = k.driveId || (k.anhDrive && k.anhDrive.truoc);
+      return '<div class="scc-gop-o"><img id="scc-gop-'+M.h(k.id)+'" alt="" title="Mặt trước"><div class="scc-gop-tt"><b>'+M.h(M.tenHien(o) || '(chưa có tên)')+'</b> '+M.vaiGon(Object.assign({}, o, {trung:''}))+
+        '<div>Mã KH: <b>'+M.h(k.maKH || '—')+'</b> · Số: '+M.h(M.so(k.cccd || k.khoaCCCD) || (k.maKH && M.kh()[k.maKH] && M.kh()[k.maKH].cccd ? M.kh()[k.maKH].cccd+' (theo Mẫu 31)' : '—'))+'</div><div><small>Quét '+M.h(String(k.gioQuet || k.taoLuc || k.ngay || '').slice(0, 10))+
+        ' · '+(len ? '☁ đã lên Drive' : '💻 chỉ trong máy')+(k.matTruoc || k.matSau ? ' · ảnh '+[k.matTruoc ? 'trước' : '', k.matSau ? 'sau' : ''].filter(Boolean).join(' + ') : ' · chưa có ảnh trong máy')+
+        (k.khoiPhuc ? ' · bản khôi phục' : '')+(k.tay ? ' · có khai tay' : '')+'</small></div></div>'+GD.nut({chu:'✓ Giữ bản này', lenh:'scc.gopGiu', du:{v:k.id}, chinh:1})+'</div>'; };
+    moHop('<div class="hop-tit">⧉ '+ds.length+' bản của cùng 1 người — giữ bản nào?</div><div class="hop-phu">Bản giữ được bổ sung chỗ còn thiếu từ bản kia (tên, mã KH, số, khai tay, ảnh, file Drive). Bản kia vào 🗑 Thùng rác — ↩ Hoàn tác / khôi phục được.</div>'+
+      '<div class="scc-gop">'+ds.map(the).join('')+'</div><div class="hang-nut">'+GD.nut({chu:'Đóng', lenh:'hop.dong'})+'</div>', true);
+    ds.forEach(function(k){ M.anhK(k, 'truoc').then(function(b){ var e = document.getElementById('scc-gop-'+k.id); if(b && e) e.src = URL.createObjectURL(b); }, function(){}); }); };
+  M.gopGiu = function(id){ var ids = M.GOP || [], giu = (D.scan || []).filter(function(k){ return k.id===id; })[0]; if(!giu) return;
+    var bo = ids.filter(function(x){ return x!==id; }).map(function(x){ return (D.scan || []).filter(function(k){ return k.id===x; })[0]; }).filter(Boolean);
+    var tenTot = function(t){ return t && !/^cccd-/i.test(t) && !/^\(chưa/.test(t); }, doiTen = false, ch = Promise.resolve();
+    bo.forEach(function(k){
+      if(!tenTot(giu.ten) && tenTot(k.ten)){ giu.ten = k.ten; doiTen = true; }
+      if(!giu.maKH && k.maKH){ giu.maKH = k.maKH; delete giu.chuaKhai; doiTen = true; }
+      if(!giu.cccd && k.cccd) giu.cccd = k.cccd;
+      if(!giu.cccdDoc && k.cccdDoc) giu.cccdDoc = k.cccdDoc; if(!giu.cmnd && k.cmnd) giu.cmnd = k.cmnd;
+      if(!giu.tay && k.tay){ giu.tay = k.tay; ['maTo', 'toTen', 'to', 'ap', 'xa', 'vaiTay', 'vaiTro'].forEach(function(f){ if(k[f]!==undefined) giu[f] = k[f]; }); }
+      if(k.ghi && String(giu.ghi || '').indexOf(k.ghi)<0) giu.ghi = [giu.ghi, k.ghi].filter(Boolean).join(' · ');
+      if(!giu.driveId && k.driveId){ giu.driveId = k.driveId; giu.driveCha = k.driveCha; giu.daLenDrive = k.daLenDrive; delete k.driveId; delete k.driveCha; }   /* chuyển file Drive sang bản giữ — bản bỏ không kéo file vào thùng rác Drive */
+      ['truoc', 'sau'].forEach(function(m){ var mt = m==='sau' ? 'matSau' : 'matTruoc';
+        if(!giu[mt] && k[mt]) ch = ch.then(function(){ return docAnhHS(k.id+'_'+mt).then(function(b){ if(b) return luuAnhHS(giu.id+'_'+mt, b).then(function(){ giu[mt] = true; }); }); }).catch(function(){});
+        if(!(giu.anhDrive && giu.anhDrive[m]) && k.anhDrive && k.anhDrive[m] && !giu[mt]){ giu.anhDrive = giu.anhDrive || {}; giu.anhDrive[m] = k.anhDrive[m]; } }); });
+    ch.then(function(){ if(giu.khoiPhuc && tenTot(giu.ten) && (giu.maKH || giu.cccd)) delete giu.khoiPhuc;
+      giu.suaLuc = new Date().toISOString(); if(doiTen && (giu.driveId || (giu.anhDrive && giu.anhDrive.truoc))) giu.canDay = true; if(typeof duongScan==='function') giu.duongDrive = duongScan(giu);
+      M.GOP = null; dongHop(); M.TR = null; M.CM = null;
+      var xong = function(){ M.TR = null; M.CM = null; M.veLai(); };
+      if(typeof xoaNhieuVaoRac==='function') xoaNhieuVaoRac(bo.map(function(k){ return k.id; }), xong); else { chuyenVaoRac(bo.map(function(k){ return k.id; }), 'Gộp bản trùng'); luu(); xong(); }
+      bao('⧉ Đã gộp: giữ 1 bản, '+bo.length+' bản vào 🗑 Thùng rác.', 5); }); };
   M.tenHien = function(o){ var k = o.k || {}, t = String(o.ten || '').replace(/^cccd-\s*/i, '').replace(/\s*-\s*\d{9,12}$/, '').trim();   /* tên tạm "cccd-Tên - Số" → Tên */
     return t && !/^\d+$/.test(t) ? t : k.khoiPhuc ? '♻ Khôi phục · '+ngayVN(o.moc.slice(0, 10)) : '(chưa có tên)'; };
   M.ngayHien = function(o){ return o.moc ? ngayVN(o.moc.slice(0, 10)) : ''; };
@@ -635,7 +691,7 @@ var SCC = (function(){
   M.chipHTML = function(R){ var d = R.dem, c = function(v, chu, n, lop, tit){ return '<span class="scc-chip '+(lop || '')+'">'+GD.chip(chu+' ('+n+')', M.loc===v, 'scc.loc', {v:v}, tit)+'</span>'; };
     var K = M.K();
     return '<div class="scc-loc">'+c('tat', 'Tất cả', d.tat)+c('tt', 'Tổ trưởng', d.tt)+c('vay', 'Hộ vay', d.vay)+c('cxd', 'Chưa xác định', d.cxd)+
-      (R.nTT ? c('thieu', 'TT còn thiếu CCCD', d.thieu, 'cam', 'Tổ trưởng trong Danh sách tổ mới nhất chưa có bản CCCD') : '')+c('khai', '⚠ Cần khai', d.khai, 'vang', 'Bản app chưa gán đủ — bấm ✏ để khai')+
+      (R.nTT ? c('thieu', 'TT còn thiếu CCCD', d.thieu, 'cam', 'Tổ trưởng trong Danh sách tổ mới nhất chưa có bản CCCD') : '')+c('khai', '⚠ Cần khai', d.khai, 'vang', 'Bản app chưa gán đủ — bấm ✏ để khai')+(d.trung || M.loc==='trung' ? c('trung', '⧉ Trùng', d.trung, 'cam', 'Cùng 1 người có từ 2 bản (cùng mã KH / số CCCD) — bấm ⧉ ở dòng để gộp, giữ bản đẹp') : '')+
       GD.o({loai:'tim', gt:M.tim, ph:'Tìm tên, mã KH, CCCD, tổ trưởng, ấp…', lenh:'scc.tim', su:'input', id:'scc-tim'})+
       (M.coPV() && typeof pvChu==='function' ? '<span class="nh nh-lam scc-pv">📍 '+M.h(pvChu(M.PV, K))+' '+GD.nut({chu:'✕', lenh:'scc.boPV', tit:'Bỏ lọc địa bàn'})+'</span>' : '')+'</div>'; };
   M.chonDs = function(){ return Object.keys(M.V.chon).map(function(id){ return (D.scan || []).filter(function(k){ return k.id===id; })[0]; }).filter(Boolean); };
@@ -962,6 +1018,7 @@ var SCC = (function(){
       var k = X.ids.length===1 ? M.kSua() : null, o = k ? M.thongTin(k) : {}, t = o.maTo && !(k.tay || {}).to ? M.T()[o.maTo] : null;
       X.db = t ? M.dbTo(t) : (!(k && (k.tay || {}).to) ? M.dbAp(o.xa, o.ap) : null) || {xa:'', diem:'', hoi:'', ap:'', to:''}; X.toGoc = X.db.to; X.apGoc = X.db.ap; M.veToSua(); M.veDB(); },
     sGoiY:function(el){ M.sGoiY(+el.getAttribute('data-v')); },
+    gop:function(el, e){ if(e && e.stopPropagation) e.stopPropagation(); M.gop(el.getAttribute('data-v')); }, gopGiu:function(el){ M.gopGiu(el.getAttribute('data-v')); },
     quetCho:function(el){ var o = M.oTheoId(M.id(el)); if(!o) return; M.quet({ma:o.ma, so:o.so, ten:o.ten, tt:o.x || null}); },
     thay:function(el){ var o = M.oTheoId(M.id(el)); if(!o) return; M.quet({ma:o.ma, so:o.so, ten:o.ten}); },
     drive:function(el){ var o = M.oTheoId(M.id(el)); if(o && o.k && o.k.driveId) window.open('https://drive.google.com/file/d/'+o.k.driveId+'/view', '_blank'); },

@@ -132,7 +132,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    out.r12 = [ten, JSON.parse(localStorage.getItem('tuhoso_scc_xem') || '{}').sap && JSON.parse(localStorage.getItem('tuhoso_scc_xem')).sap.cot, JSON.parse(localStorage.getItem('tuhoso_scc_xem') || '{}').xem].join('|');
    return out; });
  ok('① thanh nút: Quét bản mới · Xóa · Chép · Lọc · Ngày · Danh sách · Cây địa bàn · Bảng · Khung xem · ⋯ · ❓ · đếm "n bản · TT a/b"',
-   r.r1==='quet,xoa,chep,locMo,ngay,kieu:ds,kieu:cay,kieu:bang,kx,them,hd' && /^5 bản · TT 2\/3$/.test(r.r1b), r.r1+' · '+r.r1b);
+   r.r1==='quet,xoa,chep,inGhep,locMo,ngay,kieu:ds,kieu:cay,kieu:bang,kx,them,hd' && /^5 bản · TT 2\/3$/.test(r.r1b), r.r1+' · '+r.r1b);
  ok('② Bảng: Họ tên · Mã KH · Tổ trưởng · Ấp · Ngày · Lưu — huy hiệu gọn (TT · • vay · hết vay · ⚠), tên tổ trưởng kể cả chính mình, chỉ ấp, ẩn số CCCD, mới quét lên trước',
    r.r2.th==='Họ tên,Mã KH,Tổ trưởng,Ấp,Ngày,Lưu' && r.r2.hang==='s1,s2,s3,s4,s5' && r.r2.s1==='Nguyễn Văn An|4800000001|Võ Thị Tổ|Ấp Một|05/12/2026' &&
    r.r2.s2==='Võ Thị Tổ TT|chưa có|Võ Thị Tổ|Ấp Một|04/12/2026' && r.r2.s3==='Lê Văn Cường TT• vay|4800000003|Lê Văn Cường|Ấp Hai|03/12/2026' && r.r2.s4==='Trần Thị Bình hết vay|4800000002||Ấp Một|02/12/2026' &&
