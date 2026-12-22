@@ -224,6 +224,19 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.678) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Bảng Scan CCCD, người đã tất toán | Cột Tổ trưởng trống, cột Ấp có | |
+| 2 | Người còn vay | Tổ theo Mẫu 31 mới nhất | |
+| 3 | Tổ trưởng đang vay ở tổ khác | Vào tổ mình làm tổ trưởng | |
+| 4 | ✏ Sửa → cây LỌC ĐỊA BÀN | Chọn sẵn theo luật; chọn tổ → Lưu → Đã khai | |
+| 5 | ✏ Sửa người hết vay → 💡 Máy gợi ý | Có tổ cũ / ấp theo địa chỉ thẻ; bấm → cây nhảy | |
+| 6 | Chỉ chọn tới ấp → Lưu | Bản có xã / ấp, không tổ | |
+| 7 | Lọc của tab sau khi đóng hộp | Không đổi | |
+
+**Ghi chú kỹ thuật 3.678:** `SCC.conVay(c)` = mon>0 và kỳ danh bạ ≥ `slMau31Moi()`. `M.nguoi` → r.toTheo (tt / vay / ap / tp), r.toCu, r.toCuKy. `PV_DUNG.sccs` (S = M.S.db, sau = M.sauCay: chỉ coi là khai khi khác giá trị ban đầu toGoc / apGoc). Gợi ý `M.goiY`; chọn ấp → `M.S.apCay` → luuSua ghi k.xa / k.ap + tay.to. Ô Xã / Điểm / Ấp cũ (`M.veDBCu`) còn giữ làm dự phòng khi không có pvVeCay.
+
 ### Danh sách thử trên máy thật (3.677) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

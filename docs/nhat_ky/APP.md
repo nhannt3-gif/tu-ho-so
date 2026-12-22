@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.678
+- Đã làm: 3.678 Scan CCCD — luật gán tổ anh chốt (TT → tổ mình · còn vay Mẫu 31 mới nhất → tổ · hết vay → chỉ ấp); ✏ Sửa dùng cây LỌC ĐỊA BÀN ('sccs', không đổi lọc tab) + 💡 Máy gợi ý. t477; t474 / t475 sửa theo luật mới. Hồi quy đủ.
+- Bước tiếp: 3.679 ✍ Chữ ký trong Scan CCCD → 3.680 tab Scan mới → gỡ CCCD khỏi tab Scan cũ.
+- Lưu ý / bẫy: gợi ý "tổ anh chọn lần quét gần nhất" chưa làm (app chưa nhớ tổ lúc quét) — nếu anh cần thì làm sau.
+
 ### 22/12/2026 — App (phiên cloud) · 3.677
 - Đã làm: 3.677 Scan CCCD nhận tổ trưởng kỹ hơn (SCC.timTT: mã KH · số CCCD kể cả khi có mã KH mà Mã TT trống · CMND cũ trên thẻ · mất 0 đầu · họ tên + ngày sinh; trùng tên cùng tổ / Mã TT khác → ⚠ không tự gán). t476. Anh chốt 3 câu tab Scan theo đề xuất ("em"): người chưa có CCCD vẫn lưu chữ ký · bản tài liệu cũ xem ở "Bản cũ" · PDF nhiều trang / JPG 1 trang; lưu cả máy + Drive; Chữ ký làm mới trong Scan CCCD.
 - Bước tiếp: 3.678 ✍ Chữ ký trong Scan CCCD (dùng D.kyAnh + đồng bộ sẵn) → 3.679 tab Scan mới → gỡ CCCD khỏi tab Scan cũ (danh sách anh duyệt).

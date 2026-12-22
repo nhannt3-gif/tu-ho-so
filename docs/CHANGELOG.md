@@ -4,6 +4,15 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.678 — 22/12/2026 — 🪪 Scan CCCD: luật gán tổ + cây địa bàn trong ✏ Sửa
+- **Nguồn:** anh 22/12 "phần sửa nên đưa cây địa bàn vào để chọn luôn, app tự nhận còn thiếu anh sẽ chọn do máy gợi ý" · "nếu còn vay thì nhận tổ theo mẫu 31, còn ko còn thì nhận đến ấp, nếu là tổ trưởng mặc định đưa vào tổ đó".
+- **Luật gán tổ:** tổ trưởng (Danh sách tổ mới nhất) → tổ của mình · còn vay (có món ở **Mẫu 31 mới nhất**) → tổ theo Mẫu 31 · hết vay / không vay / tổ trưởng cũ không vay → **chỉ xã, ấp** (không lấy tổ cũ, không báo Chưa rõ tổ). Trước: người tất toán vẫn mang tổ cũ, "còn vay" tính theo kỳ cuối có mặt trong danh bạ.
+- **✏ Sửa:** thay 3 ô Xã / Điểm / Ấp bằng cây **LỌC ĐỊA BÀN** dùng chung (Xã › Điểm GD › Hội › Ấp › Tổ) — trạng thái riêng của hộp, không đổi lọc các tab, ẩn 📌 ghim. Tự chọn sẵn theo luật; chọn tổ = khai tổ; chỉ chọn tới ấp = khai xã / ấp; "Bỏ — theo số liệu" về luật. Dòng chữ ghi luật đang áp dụng.
+- **💡 Máy gợi ý:** tổ trưởng nghi (3.677) · tổ cũ theo Mẫu 31 / DS tổ (người hết vay, ghi kỳ) · ấp theo địa chỉ thường trú đọc từ QR thẻ. Bấm → cây nhảy tới; app không tự gán.
+- **Ảnh hưởng:** người hết vay mất cột Tổ trưởng, vẫn lọc được theo Xã / Ấp; lọc Hội / Tổ không thấy. Ô anh đã khai giữ nguyên.
+- **Thêm (anh 22/12):** tab Scan CCCD giãn hết màn hình (bỏ giới hạn 1180px — laptop / máy bàn 17") · nút **🖨 In** hiện sẵn trên thanh nút (in các bản đã tích, chưa tích thì in người đang xem).
+- **Phép thử:** t477 (11 ý, dữ liệu giả); t474 ②④ và t475 ④ sửa theo luật / cây mới; t473, t476 đạt.
+
 ## 3.677 — 22/12/2026 — 🪪 Scan CCCD: nhận tổ trưởng kỹ hơn (không vay / đã tất toán)
 - **Nguồn:** anh 22/12 "có t/h cccd của tổ trưởng luôn nhưng app ko tự nhận dc" · "1 số tổ đã tất nợ hoặc ko vay sẽ sót em làm kỹ chổ này".
 - **Nguyên nhân (đọc code):** app chỉ nhận khi mã KH = Mã TT hoặc số CCCD 12 số khớp; bản đã có mã KH thì không so số CCCD — Danh sách tổ bỏ trống Mã TT (tổ trưởng không vay / đã tất toán) là sót. Chưa so CMND cũ trên thẻ, số bị mất 0 đầu (Excel), họ tên + ngày sinh.

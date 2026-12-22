@@ -132,15 +132,15 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    out.r12 = [ten, JSON.parse(localStorage.getItem('tuhoso_scc_xem') || '{}').sap && JSON.parse(localStorage.getItem('tuhoso_scc_xem')).sap.cot, JSON.parse(localStorage.getItem('tuhoso_scc_xem') || '{}').xem].join('|');
    return out; });
  ok('① thanh nút: Quét bản mới · Xóa · Chép · Lọc · Ngày · Danh sách · Cây địa bàn · Bảng · Khung xem · ⋯ · ❓ · đếm "n bản · TT a/b"',
-   r.r1==='quet,xoa,chep,locMo,ngay,kieu:ds,kieu:cay,kieu:bang,kx,them,hd' && /^5 bản · TT 2\/3$/.test(r.r1b), r.r1+' · '+r.r1b);
+   r.r1==='quet,xoa,chep,inGhep,locMo,ngay,kieu:ds,kieu:cay,kieu:bang,kx,them,hd' && /^5 bản · TT 2\/3$/.test(r.r1b), r.r1+' · '+r.r1b);
  ok('② Bảng: Họ tên · Mã KH · Tổ trưởng · Ấp · Ngày · Lưu — huy hiệu gọn (TT · • vay · hết vay · ⚠), tên tổ trưởng kể cả chính mình, chỉ ấp, ẩn số CCCD, mới quét lên trước',
    r.r2.th==='Họ tên,Mã KH,Tổ trưởng,Ấp,Ngày,Lưu' && r.r2.hang==='s1,s2,s3,s4,s5' && r.r2.s1==='Nguyễn Văn An|4800000001|Võ Thị Tổ|Ấp Một|05/12/2026' &&
-   r.r2.s2==='Võ Thị Tổ TT|chưa có|Võ Thị Tổ|Ấp Một|04/12/2026' && r.r2.s3==='Lê Văn Cường TT• vay|4800000003|Lê Văn Cường|Ấp Hai|03/12/2026' && r.r2.s4==='Trần Thị Bình hết vay|4800000002|Võ Thị Tổ|Ấp Một|02/12/2026' &&
+   r.r2.s2==='Võ Thị Tổ TT|chưa có|Võ Thị Tổ|Ấp Một|04/12/2026' && r.r2.s3==='Lê Văn Cường TT• vay|4800000003|Lê Văn Cường|Ấp Hai|03/12/2026' && r.r2.s4==='Trần Thị Bình hết vay|4800000002||Ấp Một|02/12/2026' &&
    /^Người Lạ ⚠\|chưa có\|\|\|01\/12\/2026$/.test(r.r2.s5) && !r.r2.xa && !r.r2.soAn, JSON.stringify(r.r2));
  ok('③ chip: Tất cả 5 · Tổ trưởng 2 · Hộ vay 2 · Chưa xác định 1 · TT còn thiếu CCCD 1 · ⚠ Cần khai 1 — bấm chip lọc đúng',
    r.r3==='Tất cả (5),Tổ trưởng (2),Hộ vay (2),Chưa xác định (1),TT còn thiếu CCCD (1),⚠ Cần khai (1)' && r.r3tt==='s2,s3' && r.r3khai==='s5', JSON.stringify([r.r3, r.r3tt, r.r3khai]));
  ok('④ ⚲ Lọc → khối LỌC ĐỊA BÀN dùng chung; xã → chỉ người thuộc tổ của xã, chip đếm theo, 📍 + ✕ bỏ lọc; Hội lọc đúng',
-   r.r4mo && r.r4.hang==='s3' && /^Tất cả \(1\),Tổ trưởng \(1\),Hộ vay \(0\)/.test(r.r4.chip) && r.r4.pv && /Lọc \([12]\)/.test(r.r4.loc) && r.r4hoi==='s1,s2,s4' && r.r4bo===5, JSON.stringify([r.r4mo, r.r4, r.r4hoi, r.r4bo]));
+   r.r4mo && r.r4.hang==='s3' && /^Tất cả \(1\),Tổ trưởng \(1\),Hộ vay \(0\)/.test(r.r4.chip) && r.r4.pv && /Lọc \([12]\)/.test(r.r4.loc) && r.r4hoi==='s1,s2' && r.r4bo===5, JSON.stringify([r.r4mo, r.r4, r.r4hoi, r.r4bo]));
  ok('⑤ TT còn thiếu CCCD: dòng mờ + 📷 Quét → hộp "Quét CCCD cho …" (QUET) → ảnh không đọc ra số gán đúng tổ trưởng',
    r.r5.hang==='tt-4800000007' && /Ngô Văn Ba/.test(r.r5.mo) && /Quét CCCD cho Ngô Văn Ba/.test(r.r5h.tit) && /CCCD.*Bản photo.*Chữ ký.*\(mờ\)/.test(r.r5h.loai) && r.r5h.nguon===2 &&
    r.r5q==='1|tt|4800000007|Ngô Văn Ba', JSON.stringify([r.r5, r.r5h, r.r5q]));
