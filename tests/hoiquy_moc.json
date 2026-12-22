@@ -32,7 +32,7 @@
 }
 },
 "hoiquy2": {
-"ban": "3.684",
+"ban": "3.685",
 "ngay": "2026-12-22",
 "kq": "✓ [iPhone] không lỗi đỏ trong Console",
 "dau": {
@@ -60,7 +60,7 @@
 "js/36e-dong-bo-lich.js": "6dbf179b11e8",
 "js/39-gd.js": "89398f5cf42b",
 "js/69-bo-cuc-a.js": "c908dabd7872",
-"tests/hoiquy2.js": "bd4ebf003e7f",
+"tests/hoiquy2.js": "47c04c3e477f",
 "tests/tv.js": "c3c66a54ff6d"
 }
 },
@@ -4291,45 +4291,6 @@
 "tests/tv.js": "c3c66a54ff6d"
 }
 },
-"t212": {
-"ban": "3.684",
-"ngay": "2026-12-22",
-"kq": "16/16 đạt",
-"dau": {
-"index.html": "17b46b463d9f",
-"js/01-thu-vien.js": "0d6ced343e59",
-"js/02-nen.js": "b82d30be534b",
-"js/04-giao-dien.js": "9e14a7455042",
-"js/06-hop-thoai.js": "f9d2dbc77bff",
-"js/06a-dong-bo-cai-dat.js": "f45f340002f9",
-"js/07-cccd.js": "ff8f286b2af2",
-"js/11-khung-tab.js": "d024089b5a91",
-"js/17-dong-bo-cai-dat.js": "2428b663686f",
-"js/20-khoi-dong.js": "eb98ccca93d9",
-"js/22-so-lieu.js": "e1c0eac23ff8",
-"js/22g-to.js": "f90bac42896a",
-"js/22ga-pham-vi.js": "f4b3a20f7b45",
-"js/23-dieu-huong.js": "4d5fb0b61818",
-"js/25-ho-so.js": "b74025bdfca6",
-"js/25b-ho-so-vay.js": "d33352eceb04",
-"js/25c-ho-so-giao-dien.js": "012b1758f3eb",
-"js/29-kho.js": "de8cb62baec9",
-"js/34-luu-ngan.js": "f89bc1a098e1",
-"js/36-dong-bo-khoi.js": "7170ce829bc7",
-"js/36b-dong-bo-nhat-ky.js": "7e4bbaf9402f",
-"js/36c-tien-do.js": "ef2d64d6d3b2",
-"js/36d-drive-doi.js": "74934fa35958",
-"js/36e-dong-bo-lich.js": "6dbf179b11e8",
-"js/39-gd.js": "89398f5cf42b",
-"js/40-lap-01td.js": "2e941483a9a4",
-"js/44-quet-cccd-form.js": "0971d53af735",
-"js/69-bo-cuc-a.js": "c908dabd7872",
-"js/73-kho-chuan.js": "8e0c13f7f303",
-"tests/t212.js": "294a59a6d748",
-"tests/taogia.py": "1158f2034dc7",
-"tests/tv.js": "c3c66a54ff6d"
-}
-},
 "t213": {
 "ban": "3.684",
 "ngay": "2026-12-22",
@@ -4562,7 +4523,7 @@
 }
 },
 "t219": {
-"ban": "3.684",
+"ban": "3.685",
 "ngay": "2026-12-22",
 "kq": "8/8 đạt",
 "dau": {
@@ -4586,7 +4547,7 @@
 "js/36d-drive-doi.js": "74934fa35958",
 "js/36e-dong-bo-lich.js": "6dbf179b11e8",
 "js/39-gd.js": "89398f5cf42b",
-"js/44-quet-cccd-form.js": "0971d53af735",
+"js/44-quet-cccd-form.js": "c374e2a7a909",
 "js/69-bo-cuc-a.js": "c908dabd7872",
 "tests/t219.js": "ec1267de6e62",
 "tests/tv.js": "c3c66a54ff6d"
@@ -6343,7 +6304,7 @@
 }
 },
 "t271": {
-"ban": "3.684",
+"ban": "3.685",
 "ngay": "2026-12-22",
 "kq": "8/8 đạt",
 "dau": {
@@ -6368,7 +6329,7 @@
 "js/36e-dong-bo-lich.js": "6dbf179b11e8",
 "js/39-gd.js": "89398f5cf42b",
 "js/41-scan-sap-xep.js": "e22072804775",
-"js/44-quet-cccd-form.js": "0971d53af735",
+"js/44-quet-cccd-form.js": "c374e2a7a909",
 "js/69-bo-cuc-a.js": "c908dabd7872",
 "js/70-bao-trung-cccd.js": "6ff1667cf012",
 "tests/t271.js": "5d80346e21e3",
@@ -13166,6 +13127,44 @@
 "js/73-kho-chuan.js": "8e0c13f7f303",
 "js/99n-scan-cccd.js": "207558d83632",
 "tests/t484.js": "60537c592abd",
+"tests/tv.js": "c3c66a54ff6d"
+}
+},
+"t485": {
+"ban": "3.685",
+"ngay": "2026-12-22",
+"kq": "✓ t485 đạt hết",
+"dau": {
+"index.html": "17b46b463d9f",
+"js/01-thu-vien.js": "0d6ced343e59",
+"js/02-nen.js": "b82d30be534b",
+"js/04-giao-dien.js": "9e14a7455042",
+"js/06-hop-thoai.js": "f9d2dbc77bff",
+"js/06a-dong-bo-cai-dat.js": "f45f340002f9",
+"js/07-cccd.js": "ff8f286b2af2",
+"js/11-khung-tab.js": "d024089b5a91",
+"js/12c-scan-camera-drive.js": "04ce307bb47f",
+"js/17-dong-bo-cai-dat.js": "2428b663686f",
+"js/20-khoi-dong.js": "eb98ccca93d9",
+"js/22-so-lieu.js": "e1c0eac23ff8",
+"js/22g-to.js": "f90bac42896a",
+"js/22ga-pham-vi.js": "f4b3a20f7b45",
+"js/23-dieu-huong.js": "4d5fb0b61818",
+"js/28-tv-tk.js": "d7ff47f720f3",
+"js/29-kho.js": "de8cb62baec9",
+"js/34-luu-ngan.js": "f89bc1a098e1",
+"js/36-dong-bo-khoi.js": "7170ce829bc7",
+"js/36b-dong-bo-nhat-ky.js": "7e4bbaf9402f",
+"js/36c-tien-do.js": "ef2d64d6d3b2",
+"js/36d-drive-doi.js": "74934fa35958",
+"js/36e-dong-bo-lich.js": "6dbf179b11e8",
+"js/39-gd.js": "89398f5cf42b",
+"js/44-quet-cccd-form.js": "c374e2a7a909",
+"js/69-bo-cuc-a.js": "c908dabd7872",
+"js/70-bao-trung-cccd.js": "6ff1667cf012",
+"js/73-kho-chuan.js": "8e0c13f7f303",
+"js/99n-scan-cccd.js": "207558d83632",
+"tests/t485.js": "7cd40b337d95",
 "tests/tv.js": "c3c66a54ff6d"
 }
 }

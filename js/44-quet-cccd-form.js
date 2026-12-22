@@ -103,7 +103,7 @@ function qcVeKQ(){
     dong('ncap', 'Ngày cấp', ngay(G.ncap), ngay(n.ncap), G.ncap ? 'Nơi cấp tự ghi: '+hsoNoiCapGY(G.ncap) : '')+
     tt('CMND cũ (9 số)', r.cmnd)+tt('Giới tính', r.gt)+tt('Nơi thường trú', r.dc)+tt('Hạn thẻ', han ? ngayVNsl(han)+(han<ngayISO(nay()) ? ' — đã hết hạn' : '') : '')+'</tbody></table>'+
     '<div class="sx-hd">Mặc định tích ô đang trống; ô tô màu = khác với form — tích nếu muốn thay.</div>'+
-    (QC.tu!=='tu' ? '<label class="sx-r"><input type="checkbox" data-lenh="qc.luuTu" data-su="change" checked> Lưu ảnh CCCD vào tủ (tab Scan, lên Drive) — '+(G.ma ? 'tên <i>'+h(G.ma+' - '+(KHO.dsKhach()[G.ma]||{}).ten+' - CCCD')+'</i>' : 'chưa có mã KH → <i>Scan chờ sắp xếp</i>')+'</label>' : '');
+    (QC.tu!=='tu' ? '<label class="sx-r"><input type="checkbox" data-lenh="qc.luuTu" data-su="change" checked> Lưu ảnh CCCD vào tủ (Scan CCCD, lên Drive) — '+(G.ma ? 'tên <i>'+h(G.ma+' - '+(KHO.dsKhach()[G.ma]||{}).ten+' - CCCD')+'</i>' : (G.cccd || r.cccd ? 'chưa có mã KH → lưu theo số CCCD ở <i>Scan CCCD</i>: <i>'+h((G.cccd || r.cccd)+' - '+(G.ten || r.ten || '')+' - CCCD')+'</i>' : 'chưa có mã KH → <i>Scan chờ sắp xếp</i>'))+'</label>' : '');   /* 3.685 */
   qcDemNut();
 }
 function qcDemNut(){ var b = document.querySelector('#hop-in [data-lenh="qc.dien"]'), n = Object.keys(QC.chon||{}).filter(function(f){ return QC.chon[f]; }).length; if(!b) return; b.disabled = !n && !(QC.luuTu && QC.tu!=='tu' && QC.r); b.textContent = n ? '✔ Điền '+n+' ô' : (QC.luuTu && QC.tu!=='tu' && QC.r ? '✔ Chỉ lưu ảnh vào tủ' : '✔ Điền'); }
@@ -129,6 +129,9 @@ function qcLuuTu(){
   var k = {id:idMoi(), che:'the', tag:['CCCD'], ten:c ? c.ten : 'cccd-'+(G.ten||'Khach')+(r.cccd ? ' - '+r.cccd : ''), maKH:G.ma||'', cccd:r.cccd||'', cccdDoc:sxGhiDoc(r), ghi:'', ctrinh:[],
     ngay:ngayISO(d), gioQuet:d.toISOString(), taoLuc:d.toISOString(), suaLuc:d.toISOString(), may:maMayCua(), matTruoc:true, matSau:bs.length>1, tuForm:1};
   if(r.cmnd) k.cmnd = r.cmnd;
+  /* 3.685 (anh duyệt rà soát Scan cũ ↔ Scan CCCD — "code và gộp theo đề xuất"): lưu như bản của 🪪 Scan CCCD — chưa có mã KH mà có số
+     → khóa theo số CCCD, tên thật, thư mục CCCD ("số - Họ tên - CCCD"); trước: "cccd-Họ tên - số" ở Scan chờ sắp xếp. Có mã KH: như cũ (+ dấu scc). */
+  if(r.cccd || G.ma){ k.scc = 1; if(!G.ma){ k.khoaCCCD = r.cccd; var tn = G.ten || r.ten || ''; if(tn) k.ten = typeof SCC!=='undefined' && SCC.ten ? SCC.ten(String(tn).toLowerCase()) : tn; } }
   if(c){ k.xa = c.xa; k.ap = c.ap; k.maXa = c.maXa; k.maAp = c.maAp; k.diem = c.diem||''; k.to = c.to||''; }
   return luuAnhHS(k.id+'_matTruoc', bs[0]).then(function(){ return bs[1] ? luuAnhHS(k.id+'_matSau', bs[1]) : null; }).then(function(){
     D.scan = D.scan || []; D.scan.push(k); if(typeof HS!=='undefined') HS.ds = D.scan; luu();
