@@ -27,6 +27,7 @@
       lúc quét, Dựng lại Drive, chip ⧉ Trùng + hộp Gộp (giữ bản đẹp, bổ sung chỗ thiếu, bản kia vào Thùng rác); đã có số thì họ tên + ngày sinh chỉ ⚠ gợi ý.
    3.680 (anh 22/12 "hiện phần chỉnh… các bước chọn in hay lưu" · "đọc lại quy trình scan cũ"): quét xong → ① Chỉnh › ② Xem › ③ Lưu & gửi như tab Scan cũ,
       ảnh vẫn do QUET cắt (anh: bản mới nhận viền tốt hơn) — M.buoc1 / buoc2 / buoc3.
+   3.682 (anh 22/12 "vừa vay, vừa tt cũ chỉ cần hiện 1 dòng"): 🔎 Tra trong hộp Sửa — người có ở Mẫu 31 và Danh sách tổ trưởng (cùng mã KH / số) hiện 1 dòng, đủ nhãn — M.gopKQ.
    ES5, 1 không gian tên; cắm rút: bỏ dòng <script> → mất tab Scan CCCD, chốt chặn, dấu ✓ — phần khác như cũ. ===== */
 var SCC = (function(){
   var M = {TP:false, SO:null, HANG:[], loc:'tat', tim:'', CHAN:10, KH:null, canhBao:null};
@@ -919,7 +920,12 @@ var SCC = (function(){
   M.sTuTra = function(){ var so = M.so(M.oSua('scc-s-so')), ma = M.so(M.oSua('scc-s-ma'));
     if(so.length===12 || so.length===9 || ma.length===10) return M.traHai();
     var g = document.getElementById('scc-s-kq'); if(g && !(M.S && M.S.kq)) g.innerHTML = '<small>Gõ số CCCD (12 số), mã KH (10 số) hoặc họ tên rồi bấm 🔎 Tra — app tra Mẫu 31 và Danh sách tổ trưởng các kỳ, anh chọn đúng người.</small>'; };
-  M.traHai = function(){ var a = M.traM31(); return M.traTT().then(function(b){ if(!M.S) return; M.S.kq = a.concat(b); M.S.kqLuc = Date.now(); M.veKQ(); }); };
+  M.traHai = function(){ var a = M.traM31(); return M.traTT().then(function(b){ if(!M.S) return; M.S.kq = M.gopKQ(a, b); M.S.kqLuc = Date.now(); M.veKQ(); }); };
+  /* 3.682 (anh 22/12 "vừa vay, vừa tt cũ chỉ cần hiện 1 dòng"): dòng Danh sách tổ trưởng cùng mã KH hoặc cùng số CCCD với 1 dòng Mẫu 31 → gộp vào dòng Mẫu 31 (r.tt) */
+  M.gopKQ = function(a, b){ var con = [];
+    b.forEach(function(t){ var r = a.filter(function(x){ return !x.tt && (t.ma && x.ma===t.ma || t.so && x.so===t.so); })[0];
+      if(!r) return con.push(t); r.tt = t; if(!r.so && t.so) r.so = t.so; });
+    return a.concat(con); };
   M.khop = function(){ var ten = sxChuan(M.oSua('scc-s-ten')).replace(/^cccd /, ''), so = M.so(M.oSua('scc-s-so')), ma = M.so(M.oSua('scc-s-ma'));
     if(ma.length!==10){ if(so.length===10 && !ma){ ma = so; so = ''; } else ma = ''; } if(!(so.length===12 || so.length===9)) so = '';
     var tu = ten.split(' ').filter(function(w){ return w; }); return {so:so, ma:ma, tu:tu.length>=2 ? tu : []}; };
@@ -944,9 +950,10 @@ var SCC = (function(){
     var dam = function(v, dk){ return dk ? '<b>'+M.h(v)+'</b>' : M.h(v); };
     e.innerHTML = '<table class="scc-bang scc-s-bkq"><thead><tr><th>Nguồn</th><th>Họ tên</th><th>Mã KH</th><th>CCCD</th><th>Tổ · Ấp · Xã</th><th>Kỳ</th><th></th></tr></thead><tbody>'+ds.map(function(r, i){
       var chon = X.chon===i;
-      return '<tr class="'+(chon ? 'dang' : '')+'"><td>'+(r.nguon==='tt' ? '<span class="scc-b scc-b-'+(r.moi ? 'tt' : 'xam')+'">'+(r.moi ? 'TT' : 'TT cũ')+'</span>' : '<span class="scc-b scc-b-xam">M31</span>'+(r.vay ? ' <span class="scc-b scc-b-vay">• vay</span>' : ''))+'</td>'+
+      var nhTT = function(t){ return '<span class="scc-b scc-b-'+(t.moi ? 'tt' : 'xam')+'">'+(t.moi ? 'TT' : 'TT cũ')+'</span>'; }, ky = r.ky.map(M.kyChu).concat(r.tt ? r.tt.ky.map(function(x){ return 'TT '+M.kyChu(x); }) : []);
+      return '<tr class="'+(chon ? 'dang' : '')+'"><td>'+(r.nguon==='tt' ? nhTT(r) : '<span class="scc-b scc-b-xam">M31</span>'+(r.vay ? ' <span class="scc-b scc-b-vay">• vay</span>' : '')+(r.tt ? ' '+nhTT(r.tt) : ''))+'</td>'+
         '<td>'+dam(r.ten, r.theo==='họ tên')+(r.ns ? '<br><small>'+M.h(r.ns)+'</small>' : '')+'</td><td>'+(r.ma ? dam(r.ma, r.theo==='mã KH') : '<i class="scc-mo">—</i>')+'</td><td>'+(r.so ? dam(r.so, /CCCD|CMND/.test(r.theo)) : '<i class="scc-mo">—</i>')+'</td>'+
-        '<td><small>'+M.h([r.maTo ? 'Tổ '+(r.nguon==='m31' && r.toTen ? r.toTen : r.maTo) : '', r.ap, r.xa].filter(Boolean).join(' · '))+'</small></td><td><small>'+M.h(r.ky.map(M.kyChu).join(', '))+'</small></td>'+
+        '<td><small>'+M.h([r.maTo ? 'Tổ '+(r.nguon==='m31' && r.toTen ? r.toTen : r.maTo) : '', r.ap, r.xa].filter(Boolean).join(' · '))+'</small></td><td><small>'+M.h(ky.join(', '))+'</small></td>'+
         '<td>'+GD.nut({chu:chon ? '✓ Đã chọn' : 'Chọn', lenh:'scc.sChon', du:{v:i}, chinh:!chon, tit:'Điền họ tên, mã KH, CCCD, tổ / ấp theo dòng này'})+'</td></tr>'; }).join('')+'</tbody></table>'+
       '<small>Khớp theo chữ đậm. Bấm <b>Chọn</b> để điền — app không tự gán khi chưa chắc.</small>'; };
   M.sChon = function(i){ var X = M.S, r = X && X.kq && X.kq[i]; if(!r) return; X.chon = i;
@@ -954,7 +961,9 @@ var SCC = (function(){
     if(r.nguon==='tt'){   /* 3.677: dòng Danh sách tổ — không đè số CCCD / mã KH đã có (số trên file có thể sai / CMND cũ); đặt vai Tổ trưởng để giữ khi nạp lại */
       f('scc-s-ten', r.ten, /^(cccd|\(chưa)/i.test((document.getElementById('scc-s-ten') || {}).value || '') ? false : true); f('scc-s-ma', r.ma, true); f('scc-s-so', r.so, true);
       var v = document.getElementById('scc-s-vai'); if(v && r.moi) v.value = 'tt'; }
-    else { f('scc-s-ten', r.ten); f('scc-s-ma', r.ma); f('scc-s-so', r.so); }
+    else { f('scc-s-ten', r.ten); f('scc-s-ma', r.ma); f('scc-s-so', r.so);
+      if(r.tt && r.tt.moi){ var v2 = document.getElementById('scc-s-vai'); if(v2) v2.value = 'tt'; } }
+    if(r.tt && r.tt.moi && r.tt.maTo) r = r.tt;   /* 3.682: đang là tổ trưởng → tổ của mình (luật 3.678); TT cũ còn vay → tổ theo Mẫu 31 */
     if(r.maTo){ X.maTo = r.maTo; X.doiTo = true; var t = M.T()[r.maTo]; if(t){ X.db = M.dbTo(t); X.toGoc = X.db.to; X.doiCay = 1; } }
     else if(r.xa || r.ap){ f('scc-s-xa', r.xa); f('scc-s-ap', r.ap); f('scc-s-tt', r.toTen); }
     M.veKQ(); M.veToSua(); M.veDB(); var k = M.kSua(); if(k) M.veDoc(k); };

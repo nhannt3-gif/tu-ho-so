@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.682) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | ✏ Sửa bản tổ trưởng cũ còn vay → 🔎 Tra | 1 dòng `M31 • vay TT cũ` | |
+| 2 | Bấm Chọn | Tổ theo Mẫu 31 | |
+| 3 | Tổ trưởng hiện tại có vay → Chọn | Vai Tổ trưởng, tổ của mình | |
+
+**Ghi chú kỹ thuật 3.682:** `SCC.gopKQ(m31, tt)` gắn dòng TT vào dòng Mẫu 31 (`r.tt`); veKQ hiện thêm nhãn; sChon dùng r.tt khi TT hiện tại.
+
 ### Danh sách thử trên máy thật (3.681) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.682 — 22/12/2026 — 🪪 Scan CCCD: tra ra 1 dòng cho người vừa vay vừa là tổ trưởng
+- **Nguồn:** anh 22/12 "vừa vay, vừa tt cũ chỉ cần hiện 1 dòng".
+- **Trước:** 🔎 Tra trong hộp Sửa nối kết quả Mẫu 31 và Danh sách tổ trưởng → 1 người 2 dòng.
+- **Nay:** dòng tổ trưởng cùng mã KH hoặc cùng số CCCD với dòng Mẫu 31 → gộp vào 1 dòng: nhãn `M31 • vay TT cũ` / `TT`, cột Kỳ ghi cả kỳ TT. Chọn: đang là tổ trưởng → vai Tổ trưởng + tổ của mình; tổ trưởng cũ còn vay → tổ theo Mẫu 31 (luật 3.678).
+- **Phép thử:** t482 (4 ý, dữ liệu giả).
+
 ## 3.681 — 22/12/2026 — Thanh bên vẽ 1 lần, đủ mục
 - **Nguồn:** anh 22/12 "mục scan cccd thường dựng chậm sau các mục khác" → "em cho vẽ 1 lần đồng bộ".
 - **Nguyên nhân:** thanh bên vẽ ngay khi nạp js/23 — mục do file nạp sau thêm vào (🪪 Scan CCCD js/99n, 🗂 Ma trận PDF js/99i) chưa có; tới lần vẽ lại (chuyển tab…) mới hiện.

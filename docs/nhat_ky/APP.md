@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.682
+- Đã làm: 3.682 Tra trong hộp Sửa gộp 1 dòng vay + tổ trưởng (M.gopKQ, t482). Rà soát Scan cũ ↔ Scan CCCD; anh duyệt "code và gộp theo đề xuất".
+- Bước tiếp (đề xuất đã duyệt): PDF nhiều trang + Lưu PDF / Lên Drive chọn nhiều → Rà hàng loạt + hạn thẻ → Quét CCCD ở form lưu kiểu mới → gỡ dần code Scan cũ. Chữ ký: anh yêu cầu sau khi CCCD ổn.
+- Chưa chốt: kiểm thiếu CCCD hộ vay theo tổ (A3), giao diện điện thoại riêng (A7) — giữ nguyên, chờ anh.
+
 ### 22/12/2026 — App (phiên cloud) · 3.681
 - Đã làm: gộp PR 743–745 (3.678–3.680). 3.681 thanh bên vẽ 1 lần sau DOMContentLoaded (anh "em cho vẽ 1 lần đồng bộ") — Scan CCCD / Ma trận PDF không hiện chậm. t481.
 - Bước tiếp: 3.682 ✍ Chữ ký trong Scan CCCD → tab Scan mới → gỡ CCCD khỏi tab Scan cũ.
