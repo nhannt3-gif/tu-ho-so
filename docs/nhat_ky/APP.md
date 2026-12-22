@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.676
+- Đã làm: 3.676 Scan CCCD — hộp ✏ Sửa bản quét làm lại theo hộp cũ (ảnh 2 mặt phải; App đọc từ thẻ; tra Mẫu 31 / DS tổ trưởng các kỳ → bảng Chọn; Xã › Điểm › Ấp → tổ; thay mặt thẻ; Ctrl+Enter) + bản chưa có tổ lọc theo tên xã / ấp + 💾 Xuất file (js/50) ở khung xem. t475. Anh 22/12 "làm như vậy và cải tiến thêm" · "em làm tối ưu trong thời gian anh đi làm".
+- Chờ anh: thử bảng 3.676; chốt 4 câu tab Scan mới (thư mục máy / Drive · Chữ ký chuyển sang Scan CCCD · bản tài liệu cũ để mục "Bản cũ" · PDF / JPG mặc định) trước khi code 3.677.
+- Lưu ý / bẫy: "Mẫu 31 các kỳ" = danh bạ gộp (KHO.dsKhach, trường ky) — chưa có bảng riêng từng kỳ. Lớp `.rong` toàn app là khối "trống" (căn giữa, đệm) — đừng dùng làm tên lớp ô rộng.
+
 ### 22/12/2026 — App (phiên cloud) · 3.675
 - Đã làm: 3.675 Scan CCCD gọn màn nhỏ (chỉ CSS: điện thoại ẩn cột Ngày / Lưu, hộp ✏ 1 cột; <1200px ⋯ ❓ dính phải; <900px ẩn đếm bản). t474 ⑬. Anh cho "tự tối ưu và tự gộp".
 - Chờ anh: thử máy thật bảng 3.674 + 3.675.

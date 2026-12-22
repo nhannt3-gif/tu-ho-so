@@ -1057,7 +1057,10 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.675', ds:[
+var CO_GI_MOI = {ban:'3.676', ds:[
+  ["🪪 Scan CCCD › ✏ Sửa bản quét làm lại theo hộp cũ: trái ô nhập, phải ảnh 2 mặt thẻ; khung App đọc từ thẻ (số, họ tên, ngày sinh) + 🪪 Đọc lại", "dhSL('scc')"],
+  ["🪪 Scan CCCD › ✏: 🔎 Tra Mẫu 31 các kỳ · 👑 Tra DS tổ trưởng các kỳ → bảng kết quả, bấm Chọn mới điền; địa bàn Xã › Điểm › Ấp → bấm tổ", "dhSL('scc')"],
+  ["🪪 Scan CCCD: bản chưa có tổ vẫn hiện khi lọc Xã / Ấp · 💾 Xuất file (CCCD 2 mặt · Ảnh khách = mặt trước · Chữ ký) ở khung xem", "dhSL('scc')"],
   ["🪪 Scan CCCD gọn trên điện thoại / màn nhỏ: Bảng ẩn cột Ngày · Lưu (xem ở ☰ Danh sách), ⋯ ❓ luôn thấy, hộp ✏ Sửa 1 cột không tràn", "dhSL('scc')"],
   ["🪪 Scan CCCD giao diện mới: thanh nút như tab Scan (Quét bản mới · Xóa · Chép · Lọc · Ngày · Danh sách · Cây địa bàn · Bảng · Khung xem), Bảng gọn Họ tên + huy hiệu TT / • vay / hết vay · Mã KH · Tổ trưởng · Ấp", "dhSL('scc')"],
   ["🪪 Scan CCCD: chip TT còn thiếu CCCD (bấm 📷 Quét cho đúng người) + ⚠ Cần khai; Lọc địa bàn Xã › Điểm GD › Hội › Ấp › Tổ; ✏ Sửa / khai báo cuối mỗi dòng, Khai chung tổ nhiều bản", "dhSL('scc')"],
@@ -1069,11 +1072,12 @@ var CO_GI_MOI = {ban:'3.675', ds:[
   ["♻ Scan: sửa gốc lỗi bản khôi phục trống tên — máy kia xóa hẳn bản trong Thùng rác thì máy này bỏ luôn ảnh; Bảng hiện tên tạm, nút lọc ♻ Bản khôi phục, dấu ⧉ trùng bản đã có, Sắp xếp không tự xếp bản trùng", "doiNgan(4)"],
   ["💵 Giấy lĩnh: dòng Tại Ngân hàng ghi sẵn \"Chính sách xã hội Gò Dầu\"; ⚙ chọn Để chấm khi cần", "doiNgan(7)"],
   ["💵 Giấy lĩnh: dòng tên PGD mặc định ghi sẵn (PHÒNG GIAO DỊCH GÒ DẦU); ⚙ chọn Để chấm khi cần ghi tay", "doiNgan(7)"],
-  ["📋 Mẫu 12/GDX in sẵn tên: chọn tổ (bật / tắt từng tổ) + quá số dòng tự in thêm tờ, STT mỗi tờ từ 1", "doiNgan(7)"],
-  ["📝 Giao dịch xã › Mẫu 12/GDX: nút Word — tải file .docx y bản in, sửa được trên Word", "doiNgan(7)"],
-  ["⚡ Sao kê toàn PGD nhanh gần gấp đôi (định dạng số tiền nhanh ~20 lần) — số liệu, bản in y như cũ", "doiNgan(7)"],
-  ["📄 Mẫu 10A: danh sách tổ viên 2 cột (số · tên) như mẫu anh gửi — trang 1 số 1–30, trang 2 số 31–100, ô trống chấm, Tổng số dưới khung; cả mẫu 5 trang (II · 5. · III đầu trang)", ""]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📋 Mẫu 12/GDX in sẵn tên: chọn tổ (bật / tắt từng tổ) + quá số dòng tự in thêm tờ, STT mỗi tờ từ 1", "doiNgan(7)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.676 · Scan CCCD › ✏ 1 dòng → thấy ảnh 2 mặt bên phải, khung App đọc từ thẻ, bảng tra; bấm Chọn 1 dòng → điền đủ tên / mã KH / CCCD / tổ → Ctrl+Enter lưu",
+    "3.676 · Scan CCCD › ✏ → 👑 Tra DS tổ trưởng → tổ trưởng cũ hiện TT cũ kèm các kỳ",
+    "3.676 · Scan CCCD › ⚲ Lọc chọn Xã → bản khai tay xã / ấp (chưa có tổ) vẫn hiện",
+    "3.676 · Scan CCCD › ▣ Khung xem → 💾 Xuất file → 3 file JPG nhẹ",
     "3.675 · Điện thoại › Scan CCCD › Bảng: thấy Họ tên · Mã KH · Tổ trưởng · Ấp · ✏, không tràn ngang; ⋯ ❓ không bị cắt",
     "3.675 · Điện thoại › ✏ Sửa / khai báo: các ô xếp 1 cột, không tràn màn hình",
     "3.674 · Scan CCCD › chip TT còn thiếu CCCD → dòng mờ → 📷 Quét → Quét gì? → ảnh → dòng mới đã gán đúng tổ trưởng → 💾 Lưu",
@@ -1089,11 +1093,7 @@ var CO_GI_MOI = {ban:'3.675', ds:[
     "3.670 · Giao dịch xã › Giấy lĩnh: dòng Tại Ngân hàng in Chính sách xã hội Gò Dầu; ⚙ › Để chấm → dòng chấm",
     "3.669 · Giao dịch xã › Giấy lĩnh: dưới CHI NHÁNH TỈNH TÂY NINH có PHÒNG GIAO DỊCH GÒ DẦU; ⚙ › Dòng dưới tên chi nhánh › Để chấm → dòng chấm",
     "3.668 · Giao dịch xã › Mẫu 12 › In sẵn tên tổ trưởng: điểm 30 tổ, 15 dòng → 2 tờ; bỏ vài tổ → không in tên tổ đó; Word đủ các tờ",
-    "3.667 · Số liệu › Giao dịch xã › Mẫu 12/GDX › 📝 Word: mở bằng Word, đối chiếu bản in (1 trang, bảng gộp ô, 3 ô ký)",
-    "3.666 · Số liệu › Sao kê › theo chương trình / TK 105 toàn PGD: ra nhanh hơn, số y như cũ",
-    "3.665 · Hồ sơ › Hồ sơ Tổ › chọn tổ › Mẫu 10A › 👁 Xem: trang 1 có 1–30 (2 cột), trang 2 có 31–100 + \"Tổng số: N tổ viên.\", trang 3 bắt đầu II, trang 4 bắt đầu 5., trang 5 bắt đầu III; Word cũng 5 trang",
-    "3.664 · Tra cứu KH › danh sách tổ › 🖨 In DS tổ: bản in A4 ngang 12 cột — Tuổi TT, Tuổi TP, SĐT tổ phó, Dư nợ tổ (đồng); dòng Cộng có tổng dư nợ",
-    "3.663 · Scan › quét xong › 🖼 Gửi ảnh JPG (điện thoại: chọn Zalo; máy tính: kéo ảnh tải về vào Zalo) · 📋 Chép ảnh rồi Ctrl+V vào Zalo PC"],
+    "3.667 · Số liệu › Giao dịch xã › Mẫu 12/GDX › 📝 Word: mở bằng Word, đối chiếu bản in (1 trang, bảng gộp ô, 3 ô ký)"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",
