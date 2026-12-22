@@ -1057,7 +1057,10 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.687', ds:[
+var CO_GI_MOI = {ban:'3.688', ds:[
+  ["🗂 Lập chỉ mục bỏ qua thư mục kho riêng (Ma trận PDF, Số liệu, _Hệ thống) — không đưa file 10C, KQGD… vào khay chờ", "doiNgan(6)"],
+  ["📥 Khay chờ: 🗑 Bỏ file kho riêng · 🗑 Bỏ các file đang hiện (lọc bằng ô tìm) — bỏ 1 lần, file Drive giữ nguyên", "doiNgan(6)"],
+  ["🛟 Sao lưu: văn bản Lập chỉ mục vừa dựng lại nhận lại đủ thông tin cũ (số hiệu, loại, trích yếu, ghi chú) — không thành 2 dòng", "moDonKho('saoluu')"],
   ["🧹 Dọn ảnh tải về (ảnh 2 mặt tải từ Drive) chuyển vào ⋯ của tab Scan CCCD", "dhSL('scc')"],
   ["🪪 Tab Scan: CCCD / Bản photo CCCD quét ở tab Scan CCCD — hộp Quét gì? còn Tài liệu · Chữ ký + nút sang Scan CCCD; dán ảnh ở tab Scan cũng sang Scan CCCD", "dhSL('scc')"],
   ["🪪 Quét CCCD ở form (Sổ hộ vay, 01/TD): lưu ảnh vào tủ như bản Scan CCCD — chưa có mã KH thì lưu theo số CCCD, tên thật (trước: Scan chờ sắp xếp)", "dhSL('scc')"],
@@ -1069,11 +1072,11 @@ var CO_GI_MOI = {ban:'3.687', ds:[
   ["Thanh bên vẽ 1 lần đủ mục khi mở app — 🪪 Scan CCCD và 🗂 Ma trận PDF không còn hiện chậm / thiếu", "doiNgan(0)"],
   ["🪪 Scan CCCD quét theo luồng tab Scan cũ: ① Chỉnh (ảnh kết quả + ảnh gốc kéo viền, chạm đổi chỗ, dời, đổi mặt, lật) › ② Xem PDF › ③ Lưu & gửi", "dhSL('scc')"],
   ["🪪 Scan CCCD ③: 🗄 Lưu vào Scan CCCD · 🖨 In · 💾 Lưu vào máy · 📤 Gửi Zalo · 🖼 Ảnh JPG — ảnh vẫn do bộ nhận viền mới cắt", "dhSL('scc')"],
-  ["🪪 Scan CCCD: chip ⧉ Trùng + hộp Gộp — cùng 1 người có 2 bản (mã KH ⇄ số CCCD), anh chọn bản đẹp giữ, bản kia vào Thùng rác", "dhSL('scc')"],
-  ["🪪 Scan CCCD: đã đọc ra số CCCD thì chỉ nhận người theo số — không tự gán theo họ tên; quét / Dựng lại Drive không tạo bản trùng", "dhSL('scc')"],
-  ["🪪 Scan CCCD gán tổ theo luật: tổ trưởng → tổ của mình · còn vay → tổ theo Mẫu 31 mới nhất · hết vay / không vay → chỉ đến ấp", "dhSL('scc')"],
-  ["🪪 Scan CCCD ✏ Sửa: chọn tổ / ấp trên cây LỌC ĐỊA BÀN + 💡 Máy gợi ý (tổ cũ, ấp theo địa chỉ trên thẻ, tổ trưởng nghi)", "dhSL('scc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🪪 Scan CCCD: chip ⧉ Trùng + hộp Gộp — cùng 1 người có 2 bản (mã KH ⇄ số CCCD), anh chọn bản đẹp giữ, bản kia vào Thùng rác", "dhSL('scc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.688 · Khay chờ › 🗑 Bỏ file kho riêng (N) → hỏi → Bỏ: hết các file Ma trận PDF",
+    "3.688 · Khay chờ › gõ ô tìm \"10C\" → 🗑 Bỏ các file đang hiện",
+    "3.688 · Dọn kho › 🛟 Sao lưu › So sánh bản trước hôm mất → ♻ Lấy lại … thông tin N mục → văn bản đủ số hiệu, trích yếu, hết chờ khai",
     "3.687 · Tab Scan › 🗂 Quản lý hồ sơ scan: không còn 🔎 Rà CCCD đã lưu",
     "3.687 · Scan CCCD › ⋯: có 🧹 Dọn ảnh tải về (khi có ảnh tải từ Drive)",
     "3.686 · Tab Scan › Quét › hộp Quét gì? → bấm \"🪪 CCCD · 🗎 Bản photo › quét ở tab Scan CCCD\" → mở Scan CCCD + hộp quét",
@@ -1090,10 +1093,7 @@ var CO_GI_MOI = {ban:'3.687', ds:[
     "3.680 · Scan CCCD › ③ 🗄 Lưu vào Scan CCCD",
     "3.679 · Scan CCCD › chip ⧉ Trùng → bấm ⧉ ở dòng → ✓ Giữ bản này",
     "3.679 · Scan CCCD › Quét người đã có bản (theo mã KH) → hiện Giữ cũ / Dùng mới",
-    "3.679 · Scan CCCD › ⋯ › Dựng lại từ Drive: không thêm bản trùng",
-    "3.678 · Scan CCCD › bảng: người hết vay chỉ còn ấp, cột Tổ trưởng trống",
-    "3.678 · Scan CCCD › ✏ Sửa › cây địa bàn: chọn tổ / chỉ tới ấp → Lưu",
-    "3.678 · Scan CCCD › ✏ Sửa › 💡 Máy gợi ý → bấm nhảy cây"],
+    "3.679 · Scan CCCD › ⋯ › Dựng lại từ Drive: không thêm bản trùng"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

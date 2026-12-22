@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.688 — 22/12/2026 — Lập chỉ mục bỏ qua kho riêng · bỏ nhanh khay chờ · lấy lại thông tin từ sao lưu
+- **Nguồn:** anh 22/12 tab Văn bản trống → chạy 🗂 Lập chỉ mục → văn bản hiện lại nhưng khay chờ đầy file Ma trận PDF ("anh muốn bỏ nhanh"), chip 228 chờ khai. Anh duyệt "Code 3.688".
+- **Lập chỉ mục / Quét rác:** bỏ qua thư mục kho riêng Ma trận PDF (Số liệu, _Hệ thống đã bỏ qua từ trước) — file 10C, KQGD… không vào khay chờ nữa (trước: "chưa rõ phần", Duyệt còn dời file ra khỏi kho). Cuối lượt báo số file kho riêng bỏ qua.
+- **Khay chờ:** nút 🗑 Bỏ file kho riêng (N) và 🗑 Bỏ các file đang hiện / tất cả (theo ô tìm) — hỏi xác nhận, gỡ khỏi khay, file Drive giữ nguyên.
+- **🛟 Sao lưu:** mục thiếu mà cùng file Drive với văn bản Lập chỉ mục vừa dựng lại → thay bằng bản sao lưu (đủ số hiệu, loại, trích yếu, ghi chú, liên kết), mục dựng lại ghi dấu xóa để máy khác bỏ theo; cùng file với mục thường → bỏ qua (trước: Lấy lại sinh 2 dòng trùng).
+- **Phép thử:** t488 (7 ý, Drive giả; ý ① trượt trên mã cũ đúng như lỗi anh gặp).
+
 ## 3.687 — 22/12/2026 — Gỡ 🔎 Rà CCCD cũ
 - **Nguồn:** anh 22/12 "Gỡ Rà cũ luôn".
 - **Gỡ:** js/42 (🔎 Rà CCCD đã lưu): đọc lại ảnh đối chiếu Mẫu 31, bản trùng, Rà Drive (nhận file thả tay, sai thư mục, file trùng md5), khối Ảnh cắt từ PDF. Bỏ thẻ / nút Rà ở Quản lý hồ sơ scan và thanh Sắp xếp, CSS rs-*.

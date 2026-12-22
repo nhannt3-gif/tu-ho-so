@@ -234,6 +234,7 @@ function gomTatCaDon(idGoc){
         con.forEach(function(f){
           if(f.mimeType==='application/vnd.google-apps.folder'){
             if(/^(_Hệ thống|Số liệu)$/.test(f.name)) return;   /* 3.85: Số liệu do tab Số liệu quản lý */
+            if(!t.duong && f.name==='Ma trận PDF') return;   /* 3.688: kho riêng 🗂 Ma trận PDF (js/99ia) — Lập chỉ mục / Quét rác không đụng */
             var d = t.duong ? t.duong+' / '+f.name : f.name;
             thuMuc.push({id:f.id, ten:f.name, duong:d, cha:t.id, soCon:0});
             hang.push({id:f.id, duong:d});

@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 22/12/2026 — App (phiên cloud) · 3.688
+- Đã làm: gộp 3.687 (PR 752, hồi quy 364/365, t216 sửa). 3.688 Lập chỉ mục bỏ qua kho riêng + bỏ nhanh khay chờ + Sao lưu nhận lại thông tin văn bản dựng lại (t488).
+- Đang dở: CHƯA rõ vì sao ngăn Văn bản máy anh bị trống (chờ anh kể thao tác trước đó).
+- Chờ anh: "gộp" 3.688.
+
 ### 22/12/2026 — App (phiên cloud) · 3.687
 - Đã làm: gộp 3.686 (PR 751). 3.687 gỡ 🔎 Rà CCCD cũ (js/42) theo anh "Gỡ Rà cũ luôn" (t487; bỏ ý Rà ở t208/t210/t217/t223).
 - Bước tiếp: gỡ tiếp code CCCD trong hàng quét tab Scan cũ (chế độ Thẻ) — báo anh danh sách trước.
