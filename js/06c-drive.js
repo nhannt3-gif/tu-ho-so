@@ -528,7 +528,8 @@ function vbKQGD(){
   var idKP = {}; try{ if(typeof KPDF!=='undefined' && KPDF.S && KPDF.S.muc) Object.keys(KPDF.S.muc).forEach(function(k){ var e = KPDF.S.muc[k]; if(e && e.id) idKP[e.id] = 1; }); }catch(e){}
   return (D.vanBan||[]).filter(function(m){
     if(m.driveId && idKP[m.driveId]) return true;
-    var ten = boDau(String((m.trichYeu||'')+' '+(m.tenVB||'')+' '+(m.tenMoi||'')).toLowerCase());
+    var ty = boDau(String(m.trichYeu||m.tenVB||'').toLowerCase()).replace(/[^a-z0-9 ]+/g, ' ').trim(), ten = boDau(String((m.trichYeu||'')+' '+(m.tenVB||'')+' '+(m.tenMoi||'')).toLowerCase());
+    if(/^ket qua giao dich tai diem giao dich\b/.test(ty)) return true;   /* 3.691 (anh 23/12): KQGD trống số hiệu — nhận theo tên đầu trích yếu */
     return /^13\/gdx$/i.test(String(m.soHieu||'').trim()) && /ket qua giao dich tai diem giao dich/.test(ten);
   }).map(function(m){ return {k:'vanBan', m:m}; });
 }
