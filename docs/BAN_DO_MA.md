@@ -1,6 +1,6 @@
 # BẢN ĐỒ MÃ (tự sinh bởi `tests/bando.py`, đừng sửa tay)
 
-Bản 3.689 · 23/12/2026 13:49 · 187 file · 52859 dòng · 3807 hàm cấp ngoài · 704 biến toàn cục.
+Bản 3.690 · 23/12/2026 14:58 · 187 file · 52887 dòng · 3809 hàm cấp ngoài · 705 biến toàn cục.
 
 Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" js/*.js` hoặc đọc đúng khoảng dòng (Read offset/limit). Thứ tự nạp = thứ tự bảng 1 (đúng như các khối <script> trước khi tách). `python3 tests/ghep.py ra.html` ghép lại 1 file. Số dòng đổi theo bản — chạy lại script khi cần.
 
@@ -30,7 +30,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 | `js/06-hop-thoai.js` | 1367 | 109 | /*   HỘP THOẠI CHUNG   */ var hamDong = null, khoaHop = false; function moHop(html, rong){ |
 | `js/06a-dong-bo-cai-dat.js` | 976 | 53 | /*   3.411 (A2 — tách file lớn, anh duyệt hướng 27/10): đồng bộ mục lên file thật trên Drive · xóa / thùng rác |
 | `js/06b-xoa-nhieu.js` | 226 | 25 | /* 3.339 (RA_SOAT_BO_CUC_2410 mục 8 việc 7): tách nguyên văn từ js/06-hop-thoai.js (dòng 2218–2421 của bản 3.3 |
-| `js/06c-drive.js` | 774 | 45 | /* 3.339 (RA_SOAT_BO_CUC_2410 mục 8 việc 7): tách nguyên văn từ js/06-hop-thoai.js (dòng 2422–3118 của bản 3.3 |
+| `js/06c-drive.js` | 790 | 47 | /* 3.339 (RA_SOAT_BO_CUC_2410 mục 8 việc 7): tách nguyên văn từ js/06-hop-thoai.js (dòng 2422–3118 của bản 3.3 |
 | `js/07-cccd.js` | 194 | 14 | /*   12. HỒ SƠ CCCD - 3.32: KHÔNG mã hóa nữa (anh Nhân chốt: Drive của anh là nơi lưu bảo mật). |
 | `js/08-dia-ban.js` | 576 | 46 | /*   danh mục địa bàn: Xã/phường → Điểm GD → Ấp/KP → Tổ   */ function dsXa(){ return (D.cauHinh.diaBan//[]).ma |
 | `js/09-bieu-mau.js` | 563 | 45 | /*   13. BIỂU MẪU — kho mẫu đơn trắng để in cho khách điền Xếp theo chương trình vay; có nhóm dùng chung và th |
@@ -187,7 +187,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 | `js/99mq-quet-chung.js` | 84 | 0 | /*   3.674 (anh 21/12/2026 "anh muốn scan cccd này sẽ gọi tab scan khi cần scan" · "Scan CCCD chỉ là nghiệp vụ |
 | `js/99n-scan-cccd.js` | 1062 | 0 | /*   3.673 (anh 21/12/2026 — làm mới tab Scan cho CCCD: "anh sẽ scan 1 cccd lên, app sẽ tự đọc số cccd và so v |
 | `js/99n2-scan-cccd-buoc.js` | 123 | 0 | /*   3.682 (tách từ js/99n-scan-cccd.js cho file dưới 150 KB — không đổi chức năng): SCAN CCCD — 3 BƯỚC QUÉT ① |
-| `js/99n3-scan-cccd-ra.js` | 49 | 0 | /*   3.684 (anh 22/12 duyệt rà soát Scan cũ ↔ Scan CCCD — mục A2 "Rà CCCD đã lưu hàng loạt + thẻ hết hạn", "em |
+| `js/99n3-scan-cccd-ra.js` | 61 | 0 | /*   3.684 (anh 22/12 duyệt rà soát Scan cũ ↔ Scan CCCD — mục A2 "Rà CCCD đã lưu hàng loạt + thẻ hết hạn", "em |
 | `js/mau/0hst.js` | 149 | 0 | /*   3.452 (anh 02/11 "làm tiếp 10B, 10C theo đúng quy chuẩn 10A") — PHẦN CHUNG mẫu Hồ sơ Tổ làm lại theo QUY_ |
 | `js/mau/10c.js` | 148 | 0 | /*   3.223 M6 — MẪU 10C/TD MỚI (QĐ 70, từ 01/10/2026) Biên bản họp kết nạp, cho ra khỏi Tổ — trên nền ô, dựng  |
 | `js/mau/10ccu.js` | 84 | 0 | /*   3.223 M6 — MẪU 10C/TD CŨ (vào tổ đến 30/09/2026) Biên bản họp kết nạp bổ sung, cho ra khỏi Tổ — trên nền  |
@@ -266,7 +266,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 - `js/06c-drive.js:311` · 3.31 (mục 10 bàn giao) — GOOGLE PICKER: quét kho Drive cũ
 - `js/06c-drive.js:427` · 11. LẬP CHỈ MỤC
 - `js/06c-drive.js:486` · 3.50: 🗂 LẬP CHỈ MỤC — đi hết thư mục Tủ hồ sơ trên Drive để MỌI file đều được app quản lý.
-- `js/06c-drive.js:768` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f06c.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng 
+- `js/06c-drive.js:784` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f06c.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng 
 - `js/07-cccd.js:1` · 12. HỒ SƠ CCCD
 - `js/07-cccd.js:42` · 3.79.1 — KHÔI PHỤC DANH SÁCH SCAN TỪ ẢNH CÒN TRONG MÁY
 - `js/08-dia-ban.js:481` · 3.33 — ĐƯA HỒ SƠ SCAN LÊN DRIVE

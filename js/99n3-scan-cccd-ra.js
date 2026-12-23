@@ -45,5 +45,17 @@
         var R = M.tinh(), can = R.dem.ra || 0; if(can) M.loc = 'ra'; M.veDs();
         bao((dung ? 'Đã dừng · ' : '')+'Rà '+i+'/'+n+' bản: đọc được '+doc+(khong ? ', chưa đọc được '+khong+' (ảnh mờ / chưa có ảnh trong máy)' : '')+' · '+(can ? can+' bản cần xem (chip 🔎 Cần rà).' : 'không thấy gì cần xem.'), 8); },
         function(er){ tatChay(); baoLoi('Rà lỗi: '+(er && er.message || er)); }); };
-  GD.dangKy('scc', {raChay:function(el){ M.raChay(!!el.getAttribute('data-v')); }, donAnh:function(){ if(typeof sxDonAnhTai==='function') sxDonAnhTai(); }});
+  /* 3.690 (anh 23/12: Scan CCCD 692 dòng "Chưa xác định" — "… - Mặt trước / Mặt sau / CCCD"): dòng Lập chỉ mục (bản trước 3.690) tạo từ từng file Drive trong thư mục CCCD,
+     chưa có mã KH → gỡ khỏi danh sách của app; file Drive giữ nguyên, bản thật không đụng */
+  M.thua = function(){ return M.ds().filter(function(k){ return k.tuDrive && /^Lập chỉ mục/.test(k.canCu || '') && !k.maKH; }); };
+  M.baoThua = function(){ var n = M.thua().length; if(!n) return '';
+    return '<div class="sl-bao vang" style="margin:0 0 8px">⚠ <b>'+n+'</b> dòng thừa do Lập chỉ mục tạo từ từng file trên Drive (ảnh mặt trước / sau, PDF — chưa có mã KH). '+
+      '<button class="nho xau" data-lenh="scc.goThua">🧹 Gỡ '+n+' dòng</button> <small>File trên Drive giữ nguyên; bản đã khai (có mã KH) không đụng.</small></div>'; };
+  M.goThua = function(){ var ds = M.thua(); if(!ds.length) return bao('Không có dòng thừa.', 3);
+    hoi('Gỡ '+ds.length+' dòng thừa khỏi Scan CCCD?', 'Chỉ gỡ khỏi danh sách của app. File trên Drive giữ nguyên, không đổi tên, không dời. Bản đã có mã KH không bị đụng.', 'Gỡ '+ds.length+' dòng', function(){
+      var bay = new Date().toISOString(), bo = {}; D.daXoaHan = D.daXoaHan || [];
+      ds.forEach(function(k){ bo[k.id] = 1; D.daXoaHan.push({id:k.id, driveId:'', luc:bay}); delete M.V.chon[k.id]; });   /* dấu xóa không driveId — máy khác bỏ theo, Drive không đụng */
+      D.scan = (D.scan || []).filter(function(k){ return !bo[k.id]; }); if(typeof HS!=='undefined') HS.ds = D.scan;
+      luu(); M.veDs(); bao('Đã gỡ '+ds.length+' dòng thừa (Drive giữ nguyên).', 4); }); };
+  GD.dangKy('scc', {raChay:function(el){ M.raChay(!!el.getAttribute('data-v')); }, donAnh:function(){ if(typeof sxDonAnhTai==='function') sxDonAnhTai(); }, goThua:function(){ M.goThua(); }});
 })(typeof SCC!=='undefined' ? SCC : null);

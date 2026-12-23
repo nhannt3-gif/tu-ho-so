@@ -697,7 +697,7 @@ var SCC = (function(){
         '<button class="phu tl-them" data-lenh="scc.them" title="Việc khác">⋯</button><button class="phu nut-hd" data-lenh="scc.hd" title="Hướng dẫn">❓</button></span></div>'; };
   M.chipHTML = function(R){ var d = R.dem, c = function(v, chu, n, lop, tit){ return '<span class="scc-chip '+(lop || '')+'">'+GD.chip(chu+' ('+n+')', M.loc===v, 'scc.loc', {v:v}, tit)+'</span>'; };
     var K = M.K();
-    return '<div class="scc-loc">'+c('tat', 'Tất cả', d.tat)+c('tt', 'Tổ trưởng', d.tt)+c('vay', 'Hộ vay', d.vay)+c('cxd', 'Chưa xác định', d.cxd)+
+    return (M.baoThua ? M.baoThua() : '')+'<div class="scc-loc">'+c('tat', 'Tất cả', d.tat)+c('tt', 'Tổ trưởng', d.tt)+c('vay', 'Hộ vay', d.vay)+c('cxd', 'Chưa xác định', d.cxd)+
       (R.nTT ? c('thieu', 'TT còn thiếu CCCD', d.thieu, 'cam', 'Tổ trưởng trong Danh sách tổ mới nhất chưa có bản CCCD') : '')+c('khai', '⚠ Cần khai', d.khai, 'vang', 'Bản app chưa gán đủ — bấm ✏ để khai')+(d.trung || M.loc==='trung' ? c('trung', '⧉ Trùng', d.trung, 'cam', 'Cùng 1 người có từ 2 bản (cùng mã KH / số CCCD) — bấm ⧉ ở dòng để gộp, giữ bản đẹp') : '')+(M.chipRa ? M.chipRa(c, d) : '')+
       GD.o({loai:'tim', gt:M.tim, ph:'Tìm tên, mã KH, CCCD, tổ trưởng, ấp…', lenh:'scc.tim', su:'input', id:'scc-tim'})+
       (M.coPV() && typeof pvChu==='function' ? '<span class="nh nh-lam scc-pv">📍 '+M.h(pvChu(M.PV, K))+' '+GD.nut({chu:'✕', lenh:'scc.boPV', tit:'Bỏ lọc địa bàn'})+'</span>' : '')+'</div>'; };

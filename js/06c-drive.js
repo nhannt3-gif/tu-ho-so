@@ -510,7 +510,7 @@ function phanTheoDuong(duong, ten){
    Lập chỉ mục bỏ qua, không đưa vào khay chờ (trước: thành "chưa rõ phần", Duyệt còn dời file ra khỏi kho) */
 var KHO_RIENG_TM = ['Ma trận PDF', 'Số liệu', '_Hệ thống'];
 /* 3.689 (ảnh anh 23/12: 178 ảnh .jpg ở Scan chờ sắp xếp vào khay): thư mục của Scan không có quy tắc dựng lại ở Lập chỉ mục — Scan chờ sắp xếp, Hồ sơ vay, Chữ ký - Ảnh khách — cũng là kho riêng */
-function dsKhoRieng(){ var t = typeof TC!=='undefined' && TC.thuMuc ? [TC.thuMuc.cho, TC.thuMuc.hsv, TC.thuMuc.ka] : ['Scan chờ sắp xếp', 'Hồ sơ vay', 'Chữ ký - Ảnh khách']; return KHO_RIENG_TM.concat(t); }
+function dsKhoRieng(){ var t = typeof TC!=='undefined' && TC.thuMuc ? [TC.thuMuc.cho, TC.thuMuc.hsv, TC.thuMuc.ka, TC.thuMuc.cccd, TC.thuMuc.tl] : ['Scan chờ sắp xếp', 'Hồ sơ vay', 'Chữ ký - Ảnh khách', 'CCCD', 'Hồ sơ scan']; return KHO_RIENG_TM.concat(t); }   /* 3.690: + CCCD, Hồ sơ scan — Scan CCCD có đồng bộ Drive riêng, Lập chỉ mục không dựng bản Scan nữa */
 function laKhoRieng(duong){ var a = String(duong||'').split(' / ')[0].trim(); return dsKhoRieng().indexOf(a)>=0; }
 /* 3.689 (anh 23/12 "các file kqgd cũng bị dính vào"): mục trong tủ do Lập chỉ mục (trước 3.688) dựng nhầm từ thư mục kho riêng (KQGD, 10C ở Ma trận PDF…)
    → gỡ khỏi danh sách của app; file trên Drive và kho riêng giữ nguyên (không qua thùng rác — thùng rác dời file Drive) */
@@ -522,12 +522,23 @@ function vbKhoRieng(){   /* mục Lập chỉ mục dựng lại mà file không
     if(t && (laKhoRieng(t[1]) || t[1].split(' / ')[0].trim()!==TM_CUA_TAB[k])) ra.push({k:k, m:m}); }); });
   return ra;
 }
-function nutGoVbKhoRieng(){ var n = vbKhoRieng().length; if(!n) return '';
-  return '<div class="sl-bao vang" style="margin:0 0 8px">⚠ <b>'+n+'</b> mục Lập chỉ mục dựng nhầm — file không nằm trong thư mục Văn bản (KQGD, 10C… của Ma trận PDF, Scan). '+
+/* 3.690 (anh 23/12 "Code 3.690"): văn bản KQGD (Kết quả giao dịch tại điểm GD, Mẫu 13/GDX) — thuộc 🗂 Ma trận PDF, không phải văn bản:
+   file trùng file kho Ma trận PDF, hoặc số hiệu 13/GDX + tên "kết quả giao dịch tại điểm giao dịch" */
+function vbKQGD(){
+  var idKP = {}; try{ if(typeof KPDF!=='undefined' && KPDF.S && KPDF.S.muc) Object.keys(KPDF.S.muc).forEach(function(k){ var e = KPDF.S.muc[k]; if(e && e.id) idKP[e.id] = 1; }); }catch(e){}
+  return (D.vanBan||[]).filter(function(m){
+    if(m.driveId && idKP[m.driveId]) return true;
+    var ten = boDau(String((m.trichYeu||'')+' '+(m.tenVB||'')+' '+(m.tenMoi||'')).toLowerCase());
+    return /^13\/gdx$/i.test(String(m.soHieu||'').trim()) && /ket qua giao dich tai diem giao dich/.test(ten);
+  }).map(function(m){ return {k:'vanBan', m:m}; });
+}
+function dsGoVb(){ var co = {}, ra = []; vbKhoRieng().concat(vbKQGD()).forEach(function(x){ if(!co[x.m.id]){ co[x.m.id] = 1; ra.push(x); } }); return ra; }
+function nutGoVbKhoRieng(){ var n = dsGoVb().length; if(!n) return '';
+  return '<div class="sl-bao vang" style="margin:0 0 8px">⚠ <b>'+n+'</b> mục không phải văn bản — KQGD (kết quả giao dịch, thuộc 🗂 Ma trận PDF) hoặc Lập chỉ mục dựng nhầm từ thư mục khác. '+
     '<button class="nho xau" data-lenh="f06c.goVbKhoRieng">🧹 Gỡ '+n+' mục khỏi tủ</button> <small>File trên Drive giữ nguyên.</small></div>'; }
 function goVbKhoRieng(){
-  var ds = vbKhoRieng(); if(!ds.length) return bao('Không có mục nào lấy nhầm.', 3);
-  hoi('Gỡ '+ds.length+' mục Lập chỉ mục dựng nhầm?', 'Các mục này chỉ bị gỡ khỏi danh sách của app (tab Văn bản…). File trên Drive và Ma trận PDF / Scan giữ nguyên, không đổi tên, không dời.',
+  var ds = dsGoVb(); if(!ds.length) return bao('Không có mục nào cần gỡ.', 3);
+  hoi('Gỡ '+ds.length+' mục không phải văn bản khỏi tab Văn bản?', 'Các mục này chỉ bị gỡ khỏi danh sách của app (tab Văn bản…). File trên Drive và Ma trận PDF / Scan giữ nguyên, không đổi tên, không dời.',
     'Gỡ '+ds.length+' mục', function(){
       var bay = new Date().toISOString(), bo = {}; D.daXoaHan = D.daXoaHan || [];
       ds.forEach(function(x){ bo[x.m.id] = 1; D.daXoaHan.push({id:x.m.id, driveId:'', luc:bay}); });   /* dấu xóa không driveId — máy khác bỏ theo, Drive không đụng */

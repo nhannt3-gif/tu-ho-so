@@ -12,6 +12,11 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 23/12/2026 — App (phiên cloud) · 3.690
+- Đã làm: gộp 3.689 (PR 754, hồi quy 366/366). 3.690 gỡ văn bản KQGD khỏi tab Văn bản + gỡ dòng thừa Lập chỉ mục ở Scan CCCD + Lập chỉ mục bỏ qua CCCD / Hồ sơ scan (t489).
+- Lưu ý: nếu anh từng bấm Duyệt file KQGD ở khay thì file đã bị dời sang thư mục Văn bản trên Drive (Ma trận PDF vẫn đọc theo id file nên không hỏng).
+- Đang dở: CHƯA rõ vì sao ngăn Văn bản máy anh bị trống.
+
 ### 23/12/2026 — App (phiên cloud) · 3.689
 - Đã làm: gộp 3.688 (PR 753, hồi quy 366/366). 3.689 bỏ nhanh ở màn Chờ khai + thanh dưới khay; kho riêng gồm thư mục Scan; Lập chỉ mục chỉ nhận văn bản trong thư mục Văn bản (dấu app cũ ở thư mục khác bỏ qua) + gỡ văn bản dựng nhầm (KQGD). Anh: v3.688 "chưa thấy ý 1", khay 178 ảnh Scan chờ sắp xếp, "các file kqgd cũng bị dính vào".
 - Đang dở: CHƯA rõ vì sao ngăn Văn bản máy anh bị trống.
