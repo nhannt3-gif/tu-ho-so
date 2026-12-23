@@ -543,10 +543,10 @@ function boCho(id){
 function choKhoRieng(){ return (D.cho||[]).filter(function(c){ if(typeof laKhoRieng!=='function') return false; if(c.tuKhayDuong) return laKhoRieng(c.tuKhayDuong);
   var m = /chưa rõ phần — nằm ở [^/]+ \/ (.+)$/.exec(c.canCu||''); return !!m && laKhoRieng(m[1]); }); }
 function choDangHien(){ return tuKhoa ? (D.cho||[]).filter(function(c){ return boDau(c.tenMoi+c.tenCu).indexOf(tuKhoa)>=0; }) : (D.cho||[]).slice(); }
-function nutBoNhanhCho(thanh){   /* thanh (3.689): nút ở thanh dưới — lớp nut-phu, không bọc hàng */
-  var nk = choKhoRieng().length, nh = choDangHien().length, h = '', lop = thanh ? 'nut-phu xau' : 'nho xau';
-  if(nk) h += '<button class="'+lop+'" data-lenh="f05.boKhoRieng" title="File Lập chỉ mục lấy từ thư mục kho riêng (Ma trận PDF, Số liệu, _Hệ thống) — không phải văn bản">🗑 Bỏ file kho riêng ('+nk+')</button>';
-  if(nh) h += '<button class="'+lop+'" data-lenh="f05.boDangHien" title="Gõ ô tìm ở trên để lọc trước (vd 10C), rồi bấm">🗑 Bỏ '+(tuKhoa ? 'các file đang hiện' : 'tất cả')+' ('+nh+')</button>';
+function nutBoNhanhCho(thanh, ck){   /* thanh (3.689): nút ở thanh dưới — lớp nut-phu, không bọc hàng · ck: màn Chờ khai (không lọc theo ô tìm) */
+  var nk = choKhoRieng().length, nh = ck ? (D.cho||[]).length : choDangHien().length, h = '', lop = thanh ? 'nut-phu xau' : 'nho xau';
+  if(nk) h += '<button class="'+lop+'" data-lenh="f05.boKhoRieng" title="File Lập chỉ mục lấy từ thư mục kho riêng ('+coChuHTML(typeof dsKhoRieng==='function' ? dsKhoRieng().join(', ') : '')+') — không phải văn bản">🗑 Bỏ file kho riêng ('+nk+')</button>';
+  if(nh) h += '<button class="'+lop+'" data-lenh="f05.'+(ck ? 'boTatCa' : 'boDangHien')+'" title="Gõ ô tìm ở trên để lọc trước (vd 10C), rồi bấm">🗑 Bỏ '+(ck ? 'cả khay' : tuKhoa ? 'các file đang hiện' : 'tất cả')+' ('+nh+')</button>';
   if(thanh) return h;
   return h ? '<div class="hang-nut" style="justify-content:flex-start;margin:6px 0">'+h+'</div>' : '';
 }
@@ -1429,6 +1429,7 @@ gdDangKy('f05', gdLenh({   /* 3.561: thanh khung xem PDF, OCR trang ảnh, hộp
   boCho:function(el, ev){ boCho(gdA(el, 1)); },
   boKhoRieng:function(){ boNhieuCho(choKhoRieng(), 'Bỏ file kho riêng'); },
   boDangHien:function(){ boNhieuCho(choDangHien(), tuKhoa ? 'Bỏ các file đang hiện' : 'Bỏ tất cả file chờ'); },
+  boTatCa:function(){ boNhieuCho((D.cho||[]).slice(), 'Bỏ cả khay chờ'); },
   deKhaiSau:function(el, ev){ deKhaiSau(gdA(el, 1)); },
   docLaiGoiY:function(el, ev){ docLaiGoiY(gdA(el, 1)); },
   duyet:function(el, ev){ duyet(gdA(el, 1)); },

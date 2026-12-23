@@ -1058,7 +1058,8 @@ function moHuongDan(p){
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
 var CO_GI_MOI = {ban:'3.689', ds:[
-  ["📥 Khay chờ: nút 🗑 Bỏ file kho riêng · 🗑 Bỏ tất cả / các file đang hiện có cả ở thanh dưới (cạnh Duyệt tất cả) — không phải cuộn lên đầu khay", "doiNgan(6)"],
+  ["📥 Bỏ nhanh khay chờ có cả ở màn Chờ khai (chip chờ khai) và thanh dưới khay chờ; kho riêng gồm cả thư mục Scan (Scan chờ sắp xếp, Hồ sơ vay, Chữ ký - Ảnh khách)", "moChoKhai()"],
+  ["🧹 Tab Văn bản: gỡ các mục Lập chỉ mục lấy nhầm từ kho riêng (KQGD, 10C…) — chỉ gỡ khỏi tủ, Drive giữ nguyên", "doiNgan(1)"],
   ["🗂 Lập chỉ mục bỏ qua thư mục kho riêng (Ma trận PDF, Số liệu, _Hệ thống) — không đưa file 10C, KQGD… vào khay chờ", "doiNgan(6)"],
   ["📥 Khay chờ: 🗑 Bỏ file kho riêng · 🗑 Bỏ các file đang hiện (lọc bằng ô tìm) — bỏ 1 lần, file Drive giữ nguyên", "doiNgan(6)"],
   ["🛟 Sao lưu: văn bản Lập chỉ mục vừa dựng lại nhận lại đủ thông tin cũ (số hiệu, loại, trích yếu, ghi chú) — không thành 2 dòng", "moDonKho('saoluu')"],
@@ -1071,10 +1072,11 @@ var CO_GI_MOI = {ban:'3.689', ds:[
   ["🪪 Scan CCCD tích chọn nhiều bản: thêm 💾 Lưu PDF · ☁ Lên Drive (như tab Scan cũ)", "dhSL('scc')"],
   ["🪪 Scan CCCD › ✏ Sửa › 🔎 Tra: người vừa vay vừa là tổ trưởng (cũ / hiện tại) chỉ hiện 1 dòng, đủ nhãn", "dhSL('scc')"],
   ["Thanh bên vẽ 1 lần đủ mục khi mở app — 🪪 Scan CCCD và 🗂 Ma trận PDF không còn hiện chậm / thiếu", "doiNgan(0)"],
-  ["🪪 Scan CCCD quét theo luồng tab Scan cũ: ① Chỉnh (ảnh kết quả + ảnh gốc kéo viền, chạm đổi chỗ, dời, đổi mặt, lật) › ② Xem PDF › ③ Lưu & gửi", "dhSL('scc')"],
-  ["🪪 Scan CCCD ③: 🗄 Lưu vào Scan CCCD · 🖨 In · 💾 Lưu vào máy · 📤 Gửi Zalo · 🖼 Ảnh JPG — ảnh vẫn do bộ nhận viền mới cắt", "dhSL('scc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🪪 Scan CCCD quét theo luồng tab Scan cũ: ① Chỉnh (ảnh kết quả + ảnh gốc kéo viền, chạm đổi chỗ, dời, đổi mặt, lật) › ② Xem PDF › ③ Lưu & gửi", "dhSL('scc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.689 · Bấm chip 📥 chờ khai › nhóm Khay: có 🗑 Bỏ file kho riêng (N) · 🗑 Bỏ cả khay",
     "3.689 · Khay chờ: thanh dưới có 🗑 Bỏ file kho riêng (N) cạnh Duyệt tất cả",
+    "3.689 · Tab Văn bản: dải vàng \"N mục Lập chỉ mục lấy nhầm…\" → 🧹 Gỡ → hết dòng KQGD 13/GDX, văn bản thật giữ",
     "3.688 · Khay chờ › 🗑 Bỏ file kho riêng (N) → hỏi → Bỏ: hết các file Ma trận PDF",
     "3.688 · Khay chờ › gõ ô tìm \"10C\" → 🗑 Bỏ các file đang hiện",
     "3.688 · Dọn kho › 🛟 Sao lưu › So sánh bản trước hôm mất → ♻ Lấy lại … thông tin N mục → văn bản đủ số hiệu, trích yếu, hết chờ khai",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.689', ds:[
     "3.681 · Mở app: nhóm Tủ tài liệu có ngay 🗂 Ma trận PDF và 🪪 Scan CCCD (sau Scan)",
     "3.680 · Scan CCCD › Quét bản mới → ① Chỉnh: chạm 2 ảnh đổi chỗ, ✂ Chỉnh viền, 🔄 Lật",
     "3.680 · Scan CCCD › ② Xem → ③ In / Lưu vào máy / Gửi Zalo",
-    "3.680 · Scan CCCD › ③ 🗄 Lưu vào Scan CCCD",
-    "3.679 · Scan CCCD › chip ⧉ Trùng → bấm ⧉ ở dòng → ✓ Giữ bản này",
-    "3.679 · Scan CCCD › Quét người đã có bản (theo mã KH) → hiện Giữ cũ / Dùng mới"],
+    "3.680 · Scan CCCD › ③ 🗄 Lưu vào Scan CCCD"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

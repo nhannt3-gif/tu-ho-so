@@ -47,7 +47,7 @@ function veVanBan(){
     chuDemLoc('vanBan');
   document.getElementById('dem-vb').innerHTML = '';
 
-  document.getElementById('ds-vb').innerHTML = veThanhSap('vanBan', null, null, null, demVB) + (ds.length
+  document.getElementById('ds-vb').innerHTML = (typeof nutGoVbKhoRieng==='function' ? nutGoVbKhoRieng() : '') + veThanhSap('vanBan', null, null, null, demVB) + (ds.length
     ? (kxBang('vanBan') ? bangTabHTML('vanBan', ds) : kieuXem==='thang' ? nhomTheoThang(ds,'ngay')
        : ds.map(function(m){ return dongHTML(m, tuKhoa); }).join(''))
     : '<div class="rong">'+(D.vanBan.length

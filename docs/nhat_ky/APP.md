@@ -13,7 +13,7 @@
 > ```
 
 ### 23/12/2026 — App (phiên cloud) · 3.689
-- Đã làm: gộp 3.688 (PR 753, hồi quy 366/366). 3.689 nút bỏ nhanh thêm ở thanh dưới khay chờ (anh: v3.688 "chưa thấy ý 1").
+- Đã làm: gộp 3.688 (PR 753, hồi quy 366/366). 3.689 bỏ nhanh ở màn Chờ khai + thanh dưới khay; kho riêng gồm thư mục Scan; gỡ văn bản lấy nhầm từ kho riêng (KQGD). Anh: v3.688 "chưa thấy ý 1", khay 178 ảnh Scan chờ sắp xếp, "các file kqgd cũng bị dính vào".
 - Đang dở: CHƯA rõ vì sao ngăn Văn bản máy anh bị trống.
 
 ### 22/12/2026 — App (phiên cloud) · 3.688
