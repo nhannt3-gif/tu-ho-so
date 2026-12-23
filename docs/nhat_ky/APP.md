@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 23/12/2026 — App (phiên cloud) · 3.692
+- Đã làm: gộp 3.691 (PR 756), anh xác nhận gỡ xong, ổn. Tìm nguyên nhân Văn bản mất: rào xóa hàng loạt của nhật ký đồng bộ tính trên tổng sổ → 3.692 thêm rào theo ngăn (t490).
+- Đang dở: chưa rõ điều làm ngăn Văn bản 1 máy trống lúc đầu — đã hỏi anh (báo đỏ? máy nào? xóa dữ liệu trình duyệt?).
+
 ### 23/12/2026 — App (phiên cloud) · 3.691
 - Đã làm: gộp 3.690 (PR 755). 3.691 nhận KQGD trống số hiệu theo đầu trích yếu (t489).
 - Scan CCCD: anh chưa bấm Gỡ 690 dòng — đã hướng dẫn.

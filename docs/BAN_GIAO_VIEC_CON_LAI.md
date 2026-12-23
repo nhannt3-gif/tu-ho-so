@@ -224,6 +224,14 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.692) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Xóa 1 văn bản thử → mở máy khác | Máy khác cũng bỏ (vào Thùng rác) như cũ | |
+| 2 | Dùng bình thường 1 ngày | Không có báo đỏ "Không đồng bộ: ngăn …" | |
+
+**Ghi chú kỹ thuật 3.692:** js/36b DBN.matNgan + kiểm trong DBN.day (sau rào tổng cũ). Nguyên nhân gốc làm 1 máy trống ngăn Văn bản: chưa rõ.
+
 ### Danh sách thử trên máy thật (3.691) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
