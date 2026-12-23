@@ -33,11 +33,12 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    D.cho = [c('k1', '10C a.pdf', 'Ma trận PDF / 10C / Mau gia'), c('k2', '10C b.pdf', 'Ma trận PDF / 10C'), c('n1', 'Quyet dinh gia.pdf', 'Linh tinh'), c('n2', 'Thong bao gia.pdf', 'Linh tinh')];
    D.cho.push({id:'k3', nhom:'vanBan', tenCu:'10C c.pdf', tenMoi:'10C c.pdf', canCu:'Lập chỉ mục · chưa rõ phần — nằm ở Tủ hồ sơ / Ma trận PDF / 10C'});   /* bản cũ không có tuKhayDuong */
    doiNgan(6); await w(200);
-   const nk = document.querySelector('[data-lenh="f05.boKhoRieng"]'); out.nutKR = nk && nk.textContent;
+   out.thanh = !!document.querySelector('#nut-phu-cho [data-lenh="f05.boKhoRieng"]') && !!document.querySelector('#nut-phu-cho [data-lenh="f05.boDangHien"]');   /* 3.689 */
+   const nk = document.querySelector('#tt-them [data-lenh="f05.boKhoRieng"]'); out.nutKR = nk && nk.textContent;
    nk.click(); await w(150); document.querySelector('#hop [data-lenh="f06.hoiOK"]').click(); await w(300);
    out.sauKR = D.cho.map(x=>x.id).join(',');
    document.getElementById('otim').value = 'quyet'; tuKhoa = boDau('quyet'); ve(); await w(150);
-   const nh = document.querySelector('[data-lenh="f05.boDangHien"]'); out.nutDH = nh && nh.textContent;
+   const nh = document.querySelector('#tt-them [data-lenh="f05.boDangHien"]'); out.nutDH = nh && nh.textContent;
    nh.click(); await w(150); document.querySelector('#hop [data-lenh="f06.hoiOK"]').click(); await w(300);
    out.sauDH = D.cho.map(x=>x.id).join(',');
    tuKhoa = ''; document.getElementById('otim').value = '';
@@ -54,6 +55,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  ok('① Lập chỉ mục: văn bản dựng lại từ Drive (đánh dấu dựng lại)', r.lcm.vb && r.lcm.dung, JSON.stringify(r.lcm));
  ok('① file trong Ma trận PDF / Số liệu không vào khay chờ', !r.lcm.khay.some(n=>/10C|so lieu/.test(n)), JSON.stringify(r.lcm));
  ok('② nút 🗑 Bỏ file kho riêng (3) → bỏ đúng 3 file kho riêng (cả bản cũ không ghi đường), còn file thường', /\(3\)/.test(r.nutKR||'') && r.sauKR==='n1,n2', r.nutKR+' → '+r.sauKR);
+ ok('3.689 thanh dưới khay chờ cũng có 2 nút bỏ nhanh (không phải cuộn lên đầu)', r.thanh===true, r.thanh);
  ok('③ gõ ô tìm "quyet" → 🗑 Bỏ các file đang hiện (1) → chỉ bỏ file đang hiện', /đang hiện \(1\)/.test(r.nutDH||'') && r.sauDH==='n2', r.nutDH+' → '+r.sauDH);
  ok('④ so với sao lưu: văn bản dựng lại cùng file → "nhận lại thông tin", không tính là thiếu', r.th.them===0 && r.th.thay===1, JSON.stringify(r.th));
  ok('④ Lấy lại → 1 dòng (không trùng), đủ số hiệu + ghi chú cũ, hết chờ khai; mục dựng lại ghi dấu xóa', r.ll.n===1 && r.ll.id==='vbCu1' && r.ll.so==='12/GIA' && r.ll.gc==='ghi chú giả' && !r.ll.ck && r.ll.tomb, JSON.stringify(r.ll));

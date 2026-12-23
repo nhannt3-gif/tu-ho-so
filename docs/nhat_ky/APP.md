@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 23/12/2026 — App (phiên cloud) · 3.689
+- Đã làm: gộp 3.688 (PR 753, hồi quy 366/366). 3.689 nút bỏ nhanh thêm ở thanh dưới khay chờ (anh: v3.688 "chưa thấy ý 1").
+- Đang dở: CHƯA rõ vì sao ngăn Văn bản máy anh bị trống.
+
 ### 22/12/2026 — App (phiên cloud) · 3.688
 - Đã làm: gộp 3.687 (PR 752, hồi quy 364/365, t216 sửa). 3.688 Lập chỉ mục bỏ qua kho riêng + bỏ nhanh khay chờ + Sao lưu nhận lại thông tin văn bản dựng lại (t488).
 - Đang dở: CHƯA rõ vì sao ngăn Văn bản máy anh bị trống (chờ anh kể thao tác trước đó).

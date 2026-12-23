@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.689 — 23/12/2026 — Nút bỏ nhanh ở thanh dưới khay chờ
+- **Nguồn:** anh 22/12 "chưa thấy ý 1" (đã là v3.688) — nút 3.688 nằm đầu khay, danh sách dài phải cuộn lên mới thấy.
+- **Nay:** 🗑 Bỏ file kho riêng (N) và 🗑 Bỏ tất cả / các file đang hiện có thêm ở thanh dưới cố định (cạnh Duyệt tất cả, chữ đỏ); nút ở đầu khay giữ nguyên.
+- **Phép thử:** t488 thêm 1 ý (8 ý).
+
 ## 3.688 — 22/12/2026 — Lập chỉ mục bỏ qua kho riêng · bỏ nhanh khay chờ · lấy lại thông tin từ sao lưu
 - **Nguồn:** anh 22/12 tab Văn bản trống → chạy 🗂 Lập chỉ mục → văn bản hiện lại nhưng khay chờ đầy file Ma trận PDF ("anh muốn bỏ nhanh"), chip 228 chờ khai. Anh duyệt "Code 3.688".
 - **Lập chỉ mục / Quét rác:** bỏ qua thư mục kho riêng Ma trận PDF (Số liệu, _Hệ thống đã bỏ qua từ trước) — file 10C, KQGD… không vào khay chờ nữa (trước: "chưa rõ phần", Duyệt còn dời file ra khỏi kho). Cuối lượt báo số file kho riêng bỏ qua.
