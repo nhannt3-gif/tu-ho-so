@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.692 — 23/12/2026 — Chặn mất hàng loạt theo từng ngăn khi đồng bộ
+- **Nguồn:** anh 23/12 "Tìm nguyên nhân" tab Văn bản mất sạch (mọi máy, không có trong thùng rác). Dò mã: nhật ký đồng bộ (3.627) bỏ thẳng mục khỏi danh sách ở máy nhận; rào "chặn xóa hàng loạt" tính trên TỔNG cả sổ (Scan ~850 mục) nên riêng ngăn Văn bản (134) biến mất vẫn lọt. Điều làm ngăn Văn bản trên 1 máy trống lúc đầu: CHƯA xác định (cần dấu vết máy anh). Anh duyệt "Code 3.692".
+- **Đồng bộ (js/36b):** thêm rào theo từng ngăn — mục bỏ mà id không còn ở ngăn khác (không vào Thùng rác, không có dấu xóa hẳn) tính là "mất không rõ lý do"; một ngăn mất >20 mục và quá nửa ngăn → không đẩy, báo đỏ, hướng vào 🛟 Sao lưu. Xóa / gỡ bình thường (có rác hoặc dấu xóa) đồng bộ như cũ.
+- **Phép thử:** t490 (5 ý).
+
 ## 3.691 — 23/12/2026 — Gỡ cả văn bản KQGD trống số hiệu
 - **Nguồn:** anh 23/12 ảnh tab Văn bản còn 4 dòng "KẾT QUẢ GIAO DỊCH TẠI ĐIỂM GIAO DỊCH: …" không có số hiệu (3.690 chỉ nhận khi có 13/GDX). Anh duyệt "Code 3.691".
 - **Tab Văn bản:** trích yếu bắt đầu bằng "Kết quả giao dịch tại điểm giao dịch" → vào dải vàng 🧹 Gỡ, không cần số hiệu. Văn bản chỉ nhắc "kết quả giao dịch" giữa câu vẫn giữ.

@@ -72,6 +72,11 @@ var DBN = (function(){
     }).then(function(){ if(typeof TIEN!=='undefined') TIEN.xong('dbn_'+ten); var lui = M.lui(t.moc, 24*60); Object.keys(t.da).forEach(function(id){ if(t.da[id] < lui) delete t.da[id]; }); return M.luu(ten); })
       .then(function(){ return n; }); };
   /* ĐẨY: ghi 1 file thay đổi mới; Drive trả createdTime → tem các mục */
+  M.matNgan = function(ten, d){ var t = M.TT[ten], C = M.SO[ten], c = C.chup(), con = {}, mat = {}, tong = {}, ng = function(k){ var i = k.indexOf('|'); return i<0 ? '' : k.slice(0, i); }, id = function(k){ return k.slice(k.indexOf('|')+1); };
+    Object.keys(c).forEach(function(k){ con[id(k)] = 1; });
+    Object.keys(t.goc || {}).forEach(function(k){ var n = ng(k); tong[n] = (tong[n]||0)+1; });
+    Object.keys(d).forEach(function(k){ if(d[k]===null && !con[id(k)]){ var n = ng(k); mat[n] = (mat[n]||0)+1; } });
+    var ra = null; Object.keys(mat).forEach(function(n){ if(!ra && n && mat[n]>20 && mat[n]*2>(tong[n]||0)) ra = {ng:n, mat:mat[n], tong:tong[n]||0}; }); return ra; };
   M.dang = function(v){ return !!(v && typeof v==='object' && v.__cho); };
   M.day = function(ten, idTM){ var t = M.TT[ten], d0 = M.choDay(ten), d = {}; Object.keys(d0).forEach(function(k){ if(!M.dang(d0[k])) d[k] = d0[k]; });
     var ks = Object.keys(d); if(!ks.length) return Promise.resolve(0);
@@ -79,6 +84,12 @@ var DBN = (function(){
     var xoa = ks.filter(function(k){ return d[k]===null; }).length, tong = Object.keys(t.goc).length;
     if(xoa>20 && xoa*2>tong){ if(!M.daBaoXoa && typeof baoLoi==='function'){ M.daBaoXoa = 1; baoLoi('Không đồng bộ: máy này định xóa '+xoa+'/'+tong+' mục ('+ten+') — có thể dữ liệu trong máy bị mất. Vào 💾 Sao lưu để kiểm tra.'); }
       return Promise.reject(new Error('Chặn xóa hàng loạt '+ten+': '+xoa+'/'+tong)); }
+    /* 3.692 (anh 23/12 — tab Văn bản mất sạch ở mọi máy, không qua thùng rác): chặn THEO TỪNG NGĂN. Rào trên tính trên tổng cả sổ (Scan ~850 mục)
+       nên riêng ngăn Văn bản (134) biến mất vẫn lọt. "Mất không rõ lý do" = mục bỏ mà id không còn ở ngăn khác của máy này
+       (không vào Thùng rác, không có dấu xóa hẳn xh|) → một ngăn mất >20 mục và quá nửa ngăn → không đẩy. Xóa / gỡ bình thường đều có rác hoặc dấu xóa nên không bị chặn. */
+    var ngLoi = M.matNgan(ten, d);
+    if(ngLoi){ if(!M.daBaoXoa && typeof baoLoi==='function'){ M.daBaoXoa = 1; baoLoi('Không đồng bộ: ngăn '+ngLoi.ng+' trên máy này mất '+ngLoi.mat+'/'+ngLoi.tong+' mục không qua thùng rác — có thể dữ liệu trong máy bị mất. Máy khác giữ nguyên. Vào 🧰 Dọn kho › 🛟 Sao lưu để lấy lại.'); }
+      return Promise.reject(new Error('Chặn mất ngăn '+ten+'/'+ngLoi.ng+': '+ngLoi.mat+'/'+ngLoi.tong)); }
     var may = String(typeof maMayCua==='function' ? maMayCua() : 'may').replace(/[^\w-]/g, '').slice(0, 24) || 'may';
     var ten1 = 'td_'+ten+'_'+new Date().toISOString().replace(/[:.]/g, '-')+'_'+may+'_'+Math.random().toString(36).slice(2, 8)+'.json';
     var noi = JSON.stringify({v:1, so:ten, may:may, luc:new Date().toISOString(), muc:d}), bien = '----tuhosodbn'+Date.now();
