@@ -329,6 +329,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t487.js` | 3.687 Gỡ 🔎 Rà CCCD cũ: không nạp js/42, hàm dùng chung còn, Quản lý không còn Rà, 🧹 Dọn ảnh ở ⋯ Scan CCCD. |
 | `node tests/t488.js` | 3.688 Lập chỉ mục bỏ qua kho riêng; khay chờ bỏ nhanh (kho riêng / đang hiện); Sao lưu nhận lại thông tin văn bản dựng lại, không trùng. |
 | `node tests/t488.js` | 3.688–3.689 Lập chỉ mục bỏ qua kho riêng; khay chờ bỏ nhanh (đầu khay + thanh dưới); Sao lưu nhận lại thông tin văn bản dựng lại, không trùng. |
+| `node tests/t489.js` | 3.690 Gỡ văn bản KQGD (13/GDX / file kho Ma trận PDF) khỏi tab Văn bản; gỡ dòng thừa Lập chỉ mục ở Scan CCCD; bản thật giữ, không gọi Drive. |
 
 
 

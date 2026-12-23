@@ -23,6 +23,8 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    await sxTaiLen(jpg, 'anh cho gia.jpg', idCho, 'image/jpeg');
    const idMat = await sxTaiLen(jpg, '079000000999 - Khach Gia - Mặt trước.jpg', idCC, 'image/jpeg');
    const idPdfCC = await sxTaiLen(pdf, '079000000999 - Khach Gia - CCCD.pdf', idCC, 'application/pdf');
+   await sxTaiLen(pdf, '9990000077 - Khach La - CCCD.pdf', idCC, 'application/pdf');   /* 3.690: PDF CCCD app không biết → không dựng thành bản Scan (Scan CCCD có đồng bộ Drive riêng) */
+   await sxTaiLen(pdf, 'Ho so la.pdf', await baoDamDuong('Tủ hồ sơ / Hồ sơ scan / Xa Gia'), 'application/pdf');
    /* 3.689: KQGD từng là văn bản — mang dấu app nhom=vanBan nhưng nằm ở thư mục khác (Linh tinh) và ở Ma trận PDF; văn bản thật có dấu ở thư mục Văn bản */
    const idLT = await baoDamDuong('Tủ hồ sơ / Linh tinh');
    await sxTaiLen(pdf, 'KQGD dau cu.pdf', idLT, 'application/pdf');
@@ -83,7 +85,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  ok('① Lập chỉ mục: văn bản dựng lại từ Drive (đánh dấu dựng lại)', r.lcm.vb && r.lcm.dung, JSON.stringify(r.lcm));
  ok('① file trong Ma trận PDF / Số liệu không vào khay chờ', !r.lcm.khay.some(n=>/10C|so lieu/.test(n)), JSON.stringify(r.lcm));
  ok('3.689 file KQGD mang dấu văn bản cũ ngoài thư mục Văn bản (Linh tinh, Ma trận PDF) → không thành văn bản, không vào khay; văn bản có dấu trong thư mục Văn bản vẫn khôi phục', r.kqgd.vb===0 && r.kqgd.that && !r.lcm.khay.some(n=>/KQGD/.test(n)) && r.lcm.dauCu===1, JSON.stringify([r.kqgd, r.lcm.dauCu]));
- ok('3.689 ảnh ở Scan chờ sắp xếp không vào khay; ảnh mặt thẻ Scan đã đưa lên Drive không thành bản Scan mới', !r.lcm.khay.some(n=>/anh cho gia/.test(n)) && r.lcm.scan===0, JSON.stringify(r.lcm));
+ ok('3.689 ảnh ở Scan chờ sắp xếp không vào khay; ảnh mặt thẻ Scan đã đưa lên Drive không thành bản Scan mới; 3.690: PDF lạ ở CCCD / Hồ sơ scan cũng không thành bản Scan, không vào khay', !r.lcm.khay.some(n=>/anh cho gia|Khach La|Ho so la/.test(n)) && r.lcm.scan===0, JSON.stringify(r.lcm));
  ok('3.689 màn Chờ khai có 🗑 Bỏ file kho riêng (4) + 🗑 Bỏ cả khay', /\(4\)/.test(r.ck.kr||'') && r.ck.ca, JSON.stringify(r.ck));
  ok('② nút 🗑 Bỏ file kho riêng (4) → bỏ đúng 4 file kho riêng (cả bản cũ không ghi đường, ảnh Scan chờ sắp xếp), còn file thường', /\(4\)/.test(r.nutKR||'') && r.sauKR==='n1,n2', r.nutKR+' → '+r.sauKR);
  ok('3.689 thanh dưới khay chờ cũng có 2 nút bỏ nhanh (không phải cuộn lên đầu)', r.thanh===true, r.thanh);

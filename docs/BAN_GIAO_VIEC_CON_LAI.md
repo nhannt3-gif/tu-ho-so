@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.690) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tab Văn bản › dải vàng › 🧹 Gỡ | Hết dòng 13/GDX; văn bản thật giữ | |
+| 2 | Scan CCCD › dải vàng › 🧹 Gỡ N dòng | Chưa xác định giảm mạnh; Tổ trưởng 95 / Hộ vay 61 giữ | |
+| 3 | 🗂 Ma trận PDF › KQGD | Vẫn mở / đọc được như cũ | |
+
+**Ghi chú kỹ thuật 3.690:** js/06c vbKQGD + dsGoVb, dsKhoRieng + cccd/tl; js/99n3 M.thua / baoThua / goThua (hook ở M.chipHTML js/99n).
+
 ### Danh sách thử trên máy thật (3.689) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

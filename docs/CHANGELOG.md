@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.690 — 23/12/2026 — Gỡ văn bản KQGD · gỡ dòng thừa Scan CCCD · Lập chỉ mục không dựng bản Scan
+- **Nguồn:** anh 23/12 ảnh tab Văn bản còn các dòng 13/GDX ("tab văn bản ko có nút em nói") + Scan CCCD "bị mất các cột" (692 Chưa xác định). Anh duyệt "Code 3.690".
+- **Tab Văn bản:** văn bản KQGD — số hiệu 13/GDX + tên "Kết quả giao dịch tại điểm giao dịch", hoặc file trùng file kho 🗂 Ma trận PDF — vào dải vàng cùng mục Lập chỉ mục dựng nhầm → 🧹 Gỡ (hỏi xác nhận; chỉ gỡ khỏi tab, dấu xóa cho máy khác, không đụng Drive / Ma trận PDF).
+- **Scan CCCD:** dòng Lập chỉ mục (bản trước) tạo từ từng file Drive trong thư mục CCCD, chưa có mã KH → dải vàng + 🧹 Gỡ N dòng; bản thật (mã KH, lưu theo số CCCD) không đụng.
+- **Lập chỉ mục:** thư mục CCCD, Hồ sơ scan vào danh sách kho riêng — không dựng bản Scan từ file Drive nữa (Scan CCCD có đồng bộ Drive riêng).
+- **Phép thử:** t489 (5 ý); t488 thêm ý PDF lạ ở CCCD / Hồ sơ scan.
+
 ## 3.689 — 23/12/2026 — Bỏ nhanh ở màn Chờ khai · kho riêng gồm thư mục Scan · gỡ văn bản lấy nhầm (KQGD)
 - **Nguồn:** anh 23/12 "chưa thấy ý 1" (đã là v3.688) + ảnh màn 📥 Chờ khai thông tin (219): khay 178 file là ảnh .jpg ở Tủ hồ sơ / Scan chờ sắp xếp.
 - **Màn Chờ khai** (chip chờ khai): nhóm Khay có 🗑 Bỏ file kho riêng (N) · 🗑 Bỏ cả khay. **Khay chờ**: 2 nút bỏ nhanh có thêm ở thanh dưới (cạnh Duyệt tất cả).
