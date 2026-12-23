@@ -1059,7 +1059,7 @@ function moHuongDan(p){
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
 var CO_GI_MOI = {ban:'3.689', ds:[
   ["📥 Bỏ nhanh khay chờ có cả ở màn Chờ khai (chip chờ khai) và thanh dưới khay chờ; kho riêng gồm cả thư mục Scan (Scan chờ sắp xếp, Hồ sơ vay, Chữ ký - Ảnh khách)", "moChoKhai()"],
-  ["🧹 Tab Văn bản: gỡ các mục Lập chỉ mục lấy nhầm từ kho riêng (KQGD, 10C…) — chỉ gỡ khỏi tủ, Drive giữ nguyên", "doiNgan(1)"],
+  ["🗂 Lập chỉ mục: văn bản chỉ dựng lại từ thư mục Văn bản (KQGD mang dấu cũ không còn thành văn bản) · 🧹 gỡ các mục đã dựng nhầm — Drive giữ nguyên", "doiNgan(1)"],
   ["🗂 Lập chỉ mục bỏ qua thư mục kho riêng (Ma trận PDF, Số liệu, _Hệ thống) — không đưa file 10C, KQGD… vào khay chờ", "doiNgan(6)"],
   ["📥 Khay chờ: 🗑 Bỏ file kho riêng · 🗑 Bỏ các file đang hiện (lọc bằng ô tìm) — bỏ 1 lần, file Drive giữ nguyên", "doiNgan(6)"],
   ["🛟 Sao lưu: văn bản Lập chỉ mục vừa dựng lại nhận lại đủ thông tin cũ (số hiệu, loại, trích yếu, ghi chú) — không thành 2 dòng", "moDonKho('saoluu')"],
