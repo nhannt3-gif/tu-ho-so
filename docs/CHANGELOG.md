@@ -4,6 +4,11 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.691 — 23/12/2026 — Gỡ cả văn bản KQGD trống số hiệu
+- **Nguồn:** anh 23/12 ảnh tab Văn bản còn 4 dòng "KẾT QUẢ GIAO DỊCH TẠI ĐIỂM GIAO DỊCH: …" không có số hiệu (3.690 chỉ nhận khi có 13/GDX). Anh duyệt "Code 3.691".
+- **Tab Văn bản:** trích yếu bắt đầu bằng "Kết quả giao dịch tại điểm giao dịch" → vào dải vàng 🧹 Gỡ, không cần số hiệu. Văn bản chỉ nhắc "kết quả giao dịch" giữa câu vẫn giữ.
+- **Phép thử:** t489 thêm KQGD trống số hiệu.
+
 ## 3.690 — 23/12/2026 — Gỡ văn bản KQGD · gỡ dòng thừa Scan CCCD · Lập chỉ mục không dựng bản Scan
 - **Nguồn:** anh 23/12 ảnh tab Văn bản còn các dòng 13/GDX ("tab văn bản ko có nút em nói") + Scan CCCD "bị mất các cột" (692 Chưa xác định). Anh duyệt "Code 3.690".
 - **Tab Văn bản:** văn bản KQGD — số hiệu 13/GDX + tên "Kết quả giao dịch tại điểm giao dịch", hoặc file trùng file kho 🗂 Ma trận PDF — vào dải vàng cùng mục Lập chỉ mục dựng nhầm → 🧹 Gỡ (hỏi xác nhận; chỉ gỡ khỏi tab, dấu xóa cho máy khác, không đụng Drive / Ma trận PDF).

@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 23/12/2026 — App (phiên cloud) · 3.691
+- Đã làm: gộp 3.690 (PR 755). 3.691 nhận KQGD trống số hiệu theo đầu trích yếu (t489).
+- Scan CCCD: anh chưa bấm Gỡ 690 dòng — đã hướng dẫn.
+
 ### 23/12/2026 — App (phiên cloud) · 3.690
 - Đã làm: gộp 3.689 (PR 754, hồi quy 366/366). 3.690 gỡ văn bản KQGD khỏi tab Văn bản + gỡ dòng thừa Lập chỉ mục ở Scan CCCD + Lập chỉ mục bỏ qua CCCD / Hồ sơ scan (t489).
 - Lưu ý: nếu anh từng bấm Duyệt file KQGD ở khay thì file đã bị dời sang thư mục Văn bản trên Drive (Ma trận PDF vẫn đọc theo id file nên không hỏng).
