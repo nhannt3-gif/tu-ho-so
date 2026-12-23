@@ -224,6 +224,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.689) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Chip 📥 chờ khai › nhóm Khay › 🗑 Bỏ file kho riêng | Hết ảnh Scan chờ sắp xếp / file Ma trận PDF ở khay | |
+| 2 | Khay chờ, thanh dưới | Có 🗑 Bỏ file kho riêng cạnh Duyệt tất cả | |
+| 3 | Tab Văn bản › dải vàng › 🧹 Gỡ N mục | Hết dòng KQGD 13/GDX; văn bản thật giữ; Ma trận PDF vẫn đủ | |
+| 4 | Chạy lại 🗂 Lập chỉ mục | Không thêm file thư mục Scan / Ma trận PDF vào khay | |
+
+**Ghi chú kỹ thuật 3.689:** js/06c dsKhoRieng (+ TC.thuMuc.cho/hsv/ka), biet thêm anhDrive; js/06a veChoKhai gọi nutBoNhanhCho(false, true); js/04e thanh dưới nutBoNhanhCho(true); lệnh f05.boTatCa; js/06c vbKhoRieng / goVbKhoRieng, js/04c dải báo.
+
 ### Danh sách thử trên máy thật (3.688) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

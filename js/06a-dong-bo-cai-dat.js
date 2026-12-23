@@ -459,6 +459,7 @@ function veChoKhai(){
   Object.keys(g).forEach(function(k){
     if(!g[k].length) return;
     h += '<div class="ck-nhom"><div class="nhan-nhom">'+CK_TEN[k]+' ('+g[k].length+')</div>'+
+      (k==='khay' && typeof nutBoNhanhCho==='function' ? nutBoNhanhCho(false, true) : '')+   /* 3.689: bỏ nhanh khay ngay ở màn Chờ khai */
       g[k].map(function(x){
         var m = x.m, fn = k==='scan' ? 'themKhach' : (k==='bieuMau' ? 'suaBieuMau' : 'khaiTuDanhSach');
         var dich = (k==='khay') ? tenKho(m.nhom) : CK_TEN[k].split(' — ')[0];

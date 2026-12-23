@@ -187,6 +187,7 @@ function veDay(){
   if(nganHienTai===6 && D.cho.length)
     ph.innerHTML = '<button class="nut-phu" data-lenh="f04e.moDanAI">Dán từ AI</button>'+
                    '<button class="nut-phu" data-lenh="f04e.duyetTatCa">Duyệt tất cả</button>'+
+                   (typeof nutBoNhanhCho==='function' ? nutBoNhanhCho(true) : '')+   /* 3.689: nút bỏ nhanh cả ở thanh dưới (luôn thấy, không phải cuộn lên đầu khay) */
                    '<button class="nut-phu" data-lenh="f04e.dongKhai" title="Về tab trước (phím Esc)">✕ Đóng</button>';
   else if(nganHienTai===6 && coTheNoiDrive())
     ph.innerHTML = '<button class="nut-phu" data-lenh="f04e.napKhayCho">Nạp khay chờ</button>';

@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 23/12/2026 — App (phiên cloud) · 3.689
+- Đã làm: gộp 3.688 (PR 753, hồi quy 366/366). 3.689 bỏ nhanh ở màn Chờ khai + thanh dưới khay; kho riêng gồm thư mục Scan; Lập chỉ mục chỉ nhận văn bản trong thư mục Văn bản (dấu app cũ ở thư mục khác bỏ qua) + gỡ văn bản dựng nhầm (KQGD). Anh: v3.688 "chưa thấy ý 1", khay 178 ảnh Scan chờ sắp xếp, "các file kqgd cũng bị dính vào".
+- Đang dở: CHƯA rõ vì sao ngăn Văn bản máy anh bị trống.
+
 ### 22/12/2026 — App (phiên cloud) · 3.688
 - Đã làm: gộp 3.687 (PR 752, hồi quy 364/365, t216 sửa). 3.688 Lập chỉ mục bỏ qua kho riêng + bỏ nhanh khay chờ + Sao lưu nhận lại thông tin văn bản dựng lại (t488).
 - Đang dở: CHƯA rõ vì sao ngăn Văn bản máy anh bị trống (chờ anh kể thao tác trước đó).

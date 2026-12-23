@@ -4,6 +4,16 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.689 — 23/12/2026 — Bỏ nhanh ở màn Chờ khai · kho riêng gồm thư mục Scan · gỡ văn bản lấy nhầm (KQGD)
+- **Nguồn:** anh 23/12 "chưa thấy ý 1" (đã là v3.688) + ảnh màn 📥 Chờ khai thông tin (219): khay 178 file là ảnh .jpg ở Tủ hồ sơ / Scan chờ sắp xếp.
+- **Màn Chờ khai** (chip chờ khai): nhóm Khay có 🗑 Bỏ file kho riêng (N) · 🗑 Bỏ cả khay. **Khay chờ**: 2 nút bỏ nhanh có thêm ở thanh dưới (cạnh Duyệt tất cả).
+- **Kho riêng** thêm thư mục của Scan không có quy tắc dựng lại: Scan chờ sắp xếp, Hồ sơ vay, Chữ ký - Ảnh khách — Lập chỉ mục bỏ qua, nút bỏ nhanh nhận ra.
+- **Lập chỉ mục:** ảnh 2 mặt thẻ Scan đã đưa lên Drive (anhDrive) tính là file app đã biết — không dựng thành bản Scan mới.
+- **Lập chỉ mục — văn bản chỉ từ thư mục Văn bản** (anh: "các VB chỉ đọc từ các văn bản đã lưu"): dấu app trên file chỉ dùng khi file nằm đúng thư mục của tab (Văn bản / Ghi chú / Biểu mẫu). File mang dấu văn bản cũ ở thư mục khác (KQGD từng là văn bản, nay ở Ma trận PDF) → bỏ qua, không thành văn bản, không vào khay; cuối lượt báo số file bỏ qua.
+- **Tab Văn bản:** mục Lập chỉ mục dựng nhầm (file không nằm trong thư mục Văn bản) (anh: "các file kqgd cũng bị dính vào") → dải vàng + 🧹 Gỡ N mục khỏi tủ (hỏi xác nhận; dấu xóa cho máy khác; không qua thùng rác, không đụng Drive).
+- Bỏ = gỡ khỏi khay của app, file Drive giữ nguyên.
+- **Phép thử:** t488 thêm 4 ý (12 ý).
+
 ## 3.688 — 22/12/2026 — Lập chỉ mục bỏ qua kho riêng · bỏ nhanh khay chờ · lấy lại thông tin từ sao lưu
 - **Nguồn:** anh 22/12 tab Văn bản trống → chạy 🗂 Lập chỉ mục → văn bản hiện lại nhưng khay chờ đầy file Ma trận PDF ("anh muốn bỏ nhanh"), chip 228 chờ khai. Anh duyệt "Code 3.688".
 - **Lập chỉ mục / Quét rác:** bỏ qua thư mục kho riêng Ma trận PDF (Số liệu, _Hệ thống đã bỏ qua từ trước) — file 10C, KQGD… không vào khay chờ nữa (trước: "chưa rõ phần", Duyệt còn dời file ra khỏi kho). Cuối lượt báo số file kho riêng bỏ qua.
