@@ -4,6 +4,15 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.693 — 24/12/2026 — Scan CCCD hiện gọn theo Scan cũ
+- **Nguồn:** anh 23/12 "cách hiện của scan cũ thấy gọn hơn, ko có nhiều file rác… tinh chỉnh scan cccd mới để tiến tới bỏ cũ" (2 ảnh so sánh). Anh duyệt "Code 3.693 đủ 5 việc". Chỉ đổi cách hiện, không sửa dữ liệu.
+- **① Chờ khai riêng:** bản chưa xác định người (chưa gắn khách) không nằm trong Tất cả → dải "⏳ N bản chờ khai ›" trên cùng, bấm để lọc ra khai.
+- **② Cột Bảng theo Scan cũ:** Mã KH · Họ tên · Ấp · Tổ trưởng · Ngày · Trạng thái (✓ đủ / ⚠ cần khai, rê chuột xem lý do) · Lưu.
+- **③ Tổ trưởng không trống:** không còn ở Danh sách tổ mới nhất (TT cũ / hết vay) → hiện tổ trưởng lưu lúc quét, chữ xám.
+- **④ Chip gọn:** Tất cả · Tổ trưởng · Hộ vay; Chưa xác định gộp vào ⚠ Cần khai; Cần khai / TT còn thiếu CCCD / Trùng / Cần rà sau ô tìm, chỉ hiện khi có số.
+- **⑤ Nhãn gọn:** TT / TP giữ; TT cũ · Khác · • vay · hết vay → 1 dấu ⓘ (rê chuột xem); ⚠ / 🔎 ở Bảng chuyển sang cột Trạng thái (Danh sách giữ như cũ).
+- **Mã:** gói mới js/99n4-scan-cccd-gon.js (bọc SCC.thongTin / tinh / chipHTML / vaiGon / bangHTML / css). **Phép thử:** t474 cập nhật theo cách hiện mới + ý tổ trưởng lưu; t475, t484 chỉnh theo.
+
 ## 3.692 — 23/12/2026 — Chặn mất hàng loạt theo từng ngăn khi đồng bộ
 - **Nguồn:** anh 23/12 "Tìm nguyên nhân" tab Văn bản mất sạch (mọi máy, không có trong thùng rác). Dò mã: nhật ký đồng bộ (3.627) bỏ thẳng mục khỏi danh sách ở máy nhận; rào "chặn xóa hàng loạt" tính trên TỔNG cả sổ (Scan ~850 mục) nên riêng ngăn Văn bản (134) biến mất vẫn lọt. Điều làm ngăn Văn bản trên 1 máy trống lúc đầu: CHƯA xác định (cần dấu vết máy anh). Anh duyệt "Code 3.692".
 - **Đồng bộ (js/36b):** thêm rào theo từng ngăn — mục bỏ mà id không còn ở ngăn khác (không vào Thùng rác, không có dấu xóa hẳn) tính là "mất không rõ lý do"; một ngăn mất >20 mục và quá nửa ngăn → không đẩy, báo đỏ, hướng vào 🛟 Sao lưu. Xóa / gỡ bình thường (có rác hoặc dấu xóa) đồng bộ như cũ.

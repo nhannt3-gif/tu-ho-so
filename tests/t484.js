@@ -26,7 +26,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    const tt = id=>SCC.thongTin(D.scan.find(k=>k.id===id));
    out.h1 = tt('h1').raHet+'|'+tt('h1').ra.join(';'); out.h2 = tt('h2').ra.join(';'); out.h3 = tt('h3').ra.join(';'); out.h4 = tt('h4').ra.length;
    const tr = document.getElementById('tr7'), chip = ()=>{ const c = tr.querySelector('[data-lenh="scc.loc"][data-v="ra"]'); return c ? c.textContent.trim() : ''; };
-   out.chip = chip(); out.badge = !!tr.querySelector('.scc-ds tr[data-id="h1"] .scc-b-canh');
+   out.chip = chip(); out.badge = !!tr.querySelector('.scc-ds tr[data-id="h1"] .scc-b-canh, .scc-ds tr[data-id="h1"] .scc-tt-canh');   /* 3.693: ở Bảng dấu cảnh báo nằm cột Trạng thái */
    tr.querySelector('[data-lenh="scc.loc"][data-v="ra"]').click(); await ngu(100);
    out.loc = [...tr.querySelectorAll('.scc-ds tbody tr')].map(t=>t.getAttribute('data-id')).sort().join(',');
    SCC.loc = 'tat';

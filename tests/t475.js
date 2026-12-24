@@ -70,11 +70,12 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    out.r5 = [document.getElementById('scc-s-ghi') && document.getElementById('scc-s-ghi').value, k1.matSau, k1.canDay, !!(k1.cccdDoc && k1.cccdDoc.cccd)].join('|');
    document.querySelector('[data-lenh="scc.dongDung"]').click(); await ngu(50);
    /* ⑥ lọc xã / ấp cho bản chưa có tổ ở Danh sách tổ (s6 khai tay Xã Một · Ấp Bảy) */
+   SCC.loc = 'cho';   /* 3.693: s6 chưa xác định người → ở dải ⏳ chờ khai */
    SCC.PV.xa = 'X1'; SCC.veDs(); await ngu(50); const a6 = hang().join(',');
    SCC.PV.xa = 'X2'; SCC.veDs(); await ngu(50); const b6 = hang().join(',');
    SCC.PV.xa = 'X1'; SCC.PV.to = 'T01'; SCC.veDs(); await ngu(50); const c6 = hang().join(',');
    SCC.PV.to = ''; SCC.PV.hoi = '01'; SCC.veDs(); await ngu(50); const d6 = hang().join(',');
-   ['xa', 'diem', 'hoi', 'ap', 'to'].forEach(f=>{ SCC.PV[f] = ''; }); SCC.veDs(); await ngu(50);
+   ['xa', 'diem', 'hoi', 'ap', 'to'].forEach(f=>{ SCC.PV[f] = ''; }); SCC.loc = 'tat'; SCC.veDs(); await ngu(50);
    out.r6 = [a6, b6, c6, d6].join(' / ');
    /* ⑦ 💾 Xuất file ở khung xem / hộp xem */
    let xk = ''; window.xkMo = id=>{ xk = id; };

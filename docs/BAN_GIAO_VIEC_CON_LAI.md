@@ -224,6 +224,17 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.693) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Scan CCCD › Tất cả | Không còn dòng (chưa có tên) / ♻ Khôi phục; số Tất cả = Tổ trưởng + Hộ vay (+ Khác) | |
+| 2 | Bấm dải ⏳ N bản chờ khai | Hiện đúng các bản đó, ✏ khai được; ✕ Về Tất cả | |
+| 3 | Cột Tổ trưởng | Người TT cũ / hết vay có tên tổ trưởng chữ xám | |
+| 4 | Cột Trạng thái | ✓ bản đủ; ⚠ rê chuột thấy lý do | |
+| 5 | Điện thoại | Ẩn Ngày · Lưu, còn Trạng thái | |
+
+**Ghi chú kỹ thuật 3.693:** js/99n4 bọc các hàm hiển thị của SCC (nạp sau js/99n3); loc 'cho' = nhom cxd; loc 'cxd' cũ tự đổi sang 'khai'. Bước tiếp (chưa làm): chuyển 4 nút của Scan cũ (Quản lý hồ sơ scan, Bổ sung ấp, Bản khôi phục, Nối lại từ Drive) rồi bỏ màn cũ — lập kế hoạch riêng.
+
 ### Danh sách thử trên máy thật (3.692) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

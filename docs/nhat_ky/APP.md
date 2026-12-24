@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 24/12/2026 — App (phiên cloud) · 3.693
+- Đã làm: gộp 3.692 (PR 757). 3.693 Scan CCCD hiện gọn theo Scan cũ (js/99n4 mới; t474/t475/t484 chỉnh).
+- Việc chờ: kế hoạch chuyển 4 nút Scan cũ + bỏ màn cũ (anh chưa duyệt).
+
 ### 23/12/2026 — App (phiên cloud) · 3.692
 - Đã làm: gộp 3.691 (PR 756), anh xác nhận gỡ xong, ổn. Tìm nguyên nhân Văn bản mất: rào xóa hàng loạt của nhật ký đồng bộ tính trên tổng sổ → 3.692 thêm rào theo ngăn (t490).
 - Đang dở: chưa rõ điều làm ngăn Văn bản 1 máy trống lúc đầu — đã hỏi anh (báo đỏ? máy nào? xóa dữ liệu trình duyệt?).
