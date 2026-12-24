@@ -28,7 +28,7 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
      {id:'s1', che:'the', tag:['CCCD'], ten:'Nguyễn Văn An', maKH:'4800000001', cccd:'072000000101', gioQuet:'2026-12-05T08:00:00Z', matTruoc:true, driveId:'d1'},
      {id:'s2', che:'the', tag:['CCCD'], ten:'Võ Thị Tổ', khoaCCCD:'072000000201', cccd:'072000000201', scc:1, vaiTro:'tt', maTo:'T01', gioQuet:'2026-12-04T08:00:00Z', matTruoc:true},
      {id:'s3', che:'the', tag:['CCCD'], ten:'Lê Văn Cường', maKH:'4800000003', cccd:'072000000103', gioQuet:'2026-12-03T08:00:00Z', matTruoc:true, driveId:'d3'},
-     {id:'s4', che:'the', tag:['CCCD'], ten:'Trần Thị Bình', maKH:'4800000002', cccd:'072000000102', gioQuet:'2026-12-02T08:00:00Z', matTruoc:true},
+     {id:'s4', che:'the', tag:['CCCD'], ten:'Trần Thị Bình', maKH:'4800000002', cccd:'072000000102', gioQuet:'2026-12-02T08:00:00Z', matTruoc:true, to:'T09 — Tổ Trưởng Cũ'},
      {id:'s5', che:'the', tag:['CCCD'], ten:'cccd-Người Lạ', cccd:'072000000999', gioQuet:'2026-12-01T08:00:00Z', matTruoc:true},
      {id:'v1', che:'tailieu', tag:['Hợp đồng'], ten:'Tài liệu', gioQuet:'2026-12-06T08:00:00Z', trang:[]}];
    HS.ds = D.scan; D.rac = []; window.henDongBoScan = ()=>{};
@@ -43,10 +43,10 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    const hang = ()=>qa('.scc-ds tbody tr').map(t=>t.getAttribute('data-id'));
    const o2 = id=>{ const t = q('.scc-ds tr[data-id="'+id+'"]'); return t ? [...t.children].slice(1, 6).map(c=>c.textContent.trim()).join('|') : ''; };
    out.r2 = {th:qa('.scc-ds thead th').map(e=>e.textContent.replace(/[▲▼]/g, '').trim()).filter(Boolean).join(','), hang:hang().join(','),
-     s1:o2('s1'), s2:o2('s2'), s3:o2('s3'), s4:o2('s4'), s5:o2('s5'), xa:/Xã Một|Xã Hai/.test((q('.scc-ds tbody') || {}).textContent), soAn:/072000000101/.test((q('.scc-ds tbody') || {}).textContent)};
+     s1:o2('s1'), s2:o2('s2'), s3:o2('s3'), s4:o2('s4'), s4luu:!!q('.scc-ds tr[data-id="s4"] td.scc-mo'), s5:o2('s5'), xa:/Xã Một|Xã Hai/.test((q('.scc-ds tbody') || {}).textContent), soAn:/072000000101/.test((q('.scc-ds tbody') || {}).textContent)};
    /* ③ chip */
    const chip = ()=>qa('.scc-loc .gd-chip').map(e=>e.textContent.trim()).join(',');
-   out.r3 = chip();
+   out.r3 = chip(); out.r3cho = (q('.scc-cho') || {}).textContent || '';
    q('.scc-loc [data-v="tt"]').click(); await ngu(50); out.r3tt = hang().join(',');
    tr.querySelector('.scc-loc [data-v="khai"]').click(); await ngu(50); out.r3khai = hang().join(',');
    tr.querySelector('.scc-loc [data-v="tat"]').click(); await ngu(50);
@@ -82,7 +82,8 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    out.r6c = [document.querySelector('#hop-in .sc-loai button.bat') && document.querySelector('#hop-in .sc-loai button.bat').textContent.trim().slice(0, 6), document.querySelector('#hop-in .nguon button.bat') && document.querySelector('#hop-in .nguon button.bat').getAttribute('data-v')].join('|');
    dongHop();
    /* ⑦ ✏ Sửa / khai báo */
-   SCC.veLai(); await ngu(50);
+   SCC.loc = 'cho'; SCC.veLai(); await ngu(50);   /* 3.693: bản chưa xác định nằm ở dải ⏳ chờ khai */
+   out.r7cho = [...document.querySelectorAll('#tr7 .scc-ds tbody tr')].map(t=>t.getAttribute('data-id')).join(',');
    document.querySelector('#tr7 .scc-ds tr[data-id="s5"] [data-lenh="scc.sua"]').click(); await ngu(100);
    document.getElementById('scc-s-ten').value = 'Đỗ Văn Lạ'; document.getElementById('scc-s-vai').value = 'vay';
    const tim = document.getElementById('scc-s-tim'); tim.value = 'ngo van'; tim.dispatchEvent(new Event('input', {bubbles:true})); await ngu(50);
@@ -128,27 +129,27 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    /* ⑫ sắp cột + nhớ kiểu xem */
    SCC.veLai(); await ngu(50);
    document.querySelector('#tr7 .scc-ds th[data-v="ten"]').click(); await ngu(50);
-   const ten = [...document.querySelectorAll('#tr7 .scc-ds tbody tr')].map(t=>t.children[1].textContent.trim().split(' ')[0]).join(',');
+   const ten = [...document.querySelectorAll('#tr7 .scc-ds tbody tr')].map(t=>t.children[2].textContent.trim().split(' ')[0]).join(',');
    out.r12 = [ten, JSON.parse(localStorage.getItem('tuhoso_scc_xem') || '{}').sap && JSON.parse(localStorage.getItem('tuhoso_scc_xem')).sap.cot, JSON.parse(localStorage.getItem('tuhoso_scc_xem') || '{}').xem].join('|');
    return out; });
  ok('① thanh nút: Quét bản mới · Xóa · Chép · Lọc · Ngày · Danh sách · Cây địa bàn · Bảng · Khung xem · ⋯ · ❓ · đếm "n bản · TT a/b"',
-   r.r1==='quet,xoa,chep,inGhep,locMo,ngay,kieu:ds,kieu:cay,kieu:bang,kx,them,hd' && /^5 bản · TT 2\/3$/.test(r.r1b), r.r1+' · '+r.r1b);
- ok('② Bảng: Họ tên · Mã KH · Tổ trưởng · Ấp · Ngày · Lưu — huy hiệu gọn (TT · • vay · hết vay · ⚠), tên tổ trưởng kể cả chính mình, chỉ ấp, ẩn số CCCD, mới quét lên trước',
-   r.r2.th==='Họ tên,Mã KH,Tổ trưởng,Ấp,Ngày,Lưu' && r.r2.hang==='s1,s2,s3,s4,s5' && r.r2.s1==='Nguyễn Văn An|4800000001|Võ Thị Tổ|Ấp Một|05/12/2026' &&
-   r.r2.s2==='Võ Thị Tổ TT|chưa có|Võ Thị Tổ|Ấp Một|04/12/2026' && r.r2.s3==='Lê Văn Cường TT• vay|4800000003|Lê Văn Cường|Ấp Hai|03/12/2026' && r.r2.s4==='Trần Thị Bình hết vay|4800000002||Ấp Một|02/12/2026' &&
-   /^Người Lạ ⚠\|chưa có\|\|\|01\/12\/2026$/.test(r.r2.s5) && !r.r2.xa && !r.r2.soAn, JSON.stringify(r.r2));
- ok('③ chip: Tất cả 5 · Tổ trưởng 2 · Hộ vay 2 · Chưa xác định 1 · TT còn thiếu CCCD 1 · ⚠ Cần khai 1 — bấm chip lọc đúng',
-   r.r3==='Tất cả (5),Tổ trưởng (2),Hộ vay (2),Chưa xác định (1),TT còn thiếu CCCD (1),⚠ Cần khai (1)' && r.r3tt==='s2,s3' && r.r3khai==='s5', JSON.stringify([r.r3, r.r3tt, r.r3khai]));
+   r.r1==='quet,xoa,chep,inGhep,locMo,ngay,kieu:ds,kieu:cay,kieu:bang,kx,them,hd' && /^4 bản · TT 2\/3$/.test(r.r1b), r.r1+' · '+r.r1b);
+ ok('② Bảng (3.693 theo Scan cũ): Mã KH · Họ tên · Ấp · Tổ trưởng · Ngày · Trạng thái · Lưu — nhãn gọn (TT giữ; TT cũ / • vay / hết vay → ⓘ), tên tổ trưởng kể cả chính mình, hết vay → tổ trưởng lưu lúc quét (xám), chỉ ấp, ẩn số CCCD, mới quét lên trước; bản chưa xác định không nằm trong Tất cả',
+   r.r2.th==='Mã KH,Họ tên,Ấp,Tổ trưởng,Ngày,Trạng thái,Lưu' && r.r2.hang==='s1,s2,s3,s4' && r.r2.s1==='4800000001|Nguyễn Văn An|Ấp Một|Võ Thị Tổ|05/12/2026' &&
+   r.r2.s2==='chưa có|Võ Thị Tổ TT|Ấp Một|Võ Thị Tổ|04/12/2026' && r.r2.s3==='4800000003|Lê Văn Cường TTⓘ|Ấp Hai|Lê Văn Cường|03/12/2026' && r.r2.s4==='4800000002|Trần Thị Bình ⓘ|Ấp Một|Tổ Trưởng Cũ|02/12/2026' && r.r2.s4luu &&
+   r.r2.s5==='' && !r.r2.xa && !r.r2.soAn, JSON.stringify(r.r2));
+ ok('③ chip (3.693 gọn): Tất cả 4 · Tổ trưởng 2 · Hộ vay 2 · ⚠ Cần khai 1 · TT còn thiếu CCCD 1 (Chưa xác định gộp vào Cần khai) + dải ⏳ 1 bản chờ khai — bấm chip lọc đúng',
+   r.r3==='Tất cả (4),Tổ trưởng (2),Hộ vay (2),⚠ Cần khai (1),TT còn thiếu CCCD (1)' && /1 bản chờ khai/.test(r.r3cho) && r.r3tt==='s2,s3' && r.r3khai==='s5', JSON.stringify([r.r3, r.r3cho, r.r3tt, r.r3khai]));
  ok('④ ⚲ Lọc → khối LỌC ĐỊA BÀN dùng chung; xã → chỉ người thuộc tổ của xã, chip đếm theo, 📍 + ✕ bỏ lọc; Hội lọc đúng',
-   r.r4mo && r.r4.hang==='s3' && /^Tất cả \(1\),Tổ trưởng \(1\),Hộ vay \(0\)/.test(r.r4.chip) && r.r4.pv && /Lọc \([12]\)/.test(r.r4.loc) && r.r4hoi==='s1,s2' && r.r4bo===5, JSON.stringify([r.r4mo, r.r4, r.r4hoi, r.r4bo]));
+   r.r4mo && r.r4.hang==='s3' && /^Tất cả \(1\),Tổ trưởng \(1\),Hộ vay \(0\)/.test(r.r4.chip) && r.r4.pv && /Lọc \([12]\)/.test(r.r4.loc) && r.r4hoi==='s1,s2' && r.r4bo===4, JSON.stringify([r.r4mo, r.r4, r.r4hoi, r.r4bo]));
  ok('⑤ TT còn thiếu CCCD: dòng mờ + 📷 Quét → hộp "Quét CCCD cho …" (QUET) → ảnh không đọc ra số gán đúng tổ trưởng',
    r.r5.hang==='tt-4800000007' && /Ngô Văn Ba/.test(r.r5.mo) && /Quét CCCD cho Ngô Văn Ba/.test(r.r5h.tit) && /CCCD.*Bản photo.*Chữ ký.*\(mờ\)/.test(r.r5h.loai) && r.r5h.nguon===2 &&
    r.r5q==='1|tt|4800000007|Ngô Văn Ba', JSON.stringify([r.r5, r.r5h, r.r5q]));
  ok('⑥ QUET: 2 thẻ cùng tờ photo → 1 người (đủ 2 mặt, số của thẻ đọc được) · tách tờ photo ra 2 thẻ, lọc Photo rõ · hộp nhớ loại + nguồn lần trước',
    r.r6==='p0,p1,072000000103,photo | c9,,,' && r.r6b.n===2 && r.r6b.to==='0,0' && r.r6b.loai==='photo,photo' && /photo/.test(r.r6b.loc) && r.r6c==='🗎 Bản|cam', JSON.stringify([r.r6, r.r6b, r.r6c]));
  ok('⑦ ✏ Sửa / khai báo: tìm tổ → chọn, vai trò, họ tên → ô khai tay được giữ (k.tay), hết ⚠ · số liệu khác ô khai tay → giữ ô anh + báo ⚠ · đổi tên bản đã lên Drive → đổi tên file khi đồng bộ',
-   r.r7gy==='T03' && r.r7.k==='Đỗ Văn Lạ|T03|Ấp Ba|Xã Một|vay|ten+to+vai' && r.r7.o==='vay|Ngô Văn Ba|Ấp Ba|0' && r.r7b==='T02|Lê Văn Cường|Ấp Hai|1|true' && r.r7c==='Lê Văn Cường Mới|true|true',
-   JSON.stringify([r.r7gy, r.r7, r.r7b, r.r7c]));
+   r.r7cho==='s5' && r.r7gy==='T03' && r.r7.k==='Đỗ Văn Lạ|T03|Ấp Ba|Xã Một|vay|ten+to+vai' && r.r7.o==='vay|Ngô Văn Ba|Ấp Ba|0' && r.r7b==='T02|Lê Văn Cường|Ấp Hai|1|true' && r.r7c==='Lê Văn Cường Mới|true|true',
+   JSON.stringify([r.r7cho, r.r7gy, r.r7, r.r7b, r.r7c]));
  ok('⑧ tích nhiều dòng → thanh chọn ✏ Khai chung tổ (chỉ ô tổ / ấp) → gõ tay tổ ngoài Danh sách tổ cho cả 2 bản',
    r.r8bar && r.r8hop && r.r8==='Tổ Trưởng Tay,Ấp Tay,rong | Tổ Trưởng Tay,Ấp Tay,rong', JSON.stringify([r.r8bar, r.r8hop, r.r8]));
  ok('⑨ ▣ Khung xem bên phải: tự chọn dòng đầu, bấm dòng / phím ↓ chuyển người, hiện số CCCD, Hội / Điểm GD, nút Sửa · Thay bản mới',
