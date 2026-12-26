@@ -1057,7 +1057,9 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.693', ds:[
+var CO_GI_MOI = {ban:'3.694', ds:[
+  ["📅 Hôm nay: việc ▤ Dòng chưa xong của các ngày trước tự mang sang hôm nay (ghi \"từ dd/mm\")", "dhSL('homNay')"],
+  ["🪪 Scan CCCD: người hết vay / TT cũ hiện tổ gần nhất + tổ trưởng hiện tại (không lấy tổ cũ lúc quét)", "dhSL('scc')"],
   ["🪪 Scan CCCD gọn như Scan cũ: bản chưa xác định gom vào dải ⏳ chờ khai, cột Mã KH · Họ tên · Ấp · Tổ trưởng · Ngày · Trạng thái, chip và nhãn gọn", "dhSL('scc')"],
   ["🛡 Đồng bộ: một ngăn (vd Văn bản) mất hàng loạt không qua thùng rác → không lan sang máy khác, báo đỏ", "dhSL('saoLuu')"],
   ["🧹 Tab Văn bản: nhận cả KQGD trống số hiệu (\"Kết quả giao dịch tại điểm giao dịch: …\") để gỡ", "doiNgan(1)"],
@@ -1070,10 +1072,10 @@ var CO_GI_MOI = {ban:'3.693', ds:[
   ["🛟 Sao lưu: văn bản Lập chỉ mục vừa dựng lại nhận lại đủ thông tin cũ (số hiệu, loại, trích yếu, ghi chú) — không thành 2 dòng", "moDonKho('saoluu')"],
   ["🧹 Dọn ảnh tải về (ảnh 2 mặt tải từ Drive) chuyển vào ⋯ của tab Scan CCCD", "dhSL('scc')"],
   ["🪪 Tab Scan: CCCD / Bản photo CCCD quét ở tab Scan CCCD — hộp Quét gì? còn Tài liệu · Chữ ký + nút sang Scan CCCD; dán ảnh ở tab Scan cũng sang Scan CCCD", "dhSL('scc')"],
-  ["🪪 Quét CCCD ở form (Sổ hộ vay, 01/TD): lưu ảnh vào tủ như bản Scan CCCD — chưa có mã KH thì lưu theo số CCCD, tên thật (trước: Scan chờ sắp xếp)", "dhSL('scc')"],
-  ["🪪 Scan CCCD ⋯ › 🔎 Rà đọc lại: đọc số trên ảnh hàng loạt (bản chưa đọc / tất cả), có nút Dừng", "dhSL('scc')"],
-  ["🪪 Scan CCCD chip 🔎 Cần rà: ⏰ thẻ hết hạn · số trên thẻ lệch bản lưu / Mẫu 31 · Mẫu 31 còn CMND cũ", "dhSL('scc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🪪 Quét CCCD ở form (Sổ hộ vay, 01/TD): lưu ảnh vào tủ như bản Scan CCCD — chưa có mã KH thì lưu theo số CCCD, tên thật (trước: Scan chờ sắp xếp)", "dhSL('scc')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.694 · Hôm nay: việc chưa tick xong hôm trước (kể cả cách vài ngày) tự hiện ở hôm nay, có chữ \"từ dd/mm\"",
+    "3.694 · Scan CCCD: người hết vay có tên tổ trưởng hiện tại của tổ gần nhất (chữ xám)",
     "3.693 · Scan CCCD › Tất cả: không còn dòng (chưa có tên) / ♻ Khôi phục; dải ⏳ N bản chờ khai ở trên — bấm vào thấy các bản đó",
     "3.693 · Cột: Mã KH · Họ tên · Ấp · Tổ trưởng · Ngày · Trạng thái ✓/⚠ · Lưu; người hết vay / TT cũ có tổ trưởng chữ xám",
     "3.692 · Xóa vài văn bản (vào Thùng rác) → máy khác bỏ theo như cũ",
@@ -1091,9 +1093,7 @@ var CO_GI_MOI = {ban:'3.693', ds:[
     "3.687 · Scan CCCD › ⋯: có 🧹 Dọn ảnh tải về (khi có ảnh tải từ Drive)",
     "3.686 · Tab Scan › Quét › hộp Quét gì? → bấm \"🪪 CCCD · 🗎 Bản photo › quét ở tab Scan CCCD\" → mở Scan CCCD + hộp quét",
     "3.686 · Tab Scan: Ctrl+V ảnh CCCD → vào Scan CCCD",
-    "3.685 · Sổ hộ vay › 🪪 Quét CCCD người chưa có mã KH → Lưu ảnh vào tủ → bản hiện ở Scan CCCD, tên số - Họ tên - CCCD",
-    "3.684 · Scan CCCD › ⋯ › 🔎 Rà đọc lại bản chưa đọc",
-    "3.684 · Scan CCCD › chip 🔎 Cần rà — rê chuột lên ⏰ / 🔎 xem lý do"],
+    "3.685 · Sổ hộ vay › 🪪 Quét CCCD người chưa có mã KH → Lưu ảnh vào tủ → bản hiện ở Scan CCCD, tên số - Họ tên - CCCD"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

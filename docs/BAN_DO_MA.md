@@ -1,6 +1,6 @@
 # BẢN ĐỒ MÃ (tự sinh bởi `tests/bando.py`, đừng sửa tay)
 
-Bản 3.693 · 24/12/2026 07:38 · 188 file · 52970 dòng · 3809 hàm cấp ngoài · 705 biến toàn cục.
+Bản 3.694 · 26/12/2026 10:28 · 188 file · 52993 dòng · 3810 hàm cấp ngoài · 706 biến toàn cục.
 
 Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" js/*.js` hoặc đọc đúng khoảng dòng (Read offset/limit). Thứ tự nạp = thứ tự bảng 1 (đúng như các khối <script> trước khi tách). `python3 tests/ghep.py ra.html` ghép lại 1 file. Số dòng đổi theo bản — chạy lại script khi cần.
 
@@ -10,7 +10,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 | File | Số dòng | Số hàm | Mở đầu |
 |---|---|---|---|
 | `index.html` | 377 | 0 | Khung trang (thẻ HTML tĩnh) + thẻ nạp css / js |
-| `css/app.css` | 4219 | 0 | :root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); |
+| `css/app.css` | 4220 | 0 | :root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); |
 | `css/dt-may.css` | 177 | 0 | /*   3.361 (docs/KE_HOACH_DIEN_THOAI_MAY.md — đợt Đ1: khung chung) — BẢN MÁY TÍNH TRÊN ĐIỆN THOẠI   Cắm rút: c |
 | `css/dt-may-vbsc.css` | 37 | 0 | /*   3.371 (TK 3 — PHOI_HOP mục 6 G3; anh 25/10 "làm tiếp văn bản và scan", "giao diện tương tự máy tính nhưng |
 | `js/01-thu-vien.js` | 94 | 8 | /*   BỘ NẠP THƯ VIỆN — có bộ nhớ đệm để offline vẫn dùng được Lần đầu có mạng: tải về và cất vào máy. |
@@ -18,8 +18,8 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 | `js/03-doc-pdf.js` | 649 | 46 | /*   4. ĐỌC PDF & RÚT THÔNG TIN   */  function sanSangPDF(){ |
 | `js/04-giao-dien.js` | 115 | 12 | /*   6. VẼ GIAO DIỆN   */ var nganHienTai = 0, tuKhoa = '', locNV = '', locGC = '', locNam = '', locCT = '', l |
 | `js/04b-hom-nay.js` | 726 | 91 | /* 3.339 (RA_SOAT_BO_CUC_2410 mục 8 việc 7): tách nguyên văn từ js/04-giao-dien.js (dòng 117–2633 của bản 3.33 |
-| `js/04b2-hom-nay-ghi-chu.js` | 806 | 79 | /*   3.411 (A2 — tách file lớn, anh duyệt hướng 27/10): HÔM NAY — ghi chú 2 chế độ · sổ gạch dòng (to-do) · ho |
-| `js/04b3-hom-nay-lich-viec.js` | 984 | 69 | /*   3.411 (A2 — tách file lớn, anh duyệt hướng 27/10): HÔM NAY — câu chữ & ngày này năm xưa · can chi, giờ ho |
+| `js/04b2-hom-nay-ghi-chu.js` | 820 | 80 | /*   3.411 (A2 — tách file lớn, anh duyệt hướng 27/10): HÔM NAY — ghi chú 2 chế độ · sổ gạch dòng (to-do) · ho |
+| `js/04b3-hom-nay-lich-viec.js` | 987 | 69 | /*   3.411 (A2 — tách file lớn, anh duyệt hướng 27/10): HÔM NAY — câu chữ & ngày này năm xưa · can chi, giờ ho |
 | `js/04b5-ghi-chu-dia-ban.js` | 261 | 0 | /*   3.642 (anh 11/12/2026: "phần ghi chú anh muốn có thể tự động gom và sắp xếp theo xã, điểm GD, tổ" → "bật  |
 | `js/04b6-nhat-ky-hop.js` | 155 | 0 | /*   3.650 (anh 12/12/2026: "trong ghi chú anh cần thêm 1 chức năng ghi nhật ký, kiểu có 1 cuộc họp sẽ ghi lại |
 | `js/04b7-ghi-chu-quet.js` | 100 | 0 | /*   3.658 (anh 14/12/2026: "anh chụp bằng cam của laptop và add vào ghi chú, nên có thêm chức năng đọc nhận d |
@@ -188,7 +188,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 | `js/99n-scan-cccd.js` | 1062 | 0 | /*   3.673 (anh 21/12/2026 — làm mới tab Scan cho CCCD: "anh sẽ scan 1 cccd lên, app sẽ tự đọc số cccd và so v |
 | `js/99n2-scan-cccd-buoc.js` | 123 | 0 | /*   3.682 (tách từ js/99n-scan-cccd.js cho file dưới 150 KB — không đổi chức năng): SCAN CCCD — 3 BƯỚC QUÉT ① |
 | `js/99n3-scan-cccd-ra.js` | 61 | 0 | /*   3.684 (anh 22/12 duyệt rà soát Scan cũ ↔ Scan CCCD — mục A2 "Rà CCCD đã lưu hàng loạt + thẻ hết hạn", "em |
-| `js/99n4-scan-cccd-gon.js` | 70 | 0 | /*   3.693 (anh 24/12 "cách hiện của scan cũ thấy gọn hơn… tinh chỉnh scan cccd mới để tiến tới bỏ cũ" — duyệt |
+| `js/99n4-scan-cccd-gon.js` | 75 | 0 | /*   3.693 (anh 24/12 "cách hiện của scan cũ thấy gọn hơn… tinh chỉnh scan cccd mới để tiến tới bỏ cũ" — duyệt |
 | `js/mau/0hst.js` | 149 | 0 | /*   3.452 (anh 02/11 "làm tiếp 10B, 10C theo đúng quy chuẩn 10A") — PHẦN CHUNG mẫu Hồ sơ Tổ làm lại theo QUY_ |
 | `js/mau/10c.js` | 148 | 0 | /*   3.223 M6 — MẪU 10C/TD MỚI (QĐ 70, từ 01/10/2026) Biên bản họp kết nạp, cho ra khỏi Tổ — trên nền ô, dựng  |
 | `js/mau/10ccu.js` | 84 | 0 | /*   3.223 M6 — MẪU 10C/TD CŨ (vào tổ đến 30/09/2026) Biên bản họp kết nạp bổ sung, cho ra khỏi Tổ — trên nền  |
@@ -222,17 +222,17 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 - `js/04b2-hom-nay-ghi-chu.js:3` · GHI CHÚ 2 CHẾ ĐỘ (3.12) — cùng một kho dữ liệu, đổi qua lại không mất chữ
 - `js/04b2-hom-nay-ghi-chu.js:23` · SỔ GẠCH DÒNG (3.18) — chế độ 'don' nay là TO-DO LIST tuần tự:
 - `js/04b2-hom-nay-ghi-chu.js:70` · HOÀN TÁC (3.19) — giữ 20 bước gần nhất trong phiên: xóa dòng, xóa nhiều,
-- `js/04b2-hom-nay-ghi-chu.js:310` · ĐÍNH KÈM Ở TAB HÔM NAY (3.52) — 📷 chụp nhanh một chạm, 📎 gắn file vào dòng To-do / mẩu Note
-- `js/04b2-hom-nay-ghi-chu.js:659` · 💾 BỘ NHỚ MÁY (3.53) — chip luôn hiện ở thanh đáy: app đang chiếm bao nhiêu trong phần trình duyệt cấp.
-- `js/04b2-hom-nay-ghi-chu.js:774` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f04b2.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng
+- `js/04b2-hom-nay-ghi-chu.js:324` · ĐÍNH KÈM Ở TAB HÔM NAY (3.52) — 📷 chụp nhanh một chạm, 📎 gắn file vào dòng To-do / mẩu Note
+- `js/04b2-hom-nay-ghi-chu.js:673` · 💾 BỘ NHỚ MÁY (3.53) — chip luôn hiện ở thanh đáy: app đang chiếm bao nhiêu trong phần trình duyệt cấp.
+- `js/04b2-hom-nay-ghi-chu.js:788` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f04b2.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng
 - `js/04b3-hom-nay-lich-viec.js:3` · CÂU CHỮ & NGÀY NÀY NĂM XƯA (3.17) — gói sẵn trong app, không cần mạng
 - `js/04b3-hom-nay-lich-viec.js:167` · CAN CHI · NGÀY HOÀNG ĐẠO · GIỜ HOÀNG ĐẠO (3.18)
-- `js/04b3-hom-nay-lich-viec.js:498` · thao tác
-- `js/04b3-hom-nay-lich-viec.js:571` · Danh sách: quá hạn + 60 ngày tới
-- `js/04b3-hom-nay-lich-viec.js:599` · Tính ngày
-- `js/04b3-hom-nay-lich-viec.js:644` · đồng bộ _Hệ thống/lich.json
-- `js/04b3-hom-nay-lich-viec.js:801` · TAB THÁNG 3.20 — chỉ lưu BẢN CUỐI THÁNG (anh chốt 24/09)
-- `js/04b3-hom-nay-lich-viec.js:937` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f04b3.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng
+- `js/04b3-hom-nay-lich-viec.js:501` · thao tác
+- `js/04b3-hom-nay-lich-viec.js:574` · Danh sách: quá hạn + 60 ngày tới
+- `js/04b3-hom-nay-lich-viec.js:602` · Tính ngày
+- `js/04b3-hom-nay-lich-viec.js:647` · đồng bộ _Hệ thống/lich.json
+- `js/04b3-hom-nay-lich-viec.js:804` · TAB THÁNG 3.20 — chỉ lưu BẢN CUỐI THÁNG (anh chốt 24/09)
+- `js/04b3-hom-nay-lich-viec.js:940` · 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f04b3.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng
 - `js/04c-van-ban-thang.js:109` · BẢNG ĐỐI CHIẾU (3.20) — nhìn là biết kỳ nào thiếu gì, ở cấp nào
 - `js/04c-van-ban-thang.js:114` · MA TRẬN THÁNG (3.21) — màn chính của tab Tháng
 - `js/04c-van-ban-thang.js:293` · QUÉT ĐỔI TÊN (3.26) — đổi tên báo cáo xong, muốn đổi tên file đã lưu thì bấm nút này.
@@ -629,7 +629,7 @@ Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" 
 - `dongHop` `js/06-hop-thoai.js:57`
 - `hoi` `js/06-hop-thoai.js:96`
 - `bao` `js/02-nen.js:341`
-- `veHomNay` `js/04b3-hom-nay-lich-viec.js:739`
+- `veHomNay` `js/04b3-hom-nay-lich-viec.js:742`
 - `veVanBan` `js/04c-van-ban-thang.js:3`
 - `veThang` `js/04c-van-ban-thang.js:887`
 - `veGhiChu` `js/04e-chung.js:57`

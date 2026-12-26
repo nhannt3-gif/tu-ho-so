@@ -134,9 +134,9 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    return out; });
  ok('① thanh nút: Quét bản mới · Xóa · Chép · Lọc · Ngày · Danh sách · Cây địa bàn · Bảng · Khung xem · ⋯ · ❓ · đếm "n bản · TT a/b"',
    r.r1==='quet,xoa,chep,inGhep,locMo,ngay,kieu:ds,kieu:cay,kieu:bang,kx,them,hd' && /^4 bản · TT 2\/3$/.test(r.r1b), r.r1+' · '+r.r1b);
- ok('② Bảng (3.693 theo Scan cũ): Mã KH · Họ tên · Ấp · Tổ trưởng · Ngày · Trạng thái · Lưu — nhãn gọn (TT giữ; TT cũ / • vay / hết vay → ⓘ), tên tổ trưởng kể cả chính mình, hết vay → tổ trưởng lưu lúc quét (xám), chỉ ấp, ẩn số CCCD, mới quét lên trước; bản chưa xác định không nằm trong Tất cả',
+ ok('② Bảng (3.693 theo Scan cũ): Mã KH · Họ tên · Ấp · Tổ trưởng · Ngày · Trạng thái · Lưu — nhãn gọn (TT giữ; TT cũ / • vay / hết vay → ⓘ), tên tổ trưởng kể cả chính mình, hết vay → tổ gần nhất (Mẫu 31) + tổ trưởng hiện tại, không lấy tổ lưu lúc quét (3.694, xám), chỉ ấp, ẩn số CCCD, mới quét lên trước; bản chưa xác định không nằm trong Tất cả',
    r.r2.th==='Mã KH,Họ tên,Ấp,Tổ trưởng,Ngày,Trạng thái,Lưu' && r.r2.hang==='s1,s2,s3,s4' && r.r2.s1==='4800000001|Nguyễn Văn An|Ấp Một|Võ Thị Tổ|05/12/2026' &&
-   r.r2.s2==='chưa có|Võ Thị Tổ TT|Ấp Một|Võ Thị Tổ|04/12/2026' && r.r2.s3==='4800000003|Lê Văn Cường TTⓘ|Ấp Hai|Lê Văn Cường|03/12/2026' && r.r2.s4==='4800000002|Trần Thị Bình ⓘ|Ấp Một|Tổ Trưởng Cũ|02/12/2026' && r.r2.s4luu &&
+   r.r2.s2==='chưa có|Võ Thị Tổ TT|Ấp Một|Võ Thị Tổ|04/12/2026' && r.r2.s3==='4800000003|Lê Văn Cường TTⓘ|Ấp Hai|Lê Văn Cường|03/12/2026' && r.r2.s4==='4800000002|Trần Thị Bình ⓘ|Ấp Một|Võ Thị Tổ|02/12/2026' && r.r2.s4luu &&
    r.r2.s5==='' && !r.r2.xa && !r.r2.soAn, JSON.stringify(r.r2));
  ok('③ chip (3.693 gọn): Tất cả 4 · Tổ trưởng 2 · Hộ vay 2 · ⚠ Cần khai 1 · TT còn thiếu CCCD 1 (Chưa xác định gộp vào Cần khai) + dải ⏳ 1 bản chờ khai — bấm chip lọc đúng',
    r.r3==='Tất cả (4),Tổ trưởng (2),Hộ vay (2),⚠ Cần khai (1),TT còn thiếu CCCD (1)' && /1 bản chờ khai/.test(r.r3cho) && r.r3tt==='s2,s3' && r.r3khai==='s5', JSON.stringify([r.r3, r.r3cho, r.r3tt, r.r3khai]));

@@ -176,6 +176,20 @@ function dongLenLichOK(id){
   luu(); henDongBoLich(); dongHop(); veLich(); veNhatKy();
   bao('Đã đưa lên SCHEDULE ngày '+lcDMY(iso)+'.', 5);
 }
+/* 3.694 (anh 26/12 "nếu chưa thực hiện xong cứ mang sang ngày tiếp theo"): mở Hôm nay → mọi việc ▤ Dòng chưa tick xong của các ngày trước (60 ngày)
+   tự chuyển sang hôm nay, giữ ngày gốc ở tuNgay; việc đã xong ở lại ngày cũ; xem ngày cũ trên lịch không chuyển gì */
+var DONG_MANG = {ngay:'', n:0};
+function dongMangSang(iso){
+  if(iso!==lcISO(nay())) return 0;
+  var tu = lcCong(iso, -60), ds = ntData().note.filter(function(x){ return x.kieu==='dong' && !x.xong && x.ngay && x.ngay<iso && x.ngay>=tu && (x.nd||'').trim(); });
+  if(DONG_MANG.ngay!==iso) DONG_MANG = {ngay:iso, n:0};
+  if(!ds.length) return 0;
+  var t = new Date().toISOString(), cuoi = dsDong(iso).reduce(function(a, x){ return Math.max(a, x.thuTu===undefined ? -1 : x.thuTu); }, -1);
+  ds.sort(function(a, b){ return a.ngay.localeCompare(b.ngay) || ((a.thuTu||0)-(b.thuTu||0)) || (a.taoLuc||'').localeCompare(b.taoLuc||''); })   /* ngày cũ trước, giữ thứ tự trong ngày */
+    .forEach(function(m){ if(!m.tuNgay) m.tuNgay = m.ngay; m.ngay = iso; m.thuTu = ++cuoi; m.suaLuc = t; });
+  DONG_MANG.n += ds.length; luu(); henDongBoLich();
+  return ds.length;
+}
 /* việc hôm qua chưa xong → chuyển sang hôm nay */
 function dongChuaXongHomQua(iso){
   return dsDong(lcCong(iso,-1)).filter(function(x){ return !x.xong; });

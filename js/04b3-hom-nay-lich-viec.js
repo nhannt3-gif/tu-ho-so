@@ -397,10 +397,12 @@ function veNhatKy(){
     ghim.map(function(m){ return ntOHTML(m, true); }).join('')+'</div></div>';
   if(che==='don'){
     if(chung && (chung.nd||'').trim()) tachChungThanhDong(c);   /* ghi chép cũ → tách thành dòng */
+    if(typeof dongMangSang==='function') dongMangSang(c);   /* 3.694: tự mang việc chưa xong các ngày trước sang hôm nay */
     var dd = dsDong(c), xong = dd.filter(function(x){ return x.xong; }).length;
-    var hq = dongChuaXongHomQua(c);
-    if(hq.length) h += '<div class="nk-nhac"><span>↪ Hôm qua còn <b>'+hq.length+'</b> việc chưa xong</span>'+
-      '<button class="nho" data-lenh="f04b3.dongChuyenHomQua" data-a1="'+c+'" title="Chuyển các việc chưa xong hôm qua sang hôm nay">→ Hôm nay</button></div>';
+    if(typeof DONG_MANG!=='undefined' && DONG_MANG.ngay===c && DONG_MANG.n) h += '<div class="nk-nhac"><span>↪ Đã mang <b>'+DONG_MANG.n+'</b> việc chưa xong từ các ngày trước sang hôm nay</span></div>';
+    else { var hq = c===hn ? [] : dongChuaXongHomQua(c);   /* ngày khác hôm nay: giữ nút cũ */
+      if(hq.length) h += '<div class="nk-nhac"><span>↪ Hôm qua còn <b>'+hq.length+'</b> việc chưa xong</span>'+
+        '<button class="nho" data-lenh="f04b3.dongChuyenHomQua" data-a1="'+c+'" title="Chuyển các việc chưa xong hôm qua sang ngày này">→ Ngày này</button></div>'; }
     var bang = typeof GCDB!=='undefined', sx = bang && GCDB.dangSx();   /* 3.647: bảng ẩn — cột Xã · Tổ, bấm tiêu đề để sắp (chỉ cách xem) */
     if(bang && dd.length) h += GCDB.dauBang(dd, c);
     h += '<div class="dong-ds'+(bang ? ' dong-bang' : '')+'">'+(dd.length ? (bang ? GCDB.sapXem(dd) : dd).map(function(m){
@@ -410,6 +412,7 @@ function veNhatKy(){
           (bang ? GCDB.oCot(m) : '')+
           '<textarea rows="1" class="dong-chu" data-lenh="f04b3.ntGo" data-su="input" data-a1="'+m.id+'" data-a2="'+c+'" data-roi="1">'+coChuHTML(m.nd||'')+'</textarea>'+
           nkChipAnh(m)+   /* 3.659: ảnh kèm = chip nhỏ cùng hàng chữ */
+          (m.tuNgay && m.tuNgay!==m.ngay ? '<span class="dong-tu" title="Việc chưa xong, mang sang từ ngày '+lcDMY(m.tuNgay)+'">từ '+lcDMY(m.tuNgay).slice(0, 5)+'</span>' : '')+   /* 3.694 */
           '<span class="dong-gio">'+(m.xong ? 'xong '+m.xong.slice(11,16) : (m.taoLuc||'').slice(11,16))+'</span>'+
           '<span class="dong-thaotac">'+
             '<button title="Gắn ảnh / file" data-lenh="f04b3.nkMenuDinh" data-a1="'+m.id+'">📎</button>'+

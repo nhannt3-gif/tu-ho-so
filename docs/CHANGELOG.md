@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.694 — 26/12/2026 — Hôm nay tự mang việc chưa xong · Scan CCCD tổ trưởng mới nhất
+- **Nguồn:** anh 26/12 "tab hôm nay mấy note cũ bị mất, nên có chức năng nếu chưa thực hiện xong cứ mang sang ngày tiếp theo" + "về cách lấy tổ trưởng còn lấy tổ cũ nên lấy tổ mới nhất". Anh duyệt "Code 3.694 cả 2 việc".
+- **Kiểm "note cũ bị mất":** ghi chú gắn theo ngày tạo; trước chỉ nhắc việc chưa xong của ĐÚNG hôm qua và phải bấm tay → việc cách nhiều ngày không hiện ở hôm nay (vẫn còn ở ngày cũ trên lịch). Suy luận từ mã, chưa kiểm trên máy anh.
+- **Hôm nay › ▤ Dòng:** mở hôm nay → việc chưa tick xong của các ngày trước (60 ngày, dòng có chữ) tự chuyển sang hôm nay, ngày cũ trước, giữ ngày gốc (tuNgay) + chữ "từ dd/mm"; báo "↪ Đã mang N việc…". Việc đã xong ở lại ngày cũ; xem ngày cũ trên lịch không chuyển gì (nút "→ Ngày này" cũ giữ cho ngày khác hôm nay). Note màu không tự mang (dùng 📌 Ghim).
+- **Scan CCCD (sửa ③ của 3.693):** người hết vay / TT cũ → tổ GẦN NHẤT theo Mẫu 31 / Danh sách tổ + tên tổ trưởng HIỆN TẠI của tổ đó (Danh sách tổ mới nhất); chỉ hết dữ liệu mới lấy tổ lưu lúc quét. Chữ xám, rê chuột xem nguồn.
+- **Phép thử:** t491 (6 ý); t474 sửa ý tổ trưởng.
+
 ## 3.693 — 24/12/2026 — Scan CCCD hiện gọn theo Scan cũ
 - **Nguồn:** anh 23/12 "cách hiện của scan cũ thấy gọn hơn, ko có nhiều file rác… tinh chỉnh scan cccd mới để tiến tới bỏ cũ" (2 ảnh so sánh). Anh duyệt "Code 3.693 đủ 5 việc". Chỉ đổi cách hiện, không sửa dữ liệu.
 - **① Chờ khai riêng:** bản chưa xác định người (chưa gắn khách) không nằm trong Tất cả → dải "⏳ N bản chờ khai ›" trên cùng, bấm để lọc ra khai.

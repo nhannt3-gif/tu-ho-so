@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.694) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Hôm nay (▤ Dòng) có việc chưa tick hôm trước | Tự hiện ở hôm nay, chữ "từ dd/mm", dòng báo "Đã mang N việc" | |
+| 2 | Bấm ngày cũ trên lịch | Việc đã xong vẫn ở ngày đó; không chuyển gì | |
+| 3 | Scan CCCD người hết vay | Tổ trưởng = tổ trưởng hiện tại của tổ gần nhất (xám) | |
+
+**Ghi chú kỹ thuật 3.694:** js/04b2 dongMangSang + DONG_MANG (gọi trong veNhatKy js/04b3, chỉ khi LICH.chon = hôm nay); js/99n4 thongTin dùng o.toCu → M.T()[toCu].ten / KHO.toDanhBa.
+
 ### Danh sách thử trên máy thật (3.693) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
