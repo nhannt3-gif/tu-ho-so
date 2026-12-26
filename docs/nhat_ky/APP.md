@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 26/12/2026 — App (phiên cloud) · 3.694
+- Đã làm: gộp 3.693 (PR 758). 3.694: Hôm nay tự mang việc chưa xong sang hôm nay (t491) + Scan CCCD tổ trưởng theo tổ gần nhất (t474).
+- Việc chờ: kế hoạch bỏ Scan cũ (chưa duyệt); chưa xác nhận "note cũ bị mất" trên máy anh.
+
 ### 24/12/2026 — App (phiên cloud) · 3.693
 - Đã làm: gộp 3.692 (PR 757). 3.693 Scan CCCD hiện gọn theo Scan cũ (js/99n4 mới; t474/t475/t484 chỉnh).
 - Việc chờ: kế hoạch chuyển 4 nút Scan cũ + bỏ màn cũ (anh chưa duyệt).

@@ -2,7 +2,7 @@
    Chỉ đổi CÁCH HIỆN của tab Scan CCCD (js/99n), không sửa dữ liệu:
    ① bản chưa xác định người (chưa gắn khách) ra khỏi "Tất cả" → dải "⏳ N bản chờ khai ›" (bấm = lọc chờ khai) — như "bản chờ sắp xếp" của Scan cũ
    ② cột Bảng theo Scan cũ: Mã KH · Họ tên · Ấp · Tổ trưởng · Ngày · Trạng thái (✓ / ⚠) · Lưu
-   ③ Tổ trưởng trống (TT cũ / hết vay — không còn ở Danh sách tổ mới nhất) → lấy tổ trưởng đã lưu lúc quét, chữ xám
+   ③ Tổ trưởng trống (TT cũ / hết vay — không còn ở Danh sách tổ mới nhất) → tổ gần nhất + tổ trưởng hiện tại (3.694), hết dữ liệu mới lấy tổ lưu lúc quét; chữ xám
    ④ hàng chip gọn: Tất cả · Tổ trưởng · Hộ vay; Chưa xác định gộp vào ⚠ Cần khai; Cần khai / TT còn thiếu CCCD / Trùng / Cần rà sau ô tìm, chỉ hiện khi có số
    ⑤ nhãn gọn: TT / TP giữ; TT cũ · Khác · • vay · hết vay → 1 dấu ⓘ (rê chuột xem); ⚠ / 🔎 ở Bảng chuyển sang cột Trạng thái. ES5. */
 (function(M){
@@ -10,7 +10,12 @@
   /* ③ */
   var cuTT = M.thongTin;
   M.thongTin = function(k){ var o = cuTT.apply(this, arguments);
-    if(o && k && !o.tenTT){ var luu = k.toTen || String(k.to || '').replace(/^[\d\s]+[—–-]\s*/, '').replace(/^\S+\s+[—–]\s+/, '').replace(/^\d+$/, ''); if(luu){ o.tenTT = luu; o.ttLuu = 1; } }
+    if(o && k && !o.tenTT){
+      /* 3.694 (anh 26/12 "còn lấy tổ cũ nên lấy tổ mới nhất"): tổ GẦN NHẤT của người đó (Mẫu 31 / Danh sách tổ kỳ gần nhất có tên — o.toCu)
+         + tổ trưởng HIỆN TẠI của tổ đó (Danh sách tổ mới nhất, hoặc danh bạ tổ); chỉ khi không còn dữ liệu mới lấy tổ lưu lúc quét */
+      var tc = o.toCu, t = tc ? (M.T() || {})[tc] : null, d = tc && !t && KHO.toDanhBa ? KHO.toDanhBa(tc) || {} : {}, ten = t ? M.ten(t.ten || '') : M.ten(d.ten || '');
+      if(ten){ o.tenTT = ten; o.ttLuu = 1; o.ttGhi = 'Tổ gần nhất '+tc+' theo '+(o.vai==='ttCu' || o.vai==='tt' ? 'Danh sách tổ' : 'Mẫu 31')+(o.toCuKy ? ' '+(typeof slKyChu==='function' ? slKyChu(o.toCuKy) : o.toCuKy) : '')+' — tổ trưởng hiện tại; người này đã hết vay / không còn ở Danh sách tổ mới nhất'; }
+      else { var luu = k.toTen || String(k.to || '').replace(/^[\d\s]+[—–-]\s*/, '').replace(/^\S+\s+[—–]\s+/, '').replace(/^\d+$/, ''); if(luu){ o.tenTT = luu; o.ttLuu = 1; o.ttGhi = 'Tổ trưởng lưu lúc quét — không còn dữ liệu tổ mới hơn'; } } }
     return o; };
   /* ① ④ */
   var cuTinh = M.tinh;
@@ -59,7 +64,7 @@
       ds.map(function(o){ return '<tr class="scc-r'+(o.thieu ? ' thieu' : '')+(o.id===M.V.id ? ' dang' : '')+'" data-lenh="scc.dong" data-id="'+M.h(o.id)+'">'+
         '<td class="scc-c">'+M.tich(o)+'</td><td>'+(o.ma ? M.h(o.ma) : '<i class="scc-mo">chưa có</i>')+'</td>'+
         '<td title="'+M.h(o.so ? 'CCCD '+o.so : '')+'"><b>'+M.h(M.tenHien(o))+'</b> '+M.vaiGon(o, true)+'</td><td>'+M.h(o.ap || '')+'</td>'+
-        '<td'+(o.ttLuu ? ' class="scc-mo" title="Tổ trưởng lưu lúc quét — không còn ở Danh sách tổ mới nhất"' : ' title="'+M.h(o.maTo ? 'Tổ '+o.maTo : '')+'"')+'>'+M.h(o.tenTT || '')+'</td>'+
+        '<td'+(o.ttLuu ? ' class="scc-mo" title="'+M.h(o.ttGhi || '')+'"' : ' title="'+M.h(o.maTo ? 'Tổ '+o.maTo : '')+'"')+'>'+M.h(o.tenTT || '')+'</td>'+
         '<td>'+(o.thieu ? '' : M.h(M.ngayHien(o)))+'</td><td class="scc-tth">'+M.trangThai(o)+'</td><td class="scc-luu">'+M.luuHien(o)+'</td><td class="scc-nut">'+M.nutDong(o)+'</td></tr>'; }).join('')+'</tbody></table>'; };
   var cuCss = M.css;
   M.css = function(){ cuCss.apply(this, arguments); if(document.getElementById('scc-css-gon')) return; var s = document.createElement('style'); s.id = 'scc-css-gon';
