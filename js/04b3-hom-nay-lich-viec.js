@@ -381,7 +381,8 @@ function veNhatKy(){
   /* 3.55 (anh chốt): nút ↶ Hoàn tác kiểu Word + số việc xong đưa lên cùng dòng tiêu đề — bớt một dòng dưới danh sách */
   var dd0 = che==='don' ? dsDong(c) : [], xong0 = dd0.filter(function(x){ return x.xong; }).length, nHT = soHoanTac();
   var nutHT = '<button class="nk-ht"'+(nHT?'':' disabled')+' data-lenh="f04b3.hoanTac" title="'+(nHT ? 'Hoàn tác (Ctrl+Z) — còn '+nHT+' bước' : 'Chưa có gì để hoàn tác')+'">↶'+(nHT?'<sup>'+nHT+'</sup>':'')+'</button>';
-  h += '<div class="nk-muc">'+(che==='don'?'TO-DO LIST<span class="nk-viet">'+(dd0.length ? xong0+'/'+dd0.length+' xong' : 'Ghi chép trong ngày')+'</span>':che==='hop'?'NHẬT KÝ HỌP<span class="nk-viet">Nội dung từng cuộc họp</span>':'GHI CHÉP<span class="nk-viet">Mẩu giấy màu</span>')+nutHT+
+  h += '<div class="nk-muc">'+(che==='don'?'TO-DO LIST<span class="nk-viet">'+(dd0.length ? xong0+'/'+dd0.length+' xong' : 'Ghi chép trong ngày')+'</span>':che==='hop'?'NHẬT KÝ HỌP<span class="nk-viet">Nội dung từng cuộc họp</span>':'GHI CHÉP<span class="nk-viet">Mẩu giấy màu</span>')+nutHT+(typeof GCTC!=='undefined' ? GCTC.nut() : '')+   /* 3.695 */
+    
     '<span class="nt-doi">'+
       '<button class="nt-che'+(che==='don'?' bat':'')+'" data-lenh="f04b3.ntDatChe" data-a1="don" title="Danh sách gạch dòng, tick xong">▤ Dòng</button>'+
       '<button class="nt-che'+(che==='note'?' bat':'')+'" data-lenh="f04b3.ntDatChe" data-a1="note" title="Lưới mẩu giấy màu, ghim được">⬚ Note màu</button>'+

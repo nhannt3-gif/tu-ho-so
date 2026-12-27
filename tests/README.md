@@ -332,6 +332,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t489.js` | 3.690–3.691 Gỡ văn bản KQGD (13/GDX, trống số hiệu, file kho Ma trận PDF) khỏi tab Văn bản; gỡ dòng thừa Lập chỉ mục ở Scan CCCD; bản thật giữ, không gọi Drive. |
 | `node tests/t490.js` | 3.692 Nhật ký đồng bộ chặn mất hàng loạt theo từng ngăn (không rác / không dấu xóa); xóa vào rác, gỡ có dấu xóa, mất ít vẫn đẩy. |
 | `node tests/t491.js` | 3.694 Hôm nay › ▤ Dòng: việc chưa xong các ngày trước (≤60 ngày) tự mang sang hôm nay, giữ ngày gốc, báo số; việc xong / quá hạn / dòng trống ở lại; xem ngày cũ không chuyển; không mang trùng. |
+| `node tests/t492.js` | 3.695 Hôm nay › 📜 Tất cả ghi chú (nhóm ngày, tìm, mở ngày) · ♻ Tìm ghi chú đã mất (sao lưu, Drive giả: lich.json phiên bản cũ, file thay đổi) · sao lưu đầu ngày mang ghi chú + Lấy lại. |
 
 
 
