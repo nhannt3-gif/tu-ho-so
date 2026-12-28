@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 27/12/2026 — App (phiên cloud) · 3.695
+- Đã làm: gộp 3.694 (PR 759). 3.695 ghi chú Hôm nay: 📜 xem tất cả, ♻ tìm ghi chú đã mất, sao lưu đầu ngày mang ghi chú (js/04b8 mới, t492).
+- Việc chờ: anh thử ♻ trên máy thật (đã nối Drive); kế hoạch bỏ Scan cũ.
+
 ### 26/12/2026 — App (phiên cloud) · 3.694
 - Đã làm: gộp 3.693 (PR 758). 3.694: Hôm nay tự mang việc chưa xong sang hôm nay (t491) + Scan CCCD tổ trưởng theo tổ gần nhất (t474).
 - Việc chờ: kế hoạch bỏ Scan cũ (chưa duyệt); chưa xác nhận "note cũ bị mất" trên máy anh.

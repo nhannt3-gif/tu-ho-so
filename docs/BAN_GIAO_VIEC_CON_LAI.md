@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.695) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Hôm nay › 📜 | Danh sách ghi chú mọi ngày, tìm chữ được, bấm mở đúng ngày | |
+| 2 | 📜 › ♻ Tìm ghi chú đã mất (đã nối Drive) | Ghi "Đã quét: …" từng nguồn; có mẩu thì tích → Lấy lại → mẩu về đúng ngày | |
+| 3 | Ngày mai: 🛟 Sao lưu › So sánh | Bản mới có dòng "Ghi chú Hôm nay" khi máy thiếu | |
+
+**Ghi chú kỹ thuật 3.695:** GCTC.tatCa / timMat (nguồn: dsSaoLuuMay/Drive .lich, docFile ln:banCu, lich.json + revisions, thư mục _Hệ thống/lich muc n|id) / them (bỏ noteXoa) / goiSL; js/17 goi.lich (máy + du_phong), mucThieuTuSaoLuu.ghiHN. Giới hạn: mẩu mất quá ~30 ngày hoặc chưa từng lên Drive có thể không tìm lại được.
+
 ### Danh sách thử trên máy thật (3.694) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

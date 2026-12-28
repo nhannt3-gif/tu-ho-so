@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.695 — 27/12/2026 — Ghi chú Hôm nay: xem tất cả · tìm lại · sao lưu
+- **Nguồn:** anh 26/12 "em rà lại xem tất cả ghi chú cũ ghi ở đâu cho hiện ra lại". Rà mã: ghi chú gắn theo ngày tạo (phải bấm đúng ngày trên lịch); dòng xóa thường bỏ hẳn (chỉ ↶ lúc đó); bản sao lưu đầu ngày KHÔNG chứa ghi chú. Anh duyệt "Code 3.695 đủ 3 việc".
+- **① 📜 Tất cả ghi chú** (nút cạnh ↶ ở tiêu đề sổ): mọi mẩu mọi ngày — ▤ việc, ⬚ Note, 📓 họp (chủ trì, kết luận), ghi chép cũ — nhóm theo ngày (mới trước), ô tìm (bỏ dấu), bấm → mở đúng ngày.
+- **② ♻ Tìm ghi chú đã mất:** quét bản sao lưu đầu ngày (máy + Drive), _Hệ thống/lich.json + các phiên bản cũ Google Drive giữ, file thay đổi đồng bộ lịch (~30 ngày), bản cũ lúc chuyển lưu IndexedDB → mẩu không còn trong máy (mẩu anh đã xóa bỏ tích sẵn), ghi rõ nguồn đã quét → tích → Lấy lại về đúng ngày, bỏ dấu xóa. Chỉ thêm, không đè.
+- **③ Sao lưu:** bản đầu ngày trong máy + dự phòng Drive mang theo ghi chú (chimuc.json không đổi); 🛟 So sánh đếm ghi chú thiếu, Lấy lại thêm (không lấy mẩu anh đã xóa).
+- **Mã:** gói mới js/04b8-ghi-chu-tat-ca.js (GCTC); js/17 sao lưu; js/04b3 nút. **Phép thử:** t492 (7 ý).
+
 ## 3.694 — 26/12/2026 — Hôm nay tự mang việc chưa xong · Scan CCCD tổ trưởng mới nhất
 - **Nguồn:** anh 26/12 "tab hôm nay mấy note cũ bị mất, nên có chức năng nếu chưa thực hiện xong cứ mang sang ngày tiếp theo" + "về cách lấy tổ trưởng còn lấy tổ cũ nên lấy tổ mới nhất". Anh duyệt "Code 3.694 cả 2 việc".
 - **Kiểm "note cũ bị mất":** ghi chú gắn theo ngày tạo; trước chỉ nhắc việc chưa xong của ĐÚNG hôm qua và phải bấm tay → việc cách nhiều ngày không hiện ở hôm nay (vẫn còn ở ngày cũ trên lịch). Suy luận từ mã, chưa kiểm trên máy anh.
