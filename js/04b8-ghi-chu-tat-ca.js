@@ -14,12 +14,14 @@ var GCTC = (function(){
   M.loai = function(m){ return m.kieu==='hop' ? '📓 Họp' : m.kieu==='dong' ? (m.xong ? '✓ Việc' : '▤ Việc') : m.chung ? '✎ Ghi chép' : '⬚ Note'; };
   /* ---------- ① Tất cả ---------- */
   M.tatCa = function(){ var L = M.L(), ra = [], co = {};
-    (L.note || []).forEach(function(m){ var c = M.chu(m); if(!c || !m.ngay) return; ra.push({ngay:m.ngay, chu:c, loai:M.loai(m), xong:!!m.xong, ghim:!!m.ghim, id:m.id}); co[m.ngay] = 1; });
+    (L.note || []).forEach(function(m){ var c = M.chu(m); if(!c || !m.ngay) return; ra.push({ngay:m.ngay, chu:c, loai:M.loai(m), xong:!!m.xong, ghim:!!m.ghim, id:m.id, tu:m.tuNgay && m.tuNgay!==m.ngay ? m.tuNgay : ''}); co[m.ngay] = 1; });
     Object.keys(L.nhatKy || {}).forEach(function(ng){ var t = String((L.nhatKy[ng] || {}).text || '').trim();   /* ghi chép cũ chưa chuyển thành mẩu (ntData thường đã chuyển — không hiện 2 lần) */
       if(t && !(L.note || []).some(function(m){ return m.ngay===ng && m.chung; })) ra.push({ngay:ng, chu:t, loai:'✎ Ghi chép cũ', id:'nk_'+ng}); });
     return ra.sort(function(a, b){ return b.ngay.localeCompare(a.ngay); }); };
   M.mo = function(){ M.tim = ''; moHop('<div class="hop-tit">📜 Tất cả ghi chú</div><div class="gctc-dau"><input id="gctc-tim" placeholder="Tìm chữ trong ghi chú…" data-lenh="gctc.go" data-su="input">'+
-      '<button class="nho" data-lenh="gctc.timMat" title="Quét các nguồn còn giữ (sao lưu, Drive) tìm mẩu đã mất">♻ Tìm ghi chú đã mất</button></div><div id="gctc-ds"></div>'+
+      '<button class="nho" data-lenh="gctc.timMat" title="Quét các nguồn còn giữ (sao lưu, Drive) tìm mẩu đã mất">♻ Tìm ghi chú đã mất</button>'+
+      '<button class="nho" data-lenh="gctc.hoiGom" title="Chuyển mọi ghi chú các ngày trước về hôm nay (giữ ngày gốc)">📥 Gom về hôm nay</button>'+
+      (M.daGom().length ? '<button class="nho" data-lenh="gctc.traVe" title="Trả các mẩu đã gom về đúng ngày gốc">↩ Trả về ngày cũ</button>' : '')+'</div><div id="gctc-ds"></div>'+
       '<div class="hang-nut"><button class="nho" data-lenh="hop.dong">Đóng</button></div>', true); M.css(); M.ve(); setTimeout(function(){ var e = document.getElementById('gctc-tim'); if(e) e.focus(); }, 30); };
   M.ve = function(){ var e = document.getElementById('gctc-ds'); if(!e) return;
     var t = typeof boDau==='function' ? boDau(M.tim) : M.tim.toLowerCase(), ds = M.tatCa().filter(function(x){ return !t || (typeof boDau==='function' ? boDau(x.chu) : x.chu.toLowerCase()).indexOf(t)>=0; });
@@ -28,9 +30,41 @@ var GCTC = (function(){
     var MAX = 120;
     e.innerHTML = '<div class="gctc-dem">'+ds.length+' ghi chú · '+nh.length+' ngày</div>'+nh.slice(0, MAX).map(function(ng){
       return '<div class="gctc-ngay" data-lenh="gctc.ve1" data-v="'+ng+'" title="Mở ngày này"><b>'+lcDMY(ng)+'</b> <small>'+theo[ng].length+' · bấm để mở ngày</small></div>'+
-        theo[ng].map(function(x){ return '<div class="gctc-dong'+(x.xong ? ' xong' : '')+'" data-lenh="gctc.ve1" data-v="'+ng+'"><span class="gctc-loai">'+h(x.loai)+(x.ghim ? ' 📌' : '')+'</span> '+h(x.chu.length>220 ? x.chu.slice(0, 220)+'…' : x.chu)+'</div>'; }).join(''); }).join('')+
+        theo[ng].map(function(x){ return '<div class="gctc-dong'+(x.xong ? ' xong' : '')+'" data-lenh="gctc.ve1" data-v="'+ng+'"><span class="gctc-loai">'+h(x.loai)+(x.ghim ? ' 📌' : '')+(x.tu ? ' · từ '+lcDMY(x.tu) : '')+'</span> '+h(x.chu.length>220 ? x.chu.slice(0, 220)+'…' : x.chu)+'</div>'; }).join(''); }).join('')+
       (nh.length>MAX ? '<div class="rong">… còn '+(nh.length-MAX)+' ngày — gõ chữ để tìm.</div>' : ''); };
   M.ve1 = function(ng){ if(!ng) return; dongHop(); var d = lcNgay(ng); LICH.chon = ng; LICH.nam = d.getFullYear(); LICH.thang = d.getMonth(); if(typeof veLich==='function') veLich(); };
+  /* ---------- 3.696 (anh 28/12 "em gom hết cái ghi chú vào hiện tại" → "gom hết"): 📥 GOM TẤT CẢ VỀ HÔM NAY ----------
+     mọi mẩu của các ngày trước (việc ▤ cả đã xong, Note, 📓 họp, ghi chép cũ) → ngày hôm nay; giữ ngày gốc ở tuNgay (chữ "từ dd/mm"), dấu m.gom = lúc gom;
+     ghi chép kiểu cũ (mẩu chung / nhatKy) tách thành dòng (giữ tuNgay); ↶ hoàn tác ngay, hoặc "↩ Trả về ngày cũ" sau này (theo dấu gom). Không xóa chữ nào. */
+  M.canGom = function(){ var hn = lcISO(nay()), L = M.L(); return (L.note || []).filter(function(m){ return m.ngay && m.ngay<hn && (M.chu(m) || (m.dinh && m.dinh.length)); }); };
+  M.gom = function(){ var hn = lcISO(nay()), L = M.L(), luc = new Date().toISOString(), ds = M.canGom(), n = 0, cu = {}, moi = [];
+    var cuoi = (L.note || []).filter(function(m){ return m.ngay===hn; }).reduce(function(a, m){ return Math.max(a, m.thuTu===undefined ? -1 : m.thuTu); }, -1);
+    ds.sort(function(a, b){ return a.ngay.localeCompare(b.ngay) || ((a.thuTu||0)-(b.thuTu||0)) || (a.taoLuc||'').localeCompare(b.taoLuc||''); }).forEach(function(m){
+      cu[m.id] = {ngay:m.ngay, tuNgay:m.tuNgay, thuTu:m.thuTu, gom:m.gom};
+      if(m.chung && m.kieu!=='dong'){   /* ghi chép cả khối → dòng, giữ ngày gốc; dòng đầu dùng lại chính mẩu (không xóa mẩu nào — rào chặn mất của đồng bộ không vướng) */
+        var ds0 = String(m.nd || '').split('\n').filter(function(d){ return d.trim(); }), goc = m.tuNgay || m.ngay; cu[m.id].nd = m.nd; cu[m.id].chung = 1;
+        ds0.slice(1).forEach(function(d){ var x = {id:idMoi(), ngay:hn, nd:d.trim(), mau:'trang', kieu:'dong', xong:'', thuTu:0, tuNgay:goc, gom:luc, taoLuc:m.taoLuc || luc, suaLuc:luc}; moi.push(x); });
+        m.nd = (ds0[0] || '').trim(); m.kieu = 'dong'; m.xong = ''; delete m.chung; m.tuNgay = goc; m.ngay = hn; m.thuTu = ++cuoi; m.gom = luc; m.suaLuc = luc;
+        moi.forEach(function(x){ if(x.thuTu===0){ x.thuTu = ++cuoi; L.note.push(x); } });
+        if(L.nhatKy && L.nhatKy[goc]) L.nhatKy[goc] = {text:'', suaLuc:luc};
+      } else { if(!m.tuNgay) m.tuNgay = m.ngay; m.ngay = hn; m.thuTu = ++cuoi; m.gom = luc; m.suaLuc = luc; }
+      n++; });
+    if(!n) return 0;
+    if(typeof ghiHoanTac==='function') ghiHoanTac('gom '+n+' ghi chú về hôm nay', function(){ var K = M.L();
+      var idMoiDs = moi.map(function(x){ return x.id; }); K.note = K.note.filter(function(x){ return idMoiDs.indexOf(x.id)<0; });
+      Object.keys(cu).forEach(function(id){ var c = cu[id];
+        var m = K.note.filter(function(x){ return x.id===id; })[0]; if(!m) return;
+        if(c.chung){ m.nd = c.nd; m.chung = true; delete m.kieu; delete m.xong; } m.ngay = c.ngay; m.thuTu = c.thuTu; if(c.tuNgay) m.tuNgay = c.tuNgay; else delete m.tuNgay; if(c.gom) m.gom = c.gom; else delete m.gom; m.suaLuc = new Date().toISOString(); }); });
+    luu(); if(typeof henDongBoLich==='function') henDongBoLich();
+    return n; };
+  M.hoiGom = function(){ var n = M.canGom().length; if(!n) return bao('Không còn ghi chú nào ở các ngày trước.', 3);
+    hoi('📥 Gom '+n+' ghi chú về hôm nay?', 'Mọi mẩu của các ngày trước (việc cả đã xong, Note màu, cuộc họp, ghi chép cũ) chuyển sang hôm nay, mỗi mẩu ghi chữ xám "từ dd/mm". Không xóa chữ nào. Bấm ↶ để hoàn tác ngay, hoặc 📜 › ↩ Trả về ngày cũ sau này.', 'Gom '+n+' mẩu', function(){
+      var k = M.gom(); dongHop(); M.ve1(lcISO(nay())); bao('Đã gom '+k+' ghi chú về hôm nay · ↶ để hoàn tác.', 6); }); };
+  M.daGom = function(){ return (M.L().note || []).filter(function(m){ return m.gom && m.tuNgay && m.tuNgay!==m.ngay; }); };
+  M.traVe = function(){ var ds = M.daGom(); if(!ds.length) return bao('Không có mẩu nào đã gom.', 3);
+    hoi('↩ Trả '+ds.length+' mẩu về ngày cũ?', 'Các mẩu đã gom về hôm nay quay lại đúng ngày gốc (mẩu ghi chép cũ đã tách dòng thì các dòng về ngày gốc).', 'Trả về', function(){
+      var luc = new Date().toISOString(); ds.forEach(function(m){ m.ngay = m.tuNgay; delete m.tuNgay; delete m.gom; m.suaLuc = luc; });
+      luu(); if(typeof henDongBoLich==='function') henDongBoLich(); dongHop(); if(typeof veLich==='function') veLich(); bao('Đã trả '+ds.length+' mẩu về ngày cũ.', 5); }); };
   /* ---------- ③ sao lưu ---------- */
   M.goiSL = function(){ var L = lcData(); return {note:L.note || [], nhatKy:L.nhatKy || {}, viec:L.viec || []}; };
   /* mẩu trong 1 nguồn mà máy đang thiếu; boXoa: bỏ mẩu anh đã xóa (có dấu noteXoa) */
@@ -91,7 +125,7 @@ var GCTC = (function(){
     document.head.appendChild(s); };
   M.nut = function(){ return '<button class="nk-ht gctc-nut" data-lenh="gctc.mo" title="📜 Tất cả ghi chú mọi ngày · ♻ tìm ghi chú đã mất">📜</button>'; };
   gdDangKy('gctc', {   /* GD (js/39) nạp sau — gdDangKy xếp chờ */mo:function(){ M.mo(); }, go:function(el){ M.tim = el.value || ''; M.ve(); }, ve1:function(el){ M.ve1(el.getAttribute('data-v')); },
-    timMat:function(){ M.timMat(); }, veTat:function(){ M.KQ = null; M.ve(); }, layLai:function(){ M.layLai(); },
+    timMat:function(){ M.timMat(); }, hoiGom:function(){ M.hoiGom(); }, traVe:function(){ M.traVe(); }, veTat:function(){ M.KQ = null; M.ve(); }, layLai:function(){ M.layLai(); },
     chon:function(el){ var id = el.getAttribute('data-v'); if(el.checked) M.CHON[id] = 1; else delete M.CHON[id]; M.veMat(); }});
   return M;
 })();

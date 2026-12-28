@@ -12,6 +12,10 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 28/12/2026 — App (phiên cloud) · 3.696
+- Đã làm: gộp 3.695 (PR 760). 3.696 📥 gom tất cả ghi chú về hôm nay (anh chọn "gom hết"), ↶ / ↩ trả về; t492 9 ý.
+- Việc chờ: anh thử gom + ♻ trên máy thật; kế hoạch bỏ Scan cũ.
+
 ### 27/12/2026 — App (phiên cloud) · 3.695
 - Đã làm: gộp 3.694 (PR 759). 3.695 ghi chú Hôm nay: 📜 xem tất cả, ♻ tìm ghi chú đã mất, sao lưu đầu ngày mang ghi chú (js/04b8 mới, t492).
 - Việc chờ: anh thử ♻ trên máy thật (đã nối Drive); kế hoạch bỏ Scan cũ.

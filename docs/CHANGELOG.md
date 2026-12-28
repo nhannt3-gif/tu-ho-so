@@ -4,6 +4,12 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.696 — 28/12/2026 — Gom tất cả ghi chú về hôm nay
+- **Nguồn:** anh 28/12 "em gom hết cái ghi chú vào hiện tại" → chọn "gom hết" (cách B).
+- **📥 Gom về hôm nay** (hộp 📜): mọi mẩu các ngày trước — việc ▤ (cả đã xong), Note màu, 📓 họp, ghi chép kiểu cũ — chuyển sang hôm nay, giữ ngày gốc (`tuNgay`, chữ xám "từ dd/mm" trên mẩu và trong 📜). Ghi chép kiểu cũ cả khối tách thành từng dòng (dòng đầu dùng lại mẩu gốc — không xóa mẩu nào).
+- Hỏi xác nhận trước khi gom; ↶ hoàn tác ngay; 📜 › **↩ Trả về ngày cũ** trả các mẩu đã gom về đúng ngày gốc sau này.
+- **Mã:** js/04b8 (GCTC.gom / hoiGom / traVe / daGom), js/04b2 nhãn "từ dd/mm" trên Note. **Phép thử:** t492 thêm 2 ý (9 ý).
+
 ## 3.695 — 27/12/2026 — Ghi chú Hôm nay: xem tất cả · tìm lại · sao lưu
 - **Nguồn:** anh 26/12 "em rà lại xem tất cả ghi chú cũ ghi ở đâu cho hiện ra lại". Rà mã: ghi chú gắn theo ngày tạo (phải bấm đúng ngày trên lịch); dòng xóa thường bỏ hẳn (chỉ ↶ lúc đó); bản sao lưu đầu ngày KHÔNG chứa ghi chú. Anh duyệt "Code 3.695 đủ 3 việc".
 - **① 📜 Tất cả ghi chú** (nút cạnh ↶ ở tiêu đề sổ): mọi mẩu mọi ngày — ▤ việc, ⬚ Note, 📓 họp (chủ trì, kết luận), ghi chép cũ — nhóm theo ngày (mới trước), ô tìm (bỏ dấu), bấm → mở đúng ngày.

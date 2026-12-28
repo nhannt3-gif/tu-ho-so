@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.696) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Hôm nay › 📜 › 📥 Gom về hôm nay → Gom | Mọi ghi chú cũ hiện ở hôm nay, có chữ "từ dd/mm" | |
+| 2 | Bấm ↶ ngay sau đó | Về lại ngày cũ như trước | |
+| 3 | Máy thứ 2 sau đồng bộ | Thấy giống máy 1 | |
+
+**Ghi chú kỹ thuật 3.696:** GCTC.gom: m.ngay=hôm nay, m.tuNgay=ngày gốc, m.gom=lúc gom, thuTu nối sau mẩu hôm nay; mẩu chung (ghi chép khối) → kieu 'dong' dòng đầu + mẩu mới cho dòng sau, xóa nhatKy[ngày gốc]; không tạo dấu xóa (tránh rào chặn mất 3.692). traVe theo dấu m.gom.
+
 ### Danh sách thử trên máy thật (3.695) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

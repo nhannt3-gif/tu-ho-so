@@ -47,6 +47,19 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
    const th = mucThieuTuSaoLuu(j2); out.th = th.ghiHN.map(m=>m.id).join(',');
    SL_CHON = {j:j2, ngay:d(1), noi:'may'}; layLaiSaoLuu(); await w(100);
    out.layLaiSL = [!!L.note.find(m=>m.id==='s1' && m.ngay===d(9)), !L.note.find(m=>m.id==='m2')].join('|');
+   /* ⑤ 3.696 📥 Gom về hôm nay: mọi mẩu ngày trước (cả việc đã xong, họp, ghi chép chung) → hôm nay, tuNgay; ghi chép chung tách dòng giữ mẩu gốc; ↶ hoàn tác; ↩ trả về */
+   L.note = [{id:'a1', ngay:d(3), nd:'việc đã xong giả', kieu:'dong', xong:t, taoLuc:t, suaLuc:t}, {id:'a2', ngay:d(400), nd:'note giả', mau:'vang', taoLuc:t, suaLuc:t},
+     {id:'a3', ngay:d(9), kieu:'hop', nd:'họp giả', hop:{loai:'Giao ban', kl:[]}, taoLuc:t, suaLuc:t}, {id:'a4', ngay:d(12), nd:'dòng một\ndòng hai', chung:true, mau:'trang', taoLuc:t, suaLuc:t},
+     {id:'a5', ngay:hn, nd:'việc hôm nay', kieu:'dong', xong:'', thuTu:0, taoLuc:t, suaLuc:t}]; L.noteXoa = []; L.nhatKy = {};
+   GCTC.mo(); await w(80); document.querySelector('#hop [data-lenh="gctc.hoiGom"]').click(); await w(100); document.querySelector('#hop [data-lenh="f06.hoiOK"]').click(); await w(200);
+   const a4 = L.note.find(m=>m.id==='a4');
+   out.gom = [L.note.every(m=>m.ngay===hn), L.note.length, ['a1','a2','a3'].map(id=>L.note.find(m=>m.id===id).tuNgay).join(',')===[d(3), d(400), d(9)].join(','),
+     a4.kieu==='dong' && a4.nd==='dòng một' && !a4.chung && a4.tuNgay===d(12), L.note.some(m=>m.nd==='dòng hai' && m.tuNgay===d(12)), L.noteXoa.length, !L.note.find(m=>m.id==='a5').tuNgay].join('|');
+   out.chuTu = [...document.querySelectorAll('#nhat-ky .dong-tu, #nhat-ky .nt-ngay')].length>0;
+   hoanTac(); await w(100);
+   out.ht = [L.note.find(m=>m.id==='a2').ngay===d(400), L.note.find(m=>m.id==='a4').chung===true && L.note.find(m=>m.id==='a4').nd==='dòng một\ndòng hai', L.note.length].join('|');
+   GCTC.gom(); GCTC.mo(); await w(80); const tv = document.querySelector('#hop [data-lenh="gctc.traVe"]'); out.coTv = !!tv; if(tv){ tv.click(); await w(100); document.querySelector('#hop [data-lenh="f06.hoiOK"]').click(); await w(150); }
+   out.tv = [L.note.find(m=>m.id==='a3').ngay===d(9), L.note.find(m=>m.id==='a1').ngay===d(3), !L.note.find(m=>m.id==='a1').gom].join('|');
    /* ④ nguồn trên Drive (giả): lich.json + phiên bản cũ · file thay đổi đồng bộ lịch */
    const g0 = [window.coTheNoiDrive, window.baoDamDuong, window.timFileTrong, window.goiDrive, window.dsSaoLuuDrive, DR.sanSang];
    window.coTheNoiDrive = ()=>true; DR.sanSang = true; window.baoDamDuong = d0=>Promise.resolve(/lich$/.test(d0) ? 'tmLich' : 'tmHe'); window.timFileTrong = ()=>Promise.resolve({id:'fL'});
@@ -65,6 +78,8 @@ const o=[]; const ok=(t,d,c)=>o.push((d?'✓ ':'✗ ')+t+(c!==undefined&&!d?' �
  ok('② Lấy lại → mẩu về đúng ngày cũ; mẩu không tích không lấy (dấu xóa giữ); không trùng mẩu đang có', r.lay==='true|true|1|true', r.lay);
  ok('③ bản sao lưu đầu ngày trong máy mang theo ghi chú Hôm nay', r.sl, r.sl);
  ok('③ 🛟 so sánh: đếm ghi chú thiếu (không tính mẩu anh đã xóa) · Lấy lại thêm về đúng ngày', r.th==='s1' && r.layLaiSL==='true|true', r.th+' '+r.layLaiSL);
+ ok('⑤ 3.696 📥 Gom về hôm nay: mọi mẩu ngày trước (việc đã xong, Note quá 1 năm, họp, ghi chép chung tách dòng) → hôm nay, giữ ngày gốc, không xóa mẩu nào', r.gom==='true|6|true|true|true|0|true', r.gom);
+ ok('⑤ ↶ hoàn tác về đúng ngày cũ (ghi chép chung về nguyên khối) · 📜 › ↩ Trả về ngày cũ', r.ht==='true|true|5' && r.coTv && r.tv==='true|true|true', r.ht+' '+r.coTv+' '+r.tv);
  ok('④ quét Drive: phiên bản cũ của lich.json + file thay đổi đồng bộ lịch (chỉ mẩu ghi chú)', r.dr==='d1,d2|true', r.dr);
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,3).join(' | '));
  const sai = o.filter(x=>x.startsWith('✗')).length + (loi.length ? 1 : 0); console.log(sai ? '✗ '+sai+' sai' : '✓ t492 đạt hết');
