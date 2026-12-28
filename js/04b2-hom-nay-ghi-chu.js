@@ -774,6 +774,7 @@ function ntOHTML(m, ghimRieng){
   return '<div class="nt-o nt-'+(m.mau||'vang')+(m.ghim?' ghim':'')+'" draggable="true" data-keo="'+m.id+'">'+
     '<div class="nt-dau">'+
       (ghimRieng?'<span class="nt-ngay">'+lcDM(m.ngay)+'</span>':'')+
+      (!ghimRieng && m.tuNgay && m.tuNgay!==m.ngay ? '<span class="nt-ngay" title="Mẩu gom từ ngày '+lcDMY(m.tuNgay)+'">từ '+lcDM(m.tuNgay)+'</span>' : '')+   /* 3.696 */
       '<span class="nt-mau">'+mau+'</span>'+
       '<span class="nt-luu" id="nt-luu-'+m.id+'"></span>'+
       '<button class="nt-nut'+(m.ghim?' bat':'')+'" data-lenh="f04b2.ntDoiGhim" data-a1="'+m.id+'" title="Ghim — luôn hiện dù đổi ngày">📌</button>'+
