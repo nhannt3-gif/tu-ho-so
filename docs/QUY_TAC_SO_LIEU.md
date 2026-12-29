@@ -57,7 +57,7 @@ Bộ trường hợp **dữ liệu giả + đáp án**: `tests/chung/truong_hop_
 | QT-C-04 | C04-1 số tháng lãi | ✓ 1/1 | ✓ 1/1 |
 | QT-C-05 | C05-1 6 điểm sát ngưỡng | ✓ 6/6 | ✓ 6/6 |
 | QT-C-06 | C06-1 ĐVUT 99 → TT | ✓ 2/2 | ✓ 2/2 |
-| QT-C-09 | C09-1 File Tổ trưởng khác ngày → không ghép | ✓ 1/1 | ⏳ — anh chốt 30/10: chốt / so sánh thì chặn (file đối chiếu), xem hằng ngày cho kèm ⚠ — app 3.409: xem hằng ngày ghép File Tổ trưởng gần nhất, Mẫu 31 là chính (ấp theo Mẫu 31) + ⚠ Kiểm tra kỳ / Địa bàn; 📤 file đối chiếu chặn khi khác ngày. Phép thử C09-1 đo ở dựng kỳ (đang ghép) → cần đo ở file đối chiếu |
+| QT-C-09 | C09-1 File Tổ trưởng khác ngày → không ghép | ✓ 1/1 | ✓ 3.617 (t328: C09-1 đo ở 📤 file đối chiếu — chặn khi khác ngày; xem hằng ngày ghép File Tổ trưởng gần nhất + ⚠, app 3.409) — TK 2 cập nhật bảng 11/12 |
 | QT-C-10 | C10-1 món lệch ấp · C10-2 ấp 2 điểm · C10-3 điểm theo File Tổ trưởng | ✓ 6/6 | ✓ 6/6 |
 | QT-C-11 | C11-1 trực tiếp theo ấp, không theo GDXA · C11-2 ấp chưa có tổ | ✓ 3/3 | ✓ 3/3 (3.407: món trực tiếp ấp chưa có tổ → mã điểm trống) |
 | QT-C-12 | C12-12a trùng ngày phiên · 12b sau ngày phiên · 12c gia hạn · 12d trực tiếp · 12e tổ đổi điểm | ✓ 5/5 | ✓ 5/5 (3.407: ngày GD điểm = GDXA đa số trong Mẫu 31) |

@@ -8,7 +8,7 @@
 /* tên đơn vị in trên các mẫu Giao dịch xã — cùng khóa gdxC() (sửa ở đây = sửa ở khai báo riêng của mẫu) */
 var KB_TEN_GDX = [['04/TD Thông báo', [['donViTren', 'Tên NH cấp trên'], ['donViDuoi', 'Phòng giao dịch'], ['tenPGDTrongVanBan', 'Tên PGD trong văn bản'], ['diaDanh', 'Địa danh ("…, ngày")']]],
   ['12/GDX Bảng kê biên lai', [['m12DonVi1', 'Đơn vị dòng 1'], ['m12DonVi2', 'Đơn vị dòng 2']]],
-  ['💵 Giấy lĩnh', [['glPGD', 'Tên PGD (dòng đầu, trống = chấm)']]],
+  ['💵 Giấy lĩnh', [['glPGD', 'Tên PGD (dòng đầu — ⚙ Giấy lĩnh chọn Ghi sẵn / Để chấm)']]],
   ['🧾 Bảng kê', [['bkCQ1', 'Cơ quan dòng 1'], ['bkCQ2', 'Cơ quan dòng 2'], ['bkPGD', 'Phòng giao dịch (trống = chấm)']]]];
 function kbTenGDXHTML(){
   if(typeof gdxC!=='function') return '';

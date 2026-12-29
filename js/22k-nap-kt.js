@@ -586,10 +586,12 @@ function slKiemTra(ky, im){   /* im = tự kiểm ngầm (3.156): không khung c
       var nhom = /tháng trước/.test(x.ten) ? 4 : /Mã thôn|danh sách tổ trưởng|thiếu tên/.test(x.ten) ? 6 : 3;
       them(nhom, x.ten, x.ok, x.chu, x.chi);
     });
+    return nhuongMay().then(function(){   /* 3.648: nhường máy sau phép đối chiếu sẵn có */
     /* 3.90: Mẫu 7 bỏ khỏi tham chiếu (anh chốt). Số chuẩn TW khớp nhau (7) · Mẫu 31 ↔ số chuẩn TW (8) · KHĐ, tổ trưởng (3) */
     slKTTW(ky, B, them);
     slKTDsTo(B, them);   /* 3.108: Thông tin tổ trưởng ↔ Danh sách tổ (DSTO) ↔ Mẫu 31 */
     tvKiem(B, them);   /* 3.201: thành viên tổ ↔ Mẫu 01/TV (TƯ) — cần cho ra khỏi tổ */
+    return nhuongMay().then(function(){   /* 3.648: nhường máy giữa 2 nửa phép kiểm (bộ cỡ thật khóa máy ~1 s liền) */
     /* 4b. món đang vay tháng trước nhưng tháng này không còn dòng nào (Mẫu 31 giữ cả món tất toán trong năm) */
     if(Bt && Bt.hsTen==='Mẫu 31' && hs==='Mẫu 31'){
       var mat = [];
@@ -619,7 +621,8 @@ function slKiemTra(ky, im){   /* im = tự kiểm ngầm (3.156): không khung c
     xd.length ? 'Trong lúc hệ thống gộp điểm GD, cột Tên xã có thể ghi "… Vay trực tiếp". App lấy tên theo mã xã: File Tổ trưởng → Mẫu 31 (đa số) → danh mục ⚙ Cài đặt. Hết chênh = Mẫu 31 đã chuẩn lại.' : '',
     ['Mã xã', 'Tên chuẩn (app dùng)', 'Tên trên Mẫu 31', 'Số dòng'], xd, xd.length ? 'canh' : '');   /* 3.470 */
     return (co.hstd && co.dsto ? toNap(ky).then(function(K){ slKTAp(K, them); }).catch(function(er){ console.warn('Chưa kiểm được ấp / điểm GD', er); }) : null);   /* 3.401 QT-C-10 / 11 */
-  }).then(function(){
+    }); });
+  }).then(nhuongMay).then(function(){   /* 3.648: nhường trước bảng đối chiếu chéo (slDCTinh) */
     var dem = {ok:0, lech:0, canh:0};
     kq.forEach(function(x){ if(dem[x.kq]!==undefined) dem[x.kq]++; });
     SLM.kt[ky] = {luc:new Date().toISOString(), ban:APP_BAN, dau:slDauKy(ky), kq:kq, dem:dem, dc:slDCTinh(B)};   /* 3.90.1: bảng đối chiếu chéo */
@@ -973,7 +976,7 @@ function slTimRac(){
     }); }, Promise.resolve());
   }).then(function(){
     if(!(coTheNoiDrive() && DR.sanSang)) return 'khongDrive';
-    var giu = /^(meta\.json|khach_hang\.json(\.gz)?)$/, soNap = new RegExp('^('+SL_DMN_TEN.replace('.', '\\.')+'|DOI_CHIEU_(MON_)?APP_\\d{4}-\\d{2}-\\d{2}\\.csv)$');   /* 3.615: + File 2 DOI_CHIEU_MON_APP; file gói khác lập → KHO.laGiuTen */   /* 3.405: + file đối chiếu Tèo */   /* 3.400: sổ nạp không phải rác */
+    var giu = /^(meta\.json|khach_hang\.json(\.gz)?|td_[a-z0-9]+_.+\.json)$/i, soNap = new RegExp('^('+SL_DMN_TEN.replace('.', '\\.')+'|DOI_CHIEU_(MON_)?APP_\\d{4}-\\d{2}-\\d{2}\\.csv)$');   /* 3.615: + File 2 DOI_CHIEU_MON_APP; file gói khác lập → KHO.laGiuTen */   /* 3.405: + file đối chiếu Tèo */   /* 3.400: sổ nạp không phải rác */
     return Promise.all([baoDamDuong(slThuMuc()), baoDamDuong(D.cauHinh.thumuc+'/Số liệu')]).then(function(id){
       return Promise.all([slDSDrive(id[0], '_Hệ thống/so_lieu/'), slDSDrive(id[1], 'Số liệu/')]);
     }).then(function(r){ r[0].concat(r[1]).forEach(function(f){ if(dung[f.id] || (f.duong==='_Hệ thống/so_lieu/' && giu.test(f.ten)) || soNap.test(f.ten) || (typeof KHO!=='undefined' && KHO.laGiuTen && KHO.laGiuTen(f.ten))) return;

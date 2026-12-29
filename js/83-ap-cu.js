@@ -27,9 +27,10 @@ function apCuGan(p){   /* 3.416.1 (anh 31/10 "tốn 2 dòng … chỉ hiện khi
   if(!ds.length && !gl) return;
   if(ds.length) h += '<button type="button" class="nho pv-apcu-nut'+(bat ? ' bat' : '')+'" data-lenh="apcu.bat" data-p="'+coChuHTML(p)+'" title="Bật / tắt ghi chú tên ấp / KP cũ (chỉ tham khảo, không đổi số)">🏷 Tên ấp cũ'+(bat ? ' ▴' : ' ▾')+' <small>'+ds.length+'</small></button>';
   var glH = gl ? '<span class="pv-apcu pv-apcu-gl" title="'+coChuHTML(AP_CU_GIA_LOC_CHU)+'">🏷 '+coChuHTML(AP_CU_GIA_LOC_CHU)+'</span>' : '', dau = o.querySelector('.pv-dau-nut');
-  if(glH){ if(dau) dau.insertAdjacentHTML('beforebegin', glH); else h += glH; }   /* chữ Gia Lộc: dải tiêu đề LỌC ĐỊA BÀN (chỗ trống giữa số liệu và nút) */
-  if(!h) return;
-  var h1 = o.querySelector('.pv-hang1');
-  if(h1) h1.insertAdjacentHTML('beforeend', '<span class="pv-apcu">'+h+'</span>'); else o.insertAdjacentHTML('beforeend', '<div class="pv-apcu">'+h+'</div>');
+  /* 3.639 (anh 11/12 ảnh "giao diện bị như vậy khi mở Gia Lộc"): nút 🏷 Tên ấp cũ chèn vào hàng ô chọn → đè nút ↺ của ô Điểm GD / ấp. Nay: chữ Gia Lộc + nút cùng nằm
+     trên dải tiêu đề LỌC ĐỊA BÀN (chỗ trống trước nút Tìm tổ / Chip), không chen vào hàng ô chọn. */
+  if(dau){ if(glH || h) dau.insertAdjacentHTML('beforebegin', glH+(h ? '<span class="pv-apcu pv-apcu-dau">'+h+'</span>' : '')); }
+  else { if(glH) h += glH; if(!h) return; var h1 = o.querySelector('.pv-hang1');
+    if(h1) h1.insertAdjacentHTML('beforeend', '<span class="pv-apcu">'+h+'</span>'); else o.insertAdjacentHTML('beforeend', '<div class="pv-apcu">'+h+'</div>'); }
   if(bat && ds.length) o.insertAdjacentHTML('beforeend', '<div class="pv-apcu-ds">'+ds.map(function(m){ var x = AP_CU[m]; return '<div><b>'+coChuHTML(x[1])+'</b> <small>'+coChuHTML(m)+'</small> — '+coChuHTML(x[2])+'</div>'; }).join('')+'</div>');
 }

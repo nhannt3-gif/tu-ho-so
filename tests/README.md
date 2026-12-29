@@ -296,6 +296,75 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t436.js` | 3.622 KPDF.dongBo (Drive giả): đọc sổ lỗi không ghi đè sổ Drive; gọi lúc đang chạy → chạy bù 1 lượt. |
 | `node tests/t437.js` | 3.623 KQPDF.toCua (dữ liệu giả): cách mới = cách cũ từng dòng, đệm ẩn, thêm tổ dựng lại, nhanh hơn. |
 | `node tests/t438.js` | 3.624 Đ1 slDayMeta (3 máy giả + Drive giả): tải sổ lỗi không ghi đè; máy 3 thấy đủ; lượt sau tự ghi. |
+| `node tests/t439.js` | 3.625 DBN sổ số liệu (5 máy giả + Drive giả): ghi chen, lệch giờ, máy mới, xóa, lỗi liệt kê, cắm rút. |
+| `node tests/t440.js` | 3.626 DBN sổ Ma trận PDF (5 máy giả + Drive giả): ghi chen, lệch giờ, xóa, máy mới, cắm rút. |
+| `node tests/t441.js` | 3.627 DBN khối danh sách: KB2 ghi chen (máy B đóng app), lệch giờ, thùng rác lan, chặn xóa hàng loạt, cắm rút. |
+| `node tests/t442.js` | 3.627 DBN cài đặt: ghi chen cùng file khối, lệch giờ, Lấy từ Drive, cắm rút. |
+| `node tests/t443.js` | 3.628 Đ4 ma trận chốt 1 file, Đ5 trùng tên chọn bản sớm nhất, Đ6 không xếp hàng ghi đè, Đ7 giãn, đổi thư mục, nhật ký đồng bộ. |
+| `node tests/t444.js` | 3.629 TĐ1: bộ đệm tuhoso-may không phình qua 3 bản (máy chủ tạm đổi ?v=), mất mạng vẫn mở. |
+| `node tests/t445.js` | 3.630 công tắc đồng bộ chung (2 máy giả), 10C không năm, lọc Xã / Điểm / Hội, sắp cột; 3.631 đầu khung xem 1 hàng, 10C bỏ bảng tháng. |
+| `node tests/t446.js` | 3.634 TIEN tiến độ việc chạy ngầm: chữ / % / thanh, nhiều việc, Đang chạy, xong / lỗi, việc nhanh không hiện, việc ngầm thật (Drive giả), điện thoại. |
+| `node tests/t447.js` | 3.635 T3 DDOI: sổ thay đổi Drive — bỏ qua khi không đổi, quét khi máy kia sửa, quá 10 phút / lỗi / tắt / mất mạng quét đủ. |
+| `node tests/t448.js` | 3.636 T1 SheetJS 0.20.3 trong repo: nạp, máy cũ tự nâng, mất mạng dùng bản cũ, sai dấu không nạp, luồng phụ + xuất / đọc lại. |
+| `node tests/t449.js` | 3.637 xin lại quyền Drive theo cú bấm: việc ngầm không mở cửa sổ Google, hoãn + tự chạy sau khi có quyền, quyền sắp hết bấm thì xin trước, gộp lệnh đọc trùng. |
+| `node tests/t450.js` | 3.638 HNAM theo dõi 1 hộ cả năm: tính nhiều tháng (vào / ra 105, suy luận trả bằng gì, dư nợ, từng món), khớp báo cáo 1 tháng, hộp / in / Excel. |
+| `node tests/t463.js` | 3.664 In DS tổ A4 ngang: 12 cột, tuổi TT (NGAYSINHTT) / TP (danh bạ theo MATP, trống khi không phải khách), SĐT tổ phó, dư nợ tổ = tổng dư nợ Mẫu 31, dòng Cộng có dư nợ, TV / Có DN giữ cách cũ — File Tổ trưởng giả. |
+| `node tests/t464.js` | 3.665 Mẫu 10A 2 cột 5 trang: khung 100 ô đánh số theo trang (1–30 / 31–100), ô trống chấm, Tổng số; 5 trang (II · 5. · III đầu trang) với tổ 0 / 30 / 90 / 100 / 105 người, không tràn; Word 2 bảng 4 cột + 4 ngắt trang. |
+| `node tests/t470.js` | 3.671 Scan bản khôi phục: đồng bộ xóa hẳn ở máy kia bỏ ảnh trong máy (2 thứ tự), khôi phục ở máy kia giữ ảnh, tên tạm cột Tên, lọc ♻ Bản khôi phục, ⧉ trùng CCCD + Sắp xếp không tự xếp, nút trên thanh Chờ sắp xếp. |
+| `node tests/t471.js` | 3.672 ☁ Nối lại bản khôi phục từ Drive: đọc tên file (mặt, (n), PDF), kế hoạch ghép theo số CCCD (nối / nhiều bộ / không file / không số / Tài liệu / file đã thuộc bản khác), hộp xem trước + Nối (tên Drive, PDF + 2 mặt, bỏ ♻, không đẩy lại), chỉ đọc Drive, nút trên thanh. |
+| `node tests/t473.js` | 3.673 🪪 Scan CCCD: sổ tra (mã KH / CCCD / tên, tổ trưởng mới / cũ), ghép 2 mặt, lưu (giữ cũ / dùng mới → Thùng rác, tên file theo số CCCD), Dựng lại từ Drive (bổ sung / thêm / khớp / trùng / đã xóa, chỉ đọc), chốt chặn nhận / gửi, kiểm khi mở, ✓ Tra cứu KH, tab + nhóm Tủ tài liệu. |
+| `node tests/t474.js` | 3.674 🪪 Scan CCCD giao diện mới + QUET: thanh nút, Bảng 6 cột + huy hiệu gọn, chip đếm, LỌC ĐỊA BÀN dùng chung, TT còn thiếu CCCD → Quét gán đúng người, tờ photo → 1 người, ✏ Sửa / khai báo (k.tay giữ, khác ⚠, đổi tên → canDay), Khai chung tổ, Khung xem ↑ ↓, Danh sách / Cây, Xóa → Thùng rác, sắp cột + nhớ kiểu xem. |
+| `node tests/t474.js` | 3.674–3.675 🪪 Scan CCCD giao diện mới + QUET: thanh nút, Bảng 6 cột + huy hiệu gọn, chip đếm, LỌC ĐỊA BÀN dùng chung, TT còn thiếu CCCD → Quét gán đúng người, tờ photo → 1 người, ✏ Sửa / khai báo (k.tay giữ, khác ⚠, đổi tên → canDay), Khai chung tổ, Khung xem ↑ ↓, Danh sách / Cây, Xóa → Thùng rác, sắp cột + nhớ kiểu xem · ⑬ màn hẹp. Từ 3.693: cách hiện gọn (dải ⏳ chờ khai, cột Mã KH · Họ tên · Ấp · Tổ trưởng · Ngày · Trạng thái · Lưu, chip gọn, nhãn ⓘ, tổ trưởng lưu lúc quét). |
+| `node tests/t475.js` | 3.676 🪪 Scan CCCD ✏ Sửa bản quét: 2 cột + ảnh 2 mặt, khung App đọc từ thẻ, tra Mẫu 31 / DS tổ trưởng các kỳ → Chọn, Xã › Điểm › Ấp → tổ, Ctrl+Enter, thay mặt thẻ giữ ô đang gõ, lọc xã / ấp bản chưa có tổ, 💾 Xuất file. |
+| `node tests/t476.js` | 3.677 🪪 Scan CCCD nhận tổ trưởng: Mã TT trống (không vay / tất toán) theo số CCCD, mất số 0 đầu, CMND cũ trên thẻ, họ tên + ngày sinh, trùng tên cùng tổ → ⚠ không tự gán, Mã TT khác mã KH, TT cũ, chip thiếu, lúc quét, ✏ › 👑 Chọn giữ số. |
+| `node tests/t477.js` | 3.678 🪪 Scan CCCD luật gán tổ (TT → tổ mình · còn vay Mẫu 31 mới nhất → tổ · hết vay / TT cũ → chỉ ấp) + ✏ Sửa cây LỌC ĐỊA BÀN 'sccs' (chọn sẵn, không đổi lọc tab) + 💡 gợi ý (tổ cũ, ấp theo địa chỉ thẻ) + chọn tổ / tới ấp / Bỏ. |
+| `node tests/t478.js` | 3.679 🪪 Scan CCCD bản trùng: nhóm theo mã KH ⇄ số CCCD (Mẫu 31, DS tổ), người khác không gộp, chip ⧉ + huy hiệu + lọc cạnh nhau, Gộp giữ bản có ảnh + bổ sung tên / mã KH / file Drive, lúc quét nhận bản theo mã KH, Dựng lại Drive không thêm trùng. |
+| `node tests/t480.js` | 3.680 🪪 Scan CCCD quét theo luồng tab Scan cũ: ① Chỉnh (người × 2 mặt, ảnh gốc khung, chạm đổi chỗ giữa 2 người → tra lại, ▲▼ người, ⇄) · ② Xem PDF thẻ · ③ 5 việc (In / Lưu máy / Gửi / JPG / Lưu) · Lưu: đủ người rõ lưu luôn + dọn ảnh tạm, chưa rõ giữ hàng. |
+| `node tests/t481.js` | 3.681 Thanh bên vẽ 1 lần đủ mục: không lần vẽ nào thiếu 🪪 Scan CCCD / 🗂 Ma trận PDF, Scan CCCD sau Scan, bấm mở tab. |
+| `node tests/t482.js` | 3.682 🪪 Scan CCCD Tra trong hộp Sửa: vay + TT cũ / TT hiện tại cùng số / mã → 1 dòng đủ nhãn; Chọn đúng tổ / vai; TT không có Mẫu 31 vẫn dòng riêng. |
+| `node tests/t483.js` | 3.683 QUET đọc PDF nhiều trang (CCCD 2 thẻ / trang → 4 ảnh; photo mỗi trang 1 tờ) · ảnh thường 1 ảnh · Scan CCCD thanh chọn 💾 Lưu PDF / ☁ Lên Drive. |
+| `node tests/t484.js` | 3.684 Scan CCCD rà: thẻ hết hạn ⏰ · số lệch bản lưu · Mẫu 31 còn CMND cũ · bản khớp không báo · chip 🔎 Cần rà đếm / lọc · ⋯ Rà bản chưa đọc · Dừng. |
+| `node tests/t485.js` | 3.685 Quét CCCD ở form lưu như Scan CCCD: chưa có mã KH → khóa số, tên thật, tên Drive "số - Họ tên - CCCD"; có mã KH như cũ; dòng nhắc nơi lưu. |
+| `node tests/t486.js` | 3.686 Tab Scan không quét CCCD: Quét gì? có nút sang Scan CCCD; nhớ cũ → Tài liệu; dán ảnh → Scan CCCD. |
+| `node tests/t487.js` | 3.687 Gỡ 🔎 Rà CCCD cũ: không nạp js/42, hàm dùng chung còn, Quản lý không còn Rà, 🧹 Dọn ảnh ở ⋯ Scan CCCD. |
+| `node tests/t488.js` | 3.688 Lập chỉ mục bỏ qua kho riêng; khay chờ bỏ nhanh (kho riêng / đang hiện); Sao lưu nhận lại thông tin văn bản dựng lại, không trùng. |
+| `node tests/t488.js` | 3.688–3.689 Lập chỉ mục bỏ qua kho riêng; khay chờ bỏ nhanh (đầu khay + thanh dưới); Sao lưu nhận lại thông tin văn bản dựng lại, không trùng. |
+| `node tests/t489.js` | 3.690–3.691 Gỡ văn bản KQGD (13/GDX, trống số hiệu, file kho Ma trận PDF) khỏi tab Văn bản; gỡ dòng thừa Lập chỉ mục ở Scan CCCD; bản thật giữ, không gọi Drive. |
+| `node tests/t490.js` | 3.692 Nhật ký đồng bộ chặn mất hàng loạt theo từng ngăn (không rác / không dấu xóa); xóa vào rác, gỡ có dấu xóa, mất ít vẫn đẩy. |
+| `node tests/t491.js` | 3.694 Hôm nay › ▤ Dòng: việc chưa xong các ngày trước (≤60 ngày) tự mang sang hôm nay, giữ ngày gốc, báo số; việc xong / quá hạn / dòng trống ở lại; xem ngày cũ không chuyển; không mang trùng. |
+| `node tests/t492.js` | 3.695 Hôm nay › 📜 Tất cả ghi chú (nhóm ngày, tìm, mở ngày) · ♻ Tìm ghi chú đã mất (sao lưu, Drive giả: lich.json phiên bản cũ, file thay đổi) · sao lưu đầu ngày mang ghi chú + Lấy lại · 3.696 📥 gom tất cả về hôm nay (↶, ↩ trả về). |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

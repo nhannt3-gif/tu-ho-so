@@ -224,6 +224,641 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.697) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Chạy câu Mẫu 31 mới (file .sql / mini app) → Xuất Excel → nạp 1 file đó vào tab Số liệu | Nhận đúng "Mẫu 31", không báo nhầm Mẫu 18; tổng dư nợ đúng | |
+| 2 | Tab Tổ sau khi nạp 1 file | Tổ lên cây theo điểm GD, điểm GD đúng tên (từ Mẫu 31), số tổ viên + có dư nợ đúng | |
+| 3 | Tra cứu khách có 105 | Hiện số sổ + số dư 105 (không cần nạp Mẫu 18) | |
+| 4 | Nạp lại bộ cũ (Mẫu 31 + Mẫu 18 + Danh sách tổ) như trước | Vẫn nạp được, nhận đúng từng loại | |
+
+**Ghi chú kỹ thuật 3.697:** Nhận diện (js/22-so-lieu.js SL_LOAI): hstd can +`lai suat`, bỏ `khong:['ma diem giao dich']`; dnct +`khong:['lai suat']` → tách Mẫu 31 mới (có điểm GD + Lãi suất) khỏi Dư nợ chi tiết (bản hẹp: điểm GD + 105 + dư nợ + tình trạng, đôi khi có Ngày vay, nhưng KHÔNG có cột lãi suất/chương trình/lãi tồn); Mẫu 31 cũ (không điểm GD) vẫn hstd. **Chọn `lai suat`**: thử `muc vay` thì t328 (Mẫu 31 tối giản không có Mức vay) rớt 13/60; thử `ngay vay` thì t129/t130 (Dư nợ chi tiết CÓ Ngày vay) rớt — chỉ Lãi suất vừa có ở mọi Mẫu 31 vừa vắng ở mọi fixture Dư nợ chi tiết. Lưu ý: câu "Mẫu 18" anh từng đưa là truy vấn loan-detail giàu cột (có cả Lãi suất) — nếu nạp sẽ vào hstd, nhưng app chỉ cần 1 file Mẫu 31 nên không vấn đề. 105 đọc từ cột Mẫu 31 (slVaoDanhBa dòng 608–611, không cần dnct). Điểm GD tổ: js/22g-to.js `chung` + ['diem','tenDiem'] (KHÔNG ngayGD — nếu thêm ngayGD sẽ gán Ngày GDXA thô sớm, phá khuôn in GDX t179 + snapshot t276); toDiem31 vẫn chốt Ngày GDXA theo xã đa số. Số tổ viên giữ nguyên toKhach/toSoTo. File thật 30/11: hstd, 25.859 KU, dư nợ 758.904.696.648, 105 gắn 17.636 KH, 253 tổ lấy điểm từ Mẫu 31, 0 cảnh báo. Phép t493 (9/9); hồi quy đủ + hoiquy2 + t102/t104/t105/t124/t128/t129/t130/t179/t192/t276/t328 đạt. (Lib test bổ sung: jsqr, framework7, dompurify, heic-to, tesseract, qrcode-generator — chỉ chạy máy, không vào repo.)
+
+### Danh sách thử trên máy thật (3.696) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Hôm nay › 📜 › 📥 Gom về hôm nay → Gom | Mọi ghi chú cũ hiện ở hôm nay, có chữ "từ dd/mm" | |
+| 2 | Bấm ↶ ngay sau đó | Về lại ngày cũ như trước | |
+| 3 | Máy thứ 2 sau đồng bộ | Thấy giống máy 1 | |
+
+**Ghi chú kỹ thuật 3.696:** GCTC.gom: m.ngay=hôm nay, m.tuNgay=ngày gốc, m.gom=lúc gom, thuTu nối sau mẩu hôm nay; mẩu chung (ghi chép khối) → kieu 'dong' dòng đầu + mẩu mới cho dòng sau, xóa nhatKy[ngày gốc]; không tạo dấu xóa (tránh rào chặn mất 3.692). traVe theo dấu m.gom.
+
+### Danh sách thử trên máy thật (3.695) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Hôm nay › 📜 | Danh sách ghi chú mọi ngày, tìm chữ được, bấm mở đúng ngày | |
+| 2 | 📜 › ♻ Tìm ghi chú đã mất (đã nối Drive) | Ghi "Đã quét: …" từng nguồn; có mẩu thì tích → Lấy lại → mẩu về đúng ngày | |
+| 3 | Ngày mai: 🛟 Sao lưu › So sánh | Bản mới có dòng "Ghi chú Hôm nay" khi máy thiếu | |
+
+**Ghi chú kỹ thuật 3.695:** GCTC.tatCa / timMat (nguồn: dsSaoLuuMay/Drive .lich, docFile ln:banCu, lich.json + revisions, thư mục _Hệ thống/lich muc n|id) / them (bỏ noteXoa) / goiSL; js/17 goi.lich (máy + du_phong), mucThieuTuSaoLuu.ghiHN. Giới hạn: mẩu mất quá ~30 ngày hoặc chưa từng lên Drive có thể không tìm lại được.
+
+### Danh sách thử trên máy thật (3.694) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Hôm nay (▤ Dòng) có việc chưa tick hôm trước | Tự hiện ở hôm nay, chữ "từ dd/mm", dòng báo "Đã mang N việc" | |
+| 2 | Bấm ngày cũ trên lịch | Việc đã xong vẫn ở ngày đó; không chuyển gì | |
+| 3 | Scan CCCD người hết vay | Tổ trưởng = tổ trưởng hiện tại của tổ gần nhất (xám) | |
+
+**Ghi chú kỹ thuật 3.694:** js/04b2 dongMangSang + DONG_MANG (gọi trong veNhatKy js/04b3, chỉ khi LICH.chon = hôm nay); js/99n4 thongTin dùng o.toCu → M.T()[toCu].ten / KHO.toDanhBa.
+
+### Danh sách thử trên máy thật (3.693) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Scan CCCD › Tất cả | Không còn dòng (chưa có tên) / ♻ Khôi phục; số Tất cả = Tổ trưởng + Hộ vay (+ Khác) | |
+| 2 | Bấm dải ⏳ N bản chờ khai | Hiện đúng các bản đó, ✏ khai được; ✕ Về Tất cả | |
+| 3 | Cột Tổ trưởng | Người TT cũ / hết vay có tên tổ trưởng chữ xám | |
+| 4 | Cột Trạng thái | ✓ bản đủ; ⚠ rê chuột thấy lý do | |
+| 5 | Điện thoại | Ẩn Ngày · Lưu, còn Trạng thái | |
+
+**Ghi chú kỹ thuật 3.693:** js/99n4 bọc các hàm hiển thị của SCC (nạp sau js/99n3); loc 'cho' = nhom cxd; loc 'cxd' cũ tự đổi sang 'khai'. Bước tiếp (chưa làm): chuyển 4 nút của Scan cũ (Quản lý hồ sơ scan, Bổ sung ấp, Bản khôi phục, Nối lại từ Drive) rồi bỏ màn cũ — lập kế hoạch riêng.
+
+### Danh sách thử trên máy thật (3.692) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Xóa 1 văn bản thử → mở máy khác | Máy khác cũng bỏ (vào Thùng rác) như cũ | |
+| 2 | Dùng bình thường 1 ngày | Không có báo đỏ "Không đồng bộ: ngăn …" | |
+
+**Ghi chú kỹ thuật 3.692:** js/36b DBN.matNgan + kiểm trong DBN.day (sau rào tổng cũ). Nguyên nhân gốc làm 1 máy trống ngăn Văn bản: chưa rõ.
+
+### Danh sách thử trên máy thật (3.691) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tab Văn bản › dải vàng › 🧹 Gỡ | Hết mọi dòng KẾT QUẢ GIAO DỊCH TẠI ĐIỂM GIAO DỊCH; văn bản thật giữ | |
+
+**Ghi chú kỹ thuật 3.691:** js/06c vbKQGD nhận theo đầu trích yếu.
+
+### Danh sách thử trên máy thật (3.690) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tab Văn bản › dải vàng › 🧹 Gỡ | Hết dòng 13/GDX; văn bản thật giữ | |
+| 2 | Scan CCCD › dải vàng › 🧹 Gỡ N dòng | Chưa xác định giảm mạnh; Tổ trưởng 95 / Hộ vay 61 giữ | |
+| 3 | 🗂 Ma trận PDF › KQGD | Vẫn mở / đọc được như cũ | |
+
+**Ghi chú kỹ thuật 3.690:** js/06c vbKQGD + dsGoVb, dsKhoRieng + cccd/tl; js/99n3 M.thua / baoThua / goThua (hook ở M.chipHTML js/99n).
+
+### Danh sách thử trên máy thật (3.689) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Chip 📥 chờ khai › nhóm Khay › 🗑 Bỏ file kho riêng | Hết ảnh Scan chờ sắp xếp / file Ma trận PDF ở khay | |
+| 2 | Khay chờ, thanh dưới | Có 🗑 Bỏ file kho riêng cạnh Duyệt tất cả | |
+| 3 | Tab Văn bản › dải vàng › 🧹 Gỡ N mục | Hết dòng KQGD 13/GDX; văn bản thật giữ; Ma trận PDF vẫn đủ | |
+| 4 | Chạy lại 🗂 Lập chỉ mục | Không thêm file thư mục Scan / Ma trận PDF vào khay | |
+
+**Ghi chú kỹ thuật 3.689:** js/06c dsKhoRieng (+ TC.thuMuc.cho/hsv/ka), biet thêm anhDrive; js/06a veChoKhai gọi nutBoNhanhCho(false, true); js/04e thanh dưới nutBoNhanhCho(true); lệnh f05.boTatCa; js/06c vbKhoRieng / goVbKhoRieng, js/04c dải báo.
+
+### Danh sách thử trên máy thật (3.688) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Khay chờ › 🗑 Bỏ file kho riêng | Hết file Ma trận PDF ở khay; Drive còn nguyên | |
+| 2 | Gõ ô tìm, 🗑 Bỏ các file đang hiện | Chỉ bỏ file đang hiện | |
+| 3 | Dọn kho › 🛟 Sao lưu › So sánh bản trước hôm mất → Lấy lại | Văn bản đủ số hiệu / trích yếu, không trùng, chip chờ khai giảm | |
+| 4 | Chạy lại 🗂 Lập chỉ mục | Không thêm file Ma trận PDF vào khay; báo bỏ qua N file kho riêng | |
+
+**Ghi chú kỹ thuật 3.688:** js/06c KHO_RIENG_TM + laKhoRieng; js/10 gomTatCaDon bỏ thư mục gốc Ma trận PDF; js/05 choKhoRieng / choDangHien / boNhieuCho; js/17 mucThieuTuSaoLuu thêm .thay / .trung.
+
+### Danh sách thử trên máy thật (3.687) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tab Scan › 🗂 Quản lý hồ sơ scan | Không còn 🔎 Rà CCCD đã lưu | |
+| 2 | Scan CCCD › ⋯ | Có 🔎 Rà đọc lại; có 🧹 Dọn ảnh tải về khi máy có ảnh tải từ Drive | |
+
+**Ghi chú kỹ thuật 3.687:** xóa js/42; rsSo + sxHanCCCD ở đầu js/43; bỏ sxCatXuLy; lệnh scc.donAnh ở js/99n3.
+
+### Danh sách thử trên máy thật (3.686) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tab Scan › Quét | Hộp Quét gì? chỉ Tài liệu · Chữ ký + nút sang Scan CCCD | |
+| 2 | Bấm nút sang Scan CCCD | Mở tab Scan CCCD + hộp quét | |
+| 3 | Tab Scan, Ctrl+V ảnh CCCD | Ảnh vào Scan CCCD | |
+| 4 | Quét tài liệu, chữ ký như cũ | Không đổi | |
+
+**Ghi chú kỹ thuật 3.686:** js/35 SC_LOAI bỏ cccd, lệnh f35.sangSCC; js/12 napCheScan → tailieu; js/46 dán → SCC.nhanFile; js/81 scSangThe → SCC.nhanFile; js/99n2 thêm M.nhanFile.
+
+### Danh sách thử trên máy thật (3.685) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Sổ hộ vay › 🪪 Quét CCCD người chưa có mã KH, tích Lưu ảnh vào tủ | Bản ở Scan CCCD, tên "số - Họ tên - CCCD" | |
+| 2 | 01/TD › Quét CCCD người có mã KH | Như cũ "MãKH - Họ tên - CCCD" | |
+
+**Ghi chú kỹ thuật 3.685:** js/44 qcLuuTu: có số → `scc:1`; không mã KH → `khoaCCCD` + tên thật (SCC.ten).
+
+### Danh sách thử trên máy thật (3.684) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | ⋯ › 🔎 Rà đọc lại bản chưa đọc | Chạy lần lượt, có Dừng; xong báo số đọc được | |
+| 2 | Chip 🔎 Cần rà | Các bản có ⏰ / 🔎, rê chuột thấy lý do | |
+| 3 | Bản tổ trưởng / khách thẻ cũ | ⏰ thẻ hết hạn từ … | |
+
+**Ghi chú kỹ thuật 3.684:** `SCC.raCua(k)` → {ds, het} từ k.cccdDoc; `raHan` dùng toCCCDHan0 (js/22g, ngày ISO); thongTin bọc thêm o.ra / o.raHet; `raChay(tat)` dùng sxAnhDoc + docCCCD, Dừng = nút chung (QUET.dung).
+
+### Danh sách thử trên máy thật (3.683) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Quét CCCD từ PDF nhiều trang (thẻ trên nền trắng) | Đủ thẻ các trang ở ① Chỉnh | |
+| 2 | Quét Bản photo từ PDF nhiều trang | Mỗi trang tách 2 mặt | |
+| 3 | Tích vài bản → 💾 Lưu PDF | Ra file PDF 4 người / A4 | |
+| 4 | ☁ Lên Drive | Các bản lên Drive ngay | |
+
+**Ghi chú kỹ thuật 3.683:** `QUET.trangPDF(f, loai, to)` → [{goc, to}] (scDoThe js/81 cho CCCD); `to` bản photo nhiều trang = `tệp-trang`. SCC lệnh `luuPDF` / `lenDrive` (nạp HS.ds = D.scan trước).
+
+### Danh sách thử trên máy thật (3.682) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | ✏ Sửa bản tổ trưởng cũ còn vay → 🔎 Tra | 1 dòng `M31 • vay TT cũ` | |
+| 2 | Bấm Chọn | Tổ theo Mẫu 31 | |
+| 3 | Tổ trưởng hiện tại có vay → Chọn | Vai Tổ trưởng, tổ của mình | |
+
+**Ghi chú kỹ thuật 3.682:** `SCC.gopKQ(m31, tt)` gắn dòng TT vào dòng Mẫu 31 (`r.tt`); veKQ hiện thêm nhãn; sChon dùng r.tt khi TT hiện tại.
+
+### Danh sách thử trên máy thật (3.681) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở / tải lại app | Nhóm Tủ tài liệu có ngay 🗂 Ma trận PDF và 🪪 Scan CCCD, không hiện sau | |
+| 2 | Điện thoại: thanh dưới | Hiện bình thường | |
+
+**Ghi chú kỹ thuật 3.681:** js/23 cuối file: `dhVe(); dtVe();` → chạy ở DOMContentLoaded (nếu trang còn đang nạp).
+
+### Danh sách thử trên máy thật (3.680) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Quét bản mới (ảnh có sẵn, 2–4 người) | Tự mở ① Chỉnh, mỗi người Mặt trước \| Mặt sau, có ảnh gốc khung xanh | |
+| 2 | Chạm mặt sau người 1 rồi mặt trước người 2 | 2 ảnh đổi chỗ, dòng Người n ghi lại người | |
+| 3 | ✂ Chỉnh viền / bấm ảnh gốc | Màn kéo 4 góc; xong quay lại ① với ảnh mới | |
+| 4 | 🔄 Lật | Ảnh xoay 180° | |
+| 5 | Xem trước › | PDF thẻ 4 người / A4 | |
+| 6 | ③ 🖨 In / 💾 Lưu vào máy / 📤 Gửi Zalo / 🖼 JPG | Chạy, nút có ✓ | |
+| 7 | ③ 🗄 Lưu vào Scan CCCD | Người rõ lưu luôn; người chưa rõ → danh sách để kiểm | |
+
+**Ghi chú kỹ thuật 3.680:** `SCC.buoc1/2/3`, `SCC.B` (bước, ô chọn, PDF), `oList/oDat` (ô ảnh phẳng [trước, sau, …] → hàng người; đổi ô → traDong lại), `veGoc` (ảnh gốc + khung từ it.q.khung qua QUET.cv), `pdf()` lưu ảnh tạm `sccq_…` → dungPDFThe → `boTam` dọn. buocHTML dùng onclick SCC.buoc*().
+
+### Danh sách thử trên máy thật (3.679) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Chip ⧉ Trùng | Hiện các tổ trưởng bị lưu 2 lần, đứng cạnh nhau | |
+| 2 | Bấm ⧉ → ✓ Giữ bản đẹp | Còn 1 bản, đủ tên / mã KH / ảnh; bản kia ở Thùng rác | |
+| 3 | Bấm ↩ Hoàn tác ngay sau gộp | Bản kia về lại | |
+| 4 | Quét lại 1 tổ trưởng đã có bản | Hiện Giữ cũ / Dùng mới, không thêm dòng | |
+| 5 | ⋯ › Dựng lại từ Drive | Không thêm bản trùng | |
+| 6 | Vẫn còn trùng mà chip không nhận | Anh báo 2 dòng đó ghi mã KH / số gì (không gửi số thật) | |
+
+**Ghi chú kỹ thuật 3.679:** `SCC.khoa(ma, so)` → ['m…', 's…'] (+ quy đổi KHO.timCCCD / ttTheoSo / danh bạ cccd); `SCC.khoaK(k)`; `SCC.trung()` nối nhóm (cache theo D.scan + kỳ DS tổ); `SCC.gop(id)` / `SCC.gopGiu(id)`; keHoach Drive dùng chỉ mục theoK. timTT: có so / cmnd mà chỉ khớp họ tên + ns → nghi.
+
+### Danh sách thử trên máy thật (3.678) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Bảng Scan CCCD, người đã tất toán | Cột Tổ trưởng trống, cột Ấp có | |
+| 2 | Người còn vay | Tổ theo Mẫu 31 mới nhất | |
+| 3 | Tổ trưởng đang vay ở tổ khác | Vào tổ mình làm tổ trưởng | |
+| 4 | ✏ Sửa → cây LỌC ĐỊA BÀN | Chọn sẵn theo luật; chọn tổ → Lưu → Đã khai | |
+| 5 | ✏ Sửa người hết vay → 💡 Máy gợi ý | Có tổ cũ / ấp theo địa chỉ thẻ; bấm → cây nhảy | |
+| 6 | Chỉ chọn tới ấp → Lưu | Bản có xã / ấp, không tổ | |
+| 7 | Lọc của tab sau khi đóng hộp | Không đổi | |
+
+**Ghi chú kỹ thuật 3.678:** `SCC.conVay(c)` = mon>0 và kỳ danh bạ ≥ `slMau31Moi()`. `M.nguoi` → r.toTheo (tt / vay / ap / tp), r.toCu, r.toCuKy. `PV_DUNG.sccs` (S = M.S.db, sau = M.sauCay: chỉ coi là khai khi khác giá trị ban đầu toGoc / apGoc). Gợi ý `M.goiY`; chọn ấp → `M.S.apCay` → luuSua ghi k.xa / k.ap + tay.to. Ô Xã / Điểm / Ấp cũ (`M.veDBCu`) còn giữ làm dự phòng khi không có pvVeCay.
+
+### Danh sách thử trên máy thật (3.677) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Chip Tổ trưởng | Tổ trưởng không vay / đã tất toán (đã có CCCD) nay có nhãn TT | |
+| 2 | ▣ Khung xem 1 tổ trưởng | Dòng "Nhận TT theo" (mã KH / số CCCD / CMND cũ / họ tên + ngày sinh) | |
+| 3 | ⚠ Cần khai "Có thể là tổ trưởng …" → ✏ › 👑 → Chọn → Lưu | Thành TT, số CCCD trên thẻ giữ nguyên | |
+| 4 | Chip TT còn thiếu CCCD | Giảm đúng, chỉ còn tổ thật sự chưa có | |
+| 5 | Tổ trưởng vẫn chưa nhận | Anh báo em dòng Danh sách tổ ghi gì (Mã TT / số / ngày sinh) — không gửi số thật | |
+
+**Ghi chú kỹ thuật 3.677:** `SCC.timTT` (js/99n) + chỉ mục `ttSo0` (số 11 / 8 chữ số → thêm 0), `ttTen` (họ tên → các dòng, kèm `ns` yyyymmdd). `M.nguoi` nhận thêm theo số CCCD khi Mã TT trống (`ttTheoSo`, bỏ khi Mã TT khác mã KH). Ngày sinh: QR / Mẫu 31 (`M.ngay8`). Chip thiếu: tổ có bản vai `tt` cùng mã tổ coi là đã có.
+
+### Danh sách thử trên máy thật (3.676) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Scan CCCD › ✏ một dòng | Trái ô nhập, phải ảnh 2 mặt; khung App đọc từ thẻ | |
+| 2 | Bản chưa đọc ra tên → 🪪 Đọc lại → ↓ Dùng số này | Điền số, tự tra, bảng kết quả hiện | |
+| 3 | 🔎 Tra Mẫu 31 / 👑 Tra DS tổ trưởng theo họ tên | Đủ người trùng tên, có kỳ; tổ trưởng cũ ghi TT cũ | |
+| 4 | Bấm Chọn 1 dòng → 💾 Lưu (Ctrl+Enter) | Đủ tên / mã KH / CCCD / tổ; hết ⚠ | |
+| 5 | Xã › Điểm › Ấp → bấm tổ | Tổ đúng, lưu giữ khi nạp Mẫu 31 mới | |
+| 6 | 📷 / 🖼 thay mặt sau | Ảnh mới hiện, ô đang gõ không mất | |
+| 7 | ⚲ Lọc Xã → bản khai tay xã / ấp | Vẫn hiện trong danh sách | |
+| 8 | ▣ Khung xem → 💾 Xuất file | 3 file JPG nhẹ đúng tên | |
+
+**Ghi chú kỹ thuật 3.676:** "Mẫu 31 các kỳ" = danh bạ gộp `KHO.dsKhach()` (mỗi khách giữ bản kỳ mới nhất có mặt, trường `ky`) — chưa có bảng riêng từng kỳ; DS tổ trưởng các kỳ = `dsTTDs()`. Kết quả đọc thẻ lưu `k.cccdDoc` (`sxGhiDoc`). Thay mặt thẻ: `chuanAnhCT` + `luuAnhHS`, đặt `canDay` nếu đã lên Drive. Hộp không dùng `window.__k` / `veDiaBan` của hộp cũ (tránh sửa thẳng bản ghi trước khi Lưu).
+
+### Danh sách thử trên máy thật (3.675) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Điện thoại › Scan CCCD › ▦ Bảng | Họ tên · Mã KH · Tổ trưởng · Ấp · ✏ vừa màn; ⋯ ❓ thấy được | |
+| 2 | Điện thoại › ✏ trên 1 dòng | Hộp Sửa / khai báo các ô 1 cột, không tràn | |
+| 3 | Máy tính 1024px | ❓ không bị cắt mép phải | |
+
+**Ghi chú kỹ thuật 3.675:** chỉ thêm CSS cuối `SCC.CSS` (js/99n-scan-cccd.js); cột ẩn theo `nth-child(6/7)` của `.scc-ds` — đổi thứ tự cột Bảng phải sửa theo.
+
+### Danh sách thử trên máy thật (3.674) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tủ tài liệu › 🪪 Scan CCCD | Thanh nút như tab Scan; chip đủ số; Bảng Họ tên · Mã KH · Tổ trưởng · Ấp · Ngày · Lưu | |
+| 2 | + Quét bản mới | Hộp Quét gì? (CCCD · Bản photo CCCD · Chữ ký mờ) × Camera / Ảnh có sẵn; nhớ lần trước | |
+| 3 | Bản photo CCCD → ảnh tờ photo | 1 tờ ra 1 người đủ 2 mặt | |
+| 4 | Chip TT còn thiếu CCCD → 📷 Quét | Dòng mới gán đúng tổ trưởng đó | |
+| 5 | ⚲ Lọc → Xã / Hội / Tổ | Danh sách + số chip theo địa bàn; 📍 ✕ bỏ lọc | |
+| 6 | ✏ trên dòng ⚠ → khai tổ / tên → 💾 | Hết ⚠; nạp Mẫu 31 lại không mất ô đã khai | |
+| 7 | ▣ Khung xem · phím ↑ ↓ | Ảnh 2 mặt + số CCCD, chuyển người nhanh | |
+| 8 | 🌳 Cây địa bàn → bấm tổ | Về Bảng, lọc đúng tổ | |
+
+**Ghi chú kỹ thuật 3.674:** `QUET` (js/99mq) chỉ gom hàm sẵn có (QTL.anh, XLN.lam, sxChiaDoi, moManCG, moCamera, qcTrangPDF). Lọc địa bàn dùng `PV_DUNG.scc` + `pvGan` (phạm vi chung các tab) — bản chỉ lọc được khi có mã tổ khớp Danh sách tổ kỳ đang dùng. Khóa máy mới: `tuhoso_scc_xem`, `tuhoso_quet_chon`.
+
+### Danh sách thử trên máy thật (3.673) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tủ tài liệu › 🪪 Scan CCCD | Tab mở; báo nếu chưa nạp Danh sách tổ / Mẫu 31 kỳ 31/12 năm trước; danh sách bản CCCD đã lưu hiện đủ | |
+| 2 | 🖼 Chọn ảnh có sẵn → chọn 2–6 ảnh CCCD | Mỗi người 1 dòng, 2 mặt ghép đúng, số CCCD đọc được, Kết quả: Tổ trưởng / Hộ vay + tổ, ấp | |
+| 3 | Ảnh không đọc được số → gõ số / tên | Tra ra người ngay | |
+| 4 | Người đã có bản → Giữ bản cũ / Dùng bản mới → 💾 Lưu | Dùng bản mới: bản cũ vào Thùng rác; file Drive đúng tên | |
+| 5 | 📷 Webcam / camera | Chọn được webcam rời, chụp ra dòng mới | |
+| 6 | ☁ Dựng lại từ Drive | Hộp xem trước số Bổ sung / Thêm / Khớp / Trùng; Áp dụng → bản ♻ có lại tên, mã KH | |
+| 7 | Tra cứu KH › người có CCCD | Chip ✓ CCCD, bấm xem ảnh | |
+
+**Ghi chú kỹ thuật 3.673:** chốt chặn bọc `kdDbnAp` / `DBN.SO.kd.ap` (nhận) và `DBN.day` (gửi) — lệnh null cho `scan|id` / `kyAnh|id` không có trong `D.rac` / `daXoaHan` / ngăn khác thì hoãn 1 vi tác vụ rồi xét lại; nhật ký ở khóa máy `tuhoso_scc_chan`. Đếm bản CCCD ở `tuhoso_scc_dem`.
+
+### Danh sách thử trên máy thật (3.672) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Scan › ☁ Nối lại từ Drive | Hộp xem trước: số file đã đọc (~453), Nối được n, các nhóm giữ nguyên | |
+| 2 | Bấm ☁ Nối n bản | Các bản đó tên `cccd-<số>` như Drive, hết dấu ♻, nút ♻ Bản khôi phục giảm | |
+| 3 | Mở 1 bản vừa nối | Xem được ảnh / PDF; trên Drive không sinh file mới | |
+| 4 | Còn lại (nhiều bộ cùng số…) | Giữ nguyên, xem tay | |
+
+**Ghi chú kỹ thuật 3.672:** chỉ GET Drive; bản nối có driveId → `scanCanDay` không đẩy lại; 🧹 Sắp xếp sau đó dời PDF + 2 ảnh như bản thường.
+
+### Danh sách thử trên máy thật (3.671) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Scan › Bảng | Dòng trống tên hiện *♻ Khôi phục · ngày* (chữ nghiêng xám) | |
+| 2 | Thanh Chờ sắp xếp › ♻ Bản khôi phục | Chỉ còn bản khôi phục; bấm lại → đủ danh sách | |
+| 3 | Bản khôi phục đã đọc được số CCCD trùng khách đã có bản | Cột Trạng thái có ⧉ (rê chuột: tên bản đã có) | |
+| 4 | 🗂 Quản lý › ⏳ Chờ sắp xếp | Khối ⧉ Bản khôi phục trùng — không nằm ở ✓ Xác định chắc | |
+| 5 | Tích các bản ⧉ › 🗑 Xóa | Vào Thùng rác, khôi phục được | |
+| 6 | 2 máy: máy A xóa hẳn 1 bản scan trong Thùng rác → máy B đồng bộ | Máy B không hiện thanh đỏ "còn n bản scan có ảnh…" | |
+
+**Ghi chú kỹ thuật 3.671:** `kdXoaAnhScan` chỉ xóa ảnh trong máy (hs_<id>_matTruoc / _matSau / trang), không gọi Drive; `KD_RAC_BO` chỉ trong phiên (xh tới ở phiên sau → ảnh còn mồ côi, ít gặp vì 2 khóa cùng 1 file thay đổi). SKP.trung so số CCCD (cccd / khoaCCCD / cccdDoc / CCCD Mẫu 31 theo mã KH).
+
+### Danh sách thử trên máy thật (3.670)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Giấy lĩnh in | Tại Ngân hàng: Chính sách xã hội Gò Dầu | |
+
+**Ghi chú kỹ thuật 3.670:** gdxC gl670 + glTaiNHCach (js/26).
+
+### Danh sách thử trên máy thật (3.669)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Giấy lĩnh in | Có PHÒNG GIAO DỊCH GÒ DẦU | |
+| 2 | ⚙ › Để chấm | Dòng chấm ghi tay | |
+
+**Ghi chú kỹ thuật 3.669:** gdxC gl669 (tự điền 1 lần) + glPGDCach (js/26).
+
+### Danh sách thử trên máy thật (3.668)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mẫu 12, điểm > 15 tổ, 15 dòng, In sẵn tên | 2 tờ, STT tờ 2 từ 1 | |
+| 2 | Bỏ vài tổ rồi In / Word | Tổ bỏ không in | |
+
+**Ghi chú kỹ thuật 3.668:** GDX_M12 (bỏ chọn, chỉ trong bộ nhớ), gdxM12Phan (chia tờ) — js/26.
+
+### Danh sách thử trên máy thật (3.667)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Giao dịch xã › Mẫu 12 › 📝 Word, mở bằng Word | 1 trang, giống bản in, sửa được | |
+
+**Ghi chú kỹ thuật 3.667:** gdxHTML12Word + gdxWord12 (js/26); hsoDocx data-cao-than (js/25b).
+
+### Danh sách thử trên máy thật (3.666)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Sao kê toàn PGD theo chương trình / TK 105 | Nhanh hơn, số + bản in như cũ | |
+
+**Ghi chú kỹ thuật 3.666:** TDN_NF (js/04e) · coChuHTML đổi chuỗi (js/02).
+
+### Danh sách thử trên máy thật (3.665) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Hồ sơ Tổ › chọn tổ ~90 người › 10A › 👁 Xem | 5 trang; trang 1: 1–30 hai cột; trang 2: 31–100, ô trống chấm, "Tổng số: N tổ viên." | |
+| 2 | Trang 3 / 4 / 5 | Bắt đầu lần lượt "II.", "5.", "III."; trang 5 còn chỗ UBND ký | |
+| 3 | 🖨 In / 📄 Word | Bản in và Word cùng 5 trang, đầu trang như xem | |
+| 4 | Tổ có Trưởng ấp / Thư ký tên dài | Vẫn 5 trang, trang 1 vẫn đủ 1–30 | |
+
+**Ghi chú kỹ thuật 3.665:** thứ tự tổ viên vẫn theo Mã KH (3.449) — mẫu anh gửi xếp Tổ trưởng, Tổ phó đầu rồi theo tên: chưa đổi, chờ anh quyết.
+
+### Danh sách thử trên máy thật (3.664) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tra cứu KH › danh sách tổ (lọc 1 điểm, 1 Hội) › 🖨 In DS tổ | A4 ngang, 12 cột, tên không gãy dòng | |
+| 2 | Cột Tuổi TT / Tuổi TP | Tuổi tròn đến ngày số liệu; tổ phó không phải khách vay → trống | |
+| 3 | Cột SĐT tổ phó | Theo File Tổ trưởng (MOBILETP) | |
+| 4 | Cột Dư nợ tổ + dòng Cộng điểm | Khớp tổng dư nợ tổ trên Tra cứu / Tổ TK&VV cùng kỳ | |
+
+**Ghi chú kỹ thuật 3.664:** File Tổ trưởng không có ngày sinh tổ phó → tra danh bạ khách theo mã KH tổ phó (MATP); tổ chỉ có Thông tin tổ trưởng (không DSTO) thì SĐT tổ phó trống.
+
+### Danh sách thử trên máy thật (3.663)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | iPhone: Scan tài liệu 3 trang → 🖼 Gửi ảnh JPG → Zalo | Zalo nhận 3 ảnh | |
+| 2 | Máy tính: 📋 Chép ảnh → Ctrl+V vào Zalo PC | Dán được 1 ảnh | |
+
+**Ghi chú kỹ thuật 3.663:** scanNutJPG / scanDsJPG / scanGuiJPG / scanChepAnh (js/35); QTL.guiNhieu.
+
+### Danh sách thử trên máy thật (3.662)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Scan quét nhiều trang, đổi kiểu lọc trong hàng chờ | Màn hình không đứng; ảnh như cũ | |
+
+**Ghi chú kỹ thuật 3.662:** thêm gói bọc apLoc mới → thêm biến giữ bản cũ vào XLN.CHUOI + hàm lọc vào XLN.TEN_PHU (t461 ⑦ bắt).
+
+### Danh sách thử trên máy thật (3.661)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Scan quét nhiều trang / CCCD (máy văn phòng + iPhone) | Màn hình không đứng; ảnh như cũ | |
+
+**Ghi chú kỹ thuật 3.661:** XLN (cuối js/13) — thêm hàm mới vào bước hình học thì thêm tên vào XLN.TEN (t461 ① bắt lỗi rơi về cách cũ).
+
+### Danh sách thử trên máy thật (3.660)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Họp: gõ ngày 20/12, giờ 8h30, Hạn 18/12; bấm 📅 | Hiện 20/12/2026, 08:30; lịch máy mở được | |
+| 2 | Scan: quét 5 trang tài liệu | Ảnh như cũ, nhanh hơn rõ | |
+
+**Ghi chú kỹ thuật 3.660:** NGVN (js/21) — ô date ẩn .ngvn-an mang data-lenh nơi gọi; nenSang3 + gtBang (js/13).
+
+### Danh sách thử trên máy thật (3.659)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ghi chú dòng có ảnh | Chip 🖼 / 📄 nhỏ cùng hàng; bấm mở xem; 🗑 Gỡ ảnh được | |
+
+**Ghi chú kỹ thuật 3.659:** nkChipAnh + nkDinhHTML(m, boAnh) (js/04b2); nkGoXem.
+
+### Danh sách thử trên máy thật (3.658)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ghi chú › 📷 Chụp ảnh (laptop), chế độ 📄 Tài liệu | Khung xanh bám mép giấy; ảnh lưu đã cắt, nền trắng | |
+| 2 | Mở ảnh cũ trong ghi chú › ✂ Cắt viền / ⌗ Kéo 4 góc / ↺ Ảnh gốc | Cắt đúng; về gốc được | |
+| 3 | 📋 Chép ảnh → Ctrl+V vào Zalo PC; điện thoại 📤 Gửi | Ảnh đã cắt gửi được | |
+
+**Ghi chú kỹ thuật 3.658:** QTL (js/13b) dùng chung — chỗ khác cần quét gọi QTL.chup / QTL.chuan; NKQ (js/04b7) chỉ phần ghi chú; móc CG.tra (js/12).
+
+### Danh sách thử trên máy thật (3.657)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở app máy đã có ma trận chốt (bản cũ), xem lịch sử năm 1 khách | Như cũ; sau ~1 phút rảnh bản trong máy tự đổi dạng gọn | |
+
+**Ghi chú kỹ thuật 3.657:** MTT.gon (js/99k) · slHenGon(id, doi) (js/22) · tools/so_khoa_may.py + tests/khoa_may.json + kiem.py khoa_may_la.
+
+### Danh sách thử trên máy thật (3.656)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ghi chú: Enter / Backspace / kéo thả Note màu / 📎 | Như cũ | |
+
+**Ghi chú kỹ thuật 3.656:** bộ nghe khối ghi chú cuối js/04b2 (focusout, drag, touch) và js/04b3 (focusin/out, keydown, mousedown).
+
+### Danh sách thử trên máy thật (3.655)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 2 máy cùng ghi TO-DO | ~1 phút sau 2 máy đủ dòng | |
+| 2 | 💾 Sao lưu › Nhật ký đồng bộ | Có dòng sổ "Lịch · ghi chú" | |
+
+**Ghi chú kỹ thuật 3.655:** DBL (js/36e); DBN sổ 'lc' (TEN_SO 'Lịch · ghi chú'); bọc dayLichLenDrive / gopLich / taiLichTuDrive.
+
+### Danh sách thử trên máy thật (3.654)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở app ở Hôm nay | Cột Xã · Tổ hiện ngay | |
+| 2 | Vừa mở app vừa gõ ghi chú | Ít giật; chip ⚡ dựng sẵn chờ lúc rảnh | |
+
+**Ghi chú kỹ thuật 3.654:** GCDB.danhBa / coNguon / choDB; SL_THAO_TAC (js/22-so-lieu).
+
+### Danh sách thử trên máy thật (3.653)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở app (lần đầu sau cập nhật) rồi chờ 1–2 phút | Bảng cũ tự chuyển ngầm | |
+| 2 | Mở lại app, đổi kỳ | Nhanh, ít giật hơn; số liệu y như trước | |
+
+**Ghi chú kỹ thuật 3.653:** sl_b_* có cờ gon=1; slCotGon / slBangGon / slJsonThay / slHenGon / slChayGon.
+
+### Danh sách thử trên máy thật (3.652)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Việc giao → TO-DO → tick xong | Cuộc họp hiện ✓ xong | |
+| 2 | Việc giao hạn đã qua | ⏰ quá hạn + chip Cần xử lý | |
+| 3 | 📋 Chèn mẫu, 🖨 In biên bản | Đủ đề mục, ảnh, chỗ ký | |
+
+**Ghi chú kỹ thuật 3.652:** NKH.tt / quaHan / mau / goiTP / hopDB / coNgay; GCDB ngoài 'nkhl'; D.cauHinh.hopMau.
+
+### Danh sách thử trên máy thật (3.651)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Gõ ghi chú lúc app đồng bộ Drive | Không nháy, không mất chữ | |
+
+**Ghi chú kỹ thuật 3.651:** veNhatKy so e._h (HTML lần trước); giữ activeElement theo id / data-a1.
+
+### Danh sách thử trên máy thật (3.650)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 📓 Họp › ＋ Ghi cuộc họp, gõ nội dung, đóng, mở lại | Nội dung còn nguyên | |
+| 2 | Việc giao có hạn → TO-DO | Dòng TO-DO ngày hạn có 📍 tổ | |
+| 3 | 🖨 In biên bản | Mở bản in đủ mục | |
+
+**Ghi chú kỹ thuật 3.650:** NKH (js/04b6); mẩu kieu 'hop' + trường hop; ntCheDo 'hop'; GCDB.dangKyNgoai / veK / idGoi.
+
+### Danh sách thử trên máy thật (3.649)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Bấm ✓ Xác nhận n | Dòng tự nhận có ✓ như chọn tay; ↶ về như cũ | |
+
+**Ghi chú kỹ thuật 3.649:** GCDB.demTuNhan / xacNhan; nút trong GCDB.nut.
+
+### Danh sách thử trên máy thật (3.648)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở app, đổi kỳ, cuộn / gõ ghi chú trong lúc dựng | Mượt hơn, không đứng 1 giây | |
+| 2 | Số liệu các báo cáo | Y như bản trước | |
+
+**Ghi chú kỹ thuật 3.648:** slMoBangDan / SL_CHUAN_NHO (js/22-so-lieu); nhuongMay trong slKiemTra; twTinh31 tgK.
+
+### Danh sách thử trên máy thật (3.647)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Bấm tiêu đề Tổ 3 lần | ▲ → ▼ → thứ tự ghi; dòng trống cuối | |
+| 2 | 📎 › 📷 Chụp ảnh trên máy tính có webcam | Khung camera, chụp, Xong → ảnh kèm dòng | |
+
+**Ghi chú kỹ thuật 3.647:** GCDB.oCot / dauBang / sapXem / doiSx; CAM.cb (js/12c) — xongCam trả ảnh cho cb; NK_CAM_CU (js/04b2).
+
+### Danh sách thử trên máy thật (3.646)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Gõ dòng có CCCD / số KU / 'hộ <tên>' | Xem trước '📍 sẽ gắn: Tổ …' trước Enter | |
+| 2 | Mở app → vào tab Tổ ngay | Có đủ tổ (không trống) | |
+
+**Ghi chú kỹ thuật 3.646:** GCDB.chiMuc (cc / ku / ten), doHS, doHo, xem; choKy chờ KHO.soBang() > 0.
+
+### Danh sách thử trên máy thật (3.645)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Gõ tên tổ ở ô Tổ (trên ô Gõ việc), Enter, rồi ghi 2 việc | 2 dòng 📍✓ cùng tổ | |
+| 2 | Bấm 📍 dòng cũ → chọn Xã › Hội › gõ tổ | Lọc đúng, bấm tổ lưu | |
+
+**Ghi chú kỹ thuật 3.645:** GCDB.G (chọn ghi mới, trong phiên) / C (hộp); GCDB.hang dùng chung; KM = kỳ Mẫu 31 mới nhất; bọc dongGoThem / dongThem.
+
+### Danh sách thử trên máy thật (3.644)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Bấm 📍＋ dòng Huỳnh Văn Tùng → chọn tổ | 📍✓ Xã › Tổ | |
+| 2 | Dòng Tổ Nguyễn Minh Luân (mã KH tổ khác) | 📍 ? — bấm chọn | |
+
+**Ghi chú kỹ thuật 3.644:** mẩu ghi chú thêm trường `dbTo` (mã tổ chọn tay); GCDB.chon / veHop / ghi; GCDB.do nhận mẩu hoặc chữ.
+
+### Danh sách thử trên máy thật (3.643)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở app ở Hôm nay, chờ vài giây | Dòng TO-DO có 📍 Xã › Tổ | |
+| 2 | ⇅ Sắp theo địa bàn | Gom theo Xã › Điểm GD › Tổ | |
+
+**Ghi chú kỹ thuật 3.643:** GCDB.choKy / GCDB.daThu / GCDB.dangNap; dsTen có khóa tên ngắn (du:0).
+
+### Danh sách thử trên máy thật (3.642)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | TO-DO LIST có dòng "Tổ <tên tổ trưởng> …" / mã KH | Hiện 📍 Xã › Tổ | |
+| 2 | Bấm ⇅ Sắp theo địa bàn | Gom theo Xã › Điểm GD › Tổ, dòng chưa rõ cuối; ↶ về như cũ | |
+
+**Ghi chú kỹ thuật 3.642:** GCDB (js/04b5) — GCDB.do / nhan / sap / sapNgay; js/04b3 gọi có typeof.
+
+### Danh sách thử trên máy thật (3.641)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 📈 Theo dõi hộ vay cả năm (lần đầu) | Thanh tiến độ Kiểm tra kỳ / Chốt từng tháng; tháng Đạt có số; chưa Đạt ghi thiếu file | |
+
+**Ghi chú kỹ thuật 3.641:** MTT.kiemKy (js/99k) gọi slKiemTra(th, true) khi slDanhGia(th).daKiem = false.
+
+### Danh sách thử trên máy thật (3.640)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 📈 Theo dõi hộ vay cả năm 1 khách | T9, T10, T11 có số; T11 có số dư 105 đầu tháng; T1–T8 ghi lý do | |
+
+**Ghi chú kỹ thuật 3.640:** MTT.dongSo / MTT.lyDo / MTT.loiDoc (js/99k); slMoGZ trả đối tượng (không parse lại).
+
+### Danh sách thử trên máy thật (3.639)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Lọc Phường Gia Lộc ở Sao kê / Tra cứu | Không chữ đè; nút Tên ấp cũ ở dải tiêu đề | |
+
+**Ghi chú kỹ thuật 3.639:** apCuGan chèn trước `.pv-dau-nut` (span .pv-apcu.pv-apcu-dau).
+
+### Danh sách thử trên máy thật (3.638)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Tra cứu 1 khách › 📈 Theo dõi cả năm | 3 bảng; tháng có Mẫu 31 có số; đầu có ngày vay | |
+| 2 | So 1 tháng với báo cáo Sao kê TK 105 cùng tháng | Dư nợ, trả lãi, trả gốc khớp (số dư 105 có thể khác nếu Sao kê khác ngày Mẫu 31) | |
+| 3 | Báo cáo Sao kê TK 105 › bấm Mã KH | Mở theo dõi cả năm | |
+
+**Ghi chú kỹ thuật 3.638:** MTT.lichSu / COT_KH (js/99k); HNAM.tinh (thuần) / ve / inHTML / aoa (js/99l); lệnh hnam.mo / nam / in / excel.
+
+### Danh sách thử trên máy thật (3.637)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Để app mở > 1 giờ trên máy tính rồi dùng tiếp | Không bị hỏi đăng nhập; nếu chip vàng "chờ cấp lại quyền" thì bấm bất kỳ đâu là xanh lại | |
+
+**Ghi chú kỹ thuật 3.637:** drVuaBam / drBamGiaHan / DR.choQuyen / DR.bamLuc / DR.BAM_GIA (js/06c); xepHangCho gộp GET trùng.
+
+### Danh sách thử trên máy thật (3.636)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Nạp lại bộ file Excel quen thuộc | Số dòng / số liệu như cũ | |
+| 2 | Xuất 1 báo cáo Excel | Mở được | |
+
+**Ghi chú kỹ thuật 3.636:** THU_VIEN xlsx {url:'js/thu_vien/xlsx-0.20.3.full.min.js', khoa:'xlsx@0.20.3'}; tvKhoa / tvUrl / tvMa (js/01).
+
+### Danh sách thử trên máy thật (3.635)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 2 máy mở app; máy kia thêm ghi chú | Máy này thấy trong ~1 phút | |
+
+**Ghi chú kỹ thuật 3.635:** DDOI.coDoi / GIAN 10 phút / localStorage tuhoso_ddoi_tok.
+
+### Danh sách thử trên máy thật (3.634)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Để app tự lấy 10C / đồng bộ | Ô trạng thái hiện tên việc + n/tổng · %, xong báo ✓ | |
+| 2 | Bấm ô trạng thái khi đang chạy | Hộp có mục Đang chạy | |
+| 3 | iPhone | Thanh tiến độ trên thanh đáy | |
+
+**Ghi chú kỹ thuật 3.634:** TIEN.CHO = 700 ms; vẽ lại 0,5 s khi còn việc; mã việc: p10c, kpdf, slday, slkeo, kdday, kdkeo, dbn_<sổ>, ch, mtt, mttxl, hangcho.
+
+### Danh sách thử trên máy thật (3.633)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Mở app | Dưới tên app hiện tên đơn vị · số mục | |
+
+**Ghi chú kỹ thuật 3.633:** #tb-donvi (js/23) cập nhật trong capNhatDau (js/20).
+
+### Danh sách thử trên máy thật (3.632)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Có bản mới, mở app | Tự tải lại lên bản mới, không phải bấm | |
+
+**Ghi chú kỹ thuật 3.632:** BMN.kiemMo / tuCapNhat / TU_LAN = 2.
+
+### Danh sách thử trên máy thật (3.631)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Ma trận PDF › bấm 1 bản PDF | Đầu khung 1 hàng, PDF cao | |
+| 2 | Tab 10C | Không còn bảng T1–T12 | |
+
+**Ghi chú kỹ thuật 3.631:** .mtp-dau / .mtp-dau-ten (M.CSS); 10C ẩn ma trận khi typeof P10C!=='undefined'.
+
+### Danh sách thử trên máy thật (3.630)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Máy còn bản cũ mở app (có mạng) | Phủ màn hình, bấm Cập nhật vào bản mới | |
+| 2 | 💾 Sao lưu › Tắt cho mọi máy (máy tính) → mở iPhone | iPhone cũng tắt; bật lại tương tự | |
+| 3 | Ma trận PDF › 10C: lọc Xã / Điểm / Hội, bấm tiêu đề cột | Lọc đúng, sắp ▲▼ | |
+| 4 | Máy có quyền chỉ đọc: 10C › 🔄 Lấy ngay | 10C cũ ~13 tổ | |
+
+**Ghi chú kỹ thuật 3.630:** DBN.rieng / chung / doiChung; lệnh dbn.doiChung; P10C.LOC / SX / locNhom / thSx; lệnh p10c.loc / sx / boLoc.
+
+### Danh sách thử trên máy thật (3.629)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Sau khi app tự cập nhật, tắt mạng mở app | Vẫn mở được | |
+
+**Ghi chú kỹ thuật 3.629:** dt-sw.js BAN = KHO bỏ tiền tố; fetch: c.delete(req, {ignoreSearch:true}) rồi put; activate dọn ?v= ≠ BAN.
+
+### Danh sách thử trên máy thật (3.628)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 💾 Sao lưu › Nhật ký đồng bộ | Có lượt Nhận về / Gửi đi, không lỗi lặp | |
+| 2 | Tắt mạng iPhone, sửa ghi chú, bật lại | Ghi chú lên Drive, máy tính thấy | |
+
+**Ghi chú kỹ thuật 3.628:** goiDrive tuyChon.khongCho; slGhiBlob(…, khongCho); DBN.gian / LOI / nk / ghiNK / nkHTML / ganTM; lệnh `dbn.doi`.
+
+### Danh sách thử trên máy thật (3.627)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 2 máy thêm ghi chú / văn bản gần cùng lúc, 1 máy đóng app | Máy còn lại / mở sau thấy đủ | |
+| 2 | Đổi 1 cài đặt trên iPhone | Máy tính mở lại thấy | |
+
+**Ghi chú kỹ thuật 3.627:** kdDbnChup / kdDbnAp / kdDbnLoc (bọc gopTuRemote); chDbnLoc / chDbn; DBN.CHAY (khóa lượt), chặn xóa hàng loạt trong DBN.day.
+
+### Danh sách thử trên máy thật (3.626)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 2 máy cùng lưu PDF vào Ma trận PDF | Cả 2 máy thấy đủ; Drive › Ma trận PDF có `td_kp_…json` | |
+
+**Ghi chú kỹ thuật 3.626:** KPDF.dbnDangKy / dbnChuan / DBN_BO; base đọc bằng DBN.locGoc.
+
+### Danh sách thử trên máy thật (3.625)
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Máy tính nạp bảng, iPhone nạp bảng khác / xóa 1 bảng; mở lại cả 2 | 2 máy giống nhau | |
+| 2 | Drive › Tủ hồ sơ › _Hệ thống › so_lieu | Có thêm file `td_sl_…json` nhỏ, meta.json vẫn còn | |
+
+**Ghi chú kỹ thuật 3.625:** DBN.TT[sổ] lưu IDB `dbn_<sổ>` {tem, goc (băm), da, moc}; liệt kê lùi mốc 15 phút; khóa sổ sl: b|ô, x|ô, k|tháng, g|khóa (ndt, dbLuc gộp kiểu cũ); bảng choDay = {__cho:1} (chặn đè, chưa đẩy).
+
 ### Danh sách thử trên máy thật (3.624)
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

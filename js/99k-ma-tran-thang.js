@@ -25,6 +25,10 @@ var MTT = (function(){
   M.nen = function(rows){ var ks = M.khoa(rows), cot = {}, i = 0;   /* nén từng nhóm 15 cột, nghỉ giữa nhóm */
     var mot = function(){ if(i>=ks.length) return Promise.resolve({n:rows.length, cot:cot}); var c = slNen(rows, ks.slice(i, i+15)); for(var k in c) cot[k] = c[k]; i += 15; return M.nghi().then(mot); };
     return mot(); };
+  /* 3.657 (anh 12/12 "lưu trữ thống nhất" → "code hết và gộp"): lưu máy dạng bảng GỌN như kho số liệu (cột số → Float64Array, chỉ mục từ điển → Uint16/Int32Array)
+     — đọc IndexedDB nhanh hơn nhiều (Mẫu 31: 330–400 ms → ~50 ms); Drive vẫn JSON mảng thường (slJsonThay); bản cũ đọc ra → tự đổi khi máy rảnh (slHenGon). Đang chốt thì không đổi (khỏi ghi đè bản mới). */
+  M.gon = function(o){ if(!o || o.gon || typeof slBangGonCot!=='function' || M.dangChot) return o; var x = {}; for(var k in o) if(Object.prototype.hasOwnProperty.call(o, k)) x[k] = o[k];
+    ['mon', 'to', 'diem'].forEach(function(k){ if(x[k] && x[k].cot) x[k] = slBangGonCot(x[k]); }); x.gon = 1; return x; };
   M.dung = function(K, thang){
     var B = K.B || {}, goc = kcGoc(B) || [], c = typeof MCH!=='undefined' ? MCH.ctx(K) : null;
     var trM = c ? MCH.TRUONG.filter(function(f){ return f.gop.indexOf('mon')>=0; }) : [];
@@ -53,20 +57,64 @@ var MTT = (function(){
     return M.dangChot = M.napSo().then(function(){ return KHO.nap(thang); }).then(function(K){ if(!K || !K.B) throw new Error('Chưa dựng được số liệu '+kyVN(thang));
       var x = null, n = {}; return M.dung(K, thang).then(function(d){ x = d; return M.nen(x.mon); }).then(function(a){ n.mon = a; return M.nen(x.to); }).then(function(a){ n.to = a; return M.nen(x.diem); })
         .then(function(a){ obj = {v:1, thang:thang, luc:new Date().toISOString(), ban:APP_BAN, dau:M.dau(thang), nguon:M.nguon(thang), tong:x.tong, mon:n.mon, to:n.to, diem:a}; return docFile('mtt_'+thang); }); }).then(function(cu){ return cu ? luuFile('mtt_'+thang+'_truoc', cu).then(function(){ Object.keys(M.SO || {}).forEach(function(k){ if(k!==thang && /^\d{4}-\d{2}$/.test(k)) xoaFile('mtt_'+k+'_truoc'); }); }) : null; })   /* 3.617 A13: trên máy chỉ giữ 1 bản trước (tháng vừa chốt lại) — mỗi bản ~11 MB ở cỡ 25 nghìn món; bản cũ hơn có lịch sử phiên bản file Drive */
-      .then(function(){ return luuFile('mtt_'+thang, obj); })
+      .then(function(){ obj.mon = slBangGonCot(obj.mon); obj.to = slBangGonCot(obj.to); obj.diem = slBangGonCot(obj.diem); obj.gon = 1; return luuFile('mtt_'+thang, obj); })   /* 3.657: dạng gọn */
       .then(function(){ var s = M.SO[thang] || {}; M.SO[thang] = {luc:obj.luc, dau:obj.dau, tong:obj.tong, n:{mon:obj.mon.n, to:obj.to.n, diem:obj.diem.n}, ban:APP_BAN, ms:Date.now()-t0, id:s.id || '', truoc:s.luc || ''}; return luuFile('mtt_so', M.SO); })
       .then(function(){ M.dangChot = null; setTimeout(function(){ M.day(thang).catch(function(){}); }, 50); return M.SO[thang]; }, function(er){ M.dangChot = null; throw er; });
   };
+  /* 3.628 (Đ4 — DONG_BO_CHUAN_0512, cách (b) anh để mặc định): đọc sổ ma_tran_so.json trên Drive TRƯỚC — tháng máy khác đã chốt cùng dấu nguồn → dùng bản đó, không tải lên lại;
+     file MT_<tháng> tìm theo tên để ghi đè (không tạo bản thứ 2); tháng chỉ Drive có → nhận vào sổ máy này (mở bản Drive khi cần). Đọc sổ lỗi → dừng lượt, không ghi đè. */
   M.day = function(thang){ if(!coTheNoiDrive() || !DR.sanSang || typeof slGZ!=='function') return Promise.resolve();
-    var idTM = ''; return baoDamDuong(M.thuMuc()).then(function(id){ idTM = id; return docFile('mtt_'+thang); }).then(function(obj){ if(!obj) return; return slGZ(JSON.stringify(obj)).then(function(z){
-        return slGhiBlob(M.TEN+thang+z.duoi, idTM, z.blob, (M.SO[thang] || {}).id || ''); }).then(function(r){ if(r && r.id && M.SO[thang]) M.SO[thang].id = r.id; }); })
-      .then(function(){ return slGhiBlob(M.SO_TEN, idTM, new Blob([JSON.stringify(M.SO)], {type:'application/json'}), M.SO._id || ''); }).then(function(r){ if(r && r.id) M.SO._id = r.id; return luuFile('mtt_so', M.SO); }); };
+    var idTM = '', soF = null, soDr = null;
+    return baoDamDuong(M.thuMuc()).then(function(id){ idTM = id; return timFileTrong(M.SO_TEN, idTM); }).then(function(f){ soF = f; if(!f) return;
+        return goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media').then(function(j){ if(!j || typeof j!=='object') throw new Error('Sổ ma trận trên Drive hỏng'); soDr = j; }); })
+      .then(function(){ Object.keys(soDr || {}).forEach(function(k){ if(/^\d{4}-\d{2}$/.test(k) && !M.SO[k] && soDr[k] && soDr[k].id) M.SO[k] = soDr[k]; });
+        var s = M.SO[thang], d = soDr && soDr[thang];
+        if(s && d && d.id && d.dau && d.dau===s.dau){ s.id = d.id; return; }   /* máy khác đã chốt cùng nguồn → bỏ qua */
+        return docFile('mtt_'+thang).then(function(obj){ if(!obj) return; return slGZ(JSON.stringify(obj, slJsonThay)).then(function(z){ var ten = M.TEN+thang+z.duoi, idCu = (s || {}).id || (d && d.id) || '';
+          return (idCu ? Promise.resolve(idCu) : timFileTrong(ten, idTM).then(function(f){ return f ? f.id : ''; })).then(function(cu){ return slGhiBlob(ten, idTM, z.blob, cu, null, 1); }); })
+          .then(function(r){ if(r && r.id && M.SO[thang]) M.SO[thang].id = r.id; }); }); })
+      .then(function(){ var id = soF ? soF.id : (M.SO._id || ''); return slGhiBlob(M.SO_TEN, idTM, new Blob([JSON.stringify(M.SO)], {type:'application/json'}), id, null, 1); })
+      .then(function(r){ if(r && r.id) M.SO._id = r.id; return luuFile('mtt_so', M.SO); }); };
+  /* ---------- 3.638 (anh 08/12 "theo dõi 1 hộ vay trong năm: diễn biến dư nợ, TK 105 vào ra, CK trả gốc / lãi, tiền mặt hay 105"): LƯU VẾT 1 KHÁCH QUA CÁC THÁNG ----------
+     QUY_CHUAN 15 L1: ③ dùng cho lưu vết — đọc ở trong gói này. Tháng có Mẫu 31 mà chưa chốt → chốt trước (thanh tiến độ). Chỉ mở cột cần.
+     → Promise([{thang, co, mon:[dòng món của khách]}]) cho tháng 12 năm trước + 12 tháng của năm (tháng 12 năm trước = số dư đầu tháng 1). */
+  M.COT_KH = ['kh', 'ku', 'ten', 'to', 'ct', 'dn', 'th', 'qh', 'kn', 'tnTH', 'tnQH', 'tnK', 'c_thu_lai_th_thang', 'c_thu_lai_qh_thang', 'c_lai_dt_trong_thang', 'nv', 'dhg', 'mucVay', 'gnT', 'ngdg', 'mc_t105'];
+  M.lichSu = function(nam, kh){ nam = String(nam); kh = String(kh || '');
+    var ds = [String(+nam-1)+'-12'].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function(i){ return nam+'-'+(i<10 ? '0' : '')+i; })), da = 0, tien = typeof TIEN!=='undefined';
+    if(tien) TIEN.bat('hnam', 'Đọc số liệu cả năm '+nam, ds.length);
+    return M.napSo().then(M.dongSo).then(function(){ return ds.reduce(function(p, th){ return p.then(function(kq){
+        var loi = '', ten = function(t){ if(tien && TIEN.DS && TIEN.DS.hnam){ TIEN.DS.hnam.ten = t; TIEN.ve(); } };
+        var chot = M.kiemKy(th, ten).then(function(){ if(M.trangThai(th)==='chot' || !M.coTheChot(th)) return; ten('Chốt ma trận '+kyVN(th)+' (năm '+nam+')'); return M.chot(th).catch(function(e){ loi = 'chốt lỗi: '+(e && e.message || e); }); });
+        return chot.then(function(){ ten('Đọc số liệu cả năm '+nam); return M.doc(th, {bang:['mon'], cot:{mon:M.COT_KH}}); }).then(function(o){
+          if(tien) TIEN.toi('hnam', ++da);
+          kq.push({thang:th, co:!!o, ly:o ? '' : M.lyDo(th, loi), mon:o ? o.mon.filter(function(r){ return String(r.kh)===kh; }) : []}); return kq; }); }); }, Promise.resolve([])); })
+      .then(function(kq){ if(tien) TIEN.xong('hnam'); return kq; }, function(e){ if(tien) TIEN.xong('hnam', e); throw e; }); };
+  /* 3.640 (anh 11/12 "chưa ra số liệu" — chỉ ra T11 dù Drive có MT_2026-09/10): sổ máy này có thể thiếu tháng máy khác đã chốt / thiếu mã file Drive
+     → trước khi đọc lưu vết, nhận mã file từ sổ ma_tran_so.json trên Drive (chỉ thêm, không ghi đè dấu nguồn máy này). Lỗi / chưa nối Drive → bỏ qua. */
+  M.dongSo = function(){ if(typeof coTheNoiDrive!=='function' || !coTheNoiDrive() || typeof DR==='undefined' || !DR.sanSang) return Promise.resolve();
+    return baoDamDuong(M.thuMuc()).then(function(id){ return timFileTrong(M.SO_TEN, id); }).then(function(f){ return f ? goiDrive('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media') : null; })
+      .then(function(j){ if(!j || typeof j!=='object') return; Object.keys(j).forEach(function(k){ var d = j[k]; if(!/^\d{4}-\d{2}$/.test(k) || !d || !d.id) return;
+        if(!M.SO[k]) M.SO[k] = d; else if(!M.SO[k].id) M.SO[k].id = d.id; }); }).catch(function(e){ console.warn('MTT dongSo', e); }); };
+  /* 3.641 (anh 11/12 "em nên tự chạy, nếu có thể" → "code và gộp"): tháng có Mẫu 31 chốt tháng mà chưa Kiểm tra kỳ (hoặc kết quả cũ) → tự chạy Kiểm tra kỳ
+     (đúng hàm tab Nạp & KT, chế độ ngầm) trước khi xét chốt — tháng cũ nạp xong không mở lại thì app chưa từng kiểm. Luật Đạt / chốt không đổi. */
+  M.kiemKy = function(th, ten){ if(typeof slKiemTra!=='function' || typeof slDanhGia!=='function' || typeof KHO==='undefined' || !KHO.bang('hstd', th)) return Promise.resolve();
+    var g; try{ g = slDanhGia(th); }catch(e){ return Promise.resolve(); } if(g.daKiem) return Promise.resolve();
+    if(ten) ten('Kiểm tra kỳ '+kyVN(th));
+    return Promise.resolve().then(function(){ return slKiemTra(th, true); }).catch(function(e){ console.warn('MTT kiemKy', th, e); }); };
+  /* lý do tháng không có số liệu — hiện cho anh biết cần làm gì */
+  M.loiDoc = {};
+  M.lyDo = function(th, loi){ if(loi) return loi; if(M.loiDoc[th]) return 'không tải được bản chốt trên Drive ('+M.loiDoc[th]+')';
+    if(typeof KHO==='undefined' || !KHO.bang('hstd', th)) return 'chưa nạp Mẫu 31 chốt tháng này';
+    if(!M.coTheChot(th)){ var g = null; try{ g = typeof slDanhGia==='function' ? slDanhGia(th) : null; }catch(e){}   /* 3.641: nói rõ vì sao chưa Đạt */
+      var v = g ? [g.thieu.length ? 'thiếu file '+g.thieu.join(', ') : '', g.ky.length ? 'sai ngày số liệu: '+g.ky.join(', ') : '', g.ct.length ? g.ct.join(', ') : '', !g.daKiem ? 'chưa kiểm được' : ''].filter(Boolean).join(' · ') : '';
+      return 'Kiểm tra kỳ chưa Đạt'+(v ? ': '+v : '')+' — chưa chốt ma trận'; }
+    return 'chưa chốt ma trận tháng này'; };
   /* ---------- đọc (cửa KHO.maTran) ---------- */
   /* 3.617 A13 (anh 05/12 "code vấn đề kho em tối ưu"): opt (tùy chọn, không có = đủ như cũ) — {bang:['mon','to','diem'] chỉ mở bảng cần, cot:{mon:[trường]} chỉ giải nén cột cần}; bảng không mở → [] */
   M.mo = function(b, cot){ if(!b) return []; if(!cot) return slMoBang(b); var c = {}; cot.forEach(function(f){ if(b.cot[f]) c[f] = b.cot[f]; }); return slMoBang({n:b.n, cot:c}); };
   M.doc = function(thang, opt){ opt = opt || {}; var co = function(k){ return !opt.bang || opt.bang.indexOf(k)>=0; }, cot = opt.cot || {}; return M.napSo().then(function(){ return docFile('mtt_'+thang); }).then(function(obj){
-      if(obj) return obj; var s = M.SO[thang]; if(!s || !s.id || !coTheNoiDrive()) return null;
-      return slTaiBlob(s.id).then(slMoGZ).then(function(chu){ var o = JSON.parse(chu); return luuFile('mtt_'+thang, o).then(function(){ return o; }); }).catch(function(){ return null; }); })
+      if(obj){ if(!obj.gon && typeof slHenGon==='function') slHenGon('mtt_'+thang, M.gon); return obj; } var s = M.SO[thang]; if(!s || !s.id || !coTheNoiDrive()) return null;
+      delete M.loiDoc[thang]; return slTaiBlob(s.id).then(slMoGZ).then(function(chu){ var o = typeof chu==='string' ? JSON.parse(chu) : chu;   /* 3.640: slMoGZ đã trả đối tượng — trước đây JSON.parse lần 2 → luôn lỗi, máy khác không mở được bản chốt Drive */ o = M.gon(o); return luuFile('mtt_'+thang, o).then(function(){ return o; }); }).catch(function(e){ M.loiDoc[thang] = String(e && e.message || e); console.warn('MTT doc', thang, e); return null; }); })
     .then(function(obj){ if(!obj) return null; return {thang:obj.thang, luc:obj.luc, ban:obj.ban, tong:obj.tong, nguon:obj.nguon, dau:obj.dau, mon:co('mon') ? M.mo(obj.mon, cot.mon) : [], to:co('to') ? M.mo(obj.to, cot.to) : [], diem:co('diem') ? M.mo(obj.diem, cot.diem) : []}; }); };
   /* ---------- tự chốt ngầm (từng tháng 1, khi rảnh) ---------- */
   /* 3.613 (anh 04/12 "cái gì làm tự động thì nên làm và chỉ báo, không cần anh bấm chốt"): tự chốt mọi tháng Đạt —
@@ -79,7 +127,8 @@ var MTT = (function(){
   M.canChot = function(caCu){ return KHO.dsBang('hstd').filter(function(e){ return String(e.ky).length===7; }).map(function(e){ return e.ky; }).sort().reverse()
     .filter(function(th){ return M.trangThai(th)!=='chot' && !M.choLoi(th) && M.coTheChot(th) && (caCu || KHO.daDung(th)); }); };
   M.bao = function(s, th){ var t = '🔒 Đã chốt ma trận số liệu '+kyVN(th)+' ('+s.n.mon+' món · '+s.n.to+' tổ · dư nợ '+tdnTr(s.tong.dn)+')'; if(typeof ttTin==='function') ttTin(t); else bao(t, 4); };
-  M.chot1 = function(th){ return M.chot(th).then(function(s){ M.bao(s, th); if(typeof nganHienTai!=='undefined' && nganHienTai===7 && D.cauHinh.slTab==='nap') veSoLieu(); return s; }); };
+  M.chot1 = function(th){ var p = M.chot(th); if(typeof TIEN!=='undefined') p = TIEN.boc('mtt', 'Chốt ma trận số liệu '+kyVN(th), p);   /* 3.634 tiến độ */
+    return p.then(function(s){ M.bao(s, th); if(typeof nganHienTai!=='undefined' && nganHienTai===7 && D.cauHinh.slTab==='nap') veSoLieu(); return s; }); };
   M.henChot = function(){ clearTimeout(M.hen); M.hen = setTimeout(function(){ M.napSo().then(function(){ var ds = M.canChot(false); if(!ds.length || M.dangChot) return;
       M.chot1(ds[0]).then(function(){ M.henChot(); }, function(er){ M.ghiLoi(ds[0], er); }); }); }, 6000); };
   M.luc = Date.now(); M.RANH = 60000;
@@ -87,7 +136,7 @@ var MTT = (function(){
   M.ranh = function(){ if(M.dangChot || window.SL_KHONG_TU_KIEM || typeof KHO==='undefined' || !KHO.soBang || !KHO.soBang()) return; if(Date.now()-M.luc < M.RANH || (typeof document!=='undefined' && document.hidden)) return;   /* 3.621: tab ẩn thì bỏ */
     M.napSo().then(function(){ var ds = M.canChot(true); if(M.dangChot || Date.now()-M.luc < M.RANH) return;
       if(ds.length) return M.chot1(ds[0]).catch(function(er){ M.ghiLoi(ds[0], er); });
-      var xl = M.choXL ? M.choXL().filter(function(th){ return !M.choLoi('xl|'+th); }) : []; if(xl.length && !M.dangXL){ M.dangXL = 1; M.dayXL(xl[0]).then(function(ok){ M.dangXL = 0; if(ok===false) M.ghiLoi('xl|'+xl[0], 'chưa nối Drive'); }, function(er){ M.dangXL = 0; M.ghiLoi('xl|'+xl[0], er); }); } }); };   /* 3.614 b2: hết tháng cần chốt → lập Excel dễ đọc (rảnh) */
+      var xl = M.choXL ? M.choXL().filter(function(th){ return !M.choLoi('xl|'+th); }) : []; if(xl.length && !M.dangXL){ M.dangXL = 1; (typeof TIEN!=='undefined' ? TIEN.boc('mttxl', 'Lưu Excel ma trận '+kyVN(xl[0]), M.dayXL(xl[0])) : M.dayXL(xl[0])).then(function(ok){ M.dangXL = 0; if(ok===false) M.ghiLoi('xl|'+xl[0], 'chưa nối Drive'); }, function(er){ M.dangXL = 0; M.ghiLoi('xl|'+xl[0], er); }); } }); };   /* 3.614 b2: hết tháng cần chốt → lập Excel dễ đọc (rảnh) */
   if(typeof setInterval!=='undefined') setInterval(M.ranh, 30000);
   /* ---------- 3.614 b2 (anh 04/12 "code và gộp"): 📊 BẢN EXCEL DỄ ĐỌC Số liệu/<tháng>/MA_TRAN_<tháng>.xlsx ----------
      4 sheet: Thông tin (tháng, lúc chốt, tổng kiểm, file nguồn) · Món (cột chính ~40, dòng 2 = nguồn) · Tổ · Điểm KQGD. Dựng từ bản đã chốt (KHO.maTran),

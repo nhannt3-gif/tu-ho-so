@@ -26,8 +26,10 @@ setInterval(function(){
 function chayHangCho(){
   if(!DR.hangCho.length) return;
   var viec = DR.hangCho.slice(); DR.hangCho = []; capNhatChip();
+  var daG = 0, tien = typeof TIEN!=='undefined'; if(tien) TIEN.bat('hangcho', 'Gửi việc chờ lên Drive', viec.length);   /* 3.634 tiến độ */
+  var mot = function(){ daG++; if(tien){ TIEN.toi('hangcho', daG); if(daG>=viec.length) TIEN.xong('hangcho'); } };
   viec.forEach(function(v){
-    goiDrive(v.duong, v.tuyChon).then(v.giaiQuyet).catch(v.tuChoi);
+    goiDrive(v.duong, v.tuyChon).then(function(r){ mot(); v.giaiQuyet(r); }).catch(function(e){ mot(); v.tuChoi(e); });
   });
 }
 
@@ -89,7 +91,7 @@ function noiDrive(imLang){
             if(kq && kq.access_token){
               DR.token = kq.access_token;
               DR.hetHan = Date.now() + (kq.expires_in||3500)*1000;
-              DR.sanSang = true; DR.trangThai = 'Đã nối'; DR.lyDo = ''; DR.quyenCu = false; drCatQuyen();
+              DR.sanSang = true; DR.trangThai = 'Đã nối'; DR.lyDo = ''; DR.quyenCu = false; DR.choQuyen = false; drCatQuyen();
               DR.dongBoLuc = hai(nay().getHours())+':'+hai(nay().getMinutes());
               luu(); capNhatChip(); ok(true);
             }else loi(new Error('Không nhận được quyền'));
@@ -113,12 +115,32 @@ function noiDrive(imLang){
   });
 }
 
+/* 3.637 (anh 08/12 "dạo này anh thấy Drive hay hỏi đăng nhập lại" → "em cứ tối ưu cách tốt nhất"): quyền Google ~1 giờ; xin lại phải mở cửa sổ Google — trình duyệt chỉ cho
+   khi anh VỪA BẤM. Trước: việc chạy ngầm (tự chốt, 10C, nhật ký, quét mỗi phút) đụng lúc quyền hết → tự mở cửa sổ (bị chặn → chip 🟡, hoặc bật lên bất ngờ).
+   Nay: ① việc ngầm KHÔNG mở cửa sổ Google — hoãn vào hàng chờ (DR.choQuyen), chip báo "bấm bất kỳ đâu"; ② cú bấm / phím kế tiếp của anh (quyền còn < 5 phút
+   hoặc đã hết) xin lại ngầm trong cú bấm đó → cửa sổ tự đóng; ③ có quyền → hàng chờ tự chạy tiếp. Trình duyệt không có navigator.userActivation → như cũ. */
+function drVuaBam(){ if(Date.now()-(DR.bamLuc || 0) > 2000) return false; try { return !navigator.userActivation || !!navigator.userActivation.isActive; } catch(e){ return true; } }   /* anh bấm thật trong 2 giây (mốc app tự ghi) */
 function canToken(){
   if(DR.sanSang && Date.now() < DR.hetHan-60000) return Promise.resolve(true);
+  if(!drVuaBam()){ if(DR.token) DR.choQuyen = true; capNhatChip(); return Promise.resolve(false); }   /* việc ngầm: không bao giờ tự mở cửa sổ Google */
   return noiDrive(true);
 }
+DR.BAM_GIA = 5*60000; DR.bamThu = 0;
+function drBamGiaHan(){
+  DR.bamLuc = Date.now();
+  if(DR.dangNoi || !DR.online || typeof coTheNoiDrive!=='function' || !coTheNoiDrive()) return;
+  var tung = !!DR.token; if(!tung) try { tung = !!localStorage.getItem(DR_TK); } catch(e){}   /* đã từng nối trên máy này (quyền cất trong máy, kể cả đã hết hạn) */
+  if(!tung) return;   /* chưa từng nối → không tự hỏi */
+  if(!(DR.choQuyen || !DR.sanSang || Date.now() > DR.hetHan-DR.BAM_GIA)) return;
+  if(Date.now()-DR.bamThu < 30000) return; DR.bamThu = Date.now();
+  noiDrive(true).then(function(ok){ if(ok){ DR.choQuyen = false; capNhatChip(); if(DR.hangCho.length) chayHangCho(); } });
+}
+if(typeof document!=='undefined'){ document.addEventListener('pointerdown', drBamGiaHan, true); document.addEventListener('keydown', drBamGiaHan, true); }
 
 function xepHangCho(duong, tuyChon){
+  var doc = !tuyChon || !tuyChon.method || tuyChon.method==='GET';   /* 3.637: lệnh ĐỌC trùng (việc ngầm hỏi lại mỗi phút) → dùng chung 1 chỗ trong hàng chờ */
+  var cu = doc ? DR.hangCho.find(function(x){ return x.duong===duong && (!x.tuyChon || !x.tuyChon.method || x.tuyChon.method==='GET'); }) : null;
+  if(cu) return new Promise(function(ok, loi){ var a = cu.giaiQuyet, b = cu.tuChoi; cu.giaiQuyet = function(r){ a(r); ok(r); }; cu.tuChoi = function(e){ b(e); loi(e); }; });
   return new Promise(function(ok, loi){
     DR.hangCho.push({duong:duong, tuyChon:tuyChon, giaiQuyet:ok, tuChoi:loi});
     capNhatChip();
@@ -126,9 +148,12 @@ function xepHangCho(duong, tuyChon){
   });
 }
 function goiDrive(duong, tuyChon){
-  if(!DR.online) return xepHangCho(duong, tuyChon);
+  /* 3.628 (Đ6 — DONG_BO_CHUAN_0512): lệnh GHI ĐÈ sổ chung (tuyChon.khongCho) không xếp hàng chờ — bản cũ gửi muộn có thể đè bản mới máy khác vừa ghi;
+     báo lỗi để lượt đồng bộ sau làm lại từ đầu. Lệnh tạo file mới / đọc vẫn xếp hàng như cũ (không mất việc đang làm). */
+  var khongCho = !!(tuyChon && tuyChon.khongCho);
+  if(!DR.online) return khongCho ? Promise.reject(new Error('Mất mạng — lượt đồng bộ sau sẽ ghi lại')) : xepHangCho(duong, tuyChon);
   return canToken().then(function(co){
-    if(!co) throw new Error('Chưa nối Drive');
+    if(!co) throw new Error(DR.choQuyen ? 'Chờ cấp lại quyền Drive' : 'Chưa nối Drive');
     var t = tuyChon||{};
     t.headers = t.headers||{};
     t.headers['Authorization'] = 'Bearer '+DR.token;
@@ -140,7 +165,7 @@ function goiDrive(duong, tuyChon){
   }).catch(function(e){
     /* mất mạng giữa chừng, hoặc phiên hết mà nối lại im lặng cũng không được:
        xếp vào hàng chờ, không mất việc đang làm — chạy lại khi nối lại / có mạng */
-    if(!DR.online || !DR.sanSang) return xepHangCho(duong, tuyChon);
+    if(!DR.online || !DR.sanSang || DR.choQuyen){ if(khongCho) throw e; return xepHangCho(duong, tuyChon); }   /* 3.637: chờ cấp lại quyền → hoãn, có quyền tự chạy */
     throw e;
   });
 }
@@ -150,7 +175,7 @@ function thuMucCon(ten, cha){
   var q = "name='"+ten.replace(/'/g,"\\'")+"' and mimeType='application/vnd.google-apps.folder'"+
           " and trashed=false and '"+(cha||'root')+"' in parents";
   return goiDrive('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+
-                  '&fields=files(id,name)&pageSize=1')
+                  '&fields=files(id,name)&orderBy=createdTime&pageSize=1')   /* 3.628 (Đ5): trùng tên → mọi máy cùng chọn bản tạo sớm nhất */
   .then(function(kq){
     if(kq.files && kq.files.length) return kq.files[0].id;
     return goiDrive('https://www.googleapis.com/drive/v3/files?fields=id', {
@@ -391,6 +416,7 @@ function capNhatChip(){
   var cho = 'xanh';
   if(!DR.online){ e.textContent = '🔴 Mất mạng'+(ngan ? '' : ' · lưu tạm trong máy')+so; e.className = 'chip do'; cho = 'do'; }
   else if(DR.dangNoi){ e.textContent = '🟡 Đang nối'+(ngan ? '…' : ' Drive…')+so; e.className = 'chip vang'; cho = 'vang'; }
+  else if(DR.choQuyen){ e.textContent = '🟡 Drive '+(ngan ? 'chờ bấm' : 'chờ cấp lại quyền — bấm bất kỳ đâu')+so+(ngan ? '' : dangGui); e.className = 'chip vang'; cho = 'vang'; }   /* 3.637 */
   else if(DR.sanSang){ e.textContent = '🟢 Drive'+(ngan ? '' : DR.dongBoLuc ? ' · '+DR.dongBoLuc : ' · đã nối')+so+(ngan ? '' : dangGui); e.className = 'chip luc'+(nLoi ? ' co-loi' : ''); cho = nLoi ? 'do' : 'xanh'; }
   else if(coTheNoiDrive()){ e.textContent = (ngan ? '🟡 Nối Drive' : '🟡 Bấm để nối Drive')+so; e.className = 'chip vang'; cho = 'vang'; }
   else { e.textContent = '⚪ Chưa cài Drive'; e.className = 'chip'; cho = 'xam'; }
@@ -480,6 +506,47 @@ function phanTheoDuong(duong, ten){
   if(a==='_Chờ xử lý') return {tab:'cho'};
   return {tab:'khac'};
 }
+/* 3.688 (anh 22/12 "lập chỉ mục báo hết các file hệ thống, anh muốn bỏ nhanh"): thư mục KHO RIÊNG của app — file trong đó do kho đó quản (Ma trận PDF, Số liệu, _Hệ thống),
+   Lập chỉ mục bỏ qua, không đưa vào khay chờ (trước: thành "chưa rõ phần", Duyệt còn dời file ra khỏi kho) */
+var KHO_RIENG_TM = ['Ma trận PDF', 'Số liệu', '_Hệ thống'];
+/* 3.689 (ảnh anh 23/12: 178 ảnh .jpg ở Scan chờ sắp xếp vào khay): thư mục của Scan không có quy tắc dựng lại ở Lập chỉ mục — Scan chờ sắp xếp, Hồ sơ vay, Chữ ký - Ảnh khách — cũng là kho riêng */
+function dsKhoRieng(){ var t = typeof TC!=='undefined' && TC.thuMuc ? [TC.thuMuc.cho, TC.thuMuc.hsv, TC.thuMuc.ka, TC.thuMuc.cccd, TC.thuMuc.tl] : ['Scan chờ sắp xếp', 'Hồ sơ vay', 'Chữ ký - Ảnh khách', 'CCCD', 'Hồ sơ scan']; return KHO_RIENG_TM.concat(t); }   /* 3.690: + CCCD, Hồ sơ scan — Scan CCCD có đồng bộ Drive riêng, Lập chỉ mục không dựng bản Scan nữa */
+function laKhoRieng(duong){ var a = String(duong||'').split(' / ')[0].trim(); return dsKhoRieng().indexOf(a)>=0; }
+/* 3.689 (anh 23/12 "các file kqgd cũng bị dính vào"): mục trong tủ do Lập chỉ mục (trước 3.688) dựng nhầm từ thư mục kho riêng (KQGD, 10C ở Ma trận PDF…)
+   → gỡ khỏi danh sách của app; file trên Drive và kho riêng giữ nguyên (không qua thùng rác — thùng rác dời file Drive) */
+var TM_CUA_TAB = {vanBan:'Văn bản', ghiChu:'Ghi chú', bieuMau:'Biểu mẫu'};
+function vbKhoRieng(){   /* mục Lập chỉ mục dựng lại mà file không nằm trong thư mục của tab đó (kho riêng, hoặc dấu cũ ở thư mục khác) */
+  var ra = [];
+  Object.keys(TM_CUA_TAB).forEach(function(k){ (D[k]||[]).forEach(function(m){
+    if(!m.chiMucThoi) return; var t = /nằm trong [^/·]+? \/ (.+?)(?: · |$)/.exec(m.canCu||'');
+    if(t && (laKhoRieng(t[1]) || t[1].split(' / ')[0].trim()!==TM_CUA_TAB[k])) ra.push({k:k, m:m}); }); });
+  return ra;
+}
+/* 3.690 (anh 23/12 "Code 3.690"): văn bản KQGD (Kết quả giao dịch tại điểm GD, Mẫu 13/GDX) — thuộc 🗂 Ma trận PDF, không phải văn bản:
+   file trùng file kho Ma trận PDF, hoặc số hiệu 13/GDX + tên "kết quả giao dịch tại điểm giao dịch" */
+function vbKQGD(){
+  var idKP = {}; try{ if(typeof KPDF!=='undefined' && KPDF.S && KPDF.S.muc) Object.keys(KPDF.S.muc).forEach(function(k){ var e = KPDF.S.muc[k]; if(e && e.id) idKP[e.id] = 1; }); }catch(e){}
+  return (D.vanBan||[]).filter(function(m){
+    if(m.driveId && idKP[m.driveId]) return true;
+    var ty = boDau(String(m.trichYeu||m.tenVB||'').toLowerCase()).replace(/[^a-z0-9 ]+/g, ' ').trim(), ten = boDau(String((m.trichYeu||'')+' '+(m.tenVB||'')+' '+(m.tenMoi||'')).toLowerCase());
+    if(/^ket qua giao dich tai diem giao dich\b/.test(ty)) return true;   /* 3.691 (anh 23/12): KQGD trống số hiệu — nhận theo tên đầu trích yếu */
+    return /^13\/gdx$/i.test(String(m.soHieu||'').trim()) && /ket qua giao dich tai diem giao dich/.test(ten);
+  }).map(function(m){ return {k:'vanBan', m:m}; });
+}
+function dsGoVb(){ var co = {}, ra = []; vbKhoRieng().concat(vbKQGD()).forEach(function(x){ if(!co[x.m.id]){ co[x.m.id] = 1; ra.push(x); } }); return ra; }
+function nutGoVbKhoRieng(){ var n = dsGoVb().length; if(!n) return '';
+  return '<div class="sl-bao vang" style="margin:0 0 8px">⚠ <b>'+n+'</b> mục không phải văn bản — KQGD (kết quả giao dịch, thuộc 🗂 Ma trận PDF) hoặc Lập chỉ mục dựng nhầm từ thư mục khác. '+
+    '<button class="nho xau" data-lenh="f06c.goVbKhoRieng">🧹 Gỡ '+n+' mục khỏi tủ</button> <small>File trên Drive giữ nguyên.</small></div>'; }
+function goVbKhoRieng(){
+  var ds = dsGoVb(); if(!ds.length) return bao('Không có mục nào cần gỡ.', 3);
+  hoi('Gỡ '+ds.length+' mục không phải văn bản khỏi tab Văn bản?', 'Các mục này chỉ bị gỡ khỏi danh sách của app (tab Văn bản…). File trên Drive và Ma trận PDF / Scan giữ nguyên, không đổi tên, không dời.',
+    'Gỡ '+ds.length+' mục', function(){
+      var bay = new Date().toISOString(), bo = {}; D.daXoaHan = D.daXoaHan || [];
+      ds.forEach(function(x){ bo[x.m.id] = 1; D.daXoaHan.push({id:x.m.id, driveId:'', luc:bay}); });   /* dấu xóa không driveId — máy khác bỏ theo, Drive không đụng */
+      Object.keys(TM_CUA_TAB).forEach(function(k){ D[k] = (D[k]||[]).filter(function(m){ return !bo[m.id]; }); });
+      luu(); ve(); bao('Đã gỡ '+ds.length+' mục khỏi tủ (Drive giữ nguyên).', 4);
+    });
+}
 var TEN_PHAN = {vanBan:'Văn bản', duLieu:'Dữ liệu tháng', bieuMau:'Biểu mẫu', ghiChu:'Thư viện · Ghi chú', scan:'Scan', kyAnh:'Chữ ký · CCCD', rac:'Thùng rác', cho:'Khay chờ', khac:'Chưa rõ phần'};
 function tenKhachTuFile(ten){
   var t = String(ten||'').replace(/\.[^.]+$/,'');
@@ -493,11 +560,12 @@ function lapChiMuc(){
   QUET = {chay:true, dung:false, xong:0, tong:0, them:0, bo:0, dang:''};
   batChay(true, 'Đang lập chỉ mục — đi qua thư mục Tủ hồ sơ…', true);
   var now = new Date().toISOString();
-  var kq = {luc:now, xem:0, daCo:0, moi:{}, khay:[], canKhai:[], lech:[], mat:[], saiCho:[], boQua:[]};
+  var kq = {luc:now, xem:0, daCo:0, moi:{}, khay:[], canKhai:[], lech:[], mat:[], saiCho:[], boQua:[], khoRieng:0};
   Object.keys(TEN_PHAN).forEach(function(k){ kq.moi[k] = []; });
   var tu = function(){ return D.vanBan.concat(D.duLieu, D.ghiChu, D.bieuMau||[]); };
   var biet = {};
-  tu().concat(D.rac||[], D.scan||[], D.kyAnh||[]).forEach(function(m){ if(m.driveId) biet[m.driveId] = m; });
+  tu().concat(D.rac||[], D.scan||[], D.kyAnh||[]).forEach(function(m){ if(m.driveId) biet[m.driveId] = m;
+    if(m.anhDrive) Object.keys(m.anhDrive).forEach(function(mat){ var a = m.anhDrive[mat]; if(a && a.id && !biet[a.id]) biet[a.id] = {boFile:true}; }); });   /* 3.689: ảnh 2 mặt thẻ Scan đưa lên Drive — file app đã biết */
   (D.cho||[]).forEach(function(m){ if(m.driveId) biet[m.driveId] = m; if(m.tuKhay) biet[m.tuKhay] = m; });
   (D.boHS||[]).forEach(function(b){ (b.file||[]).forEach(function(f){ if(f.driveId) biet[f.driveId] = {boFile:true}; }); });
   nkDriveIds().forEach(function(d){ biet[d] = {boFile:true}; });   /* 3.52: ảnh / file ở tab Hôm nay */
@@ -513,6 +581,7 @@ function lapChiMuc(){
       if(QUET.dung) return;
       if(i%25===0){ dangLamChu('Lập chỉ mục · '+(i+1)+'/'+g.files.length+' file'); tienChay(Math.round(i/g.files.length*100)); }
       if(laFileHeThong({tenCu:f.name})) return;
+      if(laKhoRieng(f.duong)){ kq.khoRieng++; return; }   /* 3.688 */
       var phan = phanTheoDuong(f.duong, f.name), m = biet[f.id];
       if(m){
         kq.daCo++;
@@ -527,6 +596,7 @@ function lapChiMuc(){
       }
       if(/^application\/vnd\.google-apps\./.test(f.mimeType||'')){ kq.boQua.push(f.name+' (Google Docs gốc)'); return; }
       var r = taoMucTuDrive(f, phan, now);
+      if(r && r.boQua){ kq.boQua.push(f.name+' ('+r.boQua+')'); kq.dauCu = (kq.dauCu||0)+1; return; }   /* 3.689 */
       if(r && r.khay){ kq.khay.push(f); return; }
       if(r){ kq.moi[r.tab].push(r.m.id); if(r.canKhai) kq.canKhai.push(r.m.id); QUET.them++; }
     });
@@ -536,7 +606,7 @@ function lapChiMuc(){
     DK.lcm = kq; QUET.chay = false; tatChay(); luu(); ve();
     var tongMoi = Object.keys(kq.moi).reduce(function(a,k){ return a+kq.moi[k].length; }, 0);
     if(kq.khay.length){ bao('Đã lập chỉ mục '+tongMoi+' file · đang đưa '+kq.khay.length+' file chưa rõ phần vào khay chờ…', 6); lapChiMucQD(kq.khay, true); }
-    else bao('Lập chỉ mục xong: xem '+kq.xem+' file · '+tongMoi+' file mới vào tủ'+(kq.canKhai.length?' · '+kq.canKhai.length+' cần khai':'')+'.', 7);
+    else bao('Lập chỉ mục xong: xem '+kq.xem+' file · '+tongMoi+' file mới vào tủ'+(kq.canKhai.length?' · '+kq.canKhai.length+' cần khai':'')+(kq.khoRieng?' · bỏ qua '+kq.khoRieng+' file của kho riêng ('+dsKhoRieng().join(', ')+')':'')+(kq.dauCu?' · bỏ qua '+kq.dauCu+' file mang dấu văn bản cũ ngoài thư mục Văn bản':'')+'.', 7);
   }).catch(function(e){ QUET.chay = false; tatChay(); baoLoi('Lập chỉ mục dừng: '+(e&&e.message||e)); });
 }
 /* dựng bản ghi cho một file Drive chưa có chỉ mục — theo dấu app hoặc theo thư mục */
@@ -552,6 +622,9 @@ function taoMucTuDrive(f, phan, now){
     var km = tuMetaDrive(f); km.canCu = 'Khôi phục từ dấu app trên file · '+canCu;
     var k0 = laBieuMau(km) ? 'bieuMau' : (km.nhom==='duLieu' ? 'duLieu' : (km.nhom==='ghiChu' ? 'ghiChu' : 'vanBan'));
     if(phan.tab==='rac'){ km.xoaLuc = f.modifiedTime||now; km.suaLuc = now; km.khoCu = k0; D.rac.push(km); return {tab:'rac', m:km}; }
+    /* 3.689 (anh 23/12 "các VB chỉ đọc từ các văn bản đã lưu"): dấu app chỉ dùng khi file NẰM ĐÚNG thư mục của tab đó (Văn bản / Ghi chú / Biểu mẫu).
+       File mang dấu cũ ở thư mục khác (vd KQGD từng là văn bản, nay ở Ma trận PDF) → bỏ qua, không dựng thành văn bản, không vào khay */
+    if(phan.tab!==k0) return {boQua:'dấu '+(TEN_PHAN[k0]||k0)+' cũ, không nằm trong thư mục '+(TEN_PHAN[k0]||k0)};
     D[k0] = D[k0]||[]; D[k0].push(km);
     var th0 = thieuThongTin(km).length; if(th0){ km.choKhai = true; km.lyDoKhai = 'Mới lập chỉ mục từ Drive'; }
     return {tab:k0, m:km, canKhai:!!th0};
@@ -713,5 +786,6 @@ function nhomTrungVan(){
 gdDangKy('f06c', gdLenh({
   dungQuet:function(el, ev){ dungQuet(); },
   lapChiMuc:function(el, ev){ lapChiMuc(); },
+  goVbKhoRieng:function(){ goVbKhoRieng(); },
   xemThu:function(el, ev){ xemThu(gdA(el, 1), gdA(el, 2)); }
 }));

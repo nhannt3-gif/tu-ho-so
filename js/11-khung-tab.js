@@ -517,7 +517,7 @@ function bangCot(tab){
     var cot = [], ck = typeof xkBangCK==='function' ? xkBangCK() : function(){ return null; };
     if((D.scan||[]).some(function(k){ return k.maKH; })) cot.push({ma:'ma', nhan:'Mã KH', k:function(k){ return k.maKH||''; }});
     return cot.concat([
-      {ma:'ten', nhan:'Tên', lop:'bt-ten', k:function(k){ return k.ten||''; }},
+      {ma:'ten', nhan:'Tên', lop:'bt-ten', k:function(k){ return k.ten||''; }, o:function(k){ return '<i class="bt-tam">'+(k.khoiPhuc ? '♻ Khôi phục · '+ngayVN(mocScan(k).slice(0,10)) : '(chưa đặt tên)')+'</i>'; }},   /* 3.671: tên trống → tên tạm (sắp xếp vẫn theo tên thật) */
       {ma:'ap', nhan:'Ấp', k:function(k){ return k.ap||''; }},
       {ma:'to', nhan:'Tổ trưởng', lop:'bt-to', k:function(k){ return toTruongScan(k); }, o:function(k){ return coChuHTML(toTruongScan(k).replace(/^[\d\s]+[—–-]\s*/, '')); }},   /* 3.292 (anh): cột tổ trưởng; 3.299: chỉ tên tổ trưởng (bỏ mã tổ), cột gọn để tên khách là chính */
       {ma:'loai', nhan:'Loại giấy tờ', k:function(k){ return k.che==='tailieu' ? ((k.tag||[]).filter(function(x){ return x!=='CCCD'; })[0] || 'Tài liệu') : 'CCCD'; }},
@@ -571,7 +571,7 @@ function bangTabHTML(tab, ds){
       return '<tr class="bt-d'+(chon?' chon':'')+(dang===m.id?' dang-xem':'')+(m.hetHieuLuc?' mo':'')+'" data-id="'+m.id+'"'+botAt(m.id)+' data-lenh="f11.moDong" data-a1="'+m.id+'" data-a2="'+mo+'">'+
         '<td class="bt-o"><span class="o-chon'+(chon?' bat':'')+'" data-lenh="f11.bangChon" data-a1="'+tab+'" data-a2="'+m.id+'" title="Tích để chọn">'+(chon?'✓':'')+'</span></td>'+
         cot.map(function(c){ var v = c.k(m), o = c.o ? c.o(m) : coChuHTML(String(v));
-          return '<td class="'+(c.lop||'')+'"'+(c.lop==='bt-ten' || c.lop==='bt-to' ? ' title="'+coChuHTML(String(v))+'"' : '')+'>'+(c.lop==='bt-ten' ? toSang(String(v), tuKhoa) : o)+'</td>'; }).join('')+
+          return '<td class="'+(c.lop||'')+'"'+(c.lop==='bt-ten' || c.lop==='bt-to' ? ' title="'+coChuHTML(String(v))+'"' : '')+'>'+(c.lop==='bt-ten' ? (v==='' && c.o ? o : toSang(String(v), tuKhoa)) : o)+'</td>'; }).join('')+
         '<td class="bt-n">'+(tab==='scan' ? (m.che!=='tailieu' && typeof xkMo==='function' ? '<button data-lenh="xk.mo" data-k="'+m.id+'" title="Xuất file CCCD · Chữ ký của khách này vào thư mục trên máy">💾</button>' : '')+'<button data-lenh="f11.themKhach" data-a1="'+m.id+'" title="Sửa / khai">✎</button>'
           : '<button data-lenh="f10.menu" data-a1="'+m.id+'" title="Thêm lệnh">⋯</button>')+'</td></tr>';
     }).join('')+'</tbody></table></div>';

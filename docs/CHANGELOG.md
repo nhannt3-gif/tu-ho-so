@@ -4,6 +4,495 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.697 — 29/12/2026 — Nạp 1 file Mẫu 31 mới (gồm điểm GD + TK 105)
+- **Nguồn:** anh 28–29/12 "phần nạp cũ có 3 file chính, Mẫu 31, 18 và tổ, em nên xuất 1 file thay thế" + "nếu không quá khó nên làm luôn cho tiện". Lấy số liệu từ 1 câu truy vấn hệ thống (Mẫu 31 chi tiết) đã gồm **điểm GD + sổ/dư TK 105 + Ngày xuất**. Đối chiếu file thật 30/11: khớp Mẫu 31 chuẩn từng đồng (25.859 khế ước, dư nợ 758.904.696.648, lãi tồn 2.384.445.478), 0 lặp.
+- **Nhận diện loại (js/22-so-lieu.js):** `hstd` (Mẫu 31) thêm cột bắt buộc `lai suat` + bỏ loại trừ `ma diem giao dich` (luật 3.120 cũ) → Mẫu 31 mới (có điểm GD + Lãi suất) vào đúng Mẫu 31; `dnct` (Mẫu 18) thêm `khong:['lai suat']` → Dư nợ chi tiết hẹp (không có cột Lãi suất, dù đôi khi có Ngày vay) vẫn vào đúng loại; Mẫu 31 cũ (không điểm GD) vẫn nhận đúng. (Chọn `lai suat` chứ không `muc vay`/`ngay vay`: mọi Mẫu 31 đều có Lãi suất, còn Mức vay thì bản tối giản thiếu và Ngày vay thì Dư nợ chi tiết đôi khi có.) 105 app tự đọc từ cột trong Mẫu 31 (không cần Mẫu 18); số tổ viên giữ nguyên cách tính `toKhach`/`toSoTo` (anh chốt đang chính xác).
+- **Điểm GD của tổ (js/22g-to.js):** `chung` lấy mã + tên điểm GD từ chính dòng Mẫu 31 (diemTu='Mẫu 31'); KHÔNG lấy ngày GDXA ở đây — để `toDiem31` tính Ngày GDXA đa số như cũ (khuôn in / snapshot không đổi). File thật 30/11: 253 tổ lấy điểm từ Mẫu 31. File cũ không có cột điểm GD → suy luận như cũ, không đổi.
+- **Không phá cũ:** vẫn nạp được bộ nhiều file (Mẫu 31 + Mẫu 18 + Danh sách tổ) như trước. CCCD/TK104/tổ viên thực tế (gồm chỉ gửi tiết kiệm) vẫn cần Danh sách tổ khi muốn chuyên sâu.
+- **Mã:** js/22-so-lieu.js (SL_LOAI hstd/dnct), js/22g-to.js (chung + diemTu). **Phép thử:** t493 (9 ý — nhận diện 3 loại, nạp 1 file: 105 + điểm GD + số tổ viên).
+
+## 3.696 — 28/12/2026 — Gom tất cả ghi chú về hôm nay
+- **Nguồn:** anh 28/12 "em gom hết cái ghi chú vào hiện tại" → chọn "gom hết" (cách B).
+- **📥 Gom về hôm nay** (hộp 📜): mọi mẩu các ngày trước — việc ▤ (cả đã xong), Note màu, 📓 họp, ghi chép kiểu cũ — chuyển sang hôm nay, giữ ngày gốc (`tuNgay`, chữ xám "từ dd/mm" trên mẩu và trong 📜). Ghi chép kiểu cũ cả khối tách thành từng dòng (dòng đầu dùng lại mẩu gốc — không xóa mẩu nào).
+- Hỏi xác nhận trước khi gom; ↶ hoàn tác ngay; 📜 › **↩ Trả về ngày cũ** trả các mẩu đã gom về đúng ngày gốc sau này.
+- **Mã:** js/04b8 (GCTC.gom / hoiGom / traVe / daGom), js/04b2 nhãn "từ dd/mm" trên Note. **Phép thử:** t492 thêm 2 ý (9 ý).
+
+## 3.695 — 27/12/2026 — Ghi chú Hôm nay: xem tất cả · tìm lại · sao lưu
+- **Nguồn:** anh 26/12 "em rà lại xem tất cả ghi chú cũ ghi ở đâu cho hiện ra lại". Rà mã: ghi chú gắn theo ngày tạo (phải bấm đúng ngày trên lịch); dòng xóa thường bỏ hẳn (chỉ ↶ lúc đó); bản sao lưu đầu ngày KHÔNG chứa ghi chú. Anh duyệt "Code 3.695 đủ 3 việc".
+- **① 📜 Tất cả ghi chú** (nút cạnh ↶ ở tiêu đề sổ): mọi mẩu mọi ngày — ▤ việc, ⬚ Note, 📓 họp (chủ trì, kết luận), ghi chép cũ — nhóm theo ngày (mới trước), ô tìm (bỏ dấu), bấm → mở đúng ngày.
+- **② ♻ Tìm ghi chú đã mất:** quét bản sao lưu đầu ngày (máy + Drive), _Hệ thống/lich.json + các phiên bản cũ Google Drive giữ, file thay đổi đồng bộ lịch (~30 ngày), bản cũ lúc chuyển lưu IndexedDB → mẩu không còn trong máy (mẩu anh đã xóa bỏ tích sẵn), ghi rõ nguồn đã quét → tích → Lấy lại về đúng ngày, bỏ dấu xóa. Chỉ thêm, không đè.
+- **③ Sao lưu:** bản đầu ngày trong máy + dự phòng Drive mang theo ghi chú (chimuc.json không đổi); 🛟 So sánh đếm ghi chú thiếu, Lấy lại thêm (không lấy mẩu anh đã xóa).
+- **Mã:** gói mới js/04b8-ghi-chu-tat-ca.js (GCTC); js/17 sao lưu; js/04b3 nút. **Phép thử:** t492 (7 ý).
+
+## 3.694 — 26/12/2026 — Hôm nay tự mang việc chưa xong · Scan CCCD tổ trưởng mới nhất
+- **Nguồn:** anh 26/12 "tab hôm nay mấy note cũ bị mất, nên có chức năng nếu chưa thực hiện xong cứ mang sang ngày tiếp theo" + "về cách lấy tổ trưởng còn lấy tổ cũ nên lấy tổ mới nhất". Anh duyệt "Code 3.694 cả 2 việc".
+- **Kiểm "note cũ bị mất":** ghi chú gắn theo ngày tạo; trước chỉ nhắc việc chưa xong của ĐÚNG hôm qua và phải bấm tay → việc cách nhiều ngày không hiện ở hôm nay (vẫn còn ở ngày cũ trên lịch). Suy luận từ mã, chưa kiểm trên máy anh.
+- **Hôm nay › ▤ Dòng:** mở hôm nay → việc chưa tick xong của các ngày trước (60 ngày, dòng có chữ) tự chuyển sang hôm nay, ngày cũ trước, giữ ngày gốc (tuNgay) + chữ "từ dd/mm"; báo "↪ Đã mang N việc…". Việc đã xong ở lại ngày cũ; xem ngày cũ trên lịch không chuyển gì (nút "→ Ngày này" cũ giữ cho ngày khác hôm nay). Note màu không tự mang (dùng 📌 Ghim).
+- **Scan CCCD (sửa ③ của 3.693):** người hết vay / TT cũ → tổ GẦN NHẤT theo Mẫu 31 / Danh sách tổ + tên tổ trưởng HIỆN TẠI của tổ đó (Danh sách tổ mới nhất); chỉ hết dữ liệu mới lấy tổ lưu lúc quét. Chữ xám, rê chuột xem nguồn.
+- **Phép thử:** t491 (6 ý); t474 sửa ý tổ trưởng.
+
+## 3.693 — 24/12/2026 — Scan CCCD hiện gọn theo Scan cũ
+- **Nguồn:** anh 23/12 "cách hiện của scan cũ thấy gọn hơn, ko có nhiều file rác… tinh chỉnh scan cccd mới để tiến tới bỏ cũ" (2 ảnh so sánh). Anh duyệt "Code 3.693 đủ 5 việc". Chỉ đổi cách hiện, không sửa dữ liệu.
+- **① Chờ khai riêng:** bản chưa xác định người (chưa gắn khách) không nằm trong Tất cả → dải "⏳ N bản chờ khai ›" trên cùng, bấm để lọc ra khai.
+- **② Cột Bảng theo Scan cũ:** Mã KH · Họ tên · Ấp · Tổ trưởng · Ngày · Trạng thái (✓ đủ / ⚠ cần khai, rê chuột xem lý do) · Lưu.
+- **③ Tổ trưởng không trống:** không còn ở Danh sách tổ mới nhất (TT cũ / hết vay) → hiện tổ trưởng lưu lúc quét, chữ xám.
+- **④ Chip gọn:** Tất cả · Tổ trưởng · Hộ vay; Chưa xác định gộp vào ⚠ Cần khai; Cần khai / TT còn thiếu CCCD / Trùng / Cần rà sau ô tìm, chỉ hiện khi có số.
+- **⑤ Nhãn gọn:** TT / TP giữ; TT cũ · Khác · • vay · hết vay → 1 dấu ⓘ (rê chuột xem); ⚠ / 🔎 ở Bảng chuyển sang cột Trạng thái (Danh sách giữ như cũ).
+- **Mã:** gói mới js/99n4-scan-cccd-gon.js (bọc SCC.thongTin / tinh / chipHTML / vaiGon / bangHTML / css). **Phép thử:** t474 cập nhật theo cách hiện mới + ý tổ trưởng lưu; t475, t484 chỉnh theo.
+
+## 3.692 — 23/12/2026 — Chặn mất hàng loạt theo từng ngăn khi đồng bộ
+- **Nguồn:** anh 23/12 "Tìm nguyên nhân" tab Văn bản mất sạch (mọi máy, không có trong thùng rác). Dò mã: nhật ký đồng bộ (3.627) bỏ thẳng mục khỏi danh sách ở máy nhận; rào "chặn xóa hàng loạt" tính trên TỔNG cả sổ (Scan ~850 mục) nên riêng ngăn Văn bản (134) biến mất vẫn lọt. Điều làm ngăn Văn bản trên 1 máy trống lúc đầu: CHƯA xác định (cần dấu vết máy anh). Anh duyệt "Code 3.692".
+- **Đồng bộ (js/36b):** thêm rào theo từng ngăn — mục bỏ mà id không còn ở ngăn khác (không vào Thùng rác, không có dấu xóa hẳn) tính là "mất không rõ lý do"; một ngăn mất >20 mục và quá nửa ngăn → không đẩy, báo đỏ, hướng vào 🛟 Sao lưu. Xóa / gỡ bình thường (có rác hoặc dấu xóa) đồng bộ như cũ.
+- **Phép thử:** t490 (5 ý).
+
+## 3.691 — 23/12/2026 — Gỡ cả văn bản KQGD trống số hiệu
+- **Nguồn:** anh 23/12 ảnh tab Văn bản còn 4 dòng "KẾT QUẢ GIAO DỊCH TẠI ĐIỂM GIAO DỊCH: …" không có số hiệu (3.690 chỉ nhận khi có 13/GDX). Anh duyệt "Code 3.691".
+- **Tab Văn bản:** trích yếu bắt đầu bằng "Kết quả giao dịch tại điểm giao dịch" → vào dải vàng 🧹 Gỡ, không cần số hiệu. Văn bản chỉ nhắc "kết quả giao dịch" giữa câu vẫn giữ.
+- **Phép thử:** t489 thêm KQGD trống số hiệu.
+
+## 3.690 — 23/12/2026 — Gỡ văn bản KQGD · gỡ dòng thừa Scan CCCD · Lập chỉ mục không dựng bản Scan
+- **Nguồn:** anh 23/12 ảnh tab Văn bản còn các dòng 13/GDX ("tab văn bản ko có nút em nói") + Scan CCCD "bị mất các cột" (692 Chưa xác định). Anh duyệt "Code 3.690".
+- **Tab Văn bản:** văn bản KQGD — số hiệu 13/GDX + tên "Kết quả giao dịch tại điểm giao dịch", hoặc file trùng file kho 🗂 Ma trận PDF — vào dải vàng cùng mục Lập chỉ mục dựng nhầm → 🧹 Gỡ (hỏi xác nhận; chỉ gỡ khỏi tab, dấu xóa cho máy khác, không đụng Drive / Ma trận PDF).
+- **Scan CCCD:** dòng Lập chỉ mục (bản trước) tạo từ từng file Drive trong thư mục CCCD, chưa có mã KH → dải vàng + 🧹 Gỡ N dòng; bản thật (mã KH, lưu theo số CCCD) không đụng.
+- **Lập chỉ mục:** thư mục CCCD, Hồ sơ scan vào danh sách kho riêng — không dựng bản Scan từ file Drive nữa (Scan CCCD có đồng bộ Drive riêng).
+- **Phép thử:** t489 (5 ý); t488 thêm ý PDF lạ ở CCCD / Hồ sơ scan.
+
+## 3.689 — 23/12/2026 — Bỏ nhanh ở màn Chờ khai · kho riêng gồm thư mục Scan · gỡ văn bản lấy nhầm (KQGD)
+- **Nguồn:** anh 23/12 "chưa thấy ý 1" (đã là v3.688) + ảnh màn 📥 Chờ khai thông tin (219): khay 178 file là ảnh .jpg ở Tủ hồ sơ / Scan chờ sắp xếp.
+- **Màn Chờ khai** (chip chờ khai): nhóm Khay có 🗑 Bỏ file kho riêng (N) · 🗑 Bỏ cả khay. **Khay chờ**: 2 nút bỏ nhanh có thêm ở thanh dưới (cạnh Duyệt tất cả).
+- **Kho riêng** thêm thư mục của Scan không có quy tắc dựng lại: Scan chờ sắp xếp, Hồ sơ vay, Chữ ký - Ảnh khách — Lập chỉ mục bỏ qua, nút bỏ nhanh nhận ra.
+- **Lập chỉ mục:** ảnh 2 mặt thẻ Scan đã đưa lên Drive (anhDrive) tính là file app đã biết — không dựng thành bản Scan mới.
+- **Lập chỉ mục — văn bản chỉ từ thư mục Văn bản** (anh: "các VB chỉ đọc từ các văn bản đã lưu"): dấu app trên file chỉ dùng khi file nằm đúng thư mục của tab (Văn bản / Ghi chú / Biểu mẫu). File mang dấu văn bản cũ ở thư mục khác (KQGD từng là văn bản, nay ở Ma trận PDF) → bỏ qua, không thành văn bản, không vào khay; cuối lượt báo số file bỏ qua.
+- **Tab Văn bản:** mục Lập chỉ mục dựng nhầm (file không nằm trong thư mục Văn bản) (anh: "các file kqgd cũng bị dính vào") → dải vàng + 🧹 Gỡ N mục khỏi tủ (hỏi xác nhận; dấu xóa cho máy khác; không qua thùng rác, không đụng Drive).
+- Bỏ = gỡ khỏi khay của app, file Drive giữ nguyên.
+- **Phép thử:** t488 thêm 4 ý (12 ý).
+
+## 3.688 — 22/12/2026 — Lập chỉ mục bỏ qua kho riêng · bỏ nhanh khay chờ · lấy lại thông tin từ sao lưu
+- **Nguồn:** anh 22/12 tab Văn bản trống → chạy 🗂 Lập chỉ mục → văn bản hiện lại nhưng khay chờ đầy file Ma trận PDF ("anh muốn bỏ nhanh"), chip 228 chờ khai. Anh duyệt "Code 3.688".
+- **Lập chỉ mục / Quét rác:** bỏ qua thư mục kho riêng Ma trận PDF (Số liệu, _Hệ thống đã bỏ qua từ trước) — file 10C, KQGD… không vào khay chờ nữa (trước: "chưa rõ phần", Duyệt còn dời file ra khỏi kho). Cuối lượt báo số file kho riêng bỏ qua.
+- **Khay chờ:** nút 🗑 Bỏ file kho riêng (N) và 🗑 Bỏ các file đang hiện / tất cả (theo ô tìm) — hỏi xác nhận, gỡ khỏi khay, file Drive giữ nguyên.
+- **🛟 Sao lưu:** mục thiếu mà cùng file Drive với văn bản Lập chỉ mục vừa dựng lại → thay bằng bản sao lưu (đủ số hiệu, loại, trích yếu, ghi chú, liên kết), mục dựng lại ghi dấu xóa để máy khác bỏ theo; cùng file với mục thường → bỏ qua (trước: Lấy lại sinh 2 dòng trùng).
+- **Phép thử:** t488 (7 ý, Drive giả; ý ① trượt trên mã cũ đúng như lỗi anh gặp).
+
+## 3.687 — 22/12/2026 — Gỡ 🔎 Rà CCCD cũ
+- **Nguồn:** anh 22/12 "Gỡ Rà cũ luôn".
+- **Gỡ:** js/42 (🔎 Rà CCCD đã lưu): đọc lại ảnh đối chiếu Mẫu 31, bản trùng, Rà Drive (nhận file thả tay, sai thư mục, file trùng md5), khối Ảnh cắt từ PDF. Bỏ thẻ / nút Rà ở Quản lý hồ sơ scan và thanh Sắp xếp, CSS rs-*.
+- **Thay bằng:** Scan CCCD › 🔎 Cần rà + Rà đọc lại (3.684); ✎ Sửa thay cho Cắt lại ảnh (bấm ảnh cắt từ PDF ở Sắp xếp → mở Sửa ở Scan CCCD).
+- **Chuyển:** 🧹 Dọn ảnh tải về → ⋯ Scan CCCD. rsSo, sxHanCCCD giữ (dùng chung) — dời sang js/43.
+- **Không còn:** nhận file anh thả tay lên Drive vào app (thả tay thì quét lại / thả vào Scan CCCD).
+- **Phép thử:** t487 (3 ý); bỏ ý Rà ở t208 (còn 2 ý hạn thẻ), t210, t217, t223 (còn ý tải / dọn ảnh).
+
+## 3.686 — 22/12/2026 — Gỡ bước 1: tab Scan cũ không quét CCCD nữa
+- **Nguồn:** anh 22/12 "Gỡ theo danh sách" (rà soát Scan cũ ↔ Scan CCCD, mục tiêu bỏ code thừa).
+- **Nay:** hộp "Quét gì?" tab Scan bỏ 🪪 CCCD và 🗎 Bản photo CCCD, thay bằng 1 nút sang 🪪 Scan CCCD (mở tab + hộp quét). Máy từng nhớ loại CCCD / chế độ Thẻ → mặc định 📄 Tài liệu. Dán ảnh (Ctrl+V) ở tab Scan → Scan CCCD nhận. PDF tài liệu trông giống CCCD → nút "🪪 Quét ở Scan CCCD để cắt". Bỏ ô tích "photo 2 mặt" và bộ bọc Bản photo ở js/41, js/51.
+- **Giữ:** 🔎 Rà CCCD đã lưu (js/42) — còn phần Rà Drive (nhận file thả tay, sai thư mục) và Ảnh cắt từ PDF; gỡ ở bước sau khi anh xác nhận.
+- **Phép thử:** t486 (4 ý, dữ liệu giả); sửa ý cũ theo hành vi mới ở t186, t207, t212, t213, t219, t227, t323.
+
+## 3.685 — 22/12/2026 — 🪪 Quét CCCD ở form lưu như bản Scan CCCD
+- **Nguồn:** anh duyệt rà soát Scan cũ ↔ Scan CCCD ("em code và gộp theo đề xuất") — bước chuyển Quét CCCD ở form sang cách lưu mới (điều kiện để gỡ dần code tab Scan cũ).
+- **Trước:** Sổ hộ vay / 01/TD › 🪪 Quét CCCD › ☑ Lưu ảnh vào tủ — người chưa có mã KH lưu "cccd-Họ tên - số" ở thư mục Scan chờ sắp xếp.
+- **Nay:** đọc được số → lưu như bản 🪪 Scan CCCD: khóa theo số CCCD, tên thật, thư mục CCCD ("số - Họ tên - CCCD"), hiện ngay ở tab Scan CCCD (nhận tổ trưởng / hộ vay như bản quét). Có mã KH: như cũ. Không đọc được số: như cũ. Dòng nhắc trong hộp ghi đúng nơi lưu.
+- **Phép thử:** t485 (3 ý, dữ liệu giả); t271 (báo trùng ở form) vẫn đạt.
+
+## 3.684 — 22/12/2026 — 🪪 Scan CCCD: 🔎 Rà đọc lại hàng loạt · ⏰ thẻ hết hạn
+- **Nguồn:** anh duyệt rà soát Scan cũ ↔ Scan CCCD ("em code và gộp theo đề xuất") — mục A2 (bản gọn của 🔎 Rà CCCD đã lưu, tab Scan cũ js/42).
+- **⋯ › 🔎 Rà đọc lại** bản chưa đọc / tất cả: đọc QR / mã máy đọc trên ảnh 2 mặt, ghi kết quả vào bản lưu; có nút Dừng; xong tự lọc chip Cần rà.
+- **Cảnh báo mỗi bản** (huy hiệu ⏰ / 🔎 sau họ tên, rê chuột xem lý do; chip **🔎 Cần rà (n)**): thẻ hết hạn (hạn in trên thẻ hoặc mốc tuổi 14/25/40/60; CMND 9 số hết hiệu lực 01/01/2025) · số đọc trên thẻ khác số đã lưu · số trên thẻ là của mã KH khác · Mẫu 31 còn số CMND cũ · Mẫu 31 ghi số khác thẻ. Chỉ báo, không tự sửa.
+- **Kỹ thuật:** file mới `js/99n3-scan-cccd-ra.js` (gắn vào SCC, cắm rút).
+- **Phép thử:** t484 (7 ý, dữ liệu giả).
+
+## 3.683 — 22/12/2026 — 🪪 Scan CCCD: quét PDF nhiều trang · Lưu PDF / Lên Drive bản đã chọn
+- **Nguồn:** anh duyệt rà soát Scan cũ ↔ Scan CCCD ("em code và gộp theo đề xuất") — mục A1, A4.
+- **PDF nhiều trang (A1):** dịch vụ quét chung QUET đọc mọi trang (tối đa 40). 🪪 CCCD: mỗi trang dò 1–2 thẻ trên nền trắng (bộ dò của tab Scan cũ, js/81), không dò được → lấy nguyên trang; 🗎 Bản photo: mỗi trang 1 tờ (tách 2 thẻ). Trước: chỉ trang 1.
+- **Thanh chọn (A4):** + 💾 Lưu PDF (ghép 4 người / A4, lưu vào máy) · ☁ Lên Drive (đưa ngay, không chờ đồng bộ) — dùng hàm tab Scan cũ luuTheRaMay / lenDriveThe.
+- **Phép thử:** t483 (4 ý, dữ liệu giả) — code cũ trượt ①②.
+
+## 3.682 — 22/12/2026 — 🪪 Scan CCCD: tra ra 1 dòng cho người vừa vay vừa là tổ trưởng
+- **Nguồn:** anh 22/12 "vừa vay, vừa tt cũ chỉ cần hiện 1 dòng".
+- **Trước:** 🔎 Tra trong hộp Sửa nối kết quả Mẫu 31 và Danh sách tổ trưởng → 1 người 2 dòng.
+- **Nay:** dòng tổ trưởng cùng mã KH hoặc cùng số CCCD với dòng Mẫu 31 → gộp vào 1 dòng: nhãn `M31 • vay TT cũ` / `TT`, cột Kỳ ghi cả kỳ TT. Chọn: đang là tổ trưởng → vai Tổ trưởng + tổ của mình; tổ trưởng cũ còn vay → tổ theo Mẫu 31 (luật 3.678).
+- **Kỹ thuật:** js/99n-scan-cccd.js vượt 150 KB → tách 3 bước quét (3.680) sang `js/99n2-scan-cccd-buoc.js` (gắn vào SCC, lệnh đăng ký thêm vào khối `scc`), không đổi chức năng.
+- **Phép thử:** t482 (4 ý, dữ liệu giả).
+
+## 3.681 — 22/12/2026 — Thanh bên vẽ 1 lần, đủ mục
+- **Nguồn:** anh 22/12 "mục scan cccd thường dựng chậm sau các mục khác" → "em cho vẽ 1 lần đồng bộ".
+- **Nguyên nhân:** thanh bên vẽ ngay khi nạp js/23 — mục do file nạp sau thêm vào (🪪 Scan CCCD js/99n, 🗂 Ma trận PDF js/99i) chưa có; tới lần vẽ lại (chuyển tab…) mới hiện.
+- **Sửa:** chờ nạp xong mọi file (DOMContentLoaded) rồi vẽ thanh bên + thanh dưới 1 lần, đủ mục.
+- **Phép thử:** t481 (3 ý) — code cũ trượt (thiếu 2 mục), code mới đạt.
+
+## 3.680 — 22/12/2026 — 🪪 Scan CCCD: quét theo luồng tab Scan cũ ① Chỉnh › ② Xem › ③ Lưu & gửi
+- **Nguồn:** anh 22/12 "em hiện phần chỉnh để có thể chỉnh khi cần, có các bước có thể chọn in hay lưu" · "em đọc lại nguyên quy trình scan cũ" · "bản mới này em tự nhận viền cccd tốt hơn bản cũ".
+- **Giữ bộ cắt mới:** ảnh vẫn do dịch vụ quét chung QUET cắt / nhận viền; chỉnh viền = màn kéo 4 góc của QUET, lật = QUET.xoay. Chỉ lấy GIAO DIỆN 3 bước của tab Scan (thanh bước, ô ảnh .hc-*, PDF thẻ dungPDFThe, bộ nút sx-o).
+- **① Chỉnh** (tự mở sau khi quét): mỗi người 1 hàng Mặt trước | Mặt sau — ảnh kết quả (chạm 1 ảnh rồi chạm ảnh khác = đổi chỗ, kể cả giữa 2 người) + ảnh gốc có khung xanh (bấm = kéo viền); ◀ ▶ ▲ ▼ dời 4 chiều, ⇄ đổi mặt, 🔄 Lật, ✕ bỏ; ▲▼ cạnh "Người n" dời cả người; dòng "Người n" ghi người app nhận. Đổi chỗ ảnh → app đọc / tra lại người. + Quét thêm · 🗑 Bỏ hết.
+- **② Xem:** PDF thẻ đúng khổ như khi in (4 người / A4).
+- **③ Lưu & gửi:** 🗄 Lưu vào Scan CCCD (đủ người rõ → lưu luôn; còn người chưa đọc được số / chưa có trong số liệu / đã có bản → mở danh sách để anh kiểm rồi 💾 Lưu) · 🖨 In · 💾 Lưu vào máy · 📤 Gửi Zalo · 🖼 Gửi ảnh JPG. Tên file sửa được.
+- **Không đổi:** hộp Quét gì?, cách lưu / đặt tên, danh sách kiểm sau quét.
+- **Phép thử:** t480 (7 ý, dữ liệu giả).
+
+## 3.679 — 22/12/2026 — 🪪 Scan CCCD: gộp bản trùng, có số CCCD thì chỉ theo số
+- **Nguồn:** anh 22/12 "1 số tổ trưởng bị lưu trùng 2 lần, khi đã đọc ra dc số cccd rồi thì sẽ chọn dc 1 KH thôi ko còn theo tên hay thứ khác nữa".
+- **Nguyên nhân (đọc code):** lúc quét và lúc Dựng lại từ Drive, app so mã KH và số CCCD riêng rẽ — bản chỉ có số CCCD và file / bản chỉ có mã KH của cùng người không nhận ra là 1 → thêm bản thứ 2.
+- **Khóa người (`SCC.khoa`):** mã KH và số CCCD quy đổi qua lại (Mẫu 31: số ⇄ mã KH; Danh sách tổ: số → Mã TT). Dùng cho lúc quét (Giữ cũ / Dùng mới), Dựng lại từ Drive, nhận bản trùng.
+- **⧉ Trùng:** chip đếm + huy hiệu ⧉ ở dòng; lọc ⧉ thì các bản trùng đứng cạnh nhau. Bấm ⧉ → hộp **Gộp**: các bản cạnh nhau (ảnh mặt trước, mã KH, số, ngày quét, Drive / máy, khôi phục, khai tay) → **✓ Giữ bản này**: bổ sung chỗ thiếu từ bản kia (họ tên, mã KH, số, đọc từ thẻ, khai tay, ghi chú, ảnh, file Drive — file chuyển sang bản giữ, không bị đưa vào thùng rác Drive); bản kia vào 🗑 Thùng rác (↩ Hoàn tác).
+- **Có số thì chỉ theo số:** đã đọc ra số CCCD mà không khớp số / CMND nào ở Danh sách tổ → trùng họ tên + ngày sinh chỉ còn ⚠ "Có thể là tổ trưởng…" (3.677 tự gán). Chưa có số vẫn nhận theo họ tên + ngày sinh.
+- **Phép thử:** t478 (5 ý, dữ liệu giả); t476 ④⑧⑨⑩ sửa theo luật mới; t474 ① thêm nút 🖨 In (3.678).
+
+## 3.678 — 22/12/2026 — 🪪 Scan CCCD: luật gán tổ + cây địa bàn trong ✏ Sửa
+- **Nguồn:** anh 22/12 "phần sửa nên đưa cây địa bàn vào để chọn luôn, app tự nhận còn thiếu anh sẽ chọn do máy gợi ý" · "nếu còn vay thì nhận tổ theo mẫu 31, còn ko còn thì nhận đến ấp, nếu là tổ trưởng mặc định đưa vào tổ đó".
+- **Luật gán tổ:** tổ trưởng (Danh sách tổ mới nhất) → tổ của mình · còn vay (có món ở **Mẫu 31 mới nhất**) → tổ theo Mẫu 31 · hết vay / không vay / tổ trưởng cũ không vay → **chỉ xã, ấp** (không lấy tổ cũ, không báo Chưa rõ tổ). Trước: người tất toán vẫn mang tổ cũ, "còn vay" tính theo kỳ cuối có mặt trong danh bạ.
+- **✏ Sửa:** thay 3 ô Xã / Điểm / Ấp bằng cây **LỌC ĐỊA BÀN** dùng chung (Xã › Điểm GD › Hội › Ấp › Tổ) — trạng thái riêng của hộp, không đổi lọc các tab, ẩn 📌 ghim. Tự chọn sẵn theo luật; chọn tổ = khai tổ; chỉ chọn tới ấp = khai xã / ấp; "Bỏ — theo số liệu" về luật. Dòng chữ ghi luật đang áp dụng.
+- **💡 Máy gợi ý:** tổ trưởng nghi (3.677) · tổ cũ theo Mẫu 31 / DS tổ (người hết vay, ghi kỳ) · ấp theo địa chỉ thường trú đọc từ QR thẻ. Bấm → cây nhảy tới; app không tự gán.
+- **Ảnh hưởng:** người hết vay mất cột Tổ trưởng, vẫn lọc được theo Xã / Ấp; lọc Hội / Tổ không thấy. Ô anh đã khai giữ nguyên.
+- **Thêm (anh 22/12):** tab Scan CCCD giãn hết màn hình (bỏ giới hạn 1180px — laptop / máy bàn 17") · nút **🖨 In** hiện sẵn trên thanh nút (in các bản đã tích, chưa tích thì in người đang xem).
+- **Phép thử:** t477 (11 ý, dữ liệu giả); t474 ②④ và t475 ④ sửa theo luật / cây mới; t473, t476 đạt.
+
+## 3.677 — 22/12/2026 — 🪪 Scan CCCD: nhận tổ trưởng kỹ hơn (không vay / đã tất toán)
+- **Nguồn:** anh 22/12 "có t/h cccd của tổ trưởng luôn nhưng app ko tự nhận dc" · "1 số tổ đã tất nợ hoặc ko vay sẽ sót em làm kỹ chổ này".
+- **Nguyên nhân (đọc code):** app chỉ nhận khi mã KH = Mã TT hoặc số CCCD 12 số khớp; bản đã có mã KH thì không so số CCCD — Danh sách tổ bỏ trống Mã TT (tổ trưởng không vay / đã tất toán) là sót. Chưa so CMND cũ trên thẻ, số bị mất 0 đầu (Excel), họ tên + ngày sinh.
+- **Sửa:** nhận theo thứ tự ① mã KH = Mã TT ② số CCCD (kể cả bản có mã KH) ③ CMND cũ 9 số đọc từ QR thẻ ④ số mất 0 đầu ⑤ họ tên + ngày sinh (chỉ 1 người). Chỉ trùng họ tên + cùng tổ, hoặc Mã TT khác mã KH của bản → **không tự gán**, ⚠ "Có thể là tổ trưởng …" để anh xác nhận ở ✏ › 👑. Áp dụng cả lúc quét. Khung xem ghi "Nhận TT theo". Chip TT còn thiếu CCCD tính cả tổ đã nhận theo cách mới / anh khai. ✏ › 👑 Chọn dòng tổ trưởng: không đè số CCCD / mã KH đã có, đặt vai Tổ trưởng.
+- **Không đổi:** cách lưu, tên file, dữ liệu nạp.
+- **Phép thử:** t476 (10 ý, dữ liệu giả); t473–t475 đạt.
+
+## 3.676 — 22/12/2026 — 🪪 Scan CCCD: hộp ✏ Sửa bản quét làm lại + lọc xã / ấp cho bản chưa có tổ + 💾 Xuất file
+- **Nguồn:** anh 22/12 (ảnh hộp Sửa bản quét CCCD của tab Scan cũ) "làm như vậy và cải tiến thêm" · "chỗ sửa nên lấy cơ bản từ scan qua… hiện những gì app tự đọc 1 khung, có nút tra Mẫu 31 các kỳ, DS tổ trưởng mới các kỳ, hiện các kết quả tra để chọn, có ô điền tay họ tên, CCCD… khung kèm hình CCCD để nhìn bằng mắt" · "cccd chưa có tổ thì hiện theo xã, ấp" · "ảnh khách mặc định là mặt trước cccd" · "em làm tối ưu trong thời gian anh đi làm".
+- **✏ Sửa bản quét CCCD:** trái — khung 🪪 App đọc từ thẻ (số, họ tên, ngày sinh, giới tính, thường trú, nguồn QR / mã máy đọc; số khác ô Số CCCD → ⚠) + ↓ Dùng số này + 🪪 Đọc lại; ô Họ tên · Số CCCD · Mã KH; 🔎 Tra Mẫu 31 (các kỳ — danh bạ gộp, ghi kỳ) · 👑 Tra DS tổ trưởng (mọi File Danh sách tổ: TT / TT cũ, gom kỳ) → bảng kết quả, **bấm Chọn mới điền** (tên, mã KH, CCCD, tổ); mở hộp có số / gõ đủ 12 số / 10 số → tự tra; Vai trò; Tổ / ấp: Xã › Điểm GD › Ấp (kỳ đang dùng) → bấm nút tổ, tìm nhanh, gõ tay; Ghi chú. Phải — ảnh 2 mặt (bấm phóng to, máy chưa có ảnh → lấy từ Drive), 📷 Chụp / 🖼 Ảnh thay từng mặt (2 ảnh → tự nhận mặt; lưu ngay, đánh dấu đồng bộ lại, giữ ô đang gõ, tự đọc lại số). Ctrl+Enter = Lưu. Điện thoại: ảnh 2 mặt nhỏ cạnh nhau trên đầu.
+- **Lọc địa bàn:** bản không có tổ ở Danh sách tổ kỳ đang dùng → lọc Xã / Ấp theo tên xã / ấp của bản (Mẫu 31 theo mã KH hoặc anh khai); lọc Điểm / Hội / Tổ thì vẫn ẩn.
+- **💾 Xuất file** (hộp có sẵn js/50): ở ▣ Khung xem và hộp xem — CCCD 2 mặt ghép · Ảnh khách = mặt trước CCCD · Chữ ký, JPG < 200 KB tên chuẩn.
+- **Không đổi:** cách lưu / tên file / đồng bộ, tab Scan cũ, Khai chung tổ (vẫn hộp chỉ tổ / ấp, thêm Xã › Điểm › Ấp).
+- **Phép thử:** t475 (7 ý, dữ liệu giả); t473, t474 đạt.
+
+## 3.675 — 22/12/2026 — 🪪 Scan CCCD gọn trên màn nhỏ
+- **Nguồn:** anh 21/12 "nếu xong sớm em có thể tiếp tục tối ưu và tự gộp" — rà 3.674 trên điện thoại 390px và màn 1024px.
+- **Sửa (chỉ CSS của tab Scan CCCD):** điện thoại (<600px) Bảng ẩn cột Ngày · Lưu, hộp ✏ Sửa các ô 1 cột, ô nhập không tràn; <1200px cụm ⋯ ❓ dính mép phải thanh nút (như các tab khác <900px), <900px ẩn chữ "n bản · TT a/b" để không đè nút; bảng cuộn ngang trong khung nếu vẫn chật.
+- **Không đổi:** chức năng, dữ liệu, máy tính rộng ≥1200px giữ nguyên.
+- **Phép thử:** t474 thêm ⑬ màn hẹp.
+
+## 3.674 — 22/12/2026 — 🪪 Scan CCCD giao diện mới + 📷 dịch vụ quét chung
+- **Nguồn:** anh 21/12 "em nên bố trí các kiểu xem kế thừa như tab cũ, có cột tổ trưởng, ấp, mã kh, tên" · "tab scan cũ đã quá rối nên anh muốn dựng lại gọn" · "nên làm lại theo bố cục này" (thanh nút) · "nút lọc cũ anh chưa hài lòng… lọc tổ và lọc theo xã, điểm, hội" · "chip lọc như vậy cũng hay" · "nên hiện họ tên rồi đến mã kh, số cccd ẩn" · "vai trò theo cách gọn" · "cứ ghi tên tổ trưởng để còn lọc, ghi ấp thôi" · "duy trì nút sửa / khai báo cuối mỗi dòng" · "scan cccd sẽ gọi tab scan khi cần scan" · "Scan CCCD chỉ là nghiệp vụ quản lý, lưu trữ cccd" → "em code và gộp luôn".
+- **Gói mới js/99mq `QUET` — dịch vụ quét chung:** hộp *Quét gì?* (🪪 CCCD · 🗎 Bản photo CCCD — tách 2 thẻ bằng hàm sẵn có, lọc Photo rõ · ✍ Chữ ký mờ, bản sau) × *Lấy từ đâu?* (📷 Camera / webcam rời · 🖼 Ảnh có sẵn nhiều ảnh / PDF), nhớ lựa chọn trên máy; cắt thẻ, chỉnh 4 góc, xoay → trả ảnh cho nơi gọi. Gom hàm Scan đang chạy, không sửa. Luật mới QUY_CHUAN mục 20.
+- **Scan CCCD (js/99n `SCC`):** quét gọi `QUET`; thanh nút như tab Scan (mã riêng): + Quét bản mới · 🗑 Xóa · 📋 Chép · ⚲ Lọc · ⇅ Ngày ▾ · ☰ Danh sách · 🌳 Cây địa bàn · ▦ Bảng · ▣ Khung xem · n bản · TT a/b · ⋯ (☁ Dựng lại từ Drive, In ghép) · ❓.
+- **Chip:** Tất cả · Tổ trưởng · Hộ vay · Chưa xác định · **TT còn thiếu CCCD** (Danh sách tổ mới nhất chưa có bản — dòng mờ, 📷 Quét gán đúng người) · **⚠ Cần khai**; số đếm theo địa bàn + ô tìm đang lọc. **⚲ Lọc** = khối LỌC ĐỊA BÀN dùng chung (Xã › Điểm GD › Hội › Ấp › Tổ, chung phạm vi các tab, 📌 Ghim).
+- **Bảng:** Họ tên + huy hiệu gọn (`TT` · `TT cũ` · `• vay` · `hết vay` · `⚠`; hộ vay đang vay không ghi) · Mã KH · Tổ trưởng (luôn ghi tên) · Ấp · Ngày · Lưu ☁/💻 · ✏; số CCCD ẩn (rê chuột / khung xem / ô tìm). Bấm tiêu đề cột sắp ▲▼. **Danh sách** 2 dòng nhóm Ngày / Tuần / Tháng · **Cây** Xã › Ấp › Tổ (✓ / ○ tổ trưởng có CCCD, bấm tổ lọc). **Khung xem** bên phải: 2 mặt, số CCCD, tổ, ấp · xã, Hội, điểm GD, vay; ✏ Sửa · 🔄 Thay bản mới · ☁ Mở Drive · 🗑 Xóa; phím ↑ ↓.
+- **✏ Sửa / khai báo:** họ tên, mã KH, số CCCD (gõ là tra), vai trò, tổ (tìm theo tổ trưởng / mã / ấp hoặc gõ tay tổ ngoài DS tổ), ghi chú. Ô khai tay lưu `k.tay` — số liệu nạp sau không ghi đè, khác thì ⚠. Đổi họ tên / mã KH bản đã lên Drive → đổi tên file ở lần đồng bộ (cơ chế sẵn có). Tích nhiều dòng → **Khai chung tổ**.
+- **Không đổi:** tab Scan cũ, cách lưu / đồng bộ / tên file Drive, chốt chặn xóa, ✓ ở Tra cứu KH.
+- **Phép thử:** t474 (12 ý, dữ liệu giả) + t473 theo giao diện mới.
+
+## 3.673 — 21/12/2026 — 🪪 Tab mới Scan CCCD + Dựng lại từ Drive + chốt chặn xóa
+- **Nguồn:** anh 21/12 "anh scan 1 cccd lên, app tự đọc số cccd và so với mẫu 31 mới nhất và mẫu 31 đầu năm … nếu là tổ trưởng thì ghi nhận thêm" · "lấy kỳ 31/12 năm trước" · "có Mã KH rồi thì dùng mã KH, chưa có dùng số cccd" · "tổ, ấp lấy theo Mau 31 và ds tổ" · "mỗi người chỉ 1 bản nhưng cho chọn bản nào đẹp" · "quét từ ảnh có sẵn chọn nhiều" · "web cam rời" · "ô nhập tay số + tên" · "em gom code 1 lần".
+- **Gói mới js/99n `SCC` (cắm rút):** tab con 🪪 Scan CCCD ở nhóm Tủ tài liệu (sau Scan). Sổ tra: mã KH (CIF) 10 số / số CCCD 12 (9) số / tên → Mẫu 31 các kỳ đã nạp (`KHO.dsKhach`) + Danh sách tổ (kỳ mới nhất = Tổ trưởng; kỳ cũ = Tổ trưởng cũ, vẫn lưu). Tổ, ấp theo Danh sách tổ (tổ trưởng) / Mẫu 31 (hộ vay). Báo khi chưa có Mẫu 31 kỳ 31/12 năm trước hoặc chưa nạp Danh sách tổ.
+- **Quét:** chọn nhiều ảnh / PDF hoặc webcam (`moCamera`, nhớ camera) → cắt thẻ (XLN, chế độ thẻ) → đọc QR / MRZ → ghép 2 mặt theo số, ảnh không đọc được ghép theo thứ tự (gắn cờ kiểm lại). Mỗi dòng: ✏ sửa 4 góc (bộ chỉnh ảnh của Scan), ⟳ xoay, ⇄ đổi mặt; ô số / tên nhập tay tra ngay. Người đã có bản: chọn **Giữ bản cũ** / **Dùng bản mới** (bản cũ vào Thùng rác).
+- **Lưu:** bản ghi Scan `che:'the'` như cũ (đồng bộ / đẩy Drive không đổi). Có mã KH → tên file theo mã KH như cũ; chưa có mã KH → `Số CCCD - Tên - CCCD.pdf` trong thư mục CCCD.
+- **☁ Dựng lại từ Drive:** đọc tên file thư mục CCCD + Scan chờ sắp xếp (chỉ GET) → bổ sung tên / mã KH / số / file cho bản trên máy (bản ♻ khôi phục hoặc chưa có ảnh), thêm bản còn thiếu; bỏ qua file của bản đã vào Thùng rác / xóa hẳn. Xem trước rồi mới áp dụng.
+- **🛡 Chốt chặn xóa:** lệnh xóa bản scan / chữ ký nhận qua nhật ký đồng bộ mà không có lý do (Thùng rác / xóa hẳn) → giữ lại, ghi nhật ký; gửi đi > 10 lệnh như vậy → chặn và báo. Khi mở app so số bản CCCD với lần trước, giảm > 10 → báo.
+- **Tra cứu KH:** chip ✓ CCCD (xanh = đã lên Drive, vàng 💻 = mới trên máy), bấm xem ảnh.
+- **Chưa làm (bản sau):** chữ ký gắn theo người, tổ phó, bỏ chức năng CCCD ở tab Scan cũ.
+- **Phép thử:** t473 (9 ý, dữ liệu giả).
+
+## 3.672 — 21/12/2026 — Scan: ☁ Nối lại bản khôi phục từ Drive
+- **Nguồn:** anh 21/12 gửi ảnh thư mục Drive *Tủ hồ sơ / Scan chờ sắp xếp* (453 file: PDF `cccd-<số>` + `- Mặt trước / Mặt sau`) → "em chỉ cần đọc chỉ mục lại thư mục chứa" → "code".
+- **Đính chính 3.671:** file trên Drive không vào thùng rác → 146 bản không mất qua đường "xóa hẳn trong Thùng rác" (3.671 vá đường đó — vẫn đúng); bản ghi mất theo đường khác (nghi: máy có danh sách Scan thiếu đồng bộ "xóa" sang máy kia) — chưa kiểm chứng, chờ anh trả lời số máy / máy bị xóa dữ liệu.
+- **Gói js/99m `SKP` thêm:** nút **☁ Nối lại từ Drive** (thanh Chờ sắp xếp, khi đã cài Drive) → đọc thư mục chờ (`SKP.moNoi`, phân trang, **chỉ GET**) → `SKP.keHoach`: gom file theo tên (`SKP.boc`: PDF / mặt trước / mặt sau, hậu tố `(n)`), bỏ file đã thuộc bản trong app; ghép bản ♻ CCCD theo số (số đọc từ thẻ hoặc trong tên) — đúng 1 bộ + 1 bản → nối; nhiều bộ / nhiều bản cùng số, không thấy file, chưa đọc ra số, bản Tài liệu → giữ nguyên. Hộp xem trước → **☁ Nối n bản** (`SKP.apNoi`): `ten` = tên file Drive, `driveId` / `driveCha` / `anhDrive`, bỏ `khoiPhuc` / `chuaKhai`, không đặt `canDay` (không đẩy lại, không tạo trùng trên Drive).
+- **Phép thử:** t471 (5 ý, Drive giả).
+
+## 3.671 — 21/12/2026 — Scan: sửa gốc bản khôi phục trống tên + lọc / dấu trùng
+- **Nguồn:** anh 21/12 "lỗi bị mất thông tin tài liệu scan" (146 bản trống tên sau ♻ Khôi phục) → "sửa từ gốc vì đây là phần quan trọng" → "code"; "các file đã lưu với tên đúng chuẩn".
+- **Gốc lỗi (js/36 `kdDbnAp`, đồng bộ nhật ký 3.627):** máy kia **xóa hẳn** bản scan đang ở Thùng rác (bấm tay / tự xóa 30 ngày) → máy này nhận `rac|id = null` chỉ bỏ bản ghi, dấu `xh|id` chỉ dò D.scan → **ảnh trong máy thành mồ côi** → thanh đỏ "còn n bản scan có ảnh…" → ♻ Khôi phục dựng bản trống tên (bản thừa của bản đã xóa). Đường cũ (js/17 gopChiMuc) có xóa ảnh, đường mới thiếu.
+- **Sửa:** `xh|id` dò cả Thùng rác + bản vừa bỏ khỏi Thùng rác (`KD_RAC_BO`) → `kdXoaAnhScan` (chỉ ảnh trong máy, không gọi Drive); `rac|id = null` có dấu xh → bỏ ảnh, chưa có (xh tới sau / khôi phục) → nhớ tạm; bản đã có lại trong danh sách Scan (khôi phục) → không đụng ảnh.
+- **Bảng Scan (js/11):** cột Tên trống → *♻ Khôi phục · ngày* / *(chưa đặt tên)* (sắp xếp vẫn theo tên thật).
+- **Gói mới js/99m `SKP` (cắm rút):** nút lọc **♻ Bản khôi phục (n · ⧉ trùng)** trên thanh Chờ sắp xếp (mọi kiểu xem); **⧉** ở cột Trạng thái khi bản khôi phục cùng số CCCD với bản đã có (tên chuẩn / đã gắn khách); 🧹 Sắp xếp **không tự xếp** bản trùng (khối riêng `kpTrung`) — tránh lưu thêm "(2)" + đẩy trùng lên Drive. Không tự xóa, không sửa dữ liệu.
+- **Chưa làm:** dọn ảnh mồ côi đã có sẵn trong máy (bản khôi phục đã tạo xóa bằng 🗑 vào Thùng rác như thường); bản Tài liệu khôi phục chưa so trùng (không có số CCCD).
+- **Phép thử:** t470 (7 ý; ①–③ trượt với mã cũ).
+
+## 3.670 — 21/12/2026 — Giấy lĩnh: Tại Ngân hàng ghi sẵn / để chấm (TK 2)
+- **Nguồn:** anh 21/12: "dòng tại ngân hàng cũng điền tên PGD Gò Dầu 'Chính sách xã hội Gò Dầu'".
+- **js/26:** ⚙ Khai báo riêng › Tại Ngân hàng: **Ghi sẵn** (mặc định, ô sửa tên) / **Để chấm** — như dòng tên PGD (3.669). Máy cũ ô trống → mở app tự điền 1 lần "Chính sách xã hội <tên PGD>" (Gò Dầu); xóa trống sau đó → in chấm. Phiếu trắng vẫn chấm. Khóa mới `glTaiNHCach` (js/27 đồng bộ cửa sổ mini).
+- **Chuẩn bản in:** ghi lại `gdx_gl_104`, `gdx_gl_105` (t179 + t435) — dòng Tại Ngân hàng có chữ (anh yêu cầu); mẫu khác không đổi.
+- **Phép thử:** t469 (6 ý).
+
+## 3.669 — 21/12/2026 — Giấy lĩnh: tên PGD ghi sẵn / để chấm (TK 2)
+- **Nguồn:** anh 21/12: "(Giấy lĩnh) không hiện tên PGD Gò Dầu" → "em để chức năng ghi sẵn, và có thể để chấm" · "chỗ khai báo riêng mặc định ghi, cho chọn chấm chấm khi cần".
+- **js/26:** ⚙ Khai báo riêng › *Dòng dưới tên chi nhánh*: **Ghi sẵn** (mặc định — ô tên + Đậm / Thường) · **Để chấm** (dòng chấm ghi tay). Máy cũ ô tên trống → mở app tự điền 1 lần theo tên PGD của Bảng kê (Gò Dầu); sau đó xóa trống ô thì không tự điền lại. Phiếu trắng đúng form vẫn để chấm. Khóa mới `glPGDCach` (đồng bộ cửa sổ mini — js/27; nhãn Khai báo — js/30).
+- **Phép thử:** t468 (6 ý).
+- **Chuẩn bản in:** ghi lại chuẩn 2 mẫu giấy lĩnh \`gdx_gl_104\`, \`gdx_gl_105\` (t179 HTML + t435 bố cục) — nay có dòng PHÒNG GIAO DỊCH GÒ DẦU (thay đổi anh duyệt); mẫu khác không đổi.
+
+## 3.668 — 18/12/2026 — Mẫu 12/GDX: chọn tổ in sẵn tên + tự chia tờ (TK 2)
+- **Nguồn:** anh 18/12: "xếp theo mã KH (10A), chức năng điền tên sẵn nên cho chọn tổ để add vào cho linh hoạt" · "do ds có 15 tổ, 30 nên phải in 2 ds cần chọn" · "đánh lại từ 1" · "ý 2 không cần nhớ" · "không cần ghi 1/2" → "code và gộp".
+- **js/26 Mẫu 12, "In sẵn tên tổ trưởng":** danh sách tổ của điểm (tên tổ trưởng · ấp, thứ tự như cũ), bấm bật / tắt từng tổ, **Chọn hết / Bỏ hết**; mặc định chọn hết, **không nhớ** (đổi điểm / mở lại app → chọn hết). Số tổ đã chọn > số dòng / tờ → **tự in thêm tờ**: mỗi tờ 1 Mẫu 12 trọn vẹn, **STT mỗi tờ từ 1**, không ghi số tờ. In · PDF · 📝 Word (mỗi tờ 1 trang) đủ các tờ; in lại từ nhật ký đúng các tổ lúc in. Nút "Theo số tổ" = số tổ đã chọn; bỏ cảnh báo "thiếu tổ" (đã tự chia tờ), thêm cảnh báo khi bỏ hết tổ. Để trống ghi tay → 1 tờ như cũ.
+- **C12 chốt:** Mẫu 10A giữ xếp tổ viên theo Mã KH (PHOI_HOP_CHUNG).
+- **Phép thử:** t467 (7 ý).
+
+## 3.667 — 18/12/2026 — Mẫu 12/GDX xuất Word (TK 2)
+- **Nguồn:** anh 18/12: "Tab gdxa mẫu 12 em cho xuất ra word được luôn" → kế hoạch → "code và gộp".
+- **js/26:** nút **📝 Word** cạnh PDF / 🖨 IN khi đang chọn Mẫu 12/GDX → `Mau12GDX_<Điểm>_<ngày>.docx` (tên như PDF). `gdxHTML12Word`: cùng nội dung bản in (đơn vị + gạch, Mẫu số 12/GDX, tiêu đề, ngày, điểm / mã / xã, GDV, bảng đầu cột gộp ô, số dòng + tên tổ trưởng theo khai báo, Tổng cộng, Phần II, 3 ô ký có tên) dựng theo khuôn bộ chuyển Word chung `hsoDocx` — bản in `gdxHTML12` giữ nguyên. Tự co theo số dòng như bản in (cao dòng · cỡ chữ) → luôn 1 trang A4 (thử 5–40 dòng bằng LibreOffice).
+- **js/25b `hsoDocx`:** thuộc tính mới `data-cao-than` (mm) — chỉ hàng thân bảng (không thead) cao cố định; bảng không khai báo → như cũ.
+- **Không làm:** Word cho mẫu khác của tab Giao dịch xã.
+- **Phép thử:** t466 (6 ý).
+
+## 3.666 — 17/12/2026 — Sao kê toàn PGD nhanh gần gấp đôi (TK 2)
+- **Nguồn:** anh 17/12 "tiếp tối ưu". Đo lại cả app trên bộ giả cỡ thật gia31: mở tab không giật (Tổ 0,2 s, Kiểm tra 0,1 s); chậm nhất là Sao kê toàn PGD — `ct` 2 s (1 đoạn đứng 1,3 s), `b105` 2,1 s; **định dạng số tiền `tdnTien` chiếm 1,5–1,7 s / báo cáo**.
+- **js/04e `tdnTien`:** 1 bộ định dạng `Intl.NumberFormat('vi-VN')` dựng sẵn (`toLocaleString` dựng lại mỗi lần gọi) — nhanh ~20 lần, chuỗi ra y hệt.
+- **js/02 `coChuHTML`:** đổi chuỗi trực tiếp (& < > nbsp ") thay tạo thẻ div mỗi lần — y hệt cách trình duyệt thoát chữ.
+- **Đo (không bật đo hàm):** `ct` 1.964 → 1.060 ms (đoạn đứng dài nhất 1.291 → 499 ms) · `b105` 2.110 → 1.374 ms (1.093 → 756 ms). Kiểm: HTML báo cáo `ct` (5,7 triệu ký tự) và `b105` **giống từng ký tự** hàm cũ.
+- **Còn lại (chưa làm):** cắt bản dài trước khi nạp khung xem (`trRut` ~0,3 s), phân trang trong khung (`vuaTrang` ~0,3 s); mở app — cần đếm cột trống Mẫu 31 thật (chờ anh).
+- **Phép thử:** t465 (4 ý).
+- **Hồi quy đủ phát hiện 2 phép cũ chưa theo 3.664 / 3.665 (lỗi có sẵn trên main, không do 3.666):** t386 còn kiểm In DS tổ A4 dọc → sửa kiểm A4 ngang (3.664, 8 cột cũ vẫn đủ); t364 còn kiểm 10A 4 trang → 5 trang (3.665). Chỉ sửa phép thử.
+
+## 3.665 — 16/12/2026 — Mẫu 10A: danh sách tổ viên 2 cột, 5 trang
+- **Nguồn:** anh 16/12 "dùng mẫu này thay cho mẫu 3 cột ghi tên trong phần mẫu 10A mới" (2 file PDF mẫu) · "tổ tối đa 100, em phải lưu ý" · "chuyển sang mẫu 5 trang" · "code".
+- **js/mau/10a.js:** mục I = 2 bảng `table.tv100` 4 cột (số canh phải 10 mm · tên 70,75 mm × 2): trang 1 15 hàng (1–15 | 16–30, cao 7 mm), trang 2 35 hàng (31–65 | 66–100, cao 7,1 mm, lớp `tr-sang-in`); ô chưa có người = dòng chấm; "Tổng số: N tổ viên." canh phải dưới khung. Phần đầu trang 1 dư dòng → thu chiều cao hàng trang 1 (giữ 15 hàng). Khóa trang: `tr-sang-in` ở khung trang 2, "II.", "5.", "III." (bỏ ở "b) Tổ phó") → 5 trang. Tên dài thu cỡ theo cột tên rộng 70 mm. Chữ mẫu, "3 Cuộc họp" giữ nguyên; "tiêu thụ" giữ đúng.
+- **js/25b (Word, phần chung):** bảng có lớp `tr-sang` / `tr-sang-in` → đoạn ngắt trang cao 1 pt trước bảng (chỉ 10A dùng). LibreOffice mở bản Word: 5 trang, đầu trang như bản in.
+- **Phép thử:** t464 (mới, 26 ý — tổ 0 / 30 / 90 / 100 / 105 người, Word); t358 sửa các ý khóa 3 cột / 4 trang theo bố cục mới.
+
+## 3.664 — 16/12/2026 — In DS tổ: A4 ngang + tuổi TT / TP, SĐT tổ phó, dư nợ tổ
+- **Nguồn:** anh 16/12 "thêm vào bảng đó các cột tuổi của tổ trưởng, tổ phó, sđt tổ phó, dư nợ tổ" · "dọc không đủ thì in giấy ngang" · "code" (theo khuyến nghị: tuổi tròn đến ngày số liệu, dư nợ đồng, nguồn Mẫu 31).
+- **js/58b (TCIN):** 12 cột STT · Tổ trưởng · Tuổi TT · SĐT TT · Tổ phó · Tuổi TP · SĐT tổ phó · Mã tổ · Ấp · TV · Có DN · Dư nợ tổ; mẫu `tcto` `ngang:true`. `TCIN.tuoi(ns, den)` tuổi tròn đến ngày số liệu (TC_K.ngay / cuối tháng; chỉ có năm → hiệu năm). Ngày sinh TT = NGAYSINHTT File Tổ trưởng → danh bạ khách theo MATT / cif; TP = danh bạ khách theo MATP (File không có ngày sinh tổ phó → không phải khách vay thì trống). SĐT tổ phó = MOBILETP. Dư nợ tổ = tổng dư nợ gốc thành viên `KHO.tvChuan` (cùng kỳ, cùng cách đếm TV / Có DN); Cộng điểm / xã / tổng có dư nợ.
+- **Phép thử:** t463 (mới, 13 ý — File Tổ trưởng giả).
+
+## 3.663 — 16/12/2026 — Scan gửi ảnh JPG cho Zalo (TK 2)
+- **Nguồn:** anh 16/12 "Làm Scan JPG Zalo" (rà soát Scan mục 4: ảnh dễ xem trên Zalo hơn PDF).
+- **Hộp "làm gì với bản này?" (js/35):** thêm **🖼 Gửi ảnh JPG** — tài liệu mỗi trang 1 ảnh, CCCD mỗi người 1 ảnh (mặt trước trên, mặt sau dưới); tên `<Tên file>_1.jpg…`; ảnh lấy thẳng từ hàng chờ đã cắt lọc (trang PDF nhập vào → vẽ 1240 px). Điện thoại → bảng chia sẻ 1 lần đủ ảnh (Zalo); máy tính → tải về từng ảnh. Máy tính thêm **📋 Chép ảnh**: 1 ảnh ghép (`scanAnhGhep` có sẵn) → dán Zalo PC (Ctrl+V). Nút cũ In · Lưu vào tủ · Lưu vào máy · Gửi Zalo (PDF) giữ nguyên. Nút mới qua lệnh chung (`f35.scanGuiJPG`, `f35.scanChepAnh`).
+- **QTL (js/13b):** thêm `QTL.guiNhieu(files)` gửi nhiều ảnh 1 lần (dùng chung).
+- **Phép thử:** t462 (7 ý); t151 đếm 4 nút chuẩn cũ (bỏ qua nút ảnh mới).
+
+## 3.662 — 16/12/2026 — Scan: lọc màu cũng ở luồng nền (TK 2)
+- **Nguồn:** anh 16/12 "ok gộp và tiếp tục tối ưu".
+- **XLN (js/13):** luồng nền chạy trọn xuLyTuAnh kể cả **lọc màu** — chép nguyên chuỗi bọc `apLoc` (js/13 gốc `SC_AP_LOC_CU` → js/35 Văn bản rõ `LP_AP_LOC` → js/52 Photo rõ / Xám / Giấy trắng / Đen trắng / Magic) + hàm lọc js/52 (`XLN.TEN_PHU`, `XLN.CHUOI`). Trang chỉ còn vẽ ảnh trả về + nén JPG. Gói sau bọc thêm apLoc mà luồng nền thiếu hàm → lỗi → tự làm trên trang như cũ.
+- **Đo (4 trang giả 2000×1500):** thời gian trang đứng ≥ 50 ms: 1.309 ms → **0** (3.661: 664 ms). **7 kiểu lọc trùng khớp cách cũ (0 điểm lệch)**.
+- **Phép thử:** t461 ⑦ (7 kiểu lọc).
+
+## 3.661 — 16/12/2026 — Scan: cắt nắn ở luồng nền (TK 2)
+- **Nguồn:** anh 16/12 "tiếp tối ưu" (rà soát Scan mục 2: xử lý ở luồng nền).
+- **XLN (js/13):** tìm khung · nắn phối cảnh · xoay · làm thẳng chạy trong Web Worker + OffscreenCanvas — mã hàm chép NGUYÊN từ js/13 lúc chạy (không có bản thứ 2); bước **lọc màu (apLoc) chạy trên trang như cũ** vì js/35, js/52 bọc thêm kiểu lọc (Văn bản rõ, Photo rõ…). Không có luồng nền vẽ ảnh / luồng nền lỗi / quá 30 giây → tự làm trên trang như cũ (cả phiên). Áp cho tab Scan (`xuLyAnhScan`), CCCD (`chuanAnhCT`), quét ghi chú (QTL). js/68 đo tốc độ giữ hàm gốc (`g.goc`).
+- **Đo (4 trang giả 2000×1500):** tổng thời gian trang đứng 1.522 → 664 ms, đoạn đứng dài nhất 494 → 176 ms; **ảnh ra trùng khớp cách cũ (0 điểm lệch)**, cả tài liệu và thẻ.
+- **Đính chính 3.660:** lọc Giấy trắng nhanh áp cho Văn bản rõ + Giấy trắng; Xám / Đen trắng / Magic dùng bộ lọc js/52 (không đổi).
+- **Phép thử:** t461 (6 ý).
+
+## 3.660 — 16/12/2026 — Ô ngày / giờ kiểu Việt cho biên bản họp + tối ưu lọc Giấy trắng của Scan (TK 2)
+- **Nguồn:** anh 16/12: "ok gộp và tối ưu, biên bản họp chỗ chọn ngày chưa thực hiện" → chọn "Hiện kiểu Việt"; tối ưu theo bản rà soát Scan (mục 1 + 5).
+- **Ô ngày / giờ kiểu Việt dùng chung (js/21 NGVN):** `NGVN.ngay(iso, thuộc tính)` = ô gõ `16/12/2026` (nhận 16/12 → năm nay, 16-12-26, 16122026) + nút 📅 mở lịch của máy (ô date ẩn giữ nguyên lệnh + giá trị ISO của nơi gọi — nơi gọi không đổi cách đọc); `NGVN.gio` = giờ 24 giờ (nhận 8h30, 830, 14g). Gõ sai → báo, giữ giá trị cũ. Áp vào hộp **Biên bản họp**: Ngày, Giờ, Hạn việc giao (trước: ô của trình duyệt hiện 12/16/2026, 08:33 AM). Chỗ khác cần thì gọi NGVN.
+- **Scan — lọc Giấy trắng (js/13):** nền sáng 3 kênh tính 1 lượt (`nenSang3`: đếm tần suất thay sắp xếp, 1 lần làm mờ cho cả 3 kênh) + bảng tra thay lũy thừa. Đo: 1 trang A4 ~900 ms → ~80 ms; **ảnh ra trùng khớp cách cũ (0 điểm ảnh lệch)**. Áp cho kiểu lọc **Văn bản rõ** (mặc định tài liệu — js/35) và **Giấy trắng** (js/52 locTrang2). _(Đính chính 3.661: Xám / Đen trắng / Magic dùng bộ lọc khác ở js/52 — không đổi; 3.660 ghi nhầm là áp cả Xám / Đen trắng.)_
+- **Camera (js/12c):** nút ⚡ Tự động bỏ onclick viết thẳng → lệnh chung `f12c.tuDongCam`.
+- **Phép thử:** t460 (7 ý).
+
+## 3.659 — 14/12/2026 — Ảnh kèm ghi chú thành chip nhỏ (TK 2)
+- **Nguồn:** anh 14/12: "em làm ảnh nhỏ lại chỉ có ký hiệu để biết, nhấp vào mới mở ra, cho gọn" → "code và gộp, tab scan gọi để sau vì nó đang ổn".
+- **Sửa (js/04b2, js/04b3, js/04b7, css):** bỏ ảnh nhỏ 64 px dưới dòng; ảnh kèm gom thành **1 chip** `nkChipAnh`: 🖼 (📄 khi có ảnh tài liệu đã cắt) + số ảnh nếu > 1, rê chuột hiện tên + dung lượng. Kiểu Dòng: chip cùng hàng chữ (trước giờ); Note màu / Họp: chip trong mẩu. File khác (📎 PDF…) giữ chip tên file. Bấm chip → khung xem lớn như cũ (‹ › lật ảnh). Nút ✕ trên ảnh nhỏ chuyển vào khung xem thành **🗑 Gỡ ảnh** (thùng rác + Hoàn tác như cũ). Danh sách không còn tải ảnh nhỏ → vẽ nhẹ hơn.
+- **Không làm:** tab Scan gọi QTL (anh: để sau, đang ổn).
+- **Phép thử:** t459 (5 ý).
+
+## 3.658 — 14/12/2026 — Quét tài liệu dùng chung + ảnh tài liệu trong ghi chú (TK 2)
+- **Nguồn:** anh 14/12: "anh chụp bằng cam của laptop và add vào ghi chú, nên có thêm chức năng đọc nhận dạng cắt viền" → "em dùng tính năng của bên scan" → "anh cũng cần lưu định dạng vì ảnh sẽ dễ gửi cho tổ trưởng xem hơn, anh phải cắt lọc chuẩn" → "code và gộp" → "em nên làm chức năng quét riêng, rồi chỗ nào cần cứ gọi".
+- **Gói mới js/13b QTL — quét tài liệu dùng chung:** bọc nguyên bộ xử lý của Scan (`xuLyTuAnh`: tìm mép giấy → nắn phối cảnh → xoay chữ đứng → làm thẳng → lọc theo Cài đặt › Scan) + màn kéo 4 góc có kính lúp (js/12 `moManCG`, móc mới `CG.tra`). Không thuật toán mới. API: `QTL.chup` (camera chế độ Tài liệu) · `QTL.chuan` · `QTL.lam` (cắt lại từ ảnh gốc) · `QTL.chinh` (kéo 4 góc) · `QTL.gui` / `QTL.chep`. Ảnh ra JPG 0,9, khổ A4 cạnh dài 1754 px.
+- **Camera (js/12c):** nơi gọi có `chonTL` → nút 📄 Tài liệu (dò khung tờ giấy, ⚡ tự chụp như Quét tài liệu) / 🖼 Ảnh thường; nhớ ở cài đặt `camTaiLieu` (mặc định Tài liệu).
+- **Ghi chú (gói mới js/04b7 NKQ + js/04b2):** 📷 Chụp ảnh gọi `QTL.chup`; ảnh tài liệu lưu kèm bản đã cắt + **giữ ảnh gốc** (`goc`, `quet` trong mục đính kèm). Khung xem ảnh: ✂ Cắt viền (ảnh đã gắn trước) · ⌗ Kéo 4 góc · ⟳ Xoay · kiểu lọc · ↺ Ảnh gốc · 📤 Gửi (điện thoại → Zalo) · 📋 Chép ảnh (máy tính → dán Zalo) · ⬇ Tải về tên `GhiChu_<ngày giờ>_<dòng ghi chú>.jpg`. Cắt lại = file mới; bản cắt cũ đã lên Drive → thùng rác Hôm nay. Mã Drive ảnh gốc tính là file của app (không bị quét rác).
+- **Không làm:** 🔤 Đọc chữ (anh chưa chốt). Bên Scan không đổi hành vi.
+- **Phép thử:** t458 (8 ý, ảnh tờ giấy giả máy vẽ, camera giả của trình duyệt).
+
+## 3.657 — 12/12/2026 — Lưu trữ thống nhất bước 3: ma trận chốt dạng gọn + sổ khóa lưu máy (TK 2)
+- **Nguồn:** anh 12/12: "các chỗ lưu có thống nhất với nhau hay mỗi tab lưu 1 kiểu" → "code hết và gộp" (bước 1 = 3.653 bảng gọn kho số liệu, bước 2 = 3.655 Lịch qua nhật ký đồng bộ).
+- **Ma trận chốt tháng (js/99k MTT):** lưu máy `mtt_<tháng>` dạng bảng gọn như kho số liệu 3.653 (`slBangGonCot`: cột số → Float64Array, chỉ mục từ điển → Uint16/Int32Array). Drive vẫn JSON mảng thường (`slJsonThay`) — máy cũ đọc được. Bản cũ trong máy đọc ra → tự đổi khi máy rảnh (`slHenGon(id, MTT.gon)`; js/22 `slHenGon` nhận hàm đổi riêng). Đang chốt thì không đổi (khỏi ghi đè bản mới). Đo bộ giả cỡ thật gia31 (25.001 món, 182 cột): đọc IndexedDB 75–120 ms → 70–100 ms (lợi ít hơn Mẫu 31 vì bảng ma trận đa phần cột từ điển) — mục tiêu chính là cùng 1 định dạng.
+- **Kho PDF: không đổi** — bảng PDF nằm trong sổ `kpdf` nhỏ (vài trăm dòng / file), đổi dạng không đáng rủi ro.
+- **Sổ khóa lưu máy (mới):** `tools/so_khoa_may.py` quét `localStorage / sessionStorage` (khóa chữ, hằng, hàm bọc `doc(k)` / `lsDoc(k)`) → `docs/SO_KHOA_MAY.md` (30 khóa: loại, chỗ dùng, mô tả ở `tests/khoa_may.json`). `tests/kiem.py` thước đo mới "khóa máy chưa ghi sổ" (mốc 0). QUY_CHUAN mục 19: 3 tầng lưu (kho D / kho file IndexedDB / DBN đồng bộ), localStorage chỉ trạng thái vặt riêng máy, khóa mới tiền tố `tuhoso_`, khóa cũ giữ tên.
+- **Phép thử:** t457 (4 ý: chốt → gọn + đọc y hệt, bản cũ tự đổi, JSON Drive, sổ khóa đủ).
+
+## 3.656 — 12/12/2026 — Chuẩn hóa mã phần ghi chú (TK 2)
+- **Nguồn:** anh 12/12: "do phần ghi chú làm đầu tiên nên còn kiểu cũ nên đồng bộ theo chuẩn mới … tất cả nên đồng bộ trong app" (trong lệnh "code hết và gộp").
+- **Sửa (js/04b2, js/04b3, js/04b):** bỏ toàn bộ `on…=""` viết thẳng trong khung ghi chú (Dòng / Note màu / 📎 / xem ảnh): bấm / đổi / gõ chữ → `data-lenh` (bộ nghe chung GD — chuẩn 3.476); rời ô (lưu + thu), vào ô (tự cao), phím Enter / Backspace của dòng, Enter ô Gõ việc, kéo thả mẩu Note màu, vuốt ảnh, nhấn chấm màu (giữ focus) → bộ nghe chung của khối ghi chú (`data-roi`, `data-keo`, `data-giu`, `data-a1/a2`). Giao diện, hành vi không đổi. **Giữ nguyên** các ô / nút HSSV (`hs…`, `ccChep`): có thể nằm trong cửa sổ nổi (Document Picture-in-Picture — trang riêng, bộ nghe chung không với tới) — ghi chú lý do trong mã.
+- **Phép thử:** t456 (8 ý: phím, ô Gõ việc, vào / rời ô, kéo thả, 📎, chấm màu, không còn on…="").
+
+## 3.655 — 12/12/2026 — Lịch · ghi chú đồng bộ theo khuôn nhật ký chung (TK 2)
+- **Nguồn:** anh 12/12: "do phần ghi chú làm đầu tiên nên còn kiểu cũ nên đồng bộ theo chuẩn mới, nền màu vàng hay gì đó chỉ là giao diện còn tất cả nên đồng bộ trong app" (trong lệnh "code hết và gộp" bước thống nhất lưu trữ).
+- **Rủi ro đã có (đọc mã):** `dayLichLenDrive` GHI ĐÈ cả `_Hệ thống/lich.json` mà không kéo về gộp trước; máy chỉ kéo lịch 1 lần lúc nối Drive → mở 2 máy cùng ghi, máy đẩy sau có thể xóa ghi chú máy kia vừa ghi.
+- **Gói mới js/36e-dong-bo-lich.js (DBL):** sổ nhật ký đồng bộ `lc` (js/36b DBN — như danh sách hồ sơ / số liệu / kho PDF / cài đặt): mỗi việc lịch (v|id), mẩu ghi chú — TO-DO / Note màu / cuộc họp (n|id), ghi chép ngày (k|ngày) là 1 mục; đẩy = file thay đổi nhỏ `_Hệ thống/lich/td_lc_…`, kéo xong mới đẩy, bản Drive xác nhận sau thắng; xóa lan (kèm dấu xóa cho đường cũ). Kéo mỗi phút (tab đang mở) + khi quay lại app + lúc nối Drive. `lich.json` vẫn ghi cho máy chưa cập nhật (thôi khi bật "Máy cũ đã cập nhật hết"); đọc `lich.json` bỏ mục đã theo nhật ký. Cắm rút: tắt nhật ký đồng bộ → đường cũ.
+- **Phép thử:** t455 (3 máy giả + Drive giả, 8 ý).
+
+## 3.654 — 12/12/2026 — Mở app: ghi chú không chờ dựng kỳ, dựng sẵn tháng phụ khi rảnh (TK 2)
+- **Nguồn:** anh 12/12 (ảnh TO-DO cột Xã · Tổ trống): "khi mới mở cập nhật còn chậm" → "ok code và gộp".
+- **Nguyên nhân:** ① ghi chú (GCDB) chỉ nhận tổ khi đã dựng kỳ → lúc mở app phải dựng kỳ (nặng nhất) mới hiện cột Xã · Tổ / dòng chọn. ② dựng sẵn số liệu (slNapSan) dựng tới 12 tháng, giữa các tháng chỉ nghỉ 1 giây dù anh đang thao tác.
+- **Sửa:** ① js/04b5 — nguồn tổ = **danh bạ** (KHO.dsKhach: tổ của khách có mặt trong Mẫu 31 mới nhất của danh bạ, xã, Hội + KHO.toDanhBa: tên tổ trưởng, điểm GD, ấp); bỏ tổ vay trực tiếp; danh bạ chưa đọc xong lúc vẽ → chờ tối đa 15 giây rồi vẽ lại; máy chưa có danh bạ → dựng kỳ như cũ. Không dựng kỳ chỉ vì ghi chú / hộp chọn. ② js/22-so-lieu — kỳ không ưu tiên chỉ dựng khi anh để yên máy ≥ 2,5 giây (2 kỳ ưu tiên vẫn dựng ngay).
+- **Phép thử:** t451 ④ viết lại (chưa dựng kỳ → có nhãn ngay từ danh bạ, không dựng kỳ; danh bạ chưa sẵn → chờ rồi vẽ lại), ① / ⑤ lấy tổ theo nguồn của GCDB.
+
+## 3.653 — 12/12/2026 — Bảng số liệu lưu dạng gọn trong máy (TK 2)
+- **Nguồn:** anh 12/12 duyệt "đổi cách lưu bảng" (đề xuất sau khi đo: đoạn đứng máy còn lại lúc mở app là trình duyệt đọc bảng lớn từ IndexedDB) → "code và làm theo em, gộp".
+- **Đo (bộ giả cỡ thật gia31, bảng Mẫu 31 175 cột × 25 nghìn dòng):** đọc bảng từ IndexedDB 331–406 ms → 50–55 ms; sao chép cấu trúc 520 → 34 ms; dựng bộ kỳ: tổng thời gian đứng máy 766 → 242 ms, đoạn dài nhất 206 → 162 ms; Kiểm tra kỳ tổng 1.080 → 760 ms. Đoạn còn lại ~0,15–0,2 s chủ yếu là trình duyệt dọn bộ nhớ sau khi dựng 25 nghìn dòng.
+- **Sửa (js/22-so-lieu, js/99ia):** `slBangGon` — khi lưu bảng vào máy: cột mã (chỉ số từ điển) → Uint16Array / Int32Array, cột số (toàn số hữu hạn) → Float64Array, cột chữ giữ nguyên; `slMoBang` / `slMoBangDan` đọc cả 2 dạng (`slCotThang`) — giá trị ra y hệt. Lưu dạng gọn ở: nạp file (slGhi), tải từ Drive (slDocBang), dời ô (slDoiKhoa). Bảng cũ đọc ra → `slHenGon` chuyển dạng gọn khi máy rảnh (từng bảng 1). **Drive giữ mảng thường** (`slJsonThay` khi JSON) — máy khác / bản cũ đọc như trước; kho PDF chép bảng từ kho số liệu đổi về mảng thường.
+- **Phép thử:** t454 (4 ý: dạng gọn + đọc y hệt, bảng cũ tự chuyển, JSON Drive mảng thường, bộ kỳ gọn = cũ); hồi quy đủ.
+
+## 3.652 — 12/12/2026 — Hoàn chỉnh Nhật ký họp + bớt giật lúc mở app (TK 2)
+- **Nguồn:** anh 12/12: "đã giảm giật nhưng vẫn còn, em tiếp tục nghiên cứu và hoàn chỉnh chức năng họp" → đề xuất 6 mục → "code và làm theo em, gộp".
+- **Họp (js/04b6, js/04b, js/04b3):** ① việc giao có trạng thái ✓ xong (dòng TO-DO đã tick) / ⏰ quá hạn / đang làm; danh sách cuộc họp ghi ☑ xong/tổng + ⏰; **Cần xử lý** ở Hôm nay có "📓 n việc giao quá hạn" (bấm → 📚 Tất cả lọc quá hạn). ② **📋 Chèn mẫu** — khung đề mục theo loại họp (mặc định cho Giao ban / Họp tổ / Làm việc với xã / Hội; sửa ở ⚙ — `D.cauHinh.hopMau`). ③ Thành phần: chip gợi ý từ các cuộc họp trước. ④ Lịch: ngày có cuộc họp có dấu 📓. ⑤ In biên bản kèm tối đa 6 ảnh + chỗ ký Thư ký / Chủ trì. ⑥ 📚 Tất cả: lọc theo Xã › Điểm GD › Hội › Tổ (dòng chọn) + ⏰ có việc quá hạn.
+- **Giật (js/22-so-lieu):** slXaTenTu tính chữ hoa / thường 1 lần mỗi tên (124 → 19 ms / bộ cỡ thật); slMoBangDan nhường máy theo thời gian (~25 ms). Phần còn lại lúc mở app là trình duyệt đọc bảng lớn từ IndexedDB (~0,2 s / bảng) → bản sau đổi cách lưu (anh đã duyệt).
+- **Phép thử:** t452 ⑧ (3 ý), ④ đổi theo ☑ xong/tổng.
+
+## 3.651 — 12/12/2026 — Ghi chú không vẽ lại thừa (TK 2)
+- **Nguồn:** anh 12/12: "chỗ ghi chú kiểu em đang vẽ lại giao diện nên gây ra hiện tượng lag chỗ ghi chú".
+- **Đo:** 1 lần vẽ khung ghi chú (15 dòng, bộ giả cỡ thật) ~15 ms — không nặng; cái gây giật là khung bị THAY TOÀN BỘ mỗi khi việc khác gọi vẽ lại (đồng bộ, đổi kỳ, dựng xong số liệu…) dù nội dung không đổi → ảnh kèm nạp lại, nháy, con trỏ đang gõ nhảy.
+- **Sửa (js/04b3 `veNhatKy`):** nhớ HTML lần vẽ trước — giống hệt thì không thay khung; phải thay thì giữ ô đang gõ (textarea dòng / ô Gõ việc / ô tìm tổ): chữ chưa lưu, focus, vị trí con trỏ.
+- **Phép thử:** t453 (4 ý).
+
+## 3.650 — 12/12/2026 — 📓 Nhật ký họp (TK 2)
+- **Nguồn:** anh 12/12: "trong ghi chú anh cần thêm 1 chức năng ghi nhật ký, kiểu có 1 cuộc họp sẽ ghi lại nội dung cuộc họp" → kế hoạch → "loại họp có thể chỉnh sửa trong cài đặt kế bên cho linh hoạt, ngày giờ như em đề xuất, địa bàn cho chọn, có thể có tại PGD, còn lại theo em".
+- **Gói mới js/04b6-nhat-ky-hop.js (NKH):** chế độ thứ 3 của ghi chú Hôm nay **📓 Họp** (cạnh Dòng / Note màu): danh sách cuộc họp của ngày (giờ · loại · dòng đầu nội dung · 📍 địa bàn · số việc / file), **＋ Ghi cuộc họp**, **📚 Tất cả cuộc họp** (tìm chữ không dấu, lọc loại). Hộp ghi: Loại (⚙ sửa danh sách ngay bên cạnh — `D.cauHinh.hopLoai`), Ngày, Giờ (mặc định lúc bấm), Địa bàn (🏢 Tại PGD hoặc dòng chọn Xã › Điểm GD › Hội › Tổ của GCDB), Chủ trì, Thành phần, Nội dung (tự lưu khi gõ), Kết luận / việc giao (hạn, **→ TO-DO** tạo dòng ngày hạn gắn tổ của cuộc họp), 📷 Chụp ảnh / 📁 File (cách gắn của ghi chú), 🖨 In biên bản (khuôn in chung), 🗑 Xóa (thùng rác).
+- **Lưu:** 1 cuộc họp = 1 mẩu ghi chú `kieu:'hop'` (chung kho + đồng bộ lịch, thùng rác); `ntNgay` bỏ mẩu họp khỏi lưới Note màu. GCDB (js/04b5) thêm `dangKyNgoai` để gói khác dùng dòng chọn.
+- **Phép thử:** t452 (8 ý).
+
+## 3.649 — 12/12/2026 — TO-DO: ✓ Xác nhận tổ tự nhận + ô chọn đậm (TK 2)
+- **Nguồn:** anh 12/12 (ảnh bảng TO-DO: dòng Tùng chọn tay có ✓ xanh, dòng tự nhận không): "nút xã, điểm GD để lọc cho màu đậm và nổi lên 1 chút, app tự nhận sau khi xác nhận sẽ giống nhau hết cho dễ xem".
+- **Sửa (js/04b5, js/04b3, css):** nút **✓ Xác nhận n** (cạnh ⇅ Sắp theo địa bàn, chỉ hiện khi còn dòng app tự nhận CHẮC) → ghi `dbTo` cho các dòng đó như chọn tay — hiện ✓ giống nhau, sửa chữ sau này không đổi tổ; ↶ hoàn tác. Ô chọn Xã · Điểm GD · Hội · ô Tổ ở dòng chọn: chữ đậm, nền sáng, viền nâu, bóng nổi; ô đã chọn đậm màu hơn.
+- **Phép thử:** t451 ⑪ (2 ý).
+
+## 3.648 — 11/12/2026 — Bớt giật khi dựng số liệu / Kiểm tra kỳ (TK 2)
+- **Nguồn:** anh 11/12: "chạy giật lag", "giật lag như hz thấp" → đề xuất B → "ok tiếp tối ưu".
+- **Đo (bộ giả cỡ thật tests/gia31, 25 nghìn món, Playwright longtask):** trước — dựng kỳ (KHO.nap) đứng máy liền 608 ms, Kiểm tra kỳ 1.024 ms, chốt ma trận 612 ms. Sau — 244 ms, 231 ms, 447 ms (chốt chỉ chạy khi máy rảnh ≥ 60 giây; phần còn lại là trình duyệt ghi / đọc IndexedDB — không chia được nếu không đổi cách lưu).
+- **Sửa (kết quả số liệu không đổi):** ① `slMoBangDan` (js/22-so-lieu) — giải nén bảng từng 3.000 dòng, nhường máy giữa phần; `slBo0` nhường máy sau đọc bảng + dùng giải nén từng phần. ② `slKiemTra` (js/22k) nhường máy ở 3 chỗ (sau phép đối chiếu sẵn có · giữa 2 nửa phép kiểm · trước bảng đối chiếu chéo). ③ `slChuan` nhớ kết quả theo chuỗi (hàm thuần; tối đa 50 nghìn mục rồi làm lại) — Kiểm tra kỳ chuẩn hóa tên xã ~100 nghìn lần. ④ `twTinh31` (js/22i) gọi khoa(o) 1 lần / dòng (trước 2 lần).
+- **Phép thử:** hồi quy đủ 330/331 — t396 trượt khi chạy song song: phép thử đọc dấu lãi dồn trên bộ cũ trong khi toNap dùng bộ đã làm mới sau slGhi (dựng bộ nay nhường máy nên chậm hơn) → t396 kiểm trên bộ toNap dùng (K8.B); chạy 4 bản song song đạt cả 4.
+
+## 3.647 — 11/12/2026 — TO-DO dạng bảng ẩn + chụp ảnh kèm bằng khung camera của app (TK 2)
+- **Nguồn:** anh 11/12: "nếu được các dòng sắp xếp theo như 1 bảng ẩn, có thể sắp xếp khi nhấp vào" · "nếu chưa có xã tổ của dòng coi như trống" · "chỗ thêm file kèm sau này nên nối với camera để chụp ảnh và lưu kèm" → kế hoạch → "code và gộp".
+- **Bảng ẩn (js/04b5, js/04b3, css):** dòng tiêu đề mảnh ☐ · Xã · Tổ · Nội dung · Giờ; mỗi dòng có cột Xã, Tổ (app tự nhận / chọn tay ✓; chưa rõ → trống, rê chuột thấy 📍＋; "?" khi lệch). Bấm tiêu đề: ▲ → ▼ → về thứ tự ghi (+ chữ "↺ thứ tự ghi"). Sắp Xã: xã quản lý trước › tổ › giờ ghi. Dòng trống luôn cuối, giữ thứ tự ghi. **Chỉ cách xem** — thứ tự lưu không đổi (⇅ Sắp theo địa bàn vẫn để đổi hẳn); nhớ ở `D.cauHinh.nkSx`; đang sắp thì ẩn ↑↓. Điện thoại: ẩn cột Xã / Giờ. Bỏ nhãn chip 📍 cạnh giờ (thay bằng 2 cột).
+- **Camera (js/12c, js/04b2):** `moCamera({muc:'ghichu', cb})` — chế độ mới của khung camera Scan: không cần mở hồ sơ, chụp tay (không tự chụp), nhiều tấm, Xong → trả ảnh về. `nkChonFile(chụp)` (📎 › 📷 Chụp ảnh và nút 📷 cạnh ô Gõ việc) dùng khung này khi trình duyệt có camera; bị chặn quyền / không có camera → báo, lần bấm sau chọn ảnh như cũ (`NK_CAM_CU`). Dòng "📷 Ảnh …" tạo từ nút 📷 gắn tổ đang chọn ở dòng chọn.
+- **Phép thử:** t451 ⑨ (2 ý), ⑩ (camera giả); các ý cũ đọc cột Xã · Tổ.
+
+## 3.646 — 11/12/2026 — TO-DO tự nhận theo CCCD / KU / tên hộ + sửa dựng kỳ rỗng lúc mở app (TK 2)
+- **Nguồn:** anh 11/12: "trong ghi chú anh luôn ghi tên tổ hoặc mã tổ nếu có hoặc vài thông tin về hộ như mã KH, CCCD → làm chức năng tự lọc" → kế hoạch → "code và gộp".
+- **Tự nhận thêm (js/04b5):** CCCD 12 số / CMND 9 số → khách → tổ; số khế ước 12–16 số → món → tổ; tên hộ sau chữ "hộ" (thử 5 → 2 chữ; đúng 1 khách, hoặc khách trong tổ ghi kèm). Thứ tự: chọn tay → mã KH / CCCD / KU → mã tổ → tên tổ trưởng → tên hộ; 2 nguồn chỉ 2 tổ khác → "📍 ?" kèm lý do. Rê nhãn: "theo mã KH … / CCCD …1234 / số KU …123456 / hộ …". Đang gõ ô Gõ việc (chưa chọn tổ) → "📍 sẽ gắn: Tổ … (theo …)". Chỉ đọc danh bạ khách (chỉ mục dựng 1 lần / bản danh bạ).
+- **Sửa lỗi (phát hiện qua t241 khi hồi quy 3.645):** Hôm nay vẽ lúc mở app trước khi danh mục số liệu nạp xong → GCDB gọi KHO.nap → dựng kỳ RỖNG và giữ trong bộ đệm kỳ (TO_KS) → tab Tổ có thể dùng kỳ rỗng tới khi đổi kỳ / tải lại. Nay chỉ dựng khi `KHO.soBang()` > 0, chưa có thì thử lại sau 15 giây; kỳ chung đổi trong lúc dựng thì không gán. (Rủi ro này có từ 3.643 khi trang Hôm nay có dòng ghi chú.)
+- **Phép thử:** t451 ⑧ (2 ý); t241 đạt lại.
+
+## 3.645 — 11/12/2026 — TO-DO: dòng chọn Xã › Điểm GD › Hội › Tổ (TK 2)
+- **Nguồn:** anh 11/12 (ảnh dòng lọc bảng 10C): "nên để 1 dòng lọc chung thêm 1 ô tổ … em bố trí cách ghi và chọn cho nhanh" → "ý anh là lấy phần lọc này làm cho ghi chú … em nghĩ cách tối ưu thuận tiện khi làm".
+- **Sửa (js/04b5, js/04b3, css):** ① **Ghi mới:** trên ô "Gõ việc…" có dòng 📍 [Xã] › [Điểm GD] › [Hội] › [Tổ: gõ tên / mã…] — gõ → gợi ý (tên tổ trưởng / mã tổ / ấp, không dấu, trong phạm vi đã chọn), ↑↓ Enter hoặc bấm chọn → chip ✓ Tổ (Xã / Điểm / Hội tự điền), con trỏ về ô Gõ việc; mọi dòng ghi từ ô này gắn tổ (📍✓), tổ giữ lại để ghi tiếp; ✕ bỏ chọn. ② **Hộp 📍 chỉnh dòng:** dùng chung dòng chọn này (thêm Hội), Enter chọn tổ đầu. ③ Danh sách tổ theo **Mẫu 31 mới nhất**. ④ Hôm nay vẽ trước khi danh mục số liệu nạp xong → thử dựng kỳ lại sau 15 giây.
+- **Không đổi:** bảng 10C; nhãn 📍, ⇅, tự nhận; dữ liệu cũ. Bọc `dongGoThem` / `dongThem` (js/04b2) — cách ghi cũ y nguyên khi không chọn tổ.
+- **Phép thử:** t451 ⑦ (2 ý).
+
+## 3.644 — 11/12/2026 — TO-DO: chọn tay Xã › Tổ từng dòng (TK 2)
+- **Nguồn:** anh 11/12 (ảnh: 6/9 dòng có nhãn, 3 dòng không, 2 dòng mã KH ra tổ khác tổ anh ghi): "mỗi dòng nên có chỗ thêm chỉnh xã, tổ" → kế hoạch → "code và gộp".
+- **Sửa (js/04b5, js/04b3, css):** bấm nhãn 📍 (hoặc 📍＋ ở dòng chưa nhận ra) → hộp chọn Xã › Điểm GD (ô chọn như Lọc địa bàn) + ô tìm tên tổ trưởng / mã tổ → bấm tổ: lưu `dbTo` vào dòng (chữ không đổi, đồng bộ như ghi chú), nhãn 📍✓ màu xanh; ↺ Để app tự nhận; ↶ hoàn tác. Tổ chọn tay thắng mọi cách dò; ⇅ coi là chắc.
+- **Mã KH ↔ chữ "Tổ <tên>" lệch** (khách thuộc tổ khác tổ ghi) → "📍 ?" kèm lý do, không tự sắp (trước: lấy theo mã KH).
+- **Phụ:** chưa chọn kỳ chung → dựng kỳ mới nhất; kỳ rỗng thì không gán TO_K (tránh tab khác tưởng đã dựng).
+- **Phép thử:** t451 ⑥ (3 ý), ② đổi theo 📍＋.
+
+## 3.643 — 11/12/2026 — Sửa nhãn Xã › Tổ / nút Sắp không chạy ở Hôm nay (TK 2)
+- **Nguồn:** anh 11/12 (ảnh TO-DO 9 dòng, không nhãn nào): "anh thấy chưa chạy được sắp xếp".
+- **Nguyên nhân:** trang Hôm nay mở đầu chưa dựng kỳ (TO_K chỉ dựng khi vào tab Tổ / Sao kê / Địa bàn…) → GCDB không có danh sách tổ → không nhãn, nút ⇅ báo chưa có số liệu. Phép thử 3.642 dựng kỳ sẵn nên không lộ.
+- **Sửa (js/04b5):** `GCDB.choKy` — chưa có kỳ thì dựng kỳ chung 1 lần khi máy rảnh (requestIdleCallback, như Địa bàn / Scan: KHO.nap + toGanNeuTrong), xong vẽ lại Hôm nay (đang gõ thì để lần vẽ sau); bấm ⇅ khi chưa có kỳ → dựng rồi sắp. Mã KH: danh bạ khách chưa nạp → tra món Mẫu 31 kỳ dựng. **Tên ngắn** (2–3 chữ cuối tên tổ trưởng, vd "Tổ Hồng Nhung") — đủ họ tên ưu tiên, tên ngắn chỉ chắc khi đúng 1 tổ.
+- **Phép thử:** t451 ④ (Hôm nay chưa dựng kỳ + danh bạ trống), ⑤ (tên ngắn).
+
+## 3.642 — 11/12/2026 — Ghi chú TO-DO: nhãn Xã › Tổ + nút Sắp theo địa bàn (TK 2)
+- **Nguồn:** anh 11/12 (ảnh TO-DO LIST): "ghi chú tự động gom và sắp xếp theo xã, điểm GD, tổ" → "bật dòng xã, tổ là đủ; lúc ghi anh ghi nhanh, rảnh ghi cụ thể lại và sắp xếp; app hỗ trợ nút sắp xếp tự động nếu chắc chắn" → "code và gộp".
+- **Gói mới js/04b5-ghi-chu-dia-ban.js (GCDB):** dò tổ của 1 dòng — ① mã KH 10 số (danh bạ khách) → ② mã tổ 7 số → ③ "Tổ <tên tổ trưởng>" khớp đúng 1 tổ (bỏ dấu, hoa thường). Trùng tên tổ trưởng → "📍 ?" (rê chuột xem lý do), không có gì → không nhãn.
+- **Nhãn** "📍 Xã › Tổ …" cạnh giờ mỗi dòng (rê chuột: Xã › Điểm GD › Tổ (mã)). **Nút ⇅ Sắp theo địa bàn** (≥ 2 dòng): dời dòng chắc chắn theo Xã (xã quản lý trước) › Điểm GD › Tổ, trong tổ giữ thứ tự; dòng chưa rõ xuống cuối giữ thứ tự; chỉ đổi thứ tự (`thuTu`), chữ không đổi; ↶ hoàn tác.
+- **Không đổi:** Note màu, tick / 📎 / 🕘 / ↑↓, dữ liệu cũ. Cắm rút: bỏ dòng <script> 04b5.
+- **Phép thử:** t451 (5 ý, bộ giả gianho31).
+
+## 3.641 — 11/12/2026 — Theo dõi hộ vay cả năm: tự Kiểm tra kỳ tháng cũ (TK 2)
+- **Nguồn:** anh 11/12 (về T1–T8 trống vì chưa Đạt): "em nên tự chạy, nếu có thể" → kế hoạch → "code và gộp".
+- **Nguyên nhân:** tự kiểm ngầm (3.156) chỉ kiểm tháng vừa đổi số liệu / tháng đang xem → tháng cũ nạp xong không mở lại thì chưa từng Kiểm tra kỳ → không Đạt → không chốt ma trận.
+- **Sửa (js/99k):** `MTT.kiemKy` — trong `MTT.lichSu`, tháng có Mẫu 31 chốt tháng mà chưa kiểm / kết quả cũ → chạy `slKiemTra(tháng, ngầm)` (đúng hàm Nạp & KT) trước khi xét chốt; thanh tiến độ ghi Kiểm tra kỳ / Chốt tháng đang làm. `MTT.lyDo` chưa Đạt ghi rõ: thiếu file …, sai ngày số liệu …, file 0 dòng. Luật Đạt / chốt, báo cáo khác, tự kiểm cũ: không đổi.
+- **Phép thử:** t450 ⑥ (tự kiểm 1 lần, lần sau không kiểm lại, lý do chưa Đạt).
+
+## 3.640 — 11/12/2026 — Sửa Theo dõi hộ vay cả năm chỉ ra 1 tháng (TK 2)
+- **Nguồn:** anh 11/12 (ảnh, khách vay 22/01/2025): "chưa ra số liệu" — chỉ T11 có số, T1–T10 "chưa có số liệu" dù Drive đã có MT_2026-09 / MT_2026-10.
+- **Nguyên nhân (2 lỗi js/99k):** ① `MTT.doc` tải bản chốt trên Drive: `slMoGZ` đã trả đối tượng mà còn `JSON.parse` lần 2 → luôn lỗi, nuốt lỗi trả null (lỗi có từ 3.612 — máy không tự chốt tháng đó thì không mở được bản Drive). ② Sổ ma trận máy này chỉ nhận tháng / mã file Drive khi chính máy chốt + đẩy → tháng máy khác chốt có thể không có mã file.
+- **Sửa:** ① nhận cả đối tượng lẫn chữ. ② `MTT.dongSo` — trước khi đọc lưu vết, nhận mã file từ sổ `ma_tran_so.json` trên Drive (chỉ thêm, không ghi đè dấu nguồn máy này). ③ `MTT.lyDo` — tháng thiếu ghi lý do: chưa nạp Mẫu 31 chốt tháng / có Mẫu 31 nhưng Kiểm tra kỳ chưa Đạt / không tải được bản chốt (lỗi) / chốt lỗi.
+- **Số liệu thật (đọc sổ Drive, không đưa vào repo):** ma trận đã chốt T9, T10, T11/2026; T1–T8 chưa chốt → sau bản này vẫn ghi lý do (cần Kiểm tra kỳ Đạt mới tự chốt).
+- **Phép thử:** t450 ⑤ (máy mất bản chốt + sổ thiếu tháng → nhận từ sổ Drive, tải về có số; tháng tải lỗi / chưa nạp ghi lý do) — trên mã cũ trượt đúng lỗi JSON.
+
+## 3.639 — 11/12/2026 — Sửa nút "Tên ấp cũ" đè ô lọc khi mở Gia Lộc (TK 2)
+- **Nguồn:** anh 11/12 (ảnh Số liệu › Sao kê): "giao diện bị như vậy khi mở Gia Lộc".
+- **Nguyên nhân:** js/83 (3.407) chèn nút 🏷 Tên ấp cũ vào cuối hàng ô chọn (`.pv-hang1`) — hàng ô chọn đã đổi bố cục ở các bản sau → nút đè lên ô chọn ấp, nút ↺ và nút ghim; hàng ô chọn bị đẩy xuống 2 dòng. Tái hiện được trên bộ giả gianho31 (xã 540034).
+- **Sửa (js/83, css/app.css):** chữ Gia Lộc + nút 🏷 Tên ấp cũ cùng nằm trên dải tiêu đề LỌC ĐỊA BÀN (trước nút Tìm tổ / Chip); danh sách ấp cũ khi bật vẫn hiện dưới khung. Khung lọc còn 1 hàng ô chọn (cao 113 → 87 px trên bộ giả).
+- **Phép thử:** t327 ý ① đổi theo vị trí mới + kiểm nút không đè ô / nút nào (mã cũ: đè `pv-ap`, `pv-x`, `pv-gh` → trượt; mã mới đạt 12/12).
+
+## 3.638 — 08/12/2026 — Theo dõi 1 hộ vay cả năm (TK 2)
+- **Nguồn:** anh 08/12 (ảnh báo cáo Sao kê TK 105): "theo dõi của 1 hộ vay trong năm, số tiền CK vào và số tiền CK trả lãi qua từng tháng" · "cũng cần xem diễn biến dư nợ qua các tháng" · "đầu có ghi ngày vay" · "code và gộp — mục tiêu: diễn biến dư nợ theo tháng, TK 105 vào ra, CK trả gốc hay trả lãi, thu lãi từ tiền mặt hay từ TK 105".
+- **Gói mới `js/99l-ho-nam.js` (HNAM):** hộp 3 bảng — ① TK 105: số dư đầu / cuối tháng, khách chuyển vào, ra khỏi 105 (ngoài trả nợ), lãi phải thu, trả lãi, trả gốc, **trả bằng (suy luận)**: 🏦 trích từ số dư 105 · 🏦 KH chuyển vào rồi trích (hoặc 💵 tiền mặt) · 💵? tiền mặt (105 trống) · 🟠 thu lãi < phải thu; ② dư nợ cuối tháng · trong hạn · quá hạn · khoanh · giải ngân trong tháng · thu nợ gốc · tăng / giảm; ③ từng món (chương trình, KU, **ngày vay**, hạn trả, mức vay, dư nợ T1–T12). Đầu hộp: tên, mã KH, tổ, TK 105, món vay kèm ngày vay. Chọn năm; In (khuôn chung) · Excel 3 sheet. Tháng chưa nạp Mẫu 31 → "chưa có số liệu".
+- **Nguồn số:** ma trận chốt từng tháng (③ — lưu vết, QUY_CHUAN 15 L1) qua cửa mới `MTT.lichSu(năm, mã KH)` trong js/99k (chỉ mở cột cần; tháng có Mẫu 31 chưa chốt → chốt trước, có thanh tiến độ); tháng 12 năm trước = số dư đầu tháng 1. Khách chuyển vào = (số dư cuối − đầu) + trả lãi + trả gốc (như báo cáo Sao kê TK 105). Mẫu 31 không ghi trả bằng gì → **suy luận**, ghi rõ chân bảng.
+- **Mở:** thẻ khách Tra cứu (js/22f) nút 📈 Theo dõi cả năm · báo cáo Sao kê TK 105 bấm Mã KH — **không đổi mã báo cáo** (t276 bản chụp): khung xem nạp xong, HNAM gạch chân ô Mã KH (cột 2, 10 số) + bắt cú bấm (không thêm onclick).
+- **Phép thử:** t450 (mới, 9 — tính trên dữ liệu giả nhiều tháng; khớp báo cáo 1 tháng trên bộ gianho31; hộp / in / Excel; link trong khung báo cáo). t276 (bản chụp báo cáo) đạt — lần đầu em đổi ô Mã KH thành link làm khác bản chụp, đã bỏ, dùng cách gắn sau khi hiện.
+
+## 3.637 — 08/12/2026 — Xin lại quyền Drive theo cú bấm, việc ngầm không mở cửa sổ Google (TK 2)
+- **Nguồn:** anh 08/12 "dạo này anh thấy Drive hay hỏi đăng nhập lại" → "iPhone chưa dùng, tối ưu bản web trước, em cứ tối ưu cách tốt nhất".
+- **Nguyên nhân (đọc mã):** quyền Google ~1 giờ; xin lại phải mở cửa sổ Google — trình duyệt chỉ cho khi người dùng vừa bấm. Từ 3.613 có thêm nhiều việc chạy ngầm (tự chốt ma trận, 10C, nhật ký, quét mỗi phút) → thường chính việc ngầm đụng lúc quyền hết → tự mở cửa sổ (bị chặn → chip 🟡 bấm để nối, hoặc bật lên bất ngờ).
+- **js/06c:** `canToken` — không phải anh vừa bấm (mốc `DR.bamLuc` ≤ 2 giây, kèm `navigator.userActivation`) → **không mở cửa sổ Google**: đánh dấu `DR.choQuyen`, lệnh vào hàng chờ (lệnh ghi đè sổ chung vẫn báo lỗi để lượt sau làm lại); `drBamGiaHan` (bấm chuột / phím, chặn lặp 30 giây): đã từng nối trên máy và quyền còn < 5 phút / đã hết / đang chờ → xin lại ngầm ngay trong cú bấm → hàng chờ tự chạy. Hàng chờ gộp lệnh ĐỌC trùng địa chỉ. Chip "🟡 Drive chờ cấp lại quyền — bấm bất kỳ đâu". Giữ "lần bấm đầu sau khi mở app thì nối" (3.48) và nút Nối Drive.
+- **Giới hạn:** app web không có máy chủ riêng thì Google không cho giữ quyền > 1 giờ — vẫn phải xin lại, nay gắn vào cú bấm nên gần như không thấy.
+- **Phép thử:** t449 (mới, 6 — Google giả); 33 phép có Drive đạt.
+
+## 3.636 — 08/12/2026 — T1: SheetJS 0.20.3 chép trong repo (TK 2)
+- **Nguồn:** `KY_THUAT_MOI_0512.md` mục 4 (anh 05/12 "chép file vào repo") → anh 08/12 mở host `cdn.sheetjs.com` cho môi trường phiên ("đã mở").
+- **Thư viện:** `js/thu_vien/xlsx-0.20.3.full.min.js` (tải từ cdn.sheetjs.com, `version="0.20.3"`) + `LICENSE-sheetjs-0.20.3.txt` (Apache-2.0). Thay 0.18.5 (jsDelivr npm — còn CVE-2023-30533, CVE-2024-22363). Dấu SHA-384 trong `TV_DAU`.
+- **js/01 bộ nạp:** khóa cất máy theo số bản (`tv.khoa` = `xlsx@0.20.3`) — máy cũ đã cất 0.18.5 tự tải bản mới; chưa tải được (mất mạng ngay sau cập nhật) → tạm dùng bản cũ đã cất; `tvMa(ten)` cho luồng phụ; URL tương đối đọc qua `TV_GOC` (phép thử). **js/22** luồng phụ đọc Excel dùng `tvMa('xlsx')`. `slSuaRef` đã đọc `ws['!data']` từ 3.620.
+- **So số liệu:** đọc 26 file mẫu (tests/gia, gia31, gianho, gianho31) bằng 0.18.5 và 0.20.3 → **0 file khác** (loại, kỳ, số dòng, nội dung từng dòng); thời gian 17,1 → 18,4 s (dao động lần chạy).
+- **Phép thử:** t448 (mới, 5 — nạp bản mới, máy cũ tự nâng, mất mạng dùng bản cũ, sai dấu không nạp, luồng phụ + xuất / đọc lại); tests/tv.js chuyển `TV_GOC` về file repo. QUY_CHUAN mục 10 cập nhật danh mục.
+
+## 3.635 — 08/12/2026 — T3: sổ thay đổi Drive cho lượt quét mỗi phút (TK 2)
+- **Nguồn:** `KY_THUAT_MOI_0512.md` T3 → anh 08/12 "code tiếp".
+- **Gói mới `js/36d-drive-doi.js` (DDOI):** `changes.getStartPageToken` + `changes.list` từ mã lần trước — lượt quét mỗi phút (js/12c) chỉ chạy `taiChiMucTuDrive` khi Drive có file đổi; không đổi → bỏ lượt liệt kê, vẫn `kdDay` (đẩy phần máy này). Quyền drive.file → sổ chỉ gồm file của app. An toàn: chưa có mã / lỗi sổ (bỏ mã) / mất mạng / quá 10 phút từ lần quét đủ → quét đủ như cũ; mở app, quay lại app, bấm tay không qua cửa này. Cắm rút `localStorage tuhoso_ddoi = tat`. Sổ gồm cả thay đổi của chính máy mình → sau khi tự ghi có thể quét thêm 1 lượt.
+- **tests/fakedrive.js:** + sổ thay đổi (`changes/startPageToken`, `changes`).
+- **Phép thử:** t447 (mới, 3); 21 phép dùng Drive giả đạt.
+
+## 3.634 — 06/12/2026 — Thanh tiến độ cho việc chạy ngầm (TK 2)
+- **Nguồn:** anh 06/12 "khi chạy ngầm hay gì cũng có thanh chạy để biết chạy tới đâu" → "code và gộp".
+- **Gói mới `js/36c-tien-do.js` (TIEN):** `bat / toi / them / xong / boc`; hiện ở ô trạng thái sẵn có (js/23 `ttVe` / `ttDen`): "🔄 <việc> n/tổng · %" + thanh (chưa biết tổng → thanh chạy qua lại), nhiều việc "(+n việc)", đèn vàng; bấm ô → hộp Tin gần đây có mục **Đang chạy** (mỗi việc 1 dòng + thanh); việc < 0,7 giây không hiện; xong → "✓ Xong …", lỗi → tin đỏ. Việc bấm tay (batChay) vẫn ưu tiên. Điện thoại (js/66): ô trạng thái hiện cả khi có việc ngầm.
+- **Gắn vào việc ngầm:** lấy 10C giao ban (P10C) · đẩy PDF Ma trận (KPDF) · đẩy / nhận số liệu (slDay, slTaiTuDrive) · đẩy / nhận danh sách khối (kdDay, kdKeoVe) · nhận thay đổi nhật ký từng sổ (DBN) · đồng bộ cài đặt · tự chốt ma trận tháng + lưu Excel (MTT) · gửi hàng chờ Drive khi có mạng lại.
+- **Phép thử:** t446 (mới, 6 — chữ / % / thanh, nhiều việc, Đang chạy, xong / lỗi, việc nhanh không hiện, việc ngầm thật với Drive giả, điện thoại 390 px).
+
+## 3.633 — 06/12/2026 — Sửa thanh bên kẹt "Đang tải…" (TK 2)
+- **Nguồn:** anh 06/12 (ảnh): "thấy có chữ đang tải nhưng không thấy chạy gì".
+- **Nguyên nhân:** thanh bên (js/23) chép chữ ô `#donvi` lúc vẽ; vẽ trước khi `capNhatDau` (js/20) điền tên đơn vị → giữ "Đang tải…" đến lần vẽ sau (không phải app treo). Tái hiện được trên mã cũ (mở app trống).
+- **Sửa:** chữ thanh bên có `id="tb-donvi"`; `capNhatDau` cập nhật luôn chữ này.
+- **Phép thử:** t445 thêm 1 ý.
+
+## 3.632 — 06/12/2026 — Mở trang tự cập nhật bản mới nhất (TK 2)
+- **Nguồn:** anh 06/12 "phát triển thêm chức năng kiểm tra bản mới nhất" · "khi mở trang sẽ kiểm tra và tự cập nhật bản mới nhất".
+- **js/92 BMN:** mở trang → kiểm ngay (trước chờ 5 giây) → có bản mới thì **tự tải lại** (không bấm); quay lại app sau ≥ 10 phút cũng tự (trừ khi đang mở hộp thoại — chỉ phủ màn hình). Chống lặp: mỗi bản tự thử tối đa 2 lần (sessionStorage `tuhoso_ban_tu`), vẫn cũ → phủ màn hình có nút + lời dặn đóng hẳn trình duyệt. Đang dùng (lượt 30 phút) không tự tải lại — phủ màn hình bắt cập nhật như 3.630 (tránh mất ô đang gõ).
+- **Phép thử:** t402 ⑨ đổi: mở app có bản mới → tự tải lại 2 lần rồi phủ màn hình (máy chủ giả luôn báo mới hơn); t341, t444, t195 đạt.
+
+## 3.631 — 06/12/2026 — Ma trận PDF: đầu khung xem gọn 1 hàng · 10C bỏ bảng theo tháng (TK 2)
+- **Nguồn:** anh 06/12 thử máy thật: "tốn chỗ chiều dọc quá, tối ưu chỗ này" (ảnh khung xem 10C) · "bỏ phần theo tháng" (ảnh tab 10C).
+- **js/99i `MTP.moFile`:** tiêu đề + 2 dòng thông tin + hàng nút → **1 hàng** `.mtp-dau` (nút · 📄 tên + thông tin 1 dòng, dài thì cắt, rê chuột xem đủ kể cả tên máy xuất · ✕); PDF cao `calc(94vh - 70px)` (trước 70vh). Điện thoại: tên xuống dòng dưới nút.
+- **10C:** có gói P10C thì bỏ bảng theo tháng (DS 10C giao ban) — chỉ còn bảng tổ; DS giao ban vẫn nạp qua 📥 Nạp nhiều file. Rút js/99ib → như cũ.
+- **Phép thử:** t445 thêm 1 ý; t434 sửa ý bảng DS (anh bỏ); t418, t430–t436 đạt.
+
+## 3.630 — 06/12/2026 — Bắt buộc cập nhật bản mới · công tắc đồng bộ chung · 10C lọc / sắp, bỏ năm (TK 2)
+- **Nguồn:** anh 06/12 thử máy thật: "xem lại ý này, phải không phụ thuộc vào máy" (công tắc) · "thêm chức năng kiểm tra bản mới nhất phải up lên mới cho chạy, thêm bộ lọc đơn giản Xã, điểm GD, Hội" · "các cột có thể sắp theo A-Z" · "10C thì không cần có năm" + ảnh Ma trận PDF 10C (Năm "0365").
+- **js/92 BMN:** máy chủ có bản mới hơn → **phủ cả màn hình**, chỉ nút ⟳ Cập nhật ngay (bỏ "Để sau"); mất mạng / không hỏi được → dùng bình thường. t402 ④⑤ đổi theo (anh duyệt bỏ Để sau).
+- **js/36b DBN:** công tắc **chung** `D.cauHinh.dbnTat` (đi đường file cài đặt kiểu cũ — máy đang bật hay tắt đều nhận; ghi rõ false khi bật lại) + công tắc **riêng máy** giữ để cứu 1 máy; 💾 Sao lưu 2 nút. js/36: `dbnTat` không vào nhật ký cài đặt, không bị lọc.
+- **js/99i:** `MTP.ngay` chỉ nhận ngày thật — khóa 10C `<mã tổ>_moi` trước bị đọc thành năm "0365"; 10C ẩn ô Năm, chip = số bản 10C. **js/99ib:** bảng 10C từng tổ: lọc Xã / Điểm GD (theo xã) / Hội, bấm tiêu đề cột sắp ▲▼ trong từng nhóm điểm, ✕ Bỏ lọc / sắp (trong phiên).
+- **Phép thử:** t445 (mới, 7 — 2 máy giả công tắc chung, 10C không năm, lọc, sắp); t402 sửa ④⑤.
+- **Ghi nhận (chưa sửa — cần máy thật):** ảnh anh: 10C cũ 0 tổ. Drive giao ban `Mau 10C cu` có file đúng tên; mã lấy cũ đã có phép thử (t434) → khả năng máy có quyền chỉ đọc chưa lấy tới lượt (5 file / lượt rảnh, mới trước cũ sau). Anh bấm 🔄 Lấy ngay trên máy đã bật quyền chỉ đọc; vẫn 0 thì báo.
+
+## 3.629 — 06/12/2026 — Sửa TĐ1: bộ đệm chạy không mạng phình theo bản (TK 2)
+- **Nguồn:** TK 1 thẩm định 05/12 (`docs/THAM_DINH_0512.md` TĐ1, đo thật 173 → 345 → 517 mục / 5 → 15 MB sau 3 bản) → anh 05/12 "chỉ sửa lỗi" (TĐ1 giao TK 2).
+- **dt-sw.js:** cất 1 tệp bản máy tính vào kho `tuhoso-may` → xóa các bản `?v=` khác của chính tệp đó trước (1 bản / tệp); lúc kích hoạt bộ đệm mới → dọn mục `?v=` khác bản đang chạy (dọn phần đã phình ở máy anh). Mất mạng vẫn mở được như cũ.
+- **Phép thử:** t444 (mới, 3 — máy chủ tạm đổi số bản 3 lần: 174 → 174 mục; mã cũ 174 → 520). t341, t195 đạt.
+
+## 3.628 — 06/12/2026 — Đồng bộ 2 máy: Đ4 Đ5 Đ6 Đ7 + nhật ký đồng bộ (TK 2)
+- **Đ4 js/99k `MTT.day`:** đọc `ma_tran_so.json` trên Drive trước — tháng máy khác đã chốt cùng dấu nguồn → dùng bản đó (cách (b)); `MT_<tháng>` tìm theo tên để ghi đè; tháng chỉ Drive có → nhận vào sổ máy này; đọc sổ lỗi → dừng lượt.
+- **Đ5:** tìm theo tên (`timFileTrong`, `thuMucCon`, `KPDF.timSo`, `kdDanhSach`) → `orderBy=createdTime`, mọi máy chọn **bản tạo sớm nhất**.
+- **Đ6 (thu hẹp so với đề xuất):** lệnh **ghi đè sổ chung** (`ghiJSONLenDrive` có file cũ, sổ KPDF / MTT — cờ `khongCho`) không xếp hàng chờ khi mất mạng → báo lỗi, lượt sau làm lại; tạo file mới (scan, file thay đổi) vẫn xếp hàng như cũ.
+- **Đ7 js/36b:** lỗi lặp → giãn 0 / 30 s / 1 / 2 … tối đa 30 phút. **Nhật ký đồng bộ** 50 lượt (localStorage `tuhoso_dbn_nk`) ở 💾 Sao lưu + nút Tắt / Bật.
+- **Sửa trong lúc làm (phép cũ t136 bắt được):** trạng thái nhật ký **gắn với thư mục Drive** (`DBN.ganTM`) — đổi thư mục (cài đặt trống chạy với thư mục khác, sự cố 09/10) → khởi đầu lại, không đè bản tốt. Cài đặt: nhật ký chạy trước khối / cauhinh.json, khóa nhận qua nhật ký đánh dấu đã đồng bộ (t117). Khối: bỏ `td_*` khỏi danh sách file khối. **Cài đặt gộp sâu (t188 hồi quy đủ bắt được):** mục nhật ký cài đặt = từng ô tới tầng 3 (`khóa␟con␟ô`, như `chGop`), không phải cả khóa — 2 máy sửa khác ô cùng dòng khai báo giữ cả hai; gộp kiểu cũ giữ giá trị máy này ở ô đã có tem.
+- **Phép thử:** t443 (mới, 8). 31 phép đồng bộ / Drive đạt (t103–t258, t404, t431–t443, …).
+
+## 3.627 — 06/12/2026 — DBN cho khối danh sách + cài đặt (TK 2)
+- **js/36 khối (`kd`):** mục `<ngăn>|<id>` (vanBan, ghiChu, scan, kyAnh, duLieu, boHS, bieuMau, rac = thùng rác), `xh|<id>` = xóa hẳn (bỏ ảnh scan / chữ ký như gopTuRemote). Sửa tại chỗ (HS.ds cùng mảng D.scan). Bọc `gopTuRemote`: mục có tem bỏ khỏi gộp kiểu cũ — áp cho cả file khối lẫn chimuc.json máy cũ. `kdDbn` chạy sau mỗi lần đẩy / kéo khối. **Đ3 (KB2) hết:** 2 máy ghi chen, máy B đóng app → máy mới vẫn đủ.
+- **js/36 cài đặt (`ch`):** mỗi khóa (trừ CH_RIENG) = 1 mục; khóa có tem bỏ khỏi gộp kiểu cũ trừ khi anh bấm "Lấy từ Drive"; `chDbn` chạy cuối `chKhoiDongBo`.
+- **js/36b DBN:** 1 lượt / sổ một lúc; **chặn xóa hàng loạt** (> 20 mục và > nửa sổ → không đẩy, báo lỗi, như "chặn ghi trống").
+- **Giới hạn (ghi rõ):** công tắc `tuhoso_dbn = tat` phải tắt trên **mọi máy** mới về hẳn đường cũ (máy còn bật bỏ qua bản file khối của mục đã theo nhật ký).
+- **Phép thử:** t441 (mới, 7 — khối), t442 (mới, 6 — cài đặt); tắt DBN thì ghi chen trượt. t103–t258, t404, t438–t440 đạt.
+
+## 3.626 — 06/12/2026 — DBN cho sổ Ma trận PDF (TK 2)
+- **js/99ia KPDF:** bộ nối DBN sổ `kp` (`m|ô` = 1 file PDF đã đọc bỏ choDay/cuId; `x|ô` = dấu xóa; PDF chưa đẩy = giữ chỗ). `dongBo`: đọc sổ gốc → mục có tem theo tem, còn lại gộp kiểu cũ → chuyển / đẩy PDF → `DBN.dong('kp')` (kéo xong mới đẩy; lỗi → không ghi sổ gốc) → ghi sổ gốc + `dbn.tem`.
+- **js/36b DBN:** khuôn chung `chupTu` / `locGoc` (sổ số liệu js/22 dùng lại).
+- **Phép thử:** t440 (mới, 7 — 5 máy giả; tắt DBN thì lệch giờ trượt). t436, t418, t430, t432–t434, t439 đạt.
+
+## 3.625 — 06/12/2026 — Đồng bộ nhật ký thay đổi (DBN) — sổ số liệu (TK 2)
+- **Nguồn:** anh 05/12 "máy nào ghi trước và được xác nhận thì máy mở sau đó phải đồng bộ tuần tự theo thứ tự thời gian" + "góp lên toàn bộ cho TK 2 làm 1 lần" (`docs/DONG_BO_CHUAN_0512.md` mục 5–6) → anh 06/12 "code và gộp" (mặc định: vẫn lưu trong máy khi chưa đồng bộ xong; MTT cách (b)).
+- **Gói mới `js/36b-dong-bo-nhat-ky.js` (DBN, 1 không gian tên):** ghi = thêm file `td_<sổ>_<giờ>_<máy>_<ngẫu nhiên>.json` (chỉ mục vừa đổi) · tem mục = giờ tạo Drive cấp + id file → bản Drive xác nhận sau thắng (không theo giờ máy) · `DBN.dong` = kéo xong mới đẩy · sổ gốc giữ định dạng cũ + `dbn.tem` · lần đầu bật: chỉ mục trùng sổ gốc coi là đã đồng bộ, chụp sao lưu sổ trong máy (`dbn_sl_truoc`) · dọn file thay đổi > 30 ngày (1 lần / ngày) · cắm rút `localStorage tuhoso_dbn = tat`.
+- **js/22:** bộ nối sổ số liệu `slDbnDangKy / slDbnChup / slDbnGoc` (gói DBN không đọc biến kho); `slDayMeta` / `slTaiTuDrive` gọi DBN (mục có tem theo tem, còn lại gộp kiểu cũ). **js/22k** dọn rác Số liệu giữ `td_*`. **tests/fakedrive.js:** + createdTime, `name contains`, `createdTime >/<`, `orderBy=createdTime`.
+- **Phép thử:** t439 (mới, 9 — 5 máy giả: ghi chen, máy chậm 10 phút ghi sau thắng, máy mới, xóa lan, liệt kê lỗi, cắm rút; tắt DBN thì ghi chen + lệch giờ trượt). t438, dongbo_2may KB1, t103–t223 đồng bộ đạt.
+
 ## 3.624 — 06/12/2026 — Đồng bộ 2 máy đợt 1: sổ số liệu không ghi đè khi tải lỗi (Đ1) (TK 2)
 - **Nguồn:** TK 1 rà đồng bộ 2 máy 05/12 (`docs/DONG_BO_CHUAN_0512.md` Đ1, chứng minh `tests/dongbo_2may.js` KB1) → anh duyệt "đợt 1 ngay" + 06/12 "làm tiếp".
 - **js/22 `slDayMeta`:** tải `meta.json` trên Drive lỗi (trước: `.catch(function(){})` nuốt lỗi rồi vẫn ghi đè sổ Drive bằng sổ máy này → mất bảng / dấu xóa máy khác) → **không ghi lượt đó**, đánh dấu `SLM.choDayMeta` (giữ qua lần mở app, không lên Drive); `slTaiTuDrive` thấy dấu → hẹn đẩy lại; ghi được thì bỏ dấu.

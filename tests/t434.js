@@ -48,7 +48,7 @@ const fs=require('fs'), path=require('path'), G=path.resolve(__dirname,'..');
    return {trung, A:txt(R.A), B:txt(R.B), C:txt(R.C), D:txt(R.D), ngoai:/Tổ không còn trong Mẫu 31/.test(document.querySelector('.p10c-bang').textContent) && !!tr('9999999'),
      dc:(document.querySelector('.p10c-bang').closest('.mtp-trang').textContent.match(/Đối chiếu 10C mới[^.]*?giao ban thiếu/)||[''])[0], dsRow:!!dsRow, chip}; }, ID);
  ok('nạp lại cùng file → "Trùng nội dung bản đã lưu — bỏ qua"', /Trùng nội dung/.test(r.trung), r.trung);
- ok('chip 10C: hàng DS 10C giao ban giữ nguyên + bảng tổ: tổ A "Mới · Mới 2", tổ B "Cũ", tổ ngoài Mẫu 31 ở nhóm riêng', r.dsRow && /^10C/.test(r.chip) && /Mới\s*Mới 2/.test(r.A) && /\|Cũ\|/.test(r.B) && r.ngoai, JSON.stringify(r));
+ ok('chip 10C: 3.631 bỏ bảng theo tháng (anh 06/12) — chỉ bảng tổ: tổ A "Mới · Mới 2", tổ B "Cũ", tổ ngoài Mẫu 31 ở nhóm riêng', !r.dsRow && /^10C/.test(r.chip) && /Mới\s*Mới 2/.test(r.A) && /\|Cũ\|/.test(r.B) && r.ngoai, JSON.stringify(r));
  ok('đối chiếu app ↔ DS giao ban: A khớp, C app thiếu (giao ban đã scan), D giao ban thiếu (app có) → 1 · 1 · 1', /1 tổ khớp · 1 app thiếu · 1 giao ban thiếu/.test(r.dc.replace(/\s+/g, ' ')) && /Đã scan$/.test(r.C) && /Thiếu$/.test(r.D), r.dc+' | C '+r.C+' | D '+r.D);
  /* Tra cứu KH: cột 10C mới mở bản app; xem / tải tên chuẩn */
  r = await p.evaluate(async(R)=>{ const td = M10C.td(R.D); M10C.mo(R.A); await new Promise(z=>setTimeout(z, 300)); const hop = (document.getElementById('hop-in')||{}).textContent || ''; dongHop();

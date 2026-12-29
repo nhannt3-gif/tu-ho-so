@@ -8,7 +8,7 @@ function veThem(){
   }else if(D.cho.length){
     var kho = D.cho.filter(function(c){ return !c.chac; }).length;
     tt.innerHTML = '<div class="thanh-tt">Đã đọc '+D.cho.length+' file · '+
-      (D.cho.length-kho)+' file nhận chắc chắn'+(kho?', '+kho+' file cần anh xem':'')+'</div>';
+      (D.cho.length-kho)+' file nhận chắc chắn'+(kho?', '+kho+' file cần anh xem':'')+'</div>'+nutBoNhanhCho();
   }else if(coTheNoiDrive()){
     tt.innerHTML = '<div class="thanh-tt">Chưa có file nào chờ. '+
       'Chọn hoặc kéo file vào ô dưới. <b>Nạp khay chờ</b> lấy file trong thư mục <b>_Chờ xử lý</b> trên Drive — '+
@@ -536,6 +536,28 @@ function boCho(id){
       'Bỏ', function(){
     var c = D.cho.splice(i,1)[0];
     xoaFile(c.id); luu(); ve(); bao('Đã bỏ.', 2);
+  });
+}
+/* 3.688 (anh 22/12 "lập chỉ mục báo hết các file hệ thống, anh muốn bỏ nhanh"): bỏ nhanh nhiều file ở khay chờ.
+   Bỏ = gỡ khỏi khay của app; file trên Drive giữ nguyên (như nút Bỏ từng file). */
+function choKhoRieng(){ return (D.cho||[]).filter(function(c){ if(typeof laKhoRieng!=='function') return false; if(c.tuKhayDuong) return laKhoRieng(c.tuKhayDuong);
+  var m = /chưa rõ phần — nằm ở [^/]+ \/ (.+)$/.exec(c.canCu||''); return !!m && laKhoRieng(m[1]); }); }
+function choDangHien(){ return tuKhoa ? (D.cho||[]).filter(function(c){ return boDau(c.tenMoi+c.tenCu).indexOf(tuKhoa)>=0; }) : (D.cho||[]).slice(); }
+function nutBoNhanhCho(thanh, ck){   /* thanh (3.689): nút ở thanh dưới — lớp nut-phu, không bọc hàng · ck: màn Chờ khai (không lọc theo ô tìm) */
+  var nk = choKhoRieng().length, nh = ck ? (D.cho||[]).length : choDangHien().length, h = '', lop = thanh ? 'nut-phu xau' : 'nho xau';
+  if(nk) h += '<button class="'+lop+'" data-lenh="f05.boKhoRieng" title="File Lập chỉ mục lấy từ thư mục kho riêng ('+coChuHTML(typeof dsKhoRieng==='function' ? dsKhoRieng().join(', ') : '')+') — không phải văn bản">🗑 Bỏ file kho riêng ('+nk+')</button>';
+  if(nh) h += '<button class="'+lop+'" data-lenh="f05.'+(ck ? 'boTatCa' : 'boDangHien')+'" title="Gõ ô tìm ở trên để lọc trước (vd 10C), rồi bấm">🗑 Bỏ '+(ck ? 'cả khay' : tuKhoa ? 'các file đang hiện' : 'tất cả')+' ('+nh+')</button>';
+  if(thanh) return h;
+  return h ? '<div class="hang-nut" style="justify-content:flex-start;margin:6px 0">'+h+'</div>' : '';
+}
+function boNhieuCho(ds, tit){
+  if(!ds.length) return bao('Không có file nào để bỏ.', 3);
+  hoi(tit+' — '+ds.length+' file?', 'Các file này được gỡ khỏi khay chờ của app. File trên Drive giữ nguyên, không đổi tên, không dời.',
+      'Bỏ '+ds.length+' file', function(){
+    var bo = {}; ds.forEach(function(c){ bo[c.id] = 1; });
+    D.cho = D.cho.filter(function(c){ return !bo[c.id]; });
+    ds.forEach(function(c){ xoaFile(c.id); });
+    luu(); ve(); bao('Đã bỏ '+ds.length+' file khỏi khay chờ (Drive giữ nguyên).', 4);
   });
 }
 function xemCho(id){
@@ -1405,6 +1427,9 @@ gdDangKy('f05', gdLenh({   /* 3.561: thanh khung xem PDF, OCR trang ảnh, hộp
   nhayTrang:function(el){ nhayTrang(gdA(el, 1), el.value); }, diTrang:function(el){ diTrang(gdA(el, 1), f05So(gdA(el, 2))); },
   zoom:function(el){ zoomKhung(gdA(el, 1), +gdA(el, 2)); }, datChe2:function(el){ datChe2(gdA(el, 1), gdA(el, 2)); },
   boCho:function(el, ev){ boCho(gdA(el, 1)); },
+  boKhoRieng:function(){ boNhieuCho(choKhoRieng(), 'Bỏ file kho riêng'); },
+  boDangHien:function(){ boNhieuCho(choDangHien(), tuKhoa ? 'Bỏ các file đang hiện' : 'Bỏ tất cả file chờ'); },
+  boTatCa:function(){ boNhieuCho((D.cho||[]).slice(), 'Bỏ cả khay chờ'); },
   deKhaiSau:function(el, ev){ deKhaiSau(gdA(el, 1)); },
   docLaiGoiY:function(el, ev){ docLaiGoiY(gdA(el, 1)); },
   duyet:function(el, ev){ duyet(gdA(el, 1)); },

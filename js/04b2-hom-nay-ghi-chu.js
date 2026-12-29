@@ -176,6 +176,20 @@ function dongLenLichOK(id){
   luu(); henDongBoLich(); dongHop(); veLich(); veNhatKy();
   bao('Đã đưa lên SCHEDULE ngày '+lcDMY(iso)+'.', 5);
 }
+/* 3.694 (anh 26/12 "nếu chưa thực hiện xong cứ mang sang ngày tiếp theo"): mở Hôm nay → mọi việc ▤ Dòng chưa tick xong của các ngày trước (60 ngày)
+   tự chuyển sang hôm nay, giữ ngày gốc ở tuNgay; việc đã xong ở lại ngày cũ; xem ngày cũ trên lịch không chuyển gì */
+var DONG_MANG = {ngay:'', n:0};
+function dongMangSang(iso){
+  if(iso!==lcISO(nay())) return 0;
+  var tu = lcCong(iso, -60), ds = ntData().note.filter(function(x){ return x.kieu==='dong' && !x.xong && x.ngay && x.ngay<iso && x.ngay>=tu && (x.nd||'').trim(); });
+  if(DONG_MANG.ngay!==iso) DONG_MANG = {ngay:iso, n:0};
+  if(!ds.length) return 0;
+  var t = new Date().toISOString(), cuoi = dsDong(iso).reduce(function(a, x){ return Math.max(a, x.thuTu===undefined ? -1 : x.thuTu); }, -1);
+  ds.sort(function(a, b){ return a.ngay.localeCompare(b.ngay) || ((a.thuTu||0)-(b.thuTu||0)) || (a.taoLuc||'').localeCompare(b.taoLuc||''); })   /* ngày cũ trước, giữ thứ tự trong ngày */
+    .forEach(function(m){ if(!m.tuNgay) m.tuNgay = m.ngay; m.ngay = iso; m.thuTu = ++cuoi; m.suaLuc = t; });
+  DONG_MANG.n += ds.length; luu(); henDongBoLich();
+  return ds.length;
+}
 /* việc hôm qua chưa xong → chuyển sang hôm nay */
 function dongChuaXongHomQua(iso){
   return dsDong(lcCong(iso,-1)).filter(function(x){ return !x.xong; });
@@ -186,7 +200,7 @@ function dongChuyenHomQua(iso){
   luu(); henDongBoLich(); veNhatKy(); veLich();
   bao('Đã chuyển '+ds.length+' việc chưa xong sang hôm nay.', 4);
 }
-function ntCheDo(){ return D.cauHinh.nkChe==='note' ? 'note' : 'don'; }
+function ntCheDo(){ return D.cauHinh.nkChe==='note' ? 'note' : (D.cauHinh.nkChe==='hop' && typeof NKH!=='undefined') ? 'hop' : 'don'; }   /* 3.650: + 📓 Họp (js/04b6) */
 /* Enter ở giữa danh sách = thêm dòng mới ngay dưới; ô rỗng + Backspace = xóa dòng */
 function dongPhim(ev, id, iso){
   if(ev.key==='Enter'){
@@ -206,13 +220,13 @@ function dongCaoTuDong(el){ el.style.height='auto'; el.style.height=(el.scrollHe
 function ntDatChe(che){
   if(ntCheDo()===che) return;
   D.cauHinh.nkChe = che; luu(); veNhatKy();
-  bao(che==='note' ? 'Chế độ Note: mẩu giấy màu, ghim được. Chữ cũ vẫn còn nguyên.'
+  bao(che==='hop' ? '📓 Nhật ký họp: ghi nội dung từng cuộc họp — bấm ＋ Ghi cuộc họp.' : che==='note' ? 'Chế độ Note: mẩu giấy màu, ghim được. Chữ cũ vẫn còn nguyên.'
                    : 'Chế độ Đơn giản: một ô ghi chép như trước.', 4);
 }
 function ntNgay(iso){
   /* xếp ổn định: ghim trước, rồi theo thứ tự anh sắp (thuTu), rồi theo lúc tạo — KHÔNG theo lúc sửa
      (nếu theo lúc sửa thì mẩu nhảy chỗ ngay khi đang gõ) */
-  return ntData().note.filter(function(x){ return x.ngay===iso; })
+  return ntData().note.filter(function(x){ return x.ngay===iso && x.kieu!=='hop'; })   /* 3.650: cuộc họp hiện ở chế độ 📓 Họp */
     .sort(function(a,b){
       return (b.ghim?1:0)-(a.ghim?1:0) ||
              ((a.thuTu===undefined?9999:a.thuTu) - (b.thuTu===undefined?9999:b.thuTu)) ||
@@ -337,7 +351,8 @@ function tenAnhNK(){
 }
 /* lưu một file vào mục m (ảnh thì nén + làm ảnh nhỏ) */
 function nkLuuFile(m, file, chup){
-  var id = 'nf'+idMoi(), anh = /^image\//.test(file.type||'');
+  var id = 'nf'+idMoi(), anh = /^image\//.test(file.type||''), q = file._qtl;   /* 3.658: ảnh tài liệu đã cắt lọc (QTL) — giữ nguyên chất lượng, kèm ảnh gốc (NKQ, js/04b7) */
+  if(q && typeof NKQ!=='undefined') return NKQ.luu(m, file, q, id);
   var buoc = anh ? nkAnhRa(file, NK_CANH, 0.72).then(function(b){
       return (b.size >= file.size && /jpe?g/i.test(file.type)) ? file : b;   /* ảnh vốn đã nhẹ thì giữ bản gốc */
     }).catch(function(){ return file; }) : Promise.resolve(file);
@@ -355,6 +370,11 @@ function nkLuuFile(m, file, chup){
 }
 /* mở camera (chup) hoặc hộp chọn file — phải gọi ngay trong lần bấm */
 function nkChonFile(chup, cb){
+  /* 3.658: có gói quét dùng chung (QTL, js/13b) → camera chế độ 📄 Tài liệu / 🖼 Ảnh thường, ảnh tài liệu cắt viền, nắn thẳng, lọc giấy trắng trước khi lưu kèm */
+  if(chup && typeof QTL!=='undefined' && typeof coCamera==='function' && coCamera() && !NK_CAM_CU) return QTL.chup({muc:'ghichu'}, cb);
+  /* 3.647 (anh 11/12 "chỗ thêm file kèm nên nối với camera để chụp ảnh và lưu kèm"): có camera trong trình duyệt → khung camera của app (chụp nhiều tấm, Xong → lưu kèm);
+     không có / bị chặn quyền → chọn file như cũ (điện thoại: camera của máy) */
+  if(chup && typeof coCamera==='function' && coCamera() && typeof moCamera==='function' && !NK_CAM_CU){ moCamera({muc:'ghichu', cb:cb}); return; }
   var i = document.createElement('input'); i.type = 'file';
   if(chup){ i.accept = 'image/*'; i.capture = 'environment'; } else i.multiple = true;
   i.onchange = function(){ var ds = Array.prototype.slice.call(i.files||[]); if(ds.length) cb(ds); };
@@ -380,6 +400,7 @@ function nkThemVao(id, ds, chup){
   return lam();
 }
 /* 📷 một chạm: chụp xong tự tạo dòng "📷 Ảnh 14:32" (chế độ Note màu: một mẩu) của ngày đang chọn */
+var NK_CAM_CU = false;   /* 3.647: true = luôn dùng chọn file (phép thử / máy không cho camera) */
 function nkChupNhanh(){
   nkChonFile(true, function(ds){ nkTaoDongAnh(ds, true); });
 }
@@ -399,8 +420,8 @@ function nkMenuDinh(id){
   moHop('<div class="hop-tit">📎 Gắn vào dòng này</div>'+
     '<div class="hop-phu">'+coChuHTML((m.nd||'(dòng trống)').slice(0,90))+'</div>'+
     '<div class="nk-chon3">'+
-      '<button class="nho chinh" onclick="dongHop();nkChonFile(true,function(d){nkThemVao(\''+id+'\',d,true)})">📷 Chụp ảnh</button>'+
-      '<button class="nho" onclick="dongHop();nkChonFile(false,function(d){nkThemVao(\''+id+'\',d,false)})">📁 Chọn file trong máy</button>'+
+      '<button class="nho chinh" data-lenh="f04b2.nkChupVao" data-a1="'+id+'">📷 Chụp ảnh</button>'+
+      '<button class="nho" data-lenh="f04b2.nkTepVao" data-a1="'+id+'">📁 Chọn file trong máy</button>'+
       '<button class="nho" data-lenh="f04b2.moGanFileNK" data-a1="'+id+'">🔗 File có sẵn trong tủ</button></div>'+
     '<div class="hop-phu">Ảnh tự thu nhỏ (cạnh dài 1600 px, khoảng 200–400 KB) — vẫn đọc rõ giấy tờ. PDF, Word giữ nguyên. '+
       'Có nối Drive thì file lên <i>'+coChuHTML(D.cauHinh.thumuc||'Tủ hồ sơ')+' / Nhật ký / tháng</i>.</div>'+
@@ -410,7 +431,7 @@ function moGanFileNK(id){
   GAN = {bo:'', nk:id, tim:''};
   moHop('<div class="hop-tit">🔗 Gắn file có sẵn vào dòng</div>'+
     '<div class="hop-phu">Chỉ liên kết — file vẫn nằm ở tab của nó. Tìm theo tên khách, số hiệu, tên file.</div>'+
-    '<div class="o"><input id="gan-tim" placeholder="Gõ để tìm…" oninput="GAN.tim=this.value;veGanDS()"></div>'+
+    '<div class="o"><input id="gan-tim" placeholder="Gõ để tìm…" data-lenh="f04b2.ganTim" data-su="input"></div>'+
     '<div id="gan-ds" class="gan-ds"></div>'+
     '<div class="hang-nut"><button class="nho" data-lenh="hop.dong">Thôi</button><button class="nho chinh" data-lenh="f04b2.xongGanFile">Gắn các file đã tích</button></div>', true);
   veGanDS();
@@ -421,15 +442,24 @@ function tenFileNK(f){
   var m = fileBoMuc(f);
   return m ? (m.tenMoi||m.ten||m.tenCu||f.ten||'') : (f.ten||'(file)')+' — không còn';
 }
-function nkDinhHTML(m){
-  var ds = m.dinh||[]; if(!ds.length) return '';
-  return '<div class="nk-dinh">'+ds.map(function(f, i){
+/* 3.659 (anh 14/12 "làm ảnh nhỏ lại chỉ có ký hiệu để biết, nhấp vào mới mở ra, cho gọn"): ảnh đính kèm = 1 chip 🖼 (📄 ảnh tài liệu đã cắt) · số ảnh;
+   bấm → khung xem lớn (‹ › lật ảnh, gỡ ảnh ở trong khung xem). Không vẽ ảnh nhỏ trong danh sách. */
+function nkChipAnh(m){
+  var i0 = -1, n = 0, tl = false, tit = [];
+  (m.dinh||[]).forEach(function(f, i){ if(f.k==='rieng' && f.anh){ if(i0<0) i0 = i; n++; if(f.quet) tl = true; tit.push(f.ten+(f.co ? ' · '+kichCo(f.co) : '')); } });
+  if(!n) return '';
+  return '<span class="nk-chip-anh" data-lenh="f04b2.nkXem" data-a1="'+m.id+'" data-a2="'+i0+'" title="'+coChuHTML(tit.join('\n'))+'\n— bấm để xem">'+(tl ? '📄' : '🖼')+(n>1 ? ' '+n : '')+'</span>';
+}
+/* boAnh: chip ảnh đã đặt cùng hàng chữ (kiểu Dòng) → ở đây chỉ còn file khác */
+function nkDinhHTML(m, boAnh){
+  var ds = m.dinh||[], chip = boAnh ? '' : nkChipAnh(m), con = ds.some(function(f){ return !(f.k==='rieng' && f.anh); });
+  if(!chip && !con) return '';
+  return '<div class="nk-dinh">'+chip+ds.map(function(f, i){
     var go = '<button class="nk-go" title="'+(f.k==='rieng'?'Bỏ file này (vào thùng rác)':'Gỡ liên kết — file gốc giữ nguyên')+'" '+
-      'onclick="event.stopPropagation();nkGo(\''+m.id+'\','+i+')">✕</button>';
-    if(f.k==='rieng' && f.anh) return '<span class="nk-anh" onclick="nkXem(\''+m.id+'\','+i+')" title="'+coChuHTML(f.ten+(f.co?' · '+kichCo(f.co):''))+'">'+
-      '<img data-nk="'+f.id+'" alt="">'+go+'</span>';
+      'data-lenh="f04b2.nkGo" data-a1="'+m.id+'" data-a2="'+i+'">✕</button>';
+    if(f.k==='rieng' && f.anh) return '';   /* 3.659: ảnh gom vào chip nkChipAnh */
     var ic = f.k==='scan' ? '🪪' : f.k==='ka' ? '✍' : f.k==='rieng' ? '📎' : '📄';
-    return '<span class="nk-tep" onclick="nkXem(\''+m.id+'\','+i+')" title="Bấm để xem">'+ic+' <span>'+coChuHTML(tenFileNK(f))+'</span>'+
+    return '<span class="nk-tep" data-lenh="f04b2.nkXem" data-a1="'+m.id+'" data-a2="'+i+'" title="Bấm để xem">'+ic+' <span>'+coChuHTML(tenFileNK(f))+'</span>'+
       (f.co ? '<small>'+kichCo(f.co)+'</small>' : '')+go+'</span>';
   }).join('')+'</div>';
 }
@@ -479,11 +509,11 @@ function nkXem(nid, i){
   }
   var ds = []; (m.dinh||[]).forEach(function(x){ if(x.k==='rieng' && x.anh) ds.push(x); });
   NK_XEM = {nid:nid, ds:ds, i:Math.max(0, ds.indexOf(f)), x0:null};
-  moHop('<div class="nk-lb" ontouchstart="NK_XEM.x0=event.touches[0].clientX" ontouchend="nkVuot(event)">'+
+  moHop('<div class="nk-lb">'+
       '<button class="nk-lb-nut trai" data-lenh="f04b2.nkLat" data-a1="-1">‹</button><img id="nk-lb-anh" alt="">'+
       '<button class="nk-lb-nut phai" data-lenh="f04b2.nkLat" data-a1="1">›</button></div>'+
     '<div class="hop-phu" id="nk-lb-ten"></div>'+
-    '<div class="hang-nut"><button class="nho" data-lenh="f04b2.nkTaiVe">⬇ Tải về</button><button class="nho chinh" data-lenh="hop.dong">Đóng (Esc)</button></div>', true);
+    '<div class="hang-nut" id="nk-lb-nut"><button class="nho" data-lenh="f04b2.nkGoXem" title="Bỏ ảnh này (vào thùng rác)">🗑 Gỡ ảnh</button><button class="nho" data-lenh="f04b2.nkTaiVe">⬇ Tải về</button><button class="nho chinh" data-lenh="hop.dong">Đóng (Esc)</button></div>', true);
   nkVeLB();
 }
 function nkDuong(m, f){
@@ -501,6 +531,7 @@ function nkVeLB(){
     if(e){ e.onload = function(){ setTimeout(function(){ URL.revokeObjectURL(u); }, 1000); }; e.src = u; }
   });
   Array.prototype.forEach.call(document.querySelectorAll('.nk-lb-nut'), function(b){ b.style.visibility = NK_XEM.ds.length>1 ? '' : 'hidden'; });
+  var hn = document.getElementById('nk-lb-nut'); if(hn && typeof NKQ!=='undefined') hn.innerHTML = NKQ.nutXem(f);   /* 3.658: ✂ cắt viền · kéo 4 góc · gửi */
 }
 function nkLat(n){
   if(NK_XEM.ds.length<2) return;
@@ -511,12 +542,18 @@ function nkVuot(ev){
   var dx = ev.changedTouches[0].clientX - NK_XEM.x0; NK_XEM.x0 = null;
   if(Math.abs(dx) > 40) nkLat(dx < 0 ? 1 : -1);
 }
+/* 3.659: gỡ ảnh đang xem (nút ✕ trên ảnh nhỏ cũ chuyển vào khung xem) — như nkGo: thùng rác + Hoàn tác */
+function nkGoXem(){
+  var f = NK_XEM.ds[NK_XEM.i], m = ntTim(NK_XEM.nid); if(!f || !m) return;
+  var i = (m.dinh||[]).indexOf(f); if(i<0) return;
+  dongHop(); nkGo(m.id, i);
+}
 function nkTaiVe(){
   var f = NK_XEM.ds[NK_XEM.i]; if(!f) return;
   layNoiDung({id:f.id, driveId:f.driveId, co:f.co}).then(function(b){
     if(!b) return baoLoi('Chưa lấy được ảnh.');
     var a = document.createElement('a'), u = URL.createObjectURL(b);
-    a.href = u; a.download = f.ten; document.body.appendChild(a); a.click(); a.remove();
+    a.href = u; a.download = typeof NKQ!=='undefined' ? NKQ.tenTai(f) : f.ten; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(u); }, 3000);
   });
 }
@@ -573,8 +610,8 @@ function nkFileCuaRac(r){ return r.note ? (r.note.dinh||[]) : (r.nkFile ? [r.nkF
 /* driveId các file riêng ở Hôm nay (kể cả đang ở thùng rác) — Lập chỉ mục / Quét rác coi là file của app */
 function nkDriveIds(){
   var ra = [];
-  ntData().note.forEach(function(m){ (m.dinh||[]).forEach(function(f){ if(f.driveId) ra.push(f.driveId); }); });
-  (D.rac||[]).forEach(function(r){ if(r.khoCu==='homNay') nkFileCuaRac(r).forEach(function(f){ if(f.driveId) ra.push(f.driveId); }); });
+  ntData().note.forEach(function(m){ (m.dinh||[]).forEach(function(f){ if(f.driveId) ra.push(f.driveId); if(f.goc && f.goc.driveId) ra.push(f.goc.driveId); }); });   /* 3.658: + ảnh gốc của ảnh đã cắt */
+  (D.rac||[]).forEach(function(r){ if(r.khoCu==='homNay') nkFileCuaRac(r).forEach(function(f){ if(f.driveId) ra.push(f.driveId); if(f.goc && f.goc.driveId) ra.push(f.goc.driveId); }); });
   return ra;
 }
 /* đưa file riêng lên Drive: Tủ hồ sơ / Nhật ký / YYYY-MM (chỉ máy đã tạo file mới đẩy) */
@@ -734,10 +771,10 @@ function ntOHTML(m, ghimRieng){
   var mau = Object.keys(NT_MAU).map(function(k){
     return '<span class="nt-cham nt-'+k+(m.mau===k?' chon':'')+'" title="'+NT_MAU[k]+'" data-lenh="f04b2.ntDoiMau" data-a1="'+m.id+'" data-a2="'+k+'"></span>';
   }).join('');
-  return '<div class="nt-o nt-'+(m.mau||'vang')+(m.ghim?' ghim':'')+'" draggable="true" '+
-    'ondragstart="ntKeoBatDau(\''+m.id+'\')" ondragover="event.preventDefault()" ondrop="ntKeoTha(\''+m.id+'\')">'+
+  return '<div class="nt-o nt-'+(m.mau||'vang')+(m.ghim?' ghim':'')+'" draggable="true" data-keo="'+m.id+'">'+
     '<div class="nt-dau">'+
       (ghimRieng?'<span class="nt-ngay">'+lcDM(m.ngay)+'</span>':'')+
+      (!ghimRieng && m.tuNgay && m.tuNgay!==m.ngay ? '<span class="nt-ngay" title="Mẩu gom từ ngày '+lcDMY(m.tuNgay)+'">từ '+lcDM(m.tuNgay)+'</span>' : '')+   /* 3.696 */
       '<span class="nt-mau">'+mau+'</span>'+
       '<span class="nt-luu" id="nt-luu-'+m.id+'"></span>'+
       '<button class="nt-nut'+(m.ghim?' bat':'')+'" data-lenh="f04b2.ntDoiGhim" data-a1="'+m.id+'" title="Ghim — luôn hiện dù đổi ngày">📌</button>'+
@@ -746,11 +783,24 @@ function ntOHTML(m, ghimRieng){
       '<button class="nt-nut" data-lenh="f04b2.nkMenuDinh" data-a1="'+m.id+'" title="Gắn ảnh / file">📎</button>'+
       '<button class="nt-nut xau" data-lenh="f04b2.ntXoa" data-a1="'+m.id+'" title="Xóa mẩu">✕</button>'+
     '</div>'+
-    '<textarea placeholder="Ghi ở đây…" data-lenh="f04b2.ntGo" data-su="input" data-a1="'+m.id+'" onblur="ntRoiO(\''+m.id+'\')">'+coChuHTML(m.nd||'')+'</textarea>'+nkDinhHTML(m)+'</div>';
+    '<textarea placeholder="Ghi ở đây…" data-lenh="f04b2.ntGo" data-su="input" data-a1="'+m.id+'" data-roi="1">'+coChuHTML(m.nd||'')+'</textarea>'+nkDinhHTML(m)+'</div>';
 }
 
 /* ---------- 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f04b2.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng hàm cũ, tham số ở data-a1…, data-dong="1" = đóng hộp trước ---------- */
+/* 3.656 (anh 12/12 "phần ghi chú làm đầu tiên nên còn kiểu cũ nên đồng bộ theo chuẩn mới"): bỏ on…="" viết thẳng — bấm / đổi / gõ qua data-lenh (bộ nghe chung GD);
+   rời ô · kéo thả · vuốt (GD không nghe) qua bộ nghe chung của khối ghi chú dưới đây. Giao diện giữ nguyên. */
+if(typeof document!=='undefined'){
+  document.addEventListener('focusout', function(ev){ var t = ev.target; if(t && t.getAttribute && t.getAttribute('data-roi')==='1') ntRoiO(t.getAttribute('data-a1')); }, true);
+  document.addEventListener('dragstart', function(ev){ var o = ev.target && ev.target.closest && ev.target.closest('[data-keo]'); if(o) ntKeoBatDau(o.getAttribute('data-keo')); });
+  document.addEventListener('dragover', function(ev){ if(ev.target && ev.target.closest && ev.target.closest('[data-keo]')) ev.preventDefault(); });
+  document.addEventListener('drop', function(ev){ var o = ev.target && ev.target.closest && ev.target.closest('[data-keo]'); if(o){ ev.preventDefault(); ntKeoTha(o.getAttribute('data-keo')); } });
+  document.addEventListener('touchstart', function(ev){ if(ev.target && ev.target.closest && ev.target.closest('.nk-lb') && ev.touches && ev.touches[0]) NK_XEM.x0 = ev.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(ev){ if(ev.target && ev.target.closest && ev.target.closest('.nk-lb')) nkVuot(ev); }); }
 gdDangKy('f04b2', gdLenh({
+  nkChupVao:function(el){ var id = gdA(el, 1); dongHop(); nkChonFile(true, function(d){ nkThemVao(id, d, true); }); },
+  nkTepVao:function(el){ var id = gdA(el, 1); dongHop(); nkChonFile(false, function(d){ nkThemVao(id, d, false); }); },
+  ganTim:function(el){ GAN.tim = el.value; veGanDS(); },
+  nkGo:function(el){ nkGo(gdA(el, 1), +gdA(el, 2)); }, nkXem:function(el){ nkXem(gdA(el, 1), +gdA(el, 2)); },
   dongBoNgay:function(el, ev){ dongBoNgay(); },
   dongLenLichOK:function(el, ev){ dongLenLichOK(gdA(el, 1)); },
   gonNgay:function(el, ev){ gonNgay(el); },
@@ -760,7 +810,7 @@ gdDangKy('f04b2', gdLenh({
   moGanFileNK:function(el, ev){ moGanFileNK(gdA(el, 1)); },
   nkLat:function(el, ev){ nkLat(+gdA(el, 1)); },
   nkMenuDinh:function(el, ev){ nkMenuDinh(gdA(el, 1)); },
-  nkTaiVe:function(el, ev){ nkTaiVe(); },
+  nkTaiVe:function(el, ev){ nkTaiVe(); }, nkGoXem:function(){ nkGoXem(); },
   ntChuyen:function(el, ev){ ntChuyen(gdA(el, 1), +gdA(el, 2)); },
   ntDoiGhim:function(el, ev){ ntDoiGhim(gdA(el, 1)); },
   ntDoiMau:function(el, ev){ ntDoiMau(gdA(el, 1), gdA(el, 2)); },

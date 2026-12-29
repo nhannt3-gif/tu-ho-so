@@ -1,6 +1,10 @@
 // định tuyến cdnjs → bản npm cùng phiên bản trong thư mục nháp
 const L = __dirname+'/lib/';
 module.exports = async function(p){
+  /* 3.636 T1: thư viện chép trong repo (js/thu_vien/) — trang file:// không fetch được file:// → app đọc qua TV_GOC giả, chuyển về file trong repo */
+  await p.addInitScript(() => { window.TV_GOC = 'https://tv.repo.test/'; });
+  await p.route(/^https:\/\/tv\.repo\.test\//, r=>{ const f = require('path').resolve(__dirname, '..', r.request().url().replace('https://tv.repo.test/', '').split('?')[0]);
+    return f.startsWith(require('path').resolve(__dirname, '..')) && require('fs').existsSync(f) ? r.fulfill({path:f, contentType:'text/javascript', headers:{'access-control-allow-origin':'*'}}) : r.abort(); });
   /* 3.143 (Q14): file không ghi ngày trong nội dung → app bắt anh khai ngày khi nạp (kq.canKhai, gợi ý kq.goiYTen).
      Bộ file GIẢ (KHĐ, Nợ khoanh, Thông tin tổ trưởng…) chỉ có ngày trên tên file → phép thử cũ giả lập "anh bấm dùng ngày tên file"
      đúng như cách app làm trước 3.143. Phép thử riêng cho phần khai ngày (t139) đặt window.KHAI_TU_DONG = false để tắt. */

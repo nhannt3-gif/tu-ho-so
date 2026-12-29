@@ -118,7 +118,8 @@ function saoLuuTrongMay(){
   var ngay = ngayISO(nay()), khoa = 'saoluu_'+ngay;
   if(D.cauHinh.saoLuuNgay===ngay) return Promise.resolve(false);
   var goi = goiChiMuc();
-  if(!demChiMuc(goi)) return Promise.resolve(false);   /* máy trống — không ghi bản rỗng · 3.399: bỏ dữ liệu Theo dõi nợ (đã gỡ) */
+  if(!demChiMuc(goi)) return Promise.resolve(false);
+  if(typeof GCTC!=='undefined') goi.lich = GCTC.goiSL();   /* 3.695: bản sao lưu mang theo ghi chú Hôm nay */   /* máy trống — không ghi bản rỗng · 3.399: bỏ dữ liệu Theo dõi nợ (đã gỡ) */
   return luuFile(khoa, JSON.stringify(goi)).then(function(){
     D.cauHinh.saoLuuNgay = ngay; luu();
     return dsSaoLuuMay().then(function(ds){ return Promise.all(ds.slice(7).map(function(x){ return xoaFile(x.khoa); })); });
@@ -155,6 +156,15 @@ function mucThieuTuSaoLuu(j){
   KHO_SAO_LUU.concat([['rac','']]).forEach(function(k){ (D[k[0]]||[]).forEach(function(m){ co[m.id] = 1; }); });
   (D.daXoaHan||[]).forEach(function(t){ co[t.id] = 1; });
   KHO_SAO_LUU.forEach(function(k){ ra[k[0]] = ((j && j[k[0]])||[]).filter(function(m){ return m && m.id && !co[m.id] && !laFileHeThong(m); }); });
+  /* 3.688 (anh 22/12, sau Lập chỉ mục dựng lại văn bản): mục thiếu mà CÙNG FILE DRIVE với mục đang có —
+     mục đang có do Lập chỉ mục dựng lại (chiMucThoi) → thay bằng bản sao lưu (đủ số hiệu, loại, trích yếu, ghi chú, liên kết) · mục thường → bỏ qua (tránh 2 dòng trùng) */
+  var theoDr = {}; ra.thay = []; ra.trung = 0;
+  KHO_SAO_LUU.forEach(function(k){ (D[k[0]]||[]).forEach(function(m){ if(m.driveId) theoDr[m.driveId] = {m:m, k:k[0]}; }); });
+  KHO_SAO_LUU.forEach(function(k){ ra[k[0]] = ra[k[0]].filter(function(b){
+    var c = b.driveId && theoDr[b.driveId]; if(!c) return true;
+    if(c.m.chiMucThoi && c.k===k[0] && !c.dung){ c.dung = 1; ra.thay.push({k:k[0], b:b, c:c.m}); } else ra.trung++;
+    return false; }); });
+  ra.ghiHN = typeof GCTC!=='undefined' && j ? GCTC.thieu(j.lich, true) : [];   /* 3.695: ghi chú Hôm nay thiếu (không lấy mẩu anh đã xóa) */
   return ra;
 }
 var SL_DS = [], SL_CHON = null;
@@ -174,8 +184,9 @@ function napDsSaoLuu(){
       return '<div class="sl-dong"><span>'+(x.noi==='may'?'💻 Trong máy':'☁ Drive')+' · <b>'+lcDMY(x.ngay)+'</b></span><span class="sl-so" id="sl-so-'+i+'">…</span>'+
         '<button class="nho" onclick="xemSaoLuu('+i+')">So sánh</button></div>'; }).join('')+'</div><div id="sl-ct"></div>';
     SL_DS.forEach(function(x, i){ docSaoLuu(x).then(function(j){ x.j = j; var t = document.getElementById('sl-so-'+i); if(!t) return;
-      var th = mucThieuTuSaoLuu(j), n = KHO_SAO_LUU.reduce(function(s, k){ return s + th[k[0]].length; }, 0);
-      t.innerHTML = demChiMuc(j)+' mục'+(n ? ' · <b class="sl-thieu">máy đang thiếu '+n+'</b>' : ' · <span class="sl-du">không thiếu</span>'); })
+      var th = mucThieuTuSaoLuu(j), n = KHO_SAO_LUU.reduce(function(s, k){ return s + th[k[0]].length; }, 0) + th.ghiHN.length;
+      t.innerHTML = demChiMuc(j)+' mục'+(n ? ' · <b class="sl-thieu">máy đang thiếu '+n+'</b>' : th.thay.length ? '' : ' · <span class="sl-du">không thiếu</span>')+
+        (th.thay.length ? ' · <b class="sl-thieu">nhận lại thông tin '+th.thay.length+'</b>' : ''); })
       .catch(function(){ var t = document.getElementById('sl-so-'+i); if(t) t.textContent = 'không đọc được'; }); });
   });
 }
@@ -185,11 +196,15 @@ function xemSaoLuu(i){
   chay.then(function(j){
     x.j = j; SL_CHON = x;
     var th = mucThieuTuSaoLuu(j), dong = KHO_SAO_LUU.filter(function(k){ return th[k[0]].length; });
-    var n = dong.reduce(function(s, k){ return s + th[k[0]].length; }, 0);
+    var n = dong.reduce(function(s, k){ return s + th[k[0]].length; }, 0) + th.ghiHN.length, nt = th.thay.length;
+    var phuThay = (nt ? '<div class="sl-kho"><b>Nhận lại thông tin</b> — '+nt+' mục Lập chỉ mục vừa dựng lại (cùng file Drive) lấy lại đủ thông tin từ bản này: <small>'+
+        th.thay.slice(0, 8).map(function(x){ return coChuHTML(x.b.tenMoi||x.b.ten||x.b.soHieu||x.b.id); }).join(' · ')+(nt>8?' …':'')+'</small></div>' : '')+
+      (th.trung ? '<div class="sl-kho"><small>Bỏ qua '+th.trung+' mục cùng file Drive với mục đang có (tránh trùng).</small></div>' : '')+
+      (th.ghiHN.length ? '<div class="sl-kho"><b>Ghi chú Hôm nay</b> — thiếu '+th.ghiHN.length+': <small>'+th.ghiHN.slice(0, 8).map(function(m){ return coChuHTML(lcDMY(m.ngay)+' '+GCTC.chu(m).slice(0, 40)); }).join(' · ')+(th.ghiHN.length>8?' …':'')+'</small></div>' : '');   /* 3.695 */
     e.innerHTML = '<div class="sl-ct"><b>Bản '+(x.noi==='may'?'trong máy':'trên Drive')+' ngày '+lcDMY(x.ngay)+'</b> · '+demChiMuc(j)+' mục'+
-      (n ? dong.map(function(k){ return '<div class="sl-kho"><b>'+k[1]+'</b> — thiếu '+th[k[0]].length+': <small>'+
+      phuThay+(n || nt ? dong.map(function(k){ return '<div class="sl-kho"><b>'+k[1]+'</b> — thiếu '+th[k[0]].length+': <small>'+
           th[k[0]].slice(0, 8).map(function(m){ return coChuHTML(m.tenMoi||m.ten||m.tenCu||m.soHieu||m.id); }).join(' · ')+(th[k[0]].length>8?' …':'')+'</small></div>'; }).join('')+
-        '<div class="hang-nut"><button class="nho chinh" data-lenh="f17.layLaiSaoLuu">♻ Lấy lại '+n+' mục thiếu</button></div>'
+        '<div class="hang-nut"><button class="nho chinh" data-lenh="f17.layLaiSaoLuu">♻ Lấy lại '+(n ? n+' mục thiếu' : '')+(n && nt ? ' + ' : '')+(nt ? 'thông tin '+nt+' mục' : '')+'</button></div>'
       : '<div class="huong-dan">Máy này không thiếu mục nào so với bản này.</div>')+'</div>';
   }).catch(function(err){ e.innerHTML = '<div class="rong">Không đọc được bản sao lưu: '+coChuHTML(err&&err.message||String(err))+'</div>'; });
 }
@@ -197,9 +212,14 @@ function layLaiSaoLuu(){
   var x = SL_CHON; if(!x || !x.j) return;
   var th = mucThieuTuSaoLuu(x.j), n = 0, bay = new Date().toISOString();
   KHO_SAO_LUU.forEach(function(k){ D[k[0]] = D[k[0]] || []; th[k[0]].forEach(function(m){ m.suaLuc = bay; D[k[0]].push(m); n++; }); });
+  /* 3.688: thay mục dựng lại bằng bản sao lưu; mục dựng lại ghi dấu đã xóa (không driveId — file Drive vẫn của bản sao lưu) để máy khác bỏ theo */
+  D.daXoaHan = D.daXoaHan || [];
+  th.thay.forEach(function(x){ var i = D[x.k].indexOf(x.c); if(i<0) return;
+    x.b.suaLuc = bay; D[x.k][i] = x.b; D.daXoaHan.push({id:x.c.id, driveId:'', luc:bay}); });
+  if(th.ghiHN.length) n += GCTC.them(th.ghiHN);   /* 3.695: ghi chú Hôm nay về đúng ngày cũ */
   if(typeof HS!=='undefined') HS.ds = D.scan;
   luu(); ve(); napDsSaoLuu();
-  bao('Đã lấy lại '+n+' mục từ bản sao lưu ngày '+lcDMY(x.ngay)+'.', 6);
+  bao('Đã lấy lại '+n+' mục'+(th.thay.length ? ' · nhận lại thông tin '+th.thay.length+' mục' : '')+' từ bản sao lưu ngày '+lcDMY(x.ngay)+'.', 6);
 }
 
 /* 3.81: đếm số mục trong 1 bản chỉ mục (để chặn ghi trống / hiện ở danh sách sao lưu) */
@@ -221,7 +241,7 @@ function goiChiMuc(){
 function timFileTrong(ten, idTM){
   var q = "name='"+ten.replace(/'/g,"\\'")+"' and trashed=false and '"+idTM+"' in parents";
   return goiDrive('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+
-    '&fields=files(id,modifiedTime)&pageSize=1').then(function(kq){
+    '&fields=files(id,modifiedTime)&orderBy=createdTime&pageSize=1').then(function(kq){   /* 3.628 (Đ5): trùng tên → mọi máy cùng chọn bản tạo sớm nhất */
     return (kq.files && kq.files[0]) || null;
   });
 }
@@ -236,7 +256,7 @@ function ghiJSONLenDrive(ten, idTM, obj, fileCu){
   var u = fileCu
     ? 'https://www.googleapis.com/upload/drive/v3/files/'+fileCu.id+'?uploadType=multipart&fields=id,modifiedTime'
     : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime';
-  return goiDrive(u, {method: fileCu?'PATCH':'POST',
+  return goiDrive(u, {method: fileCu?'PATCH':'POST', khongCho:!!fileCu,   /* 3.628 (Đ6): ghi đè sổ chung → không xếp hàng chờ */
     headers:{'Content-Type':'multipart/related; boundary='+bien}, body:body});
 }
 /* đẩy chỉ mục hiện tại của máy này lên Drive, giữ 7 bản dự phòng theo ngày */
@@ -266,7 +286,8 @@ function dayChiMucLenDrive(){
         return timFileTrong(tenDP, idDP).then(function(cuDP){
           /* 3.81: giữ bản ĐẦU NGÀY — đã có bản hôm nay thì không ghi đè (sự cố giữa ngày không xóa mất bản dự phòng của ngày) */
           if(cuDP) return null;
-          return ghiJSONLenDrive(tenDP, idDP, goi, null);
+          var goiDP = goi; if(typeof GCTC!=='undefined'){ goiDP = {}; Object.keys(goi).forEach(function(k){ goiDP[k] = goi[k]; }); goiDP.lich = GCTC.goiSL(); }   /* 3.695: dự phòng mang theo ghi chú (chimuc.json không đổi) */
+          return ghiJSONLenDrive(tenDP, idDP, goiDP, null);
         });
       }).then(function(){ return donDuPhong(idTM, duong+'/du_phong'); });
     });

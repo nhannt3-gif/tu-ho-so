@@ -22,7 +22,7 @@ const fs = require('fs'), path = require('path');
    nut.click(); await w(500);
    const h = MAU_IN.X && MAU_IN.X.trang || '', g = MAU_IN.X && MAU_IN.X.gts[0];
    o.hop = document.getElementById('hop').classList.contains('hien') && !!document.getElementById('mi-khung');
-   o.doc = /size:A4 portrait/.test(h);
+   o.doc = /size:A4 landscape/.test(h);   /* 3.664: A4 ngang (thêm Tuổi TT / TP, SĐT tổ phó, Dư nợ tổ — t463) */
    o.cot = ['STT', 'Tổ trưởng', 'SĐT tổ trưởng', 'Tổ phó', 'Mã tổ', 'Ấp / Khu phố', 'TV', 'Có DN'].every(x => h.indexOf('>'+x+'<')>=0) && h.indexOf('>Hội<')<0 && h.indexOf('>10C mới<')<0;
    const HOI = [].concat.apply([], g.d.xa.map(X => [].concat.apply([], X.diem.map(D => D.dsHoi)))), DIEM = [].concat.apply([], g.d.xa.map(X => X.diem));
    const ma = [].concat.apply([], HOI.map(H => H.dong.map(d => d.ma)));
@@ -45,7 +45,7 @@ const fs = require('fs'), path = require('path');
    return o; }, files);
  if(process.env.T386_ANH){ await p.screenshot({path:path.join(process.env.T386_ANH, 'hop.png')}); const h = await p.evaluate(() => MAU_IN.X.trang); fs.writeFileSync(path.join(process.env.T386_ANH, 'ds.html'), h); }
  ok('① Tra cứu › danh sách tổ: nút 🖨 In DS tổ ở đầu bảng', r.nut);
- ok('② mở hộp xem trước, A4 dọc, 8 cột: STT · Tổ trưởng · SĐT tổ trưởng · Tổ phó · Mã tổ · Ấp · TV · Có DN (3.569: bỏ cột Hội, không cột 10C)', r.hop && r.doc && r.cot);
+ ok('② mở hộp xem trước, A4 ngang (3.664), có đủ 8 cột cũ: STT · Tổ trưởng · SĐT tổ trưởng · Tổ phó · Mã tổ · Ấp · TV · Có DN (3.569: bỏ cột Hội, không cột 10C)', r.hop && r.doc && r.cot);
  ok('③ đúng danh sách đang hiện: tổ bị lọc cột không in, đủ tổ còn hiện', r.dung, JSON.stringify(r.n));
  ok('③ thứ tự trong nhóm theo bảng đang sắp', r.thuTu);
  ok('④ nhóm Xã → Điểm GD → Hội, tổng tổ / TV khớp cộng dòng (KHO.tvChuan)', r.nhom && r.tongDung, JSON.stringify(r.n));

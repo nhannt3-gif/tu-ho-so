@@ -381,44 +381,53 @@ function veNhatKy(){
   /* 3.55 (anh chốt): nút ↶ Hoàn tác kiểu Word + số việc xong đưa lên cùng dòng tiêu đề — bớt một dòng dưới danh sách */
   var dd0 = che==='don' ? dsDong(c) : [], xong0 = dd0.filter(function(x){ return x.xong; }).length, nHT = soHoanTac();
   var nutHT = '<button class="nk-ht"'+(nHT?'':' disabled')+' data-lenh="f04b3.hoanTac" title="'+(nHT ? 'Hoàn tác (Ctrl+Z) — còn '+nHT+' bước' : 'Chưa có gì để hoàn tác')+'">↶'+(nHT?'<sup>'+nHT+'</sup>':'')+'</button>';
-  h += '<div class="nk-muc">'+(che==='don'?'TO-DO LIST<span class="nk-viet">'+(dd0.length ? xong0+'/'+dd0.length+' xong' : 'Ghi chép trong ngày')+'</span>':'GHI CHÉP<span class="nk-viet">Mẩu giấy màu</span>')+nutHT+
+  h += '<div class="nk-muc">'+(che==='don'?'TO-DO LIST<span class="nk-viet">'+(dd0.length ? xong0+'/'+dd0.length+' xong' : 'Ghi chép trong ngày')+'</span>':che==='hop'?'NHẬT KÝ HỌP<span class="nk-viet">Nội dung từng cuộc họp</span>':'GHI CHÉP<span class="nk-viet">Mẩu giấy màu</span>')+nutHT+(typeof GCTC!=='undefined' ? GCTC.nut() : '')+   /* 3.695 */
+    
     '<span class="nt-doi">'+
       '<button class="nt-che'+(che==='don'?' bat':'')+'" data-lenh="f04b3.ntDatChe" data-a1="don" title="Danh sách gạch dòng, tick xong">▤ Dòng</button>'+
       '<button class="nt-che'+(che==='note'?' bat':'')+'" data-lenh="f04b3.ntDatChe" data-a1="note" title="Lưới mẩu giấy màu, ghim được">⬚ Note màu</button>'+
+      (typeof NKH!=='undefined' ? '<button class="nt-che'+(che==='hop'?' bat':'')+'" data-lenh="f04b3.ntDatChe" data-a1="hop" title="Nhật ký cuộc họp — ghi nội dung, kết luận, việc giao">📓 Họp</button>' : '')+   /* 3.650 */
     '</span>'+
     '<span class="nt-doi nt-phong">'+phongNhanh().map(function(k){
       return '<button class="nt-che'+(phongHienTai()===k?' bat':'')+'" data-lenh="f04b3.datPhongSo" data-a1="'+k+'" '+
         'title="'+coChuHTML(PHONG_SO[k].ten+' — '+PHONG_SO[k].mota)+'" style="font-family:'+PHONG_SO[k].css+'">A</button>';
     }).join('')+'<button class="nt-che mui" data-lenh="f04b3.moDsPhong" title="Xem đủ 8 kiểu chữ">▾</button></span>'+
+    (che==='don' && dd0.length>1 && typeof GCDB!=='undefined' ? GCDB.nut(c) : '')+   /* 3.642: ⇅ Sắp theo địa bàn */
     (che==='don'?'<span class="nk-luu" id="nk-luu">'+(chung&&chung.suaLuc?'đã lưu '+chung.suaLuc.slice(11,16):'')+'</span>':'')+'</div>';
   if(ghim.length) h += '<div class="nt-ghim-hang"><div class="nt-ghim-nhan">📌 Ghim</div><div class="nt-luoi">'+
     ghim.map(function(m){ return ntOHTML(m, true); }).join('')+'</div></div>';
   if(che==='don'){
     if(chung && (chung.nd||'').trim()) tachChungThanhDong(c);   /* ghi chép cũ → tách thành dòng */
+    if(typeof dongMangSang==='function') dongMangSang(c);   /* 3.694: tự mang việc chưa xong các ngày trước sang hôm nay */
     var dd = dsDong(c), xong = dd.filter(function(x){ return x.xong; }).length;
-    var hq = dongChuaXongHomQua(c);
-    if(hq.length) h += '<div class="nk-nhac"><span>↪ Hôm qua còn <b>'+hq.length+'</b> việc chưa xong</span>'+
-      '<button class="nho" data-lenh="f04b3.dongChuyenHomQua" data-a1="'+c+'" title="Chuyển các việc chưa xong hôm qua sang hôm nay">→ Hôm nay</button></div>';
-    h += '<div class="dong-ds">'+(dd.length ? dd.map(function(m){
+    if(typeof DONG_MANG!=='undefined' && DONG_MANG.ngay===c && DONG_MANG.n) h += '<div class="nk-nhac"><span>↪ Đã mang <b>'+DONG_MANG.n+'</b> việc chưa xong từ các ngày trước sang hôm nay</span></div>';
+    else { var hq = c===hn ? [] : dongChuaXongHomQua(c);   /* ngày khác hôm nay: giữ nút cũ */
+      if(hq.length) h += '<div class="nk-nhac"><span>↪ Hôm qua còn <b>'+hq.length+'</b> việc chưa xong</span>'+
+        '<button class="nho" data-lenh="f04b3.dongChuyenHomQua" data-a1="'+c+'" title="Chuyển các việc chưa xong hôm qua sang ngày này">→ Ngày này</button></div>'; }
+    var bang = typeof GCDB!=='undefined', sx = bang && GCDB.dangSx();   /* 3.647: bảng ẩn — cột Xã · Tổ, bấm tiêu đề để sắp (chỉ cách xem) */
+    if(bang && dd.length) h += GCDB.dauBang(dd, c);
+    h += '<div class="dong-ds'+(bang ? ' dong-bang' : '')+'">'+(dd.length ? (bang ? GCDB.sapXem(dd) : dd).map(function(m){
         var chon = DONG_CHON.indexOf(m.id)>=0;
         return '<div class="dong-o nt-'+(m.mau||'trang')+(m.xong?' xong':'')+(chon?' dang-chon':'')+'">'+
           '<span class="dong-tick" data-lenh="f04b3.dongXong" data-a1="'+m.id+'" title="'+(m.xong?'Bỏ đánh dấu xong':'Đánh dấu xong')+'">'+(m.xong?'✓':'')+'</span>'+
-          '<textarea rows="1" class="dong-chu" data-lenh="f04b3.ntGo" data-su="input" data-a1="'+m.id+'" onfocus="dongCaoTuDong(this)" '+
-            'onblur="ntRoiO(\''+m.id+'\');this.style.height=\'\'" onkeydown="dongPhim(event,\''+m.id+'\',\''+c+'\')">'+coChuHTML(m.nd||'')+'</textarea>'+
+          (bang ? GCDB.oCot(m) : '')+
+          '<textarea rows="1" class="dong-chu" data-lenh="f04b3.ntGo" data-su="input" data-a1="'+m.id+'" data-a2="'+c+'" data-roi="1">'+coChuHTML(m.nd||'')+'</textarea>'+
+          nkChipAnh(m)+   /* 3.659: ảnh kèm = chip nhỏ cùng hàng chữ */
+          (m.tuNgay && m.tuNgay!==m.ngay ? '<span class="dong-tu" title="Việc chưa xong, mang sang từ ngày '+lcDMY(m.tuNgay)+'">từ '+lcDMY(m.tuNgay).slice(0, 5)+'</span>' : '')+   /* 3.694 */
           '<span class="dong-gio">'+(m.xong ? 'xong '+m.xong.slice(11,16) : (m.taoLuc||'').slice(11,16))+'</span>'+
           '<span class="dong-thaotac">'+
             '<button title="Gắn ảnh / file" data-lenh="f04b3.nkMenuDinh" data-a1="'+m.id+'">📎</button>'+
             '<button title="Đưa lên SCHEDULE" data-lenh="f04b3.dongLenLich" data-a1="'+m.id+'">🕘</button>'+
-            '<button title="Lên trên" data-lenh="f04b3.dongChuyen" data-a1="'+m.id+'" data-a2="-1">↑</button>'+
-            '<button title="Xuống dưới" data-lenh="f04b3.dongChuyen" data-a1="'+m.id+'" data-a2="1">↓</button>'+
+            (sx ? '' : '<button title="Lên trên" data-lenh="f04b3.dongChuyen" data-a1="'+m.id+'" data-a2="-1">↑</button>'+
+            '<button title="Xuống dưới" data-lenh="f04b3.dongChuyen" data-a1="'+m.id+'" data-a2="1">↓</button>')+   /* 3.647: đang sắp theo cột → ẩn ↑↓ */
             '<button class="xau" title="Xóa dòng (lấy lại được bằng ↶)" data-lenh="f04b3.dongXoa" data-a1="'+m.id+'">✕</button>'+
           '</span>'+
           '<span class="dong-chon'+(chon?' bat':'')+'" data-lenh="f04b3.dongChon" data-a1="'+m.id+'" title="Chọn để xóa nhiều dòng">'+(chon?'✓':'')+'</span>'+
           '<span class="nt-luu" id="nt-luu-'+m.id+'"></span>'+
           /* 3.53: chấm màu chỉ hiện khi chạm / rê vào dòng — các nút khác hiện sẵn */
           '<span class="dong-mau">'+Object.keys(NT_MAU).map(function(k){
-              return '<i class="dcham nt-'+k+(m.mau===k?' bat':'')+'" title="'+NT_MAU[k]+'" onmousedown="event.preventDefault()" data-lenh="f04b3.dongDoiMau" data-a1="'+m.id+'" data-a2="'+k+'"></i>';
-            }).join('')+'<small>màu dòng</small></span></div>'+nkDinhHTML(m);
+              return '<i class="dcham nt-'+k+(m.mau===k?' bat':'')+'" title="'+NT_MAU[k]+'" data-giu="1" data-lenh="f04b3.dongDoiMau" data-a1="'+m.id+'" data-a2="'+k+'"></i>';
+            }).join('')+'<small>màu dòng</small></span></div>'+nkDinhHTML(m, true);
       }).join('') : '<div class="lc-rong">Chưa có việc nào — gõ vào ô dưới cùng rồi bấm Enter</div>')+'</div>';
     if(DONG_CHON.length) h += '<div class="dong-nhom">Đã chọn <b>'+DONG_CHON.length+'</b> dòng'+
       '<span class="dn-mau">'+Object.keys(NT_MAU).map(function(k){
@@ -426,6 +435,7 @@ function veNhatKy(){
       '<button class="nho" data-lenh="f04b3.dongChonHet" data-a1="'+c+'">Chọn hết</button>'+
       '<button class="nho" data-lenh="f04b3.dongBoChon">Bỏ chọn</button>'+
       '<button class="nho xau" data-lenh="f04b3.xoaDong">Xóa '+DONG_CHON.length+' dòng</button></div>';
+  }else if(che==='hop'){ h += NKH.ve(c);   /* 3.650: 📓 Nhật ký họp (js/04b6) */
   }else{
     var ds = ntNgay(c).filter(function(x){ return !x.ghim && (!x.chung || (x.nd||'').trim()); });
     h += '<div class="nt-them-hang">'+Object.keys(NT_MAU).map(function(k){
@@ -436,11 +446,21 @@ function veNhatKy(){
       : '<div class="lc-rong">Chưa có mẩu nào cho ngày này — bấm một màu ở trên để thêm</div>')+'</div>';
   }
   h += '</div>';   /* đóng .nk-than */
+  if(che==='don' && typeof GCDB!=='undefined') h += GCDB.oGhi();   /* 3.645: 📍 Xã › Điểm GD › Hội › Tổ cho dòng ghi mới */
   if(che==='don') h += '<div class="o-go"><button class="og-cam" data-lenh="f04b3.nkChupNhanh" title="Chụp ảnh — tự lưu thành một dòng của ngày này">📷</button>'+
-    '<input id="nk-dong-moi" placeholder="Gõ việc rồi bấm Enter…" onkeydown="dongGoThem(this,\''+c+'\',event)">'+
+    '<input id="nk-dong-moi" placeholder="Gõ việc rồi bấm Enter…" data-a1="'+c+'">'+
     '<button class="og-them" data-lenh="f04b3.themDong" data-a1="'+c+'">Thêm</button></div>';
   h += '</div>';   /* đóng .nk-trang */
-  e.innerHTML = h;
+  /* 3.651 (anh 12/12 "chỗ ghi chú kiểu em đang vẽ lại giao diện nên gây ra hiện tượng lag"): nội dung không đổi → KHÔNG thay khung (khỏi nạp lại ảnh, khỏi giật con trỏ);
+     phải vẽ lại thì giữ ô đang gõ (chữ chưa lưu + vị trí con trỏ) */
+  if(e._h===h && e.firstChild){ canCaoSo(); return; }
+  var a = document.activeElement, giu = null;
+  if(a && e.contains(a) && (a.tagName==='TEXTAREA' || a.tagName==='INPUT')){
+    giu = {id:a.id, a1:a.getAttribute('data-a1'), lop:a.className, v:a.value, s:a.selectionStart, t:a.selectionEnd}; }
+  e._h = h; e.innerHTML = h;
+  if(giu){ var n = giu.id ? document.getElementById(giu.id) : (giu.a1 ? e.querySelector((giu.lop ? '.'+giu.lop.trim().split(/\s+/)[0] : '')+'[data-a1="'+giu.a1+'"]') : null);
+    if(!n && giu.lop) n = e.querySelector('.'+giu.lop.trim().split(/\s+/)[0]);
+    if(n){ if(n.value!==giu.v) n.value = giu.v; n.focus(); try{ n.setSelectionRange(giu.s, giu.t); }catch(er){} if(n.classList.contains('dong-chu') && typeof dongCaoTuDong==='function') dongCaoTuDong(n); } }
   nkNapAnhNho();
   canCaoSo();
 }
@@ -750,6 +770,9 @@ function veHomNay(){
     v.push({so:canXL.length, tit:'Ghi chú đánh dấu cần xử lý', ngan:'🖼 '+canXL.length+' ghi chú cần xử lý',
       p:'Cũ nhất từ '+ngayVN(canXL[canXL.length-1].ngay), gap:false, di:3});
   }
+  if(typeof NKH!=='undefined'){ var qhH = NKH.quaHan(); if(qhH.length)   /* 3.652: việc giao từ cuộc họp quá hạn */
+    v.push({so:qhH.length, tit:'Việc giao từ cuộc họp quá hạn', ngan:'📓 '+qhH.length+' việc giao quá hạn', p:qhH.slice(0, 3).map(function(x){ return x.k.nd; }).join(' · '), gap:true,
+      fn:function(){ NKH.L.qh = '1'; NKH.tatCa(); }}); }
   var h = '';
   if(v.length){
     /* 3.53 (anh chốt): gom thành MỘT dòng — bấm chip đi thẳng tới việc, bấm ▾ mở thẻ đầy đủ, ▴ thu lại */
@@ -917,6 +940,14 @@ function kyThieu(){
 
 /* ---------- 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f04b3.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng hàm cũ, tham số ở data-a1…, data-dong="1" = đóng hộp trước ---------- */
 var HN_VIEC = [];   /* 3.562: việc "Cần xử lý" đang hiện (fn là hàm, trước là chuỗi lệnh onclick) */
+/* 3.656: bộ nghe chung khối TO-DO (thay on…="" viết thẳng) — dòng: vào ô tự cao, rời ô lưu + thu, phím (Enter / Backspace…); ô Gõ việc: Enter; chấm màu: giữ focus */
+if(typeof document!=='undefined'){
+  document.addEventListener('focusin', function(ev){ var t = ev.target; if(t && t.classList && t.classList.contains('dong-chu')) dongCaoTuDong(t); });
+  document.addEventListener('focusout', function(ev){ var t = ev.target; if(t && t.classList && t.classList.contains('dong-chu')) t.style.height = ''; });
+  document.addEventListener('keydown', function(ev){ var t = ev.target; if(!t || !t.classList) return;
+    if(t.classList.contains('dong-chu')) dongPhim(ev, t.getAttribute('data-a1'), t.getAttribute('data-a2'));
+    else if(t.id==='nk-dong-moi') dongGoThem(t, t.getAttribute('data-a1'), ev); });
+  document.addEventListener('mousedown', function(ev){ if(ev.target && ev.target.closest && ev.target.closest('[data-giu="1"]')) ev.preventDefault(); }); }
 gdDangKy('f04b3', gdLenh({   /* 3.562: thay onclick / oninput viết thẳng */
   phong:function(el){ datPhongSo(gdA(el, 1)); dongHop(); }, lcXong:function(el){ lcXong(gdA(el, 1)); },
   ntGo:function(el){ ntGo(gdA(el, 1), el); dongCaoTuDong(el); }, xoaDong:function(){ dongXoa(DONG_CHON.slice()); },

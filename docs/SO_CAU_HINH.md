@@ -3,7 +3,7 @@
 > Mỗi khóa: **chủ** = file khai đầu tiên theo thứ tự nạp · số chỗ dùng · các file dùng · mô tả (ghi ở `tests/cau_hinh.json`). Luật: `docs/QUY_CHUAN_KIEN_TRUC.md` mục 13 (08/11/2026).
 > Khóa động (`D.cauHinh[k]`) không quét được. Khóa có trong sổ mà code không còn dùng → cột "dùng" = 0 (xem có bỏ được không — dữ liệu cũ vẫn phải đọc được).
 
-**184 khóa** trong code · 186 khóa trong sổ.
+**189 khóa** trong code · 191 khóa trong sổ.
 
 | Khóa | Chủ | Dùng | File | Mô tả |
 |---|---|---|---|---|
@@ -19,7 +19,8 @@
 | `boThang` | 06a-dong-bo-cai-dat.js | 3 | 06a-dong-bo-cai-dat.js · 06c-drive.js | 3.144: sau khi kéo chỉ mục — bỏ dữ liệu tab Tháng |
 | `camGiu` | 12c-scan-camera-drive.js | 2 | 12c-scan-camera-drive.js |  |
 | `camId` | 12c-scan-camera-drive.js | 3 | 12c-scan-camera-drive.js |  |
-| `camTuDong` | 12c-scan-camera-drive.js | 4 | 12c-scan-camera-drive.js |  |
+| `camTaiLieu` | 12c-scan-camera-drive.js | 2 | 12c-scan-camera-drive.js |  |
+| `camTuDong` | 12c-scan-camera-drive.js | 5 | 12c-scan-camera-drive.js |  |
 | `capThang` | 04c-van-ban-thang.js | 2 | 04c-van-ban-thang.js |  |
 | `cayMo` | 04c-van-ban-thang.js | 4 | 04c-van-ban-thang.js |  |
 | `ccNho` | 28-tv-tk.js | 6 | 28-tv-tk.js | ---------- ⑤ Giấy lĩnh: tổ trưởng (Mã CIF TT) → TK 104 · CCCD anh gõ tay nhớ theo mã KH (D.cauHinh.ccNho, đồng… |
@@ -42,8 +43,9 @@
 | `db5p` | 12c-scan-camera-drive.js | 1 | 12c-scan-camera-drive.js |  |
 | `dbGhi` | 82-dia-ban-so-lieu.js | 3 | 82-dia-ban-so-lieu.js |  |
 | `dbMoApp` | 06c-drive.js | 1 | 06c-drive.js | 3.46: mở app → đẩy bản còn chờ |
+| `dbnTat` | 36b-dong-bo-nhat-ky.js | 3 | 36b-dong-bo-nhat-ky.js | 3.630 công tắc chung đồng bộ theo thứ tự (js/36b DBN): true = tắt cho mọi máy; đi đường file cài đặt kiểu cũ (không vào nhật ký) |
 | `dbRoiApp` | 12c-scan-camera-drive.js | 1 | 12c-scan-camera-drive.js |  |
-| `dbSauLuu` | 12b-scan-dien-thoai.js | 3 | 12b-scan-dien-thoai.js · 41-scan-sap-xep.js · 44-quet-cccd-form.js | 3.46: lưu tạm xong đưa lên Drive liền (có mạng) |
+| `dbSauLuu` | 12b-scan-dien-thoai.js | 5 | 12b-scan-dien-thoai.js · 41-scan-sap-xep.js · 44-quet-cccd-form.js · 99n-scan-cccd.js | 3.46: lưu tạm xong đưa lên Drive liền (có mạng) |
 | `demDung` | 06-hop-thoai.js | 3 | 06-hop-thoai.js |  |
 | `dhCT` | 99e-o-no.js | 2 | 99e-o-no.js | 3.570: chỉ tiêu thu nợ gốc đến hạn ô Nợ đến hạn (js/99e) — {tl: %, mặc định 99 theo CV 180} |
 | `diaBan` | 04b-hom-nay.js | 41 | 04b-hom-nay.js · 04b3-hom-nay-lich-viec.js · 04c-van-ban-thang.js · 04d-bo-ho-so.js · 08-dia-ban.js · 11-khung-tab.js …+6 | số liệu hệ thống trước, danh mục Cài đặt sau (QT-C-10) |
@@ -66,6 +68,8 @@
 | `hoiDoanThe` | 11-khung-tab.js | 1 | 11-khung-tab.js |  |
 | `hoMoi` | 25c-ho-so-giao-dien.js | 2 | 25c-ho-so-giao-dien.js · 33-so-ho-them.js |  |
 | `hopDenId` | 99b-kqgd-pdf.js | 7 | 99b-kqgd-pdf.js · 99h-tu-quet.js | 3.566: thư mục hộp đến trên Drive (📥 Lấy từ hộp đến, js/99b) — nhớ lần chọn trước |
+| `hopLoai` | 04b6-nhat-ky-hop.js | 4 | 04b6-nhat-ky-hop.js | Nhật ký họp: danh sách loại cuộc họp (3.650, sửa ở ⚙ cạnh ô chọn; trống = mặc định) |
+| `hopMau` | 04b6-nhat-ky-hop.js | 5 | 04b6-nhat-ky-hop.js | Nhật ký họp: mẫu nội dung theo loại {loại: chữ} (3.652, sửa ở ⚙; không có = mẫu mặc định) |
 | `hsApCuoi` | 08-dia-ban.js | 6 | 08-dia-ban.js · 12-scan.js · 12d-scan-ocr-cau-noi.js |  |
 | `hsDiemCuoi` | 08-dia-ban.js | 3 | 08-dia-ban.js · 12-scan.js |  |
 | `hsDS` | 02-nen.js | 2 | 02-nen.js · 07-cccd.js |  |
@@ -80,7 +84,7 @@
 | `inThe` | 06a-dong-bo-cai-dat.js | 2 | 06a-dong-bo-cai-dat.js · 19-danh-muc.js |  |
 | `kaMuc` | 12b-scan-dien-thoai.js | 2 | 12b-scan-dien-thoai.js |  |
 | `kaTM` | — | 0 |  |  |
-| `kdBoCu` | 36-dong-bo-khoi.js | 6 | 36-dong-bo-khoi.js |  |
+| `kdBoCu` | 36-dong-bo-khoi.js | 8 | 36-dong-bo-khoi.js · 36e-dong-bo-lich.js |  |
 | `khdCT` | 99d-o-khd.js | 5 | 99d-o-khd.js | 3.570: chỉ tiêu KHĐ ô Sao kê (js/99d) — {pt: % giảm so 31/12, mặc định 30 theo CV 180; pgd: số món PGD theo phụ lục tỉnh} |
 | `khoiMo` | 04b3-hom-nay-lich-viec.js | 4 | 04b3-hom-nay-lich-viec.js |  |
 | `kieuTen` | 03-doc-pdf.js | 5 | 03-doc-pdf.js · 06-hop-thoai.js |  |
@@ -122,7 +126,8 @@
 | `nhanGCDaGop` | 10-danh-sach.js | 2 | 10-danh-sach.js |  |
 | `nhanGhiChu` | 10-danh-sach.js | 1 | 10-danh-sach.js |  |
 | `nhomCau` | 04b3-hom-nay-lich-viec.js | 2 | 04b3-hom-nay-lich-viec.js · 06a-dong-bo-cai-dat.js |  |
-| `nkChe` | 04b2-hom-nay-ghi-chu.js | 2 | 04b2-hom-nay-ghi-chu.js |  |
+| `nkChe` | 04b2-hom-nay-ghi-chu.js | 4 | 04b2-hom-nay-ghi-chu.js · 04b6-nhat-ky-hop.js |  |
+| `nkSx` | 04b5-ghi-chu-dia-ban.js | 4 | 04b5-ghi-chu-dia-ban.js | TO-DO bảng ẩn: cột đang sắp {cot, giam} (3.647, chỉ cách xem) |
 | `p10c` | 99ib-10c-pdf.js | 3 | 99ib-10c-pdf.js | 3.619 gói 10C (js/99ib): tm = mã thư mục "01 Mau 10C da scan" giao ban (tự tìm, nhớ) · xem = ds (tổ trong DS giao ban) | tat (toàn PGD) |
 | `pbGonQD` | 48-phan-bo-gd.js | 3 | 48-phan-bo-gd.js | 3.467 (anh 04/11 "có nút chuyển xem gọn, 1 QĐ 1 dòng, nhấp vào hiện bảng bên phải") |
 | `pbKieuQD` | 48-phan-bo-gd.js | 3 | 48-phan-bo-gd.js | xaThu: thứ tự xã như QĐ (khóa số của object tự xếp lên trước) |
@@ -145,10 +150,10 @@
 | `rongTab` | 10-danh-sach.js | 9 | 10-danh-sach.js | 3.304: bỏ độ rộng Scan đã kéo 1 lần → mặc định gọn mới |
 | `rongTrai` | 10-danh-sach.js | 5 | 10-danh-sach.js · 20-khoi-dong.js |  |
 | `saoLuuNgay` | 17-dong-bo-cai-dat.js | 4 | 17-dong-bo-cai-dat.js · 59-suc-khoe.js |  |
-| `scanChe` | 12-scan.js | 4 | 12-scan.js · 35-scan.js · 51-chu-ky.js | loại quyết định cách xử lý — không theo chế độ nhớ cũ |
-| `scanLoai` | 35-scan.js | 3 | 35-scan.js · 51-chu-ky.js |  |
+| `scanChe` | 35-scan.js | 1 | 35-scan.js | loại quyết định cách xử lý — không theo chế độ nhớ cũ |
+| `scanLoai` | 35-scan.js | 2 | 35-scan.js |  |
 | `scanLoc` | 19-danh-muc.js | 2 | 19-danh-muc.js · 35-scan.js |  |
-| `scanNguon` | 12-scan.js | 5 | 12-scan.js · 35-scan.js · 51-chu-ky.js · 81b-scan-pdf-photo.js |  |
+| `scanNguon` | 12-scan.js | 4 | 12-scan.js · 35-scan.js · 81b-scan-pdf-photo.js |  |
 | `scanNhom` | 11-khung-tab.js | 3 | 11-khung-tab.js · 12-scan.js |  |
 | `scanXem` | 11-khung-tab.js | 3 | 11-khung-tab.js · 12-scan.js |  |
 | `skTK` | 22h-cap-hoi-sao-ke.js | 2 | 22h-cap-hoi-sao-ke.js |  |
@@ -160,7 +165,7 @@
 | `slMt` | 22-so-lieu.js | 6 | 22-so-lieu.js | gon · tq (tổng quan) · thu (thu gọn 1 dòng) |
 | `slMtTruoc` | 22-so-lieu.js | 2 | 22-so-lieu.js |  |
 | `slNdtTen` | 74-sk-ndt.js | 5 | 74-sk-ndt.js |  |
-| `slTab` | 04-giao-dien.js | 57 | 04-giao-dien.js · 17-dong-bo-cai-dat.js · 22b-ktgs.js · 22f-tra-cuu.js · 22g-to.js · 22gb-to-giao-dien.js …+14 | 3.163: mở tab Nạp & KT → ⦿ Gần nhất |
+| `slTab` | 04-giao-dien.js | 59 | 04-giao-dien.js · 17-dong-bo-cai-dat.js · 22b-ktgs.js · 22f-tra-cuu.js · 22g-to.js · 22gb-to-giao-dien.js …+15 | 3.163: mở tab Nạp & KT → ⦿ Gần nhất |
 | `slTabBC` | 04-giao-dien.js | 2 | 04-giao-dien.js · 22f-tra-cuu.js |  |
 | `slTQ` | 22f-tra-cuu.js | 1 | 22f-tra-cuu.js |  |
 | `soKyBang` | 04c-van-ban-thang.js | 1 | 04c-van-ban-thang.js |  |
@@ -175,7 +180,7 @@
 | `tcTim` | 22f-tra-cuu.js | 2 | 22f-tra-cuu.js |  |
 | `tenCauTruc` | 03-doc-pdf.js | 1 | 03-doc-pdf.js |  |
 | `thTK` | 22i-tong-hop.js | 2 | 22i-tong-hop.js |  |
-| `thumuc` | 03-doc-pdf.js | 71 | 03-doc-pdf.js · 04b2-hom-nay-ghi-chu.js · 04b3-hom-nay-lich-viec.js · 04d-bo-ho-so.js · 06-hop-thoai.js · 06a-dong-bo-cai-dat.js …+19 | mục trong thùng rác → file nằm ở _ThungRac |
+| `thumuc` | 03-doc-pdf.js | 73 | 03-doc-pdf.js · 04b2-hom-nay-ghi-chu.js · 04b3-hom-nay-lich-viec.js · 04b8-ghi-chu-tat-ca.js · 04d-bo-ho-so.js · 06-hop-thoai.js …+21 | mục trong thùng rác → file nằm ở _ThungRac |
 | `tk104Tay` | 28-tv-tk.js | 3 | 28-tv-tk.js |  |
 | `tkChon` | 28-tv-tk.js | 5 | 28-tv-tk.js · 72-ho-vay.js | TK chính: anh đã chọn (js/28) → số dư lớn nhất |
 | `toCot` | 22gb-to-giao-dien.js | 1 | 22gb-to-giao-dien.js |  |
@@ -190,6 +195,6 @@
 | `vtLoai` | 19-danh-muc.js | 2 | 19-danh-muc.js |  |
 | `xaHien` | 04c-van-ban-thang.js | 8 | 04c-van-ban-thang.js · 20-khoi-dong.js | ma trận hiện lại theo địa bàn quản lý mới |
 | `xaMo` | 04c-van-ban-thang.js | 5 | 04c-van-ban-thang.js |  |
-| `xaQuanLy` | 04c-van-ban-thang.js | 7 | 04c-van-ban-thang.js · 06a-dong-bo-cai-dat.js · 57-cay.js | giữ thứ tự như cây địa bàn |
+| `xaQuanLy` | 04b5-ghi-chu-dia-ban.js | 10 | 04b5-ghi-chu-dia-ban.js · 04c-van-ban-thang.js · 06a-dong-bo-cai-dat.js · 57-cay.js | giữ thứ tự như cây địa bàn |
 | `xemChe` | 05-them-file.js | 3 | 05-them-file.js | 3.157: chế độ xem lần trước |
 | `xqlDaAp` | 20-khoi-dong.js | 2 | 20-khoi-dong.js |  |

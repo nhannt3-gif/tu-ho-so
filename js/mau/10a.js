@@ -1,11 +1,15 @@
 /* ===== 3.223 M6 — MẪU 10A/TD Biên bản họp thành lập Tổ TK&VV (QĐ 70) trên nền ô — dựng theo file gốc tests/mau_goc/10a.docx =====
    3.446 (anh 02/11): cả mẫu cỡ 13, tiêu đề 15; chữ điền liền như gõ tay, in thường; tên hoa đầu từ; ô chọn Về việc / họp tháng-quý · (gốc: lề 20 / 20 / 20 / 30 mm · Times New Roman 14 · thân bài dòng cố định 17 pt), cách 6 pt, thụt 12,7 mm · danh sách: 3.443 khung cố định 100 tổ viên 3 cột × 34 dòng (trang 1–2), phần II luôn sang trang 3 (anh 02/11).
-   Ngày họp / ngày UBND mặc định chấm (anh chốt). Ô "Mẫu số" của gốc nằm trên lề trên (hộp chữ) → app đặt góc phải đầu trang. Bỏ file này → app dùng lại hsoLap10a cũ. */
+   Ngày họp / ngày UBND mặc định chấm (anh chốt). Ô "Mẫu số" của gốc nằm trên lề trên (hộp chữ) → app đặt góc phải đầu trang. Bỏ file này → app dùng lại hsoLap10a cũ.
+   3.665 (anh 16/12 "dùng mẫu này thay cho mẫu 3 cột" + mẫu PDF anh gửi · "tổ tối đa 100" · "chuyển sang mẫu 5 trang"): mục I = khung 100 ô 2 cột (số · tên), đánh số THEO TRANG —
+   trang 1: 1–15 | 16–30 (15 hàng), trang 2: 31–65 | 66–100 (35 hàng); ô chưa có người = dòng chấm; "Tổng số: N tổ viên." canh phải dưới khung.
+   Khóa 5 trang (bản in + Word): trang 3 "II.", trang 4 "5.", trang 5 "III." (thay khóa 4 trang 3.454). Phần đầu trang 1 dài → thu chiều cao hàng trang 1 (giữ đủ 1–30). */
 (function(){
   var MK = '10a';
   function P(noi, s){ return HST.P(noi, s); }   /* 3.464: đoạn văn chung Hồ sơ Tổ (js/mau/0hst.js — trước mỗi mẫu 1 bản giống hệt) */
   var J = 'text-align:justify;', W = 'white-space:nowrap;', TL = 'text-align-last:justify;', F = 'text-indent:12.7mm;', H15 = 'margin:4pt 0;line-height:17pt;', H17 = 'margin:0 0 4pt;line-height:17pt;'   /* cách 6 pt dồn về sau đoạn: đầu trang không thêm khoảng (như Word) */;
-  function hso10aCo(ten){ var r = 161.5/3 - 2.4 - omRong('100. ', 14), c = [14, 13, 12, 11].find(function(pt){ return omRong(String(ten||''), pt) <= r; }); return c || 11; }   /* 3.443.1 / 3.446: tên dài hơn ô → thu chữ 12 / 11 / 10 (ô cao cố định, không xuống dòng) */
+  var T1 = 15, T2 = 35, CAO1 = 7.0, CAO2 = 7.1, CS = 10, CT = 70.75;   /* 3.665: hàng trang 1 / 2 · cao hàng (mm) · rộng cột số / tên (mm, 2 × (10 + 70,75) = 161,5) */
+  function hso10aCo(ten){ var r = CT - 2.4, c = [14, 13, 12, 11].find(function(pt){ return omRong(String(ten||''), pt) <= r; }); return c || 11; }   /* 3.443.1 / 3.446: tên dài hơn ô → thu chữ 12 / 11 / 10 (ô cao cố định, không xuống dòng) */
   function P2(a, b, st, st2){ return P(a, st+W+TL+'margin-bottom:0;')+P(b, (st2||'')+W+';margin-top:0;'); }
   /* 3.449 (anh 02/11): Hội ở dòng Chủ trì chỉ ghi tên Hội, bỏ xã / phường */
   function hso10aDong(dau, vvCo){ var n = 0; dau.forEach(function(h){ var tx = String(h).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/[.…]{6,}/g, function(m){ return m.slice(0, Math.ceil(m.length*0.85)); });   /* 3.454: ước số dòng phần đầu trang 1 (chữ 14, rộng 160 mm, thụt 12,7; chuỗi chấm tính 85 % vì chấm co giãn) */
@@ -131,13 +135,19 @@
       /* 3.454 (anh 02/11 "khóa cứng trang 3–4; trang 1–2 dài ra thì bù, ít khi tổ đủ 100"): phần đầu trang 1 dư dòng (tên dài, địa bàn dài, Về việc 2 dòng) → bớt hàng khung tổ viên (còn đủ ô cho tổ);
          tổ gần đủ 100 / khung để chấm không bớt được → thu chiều cao hàng. Trang 3 luôn bắt đầu "b) Tổ phó", trang 4 luôn "III." — lớp tr-sang-in: khung chia trang bản in nhận (\btr-sang\b), Word bỏ qua
          (Word mẫu nền ô chưa theo canh / cỡ chữ của bản in → khóa ngắt trong Word thành 5 trang; giữ Word như cũ) */
-      var DU = Math.max(0, hso10aDong(dau, vvCo)-HSO_10A_DAU), DONG = HSO_10A_DONG, CAO = HSO_10A_CAO, bot = C('tv') ? Math.max(0, Math.min(DU, HSO_10A_DONG-Math.ceil((tv.length+1)/3))) : 0;
-      DONG -= bot; if(DU>bot){ CAO = Math.max(4.9, +(HSO_10A_CAO-(DU-bot)*6.1/DONG).toFixed(2)); if(CAO<5.7) R = 'line-height:1;'; }
-      var ds = '';
-      for(var i=0;i<DONG;i++){ ds += '<tr style="height:'+CAO+'mm">';
-        for(var c=0;c<3;c++){ var j = c*DONG+i, a = tv[j]; var cx = a ? hso10aCo(a.ten) : 14, ndo = (j+1)+'. '+o('tv', '....................................', {gt:a ? a.ten : ''});
-          ds += '<td style="padding:0 1.2mm;height:'+CAO+'mm;vertical-align:bottom;overflow:hidden;white-space:nowrap">'+(c===2 && i===DONG-1 ? P('<b>Tổng số:</b> '+o('tv', '..............', {gt:g('tv', V.tong), canh:'c'})+' <b>tổ viên</b>', R+W) : j<HSO_10A_TV ? P(cx<14 ? '<span class="s'+cx+'">'+ndo+'</span>' : ndo, R+W) : '')+'</td>'; }
-        ds += '</tr>'; }
+      /* 3.665: khung 100 ô 2 cột, đánh số theo trang (trang 1: 1–30, trang 2: 31–100). Phần đầu trang 1 dư dòng (tên / địa bàn dài, Về việc 2 dòng) → thu chiều cao hàng trang 1 (giữ đủ 15 hàng) */
+      var DU = Math.max(0, hso10aDong(dau, vvCo)-HSO_10A_DAU), DONG = T1, CAO = CAO1;
+      if(DU){ CAO = Math.max(4.6, +(CAO1-DU*6.1/T1).toFixed(2)); if(CAO<5.7) R = 'line-height:1;'; }
+      var R2 = 'line-height:1.15;';
+      var o1 = function(j, R0){ var a = tv[j], cx = a ? hso10aCo(a.ten) : 14, ten = o('tv', chamMM(CT-4), {gt:a ? a.ten : ''});
+        return '<td style="padding:0 2mm 0 0;text-align:right;vertical-align:bottom;white-space:nowrap">'+P(String(j+1), R0+W+'text-align:right')+'</td>'+
+          '<td style="padding:0 1.2mm 0 2.5mm;vertical-align:bottom;overflow:hidden;white-space:nowrap">'+P(cx<14 ? '<span class="s'+cx+'">'+ten+'</span>' : ten, R0+W)+'</td>'; };
+      var khung = function(dau0, n, cao, R0, lop){ var r = '';
+        for(var i=0;i<n;i++) r += '<tr style="height:'+cao+'mm">'+o1(dau0+i, R0)+o1(dau0+n+i, R0)+'</tr>';
+        return '<table class="khung0 tv100'+(lop ? ' '+lop : '')+'" data-w="'+[CS, CT, CS, CT].join(',')+'" data-cao="'+cao+'" data-cao-w="'+(cao-HSO_10A_CAO_W).toFixed(2)+'" style="width:161.5mm;table-layout:fixed"><colgroup>'+
+          [CS, CT, CS, CT].map(function(x){ return '<col style="width:'+x+'mm">'; }).join('')+'</colgroup>'+r+'</table>'; };
+      var ds = khung(0, T1, CAO, R, '')+khung(2*T1, T2, CAO2, R2, 'tr-sang-in')+
+        P('<b>Tổng số:</b> '+o('tv', '..............', {gt:g('tv', V.tong), canh:'c'})+' <b>tổ viên.</b>', 'text-align:right;margin-top:3pt;'+R2);
       var qu = [
         '1. Tổ TK&amp;VV là tập hợp hộ nghèo và các đối tượng chính sách khác theo quy định của pháp luật, có nhu cầu vay vốn, thực hành tiết kiệm và tham gia hoạt động khác do NHCSXH cung cấp.',
         '2. Tổ TK&amp;VV hoạt động theo nguyên tắc tập thể, biểu quyết theo đa số dưới sự điều hành của Ban quản lý Tổ. Tổ họp định kỳ hằng '+(G.gt('dkKy') ? o('dkKy', '', {}) : 'tháng (quý)')+' vào ngày '+o('ngayDK', '.......', {canh:'c'})+' hoặc đột xuất để giải quyết công việc phát sinh (nếu có). Nội dung họp Tổ do Tổ trưởng chuẩn bị và thống nhất trong Ban quản lý Tổ.',
@@ -146,8 +156,8 @@
         '4. Điều hành hoạt động của Tổ là Ban quản lý Tổ do các tổ viên trong Tổ bầu chọn. Ban quản lý Tổ gồm Tổ trưởng và Tổ phó, đáp ứng các tiêu chuẩn quy định tại khoản 2 Điều 8 Quyết định số 70/QĐ-HĐQT.',
         'Ban quản lý Tổ phối hợp, giám sát lẫn nhau để điều hành hoạt động của Tổ thực hiện nhiệm vụ quy định tại Quy chế hoạt động Tổ và Quy ước hoạt động được Tổ thông qua, thực hiện các nội dung công việc theo hợp đồng ủy nhiệm ký với NHCSXH. Trong đó, nhiệm vụ cụ thể như sau: ',
         'a) Tổ trưởng chịu trách nhiệm điều hành hoạt động của Tổ theo Quy ước hoạt động của Tổ và thực hiện nhiệm vụ, trách nhiệm của Ban quản lý Tổ; triệu tập và chủ trì các cuộc họp; ký hợp đồng ủy nhiệm với NHCSXH; giao dịch với NHCSXH và tham gia họp giao ban tại điểm giao dịch; có trách nhiệm thanh toán số tiền hoa hồng được NHCSXH chi trả cho thành viên Ban quản lý Tổ theo thống nhất trong Ban quản lý Tổ.',
-        ['b) Tổ phó ghi chép biên bản các cuộc họp; giúp việc cho Tổ trưởng, điều hành và giải quyết các công việc của Tổ khi được Tổ trưởng phân công; thay mặt Tổ trưởng giao dịch với NHCSXH và tham gia họp giao ban tại điểm giao dịch khi Tổ trưởng vắng mặt. ', 'sang'],
-        ['5. Các tổ viên trong Tổ cam kết thực hiện tốt các nội dung sau:', 1],
+        'b) Tổ phó ghi chép biên bản các cuộc họp; giúp việc cho Tổ trưởng, điều hành và giải quyết các công việc của Tổ khi được Tổ trưởng phân công; thay mặt Tổ trưởng giao dịch với NHCSXH và tham gia họp giao ban tại điểm giao dịch khi Tổ trưởng vắng mặt. ',
+        ['5. Các tổ viên trong Tổ cam kết thực hiện tốt các nội dung sau:', 'sang'],   /* 3.665: trang 4 luôn bắt đầu "5." (trước 3.454–3.664: trang 3 "b) Tổ phó") */
         ['a) Tham gia đầy đủ và biểu quyết tại các cuộc họp Tổ; tham dự các lớp tập huấn chuyển giao công nghệ, khuyến nông, khuyến lâm, khuyến ngư, tiêu thụ sản phẩm,... để nâng cao trình độ sản xuất kinh doanh.', 1],
         ['b) Sử dụng vốn vay đúng mục đích đề nghị vay, có hiệu quả. Có nghĩa vụ trả nợ (gốc, lãi) đầy đủ, đúng kỳ hạn đã thoả thuận với NHCSXH. ', 1],
         ['c) Thực hành tiết kiệm và gửi vào NHCSXH theo định kỳ hằng tháng với mức tối thiểu là '+o('tk', '......................', {gt:(function(v){ return /^[\d.,\s]+$/.test(v) && hsoSo(v) ? tdnTien(hsoSo(v)) : v; })(g('tk', V.tk))})+' đồng/tổ viên kể từ tháng '+
@@ -166,8 +176,8 @@
         P('<b>BIÊN BẢN HỌP</b>', 'text-align:center;font-size:15pt').replace('<p ', '<p class="s15" ')+P(vvHTML(), 'text-align:center'+(vvCo===13 ? ';font-size:13pt' : '')).replace('<p ', vvCo===13 ? '<p class="s13" ' : '<p ')+'<p class="ke" data-ke="'+keW+'" style="width:'+keW+'mm;margin:4pt auto 0"></p>'+P('&nbsp;', 'line-height:10pt')+
         dau.join('')+
         P('<b>I. DANH SÁCH TỔ VIÊN</b>', J+F+'margin-top:4pt')+
-        '<table class="khung0 tv100" data-w="1,1,1" data-cao="'+CAO+'" data-cao-w="'+(CAO-HSO_10A_CAO_W).toFixed(2)+'" style="width:161.5mm;table-layout:fixed"><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>'+ds+'</table>'+
-        P('<b>II. QUY ƯỚC HOẠT ĐỘNG CỦA TỔ TK&amp;VV</b>', J+F+H17).replace('<p ', '<p class="kt-b" ')+
+        ds+
+        P('<b>II. QUY ƯỚC HOẠT ĐỘNG CỦA TỔ TK&amp;VV</b>', J+F+H17).replace('<p ', '<p class="kt-b tr-sang-in" ')+   /* 3.665: trang 3 luôn bắt đầu "II." */
         qu.map(function(x){ var c = Array.isArray(x) ? x[1] : 0, s = Array.isArray(x) ? x[0] : x, r = P(s, J+F+H17); return c==='sang' ? r.replace('<p ', '<p class="tr-sang-in" ') : r; }).join('')+
         P('<b>III. BẦU BAN QUẢN LÝ CỦA TỔ TK&amp;VV</b>', J+F+H17).replace('<p ', '<p class="kt-b tr-sang-in" ')+
         P('1. Các tổ viên dự họp thống nhất bầu Ban quản lý Tổ gồm các Ông (Bà) có tên dưới đây:', J+F+H17)+
@@ -191,7 +201,7 @@
             {gt:g('ubPho', g('bqlPho', V.pho) || V.pho)})+' làm Tổ phó được '+(vvKT(G.gt('vv')) && !/^Luôn/.test(G.gt('ubVv') || '') ? 'kiện toàn' : 'thành lập')+', hoạt động theo Quy ước của Tổ đề ra và chịu trách nhiệm trước pháp luật về hoạt động của Tổ TK&amp;VV.',
             J+F+H15)+
         '<table class="khung0" style="width:160mm;table-layout:fixed"><colgroup><col style="width:45.7%"><col style="width:54.3%"></colgroup><tr><td></td><td style="padding:0 1.9mm">'+
-          P('<i>Ngày'+un[0]+'tháng'+un[1]+'năm '+un[2]+'</i>', 'text-align:center')+P('<b>UBND CẤP XÃ</b>', 'text-align:center')+P('<i>(Ký tên, đóng dấu)</i>', 'text-align:center')+'</td></tr></table>'+'';   /* 3.443.1: chừa chỗ UBND ký, đóng dấu (cả mẫu vẫn 4 trang) */
+          P('<i>Ngày'+un[0]+'tháng'+un[1]+'năm '+un[2]+'</i>', 'text-align:center')+P('<b>UBND CẤP XÃ</b>', 'text-align:center')+P('<i>(Ký tên, đóng dấu)</i>', 'text-align:center')+'</td></tr></table>'+'';   /* 3.443.1: chừa chỗ UBND ký, đóng dấu (3.665: cả mẫu 5 trang) */
       return {ma:'10A/TD', du:DU, dong:DONG, cao:CAO, h:'<div class="om-goc" style="font-size:14pt;line-height:1.15">'+h+'</div>'};
     }});
   hsoLap10a = function(t){ return omLap(MK, t); };

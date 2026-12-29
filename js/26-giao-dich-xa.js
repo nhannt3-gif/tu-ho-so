@@ -18,7 +18,7 @@ var GDX_MD = {
   m12TimeMode:'blank', m12PrefillGio:'11 giờ 30 phút', m12PrefillNgay:'', m12NumRows:12,
   form:'m04', tab04:'don', soNguoi:'1', soTien:'80.000.000',
   /* 3.174 */ ky04Hom:true, ngayPhatTay:false, kyPGD:false, chucPGD:'KT. GIÁM ĐỐC|PHÓ GIÁM ĐỐC', soBan:2, gach04:'hien', m12GioHuy:'cham', m12NgayHuy:'cham', nhanh:{}, xem:true,
-  glLoai:'104', glKho:'a5', glIn:'gl', glChim:'nhat', glNgayCach:'hom', glNgayTay:'', glND:'Rút tiền', glPGD:'', glPGDDam:'dam', glNDNghieng:'nghieng', glTaiNH:'', glSo:'', glKHTK:'', glTKNo:'cham', glMaNH:'',
+  glLoai:'104', glKho:'a5', glIn:'gl', glChim:'nhat', glNgayCach:'hom', glNgayTay:'', glND:'Rút tiền', glPGD:'', glPGDCach:'san', glPGDDam:'dam', glNDNghieng:'nghieng', glTaiNH:'', glTaiNHCach:'san', glSo:'', glKHTK:'', glTKNo:'cham', glMaNH:'',
     bkChim:'nhat', bkCQ1:'NGÂN HÀNG CHÍNH SÁCH XÃ HỘI', bkCQ2:'CHI NHÁNH TỈNH TÂY NINH', bkPGD:'Gò Dầu', bkNgay:'cham', bkLoai:'chi', bkTen:'', bkDC:'', bkND:'', glMuc:[500000, 1000000, 2000000, 5000000]
 };
 var GDX = {zoom:0, daHoi:'', glQ:'', glKH:'', glTien:'', glHet:0, glTo:''};   /* lần làm việc: zoom (0 = vừa khung), đã hỏi cảnh báo của bản nào, Giấy lĩnh đang chọn */
@@ -31,6 +31,8 @@ function gdxC(){
   if(!c.glLoai104){ c.glLoai104 = 1; c.glLoai = '104'; }
   if(c.glKho==='a4bk') c.glKho = 'a4';   /* 3.193 (anh): Bảng kê tách thành mẫu riêng — Giấy lĩnh không còn in kèm */
   if(!c.bk193){ c.bk193 = 1; if(!c.bkPGD) c.bkPGD = c.diaDanh || GDX_MD.diaDanh; delete c.bkChia; }
+  if(!c.gl670){ c.gl670 = 1; if(!String(c.glTaiNH||'').trim()) c.glTaiNH = 'Chính sách xã hội '+(String(c.glPGD||'').trim() || c.bkPGD || c.diaDanh || GDX_MD.diaDanh); c.glTaiNHCach = 'san'; }   /* 3.670 (anh 21/12 "dòng tại ngân hàng cũng điền tên PGD Gò Dầu 'Chính sách xã hội Gò Dầu'") */
+  if(!c.gl669){ c.gl669 = 1; if(!String(c.glPGD||'').trim()) c.glPGD = c.bkPGD || c.diaDanh || GDX_MD.diaDanh; c.glPGDCach = 'san'; }   /* 3.669 (anh 21/12 "không hiện tên PGD Gò Dầu" → "để chức năng ghi sẵn, và có thể để chấm"): mặc định ghi sẵn tên PGD (lấy theo Bảng kê) */
   if(c.glNgayCach==='gd' || !c.glNgayCach) c.glNgayCach = 'hom';   /* 3.182 (anh chốt): bỏ "ngày GD điểm" — ngày lĩnh chỉ Hôm nay · nhập ngày · để chấm */   /* 3.179 (anh chốt): Giấy lĩnh mặc định TK 104 tổ trưởng — chuyển 1 lần, sau đó giữ lựa chọn của anh */   /* 3.174: khai báo cũ "ghi sẵn giờ, ngày" → 2 lựa chọn riêng */
   return c;
 }
@@ -297,6 +299,56 @@ function gdxHTML12(C, d0){   /* d0: điểm GD chụp sẵn (in lại từ nhậ
     (toTruongGDName)+
     '</div>\n            </div>\n          </div>\n\n        </div>\n      ';
 }
+/* ---------- 3.668 (anh 18/12 "do ds có 15 tổ, 30 nên phải in 2 ds cần chọn" · "đánh lại từ 1" · "ý 2 không cần nhớ" · "không cần ghi 1/2" → "code và gộp"):
+   Mẫu 12 in sẵn tên tổ trưởng — CHỌN TỔ (bật / tắt từng tổ, mặc định chọn hết, không nhớ: đổi điểm / mở lại app → chọn hết) + TỰ CHIA TỜ khi số tổ đã chọn > số dòng / tờ:
+   mỗi tờ 1 Mẫu 12 trọn vẹn, STT mỗi tờ từ 1. In · PDF · Word đủ các tờ. Để trống ghi tay → 1 tờ như cũ. ---------- */
+var GDX_M12 = {diem:'', bo:{}};
+function gdxM12Bo(){ var C = gdxC(); if(GDX_M12.diem!==C.m12SelectedDiem) GDX_M12 = {diem:C.m12SelectedDiem, bo:{}}; return GDX_M12.bo; }
+function gdxM12SoTo(d, C){ return C.m12TenToOption==='fill' ? gdxM12Chon(d).length : (d && d.to || []).length; }   /* nút "Theo số tổ": số tổ đã chọn */
+function gdxM12Chon(d){ var bo = gdxM12Bo(); return (d && d.to || []).filter(function(t){ return !bo[t.maTo]; }); }
+function gdxM12To(ma){ var bo = gdxM12Bo(); if(bo[ma]) delete bo[ma]; else bo[ma] = 1; gdxVe(); }
+function gdxM12Het(chon){ var d = gdxDiem(gdxC().m12SelectedDiem), bo = gdxM12Bo(); if(!d) return; d.to.forEach(function(t){ if(chon) delete bo[t.maTo]; else bo[t.maTo] = 1; }); gdxVe(); }
+function gdxM12Phan(c, d){ var n = parseInt(c.m12NumRows, 10); if(isNaN(n) || n < 5) n = 12; var to = d.to || [];
+  if(c.m12TenToOption!=='fill' || to.length <= n) return [d];
+  var ra = []; for(var i=0;i<to.length;i+=n){ var x = {}; for(var k in d) if(Object.prototype.hasOwnProperty.call(d, k)) x[k] = d[k]; x.to = to.slice(i, i+n); ra.push(x); } return ra; }
+function gdxM12ChonHTML(d, nr){ var bo = gdxM12Bo(), chon = gdxM12Chon(d).length, to = chon > nr ? Math.ceil(chon/nr) : 1;
+  return '<div class="gdx-m12to"><div class="gdx-nho2">Chọn tổ in sẵn tên — <b>'+chon+'/'+d.to.length+'</b> tổ'+(to > 1 ? ' → in <b>'+to+' tờ</b> (mỗi tờ '+nr+' dòng, STT từ 1)' : '')+' '+
+    gdxChip('Chọn hết', false, 'gdxM12Het(1)', 'khac')+gdxChip('Bỏ hết', false, 'gdxM12Het(0)', 'khac')+'</div><div class="gdx-chips">'+
+    d.to.map(function(t){ return gdxChip(gdxE(t.tenTo || t.maTo)+(t.tenAp ? ' <small>· '+gdxE(t.tenAp)+'</small>' : ''), !bo[t.maTo], 'gdxM12To(\''+String(t.maTo).replace(/[^\w.-]/g, '')+'\')', '', 'Bấm để chọn / bỏ tổ này'); }).join('')+'</div></div>'; }
+/* ---------- 3.667 (anh 18/12 "Tab gdxa mẫu 12 em cho xuất ra word được luôn" → "code và gộp"): 📝 WORD MẪU 12/GDX ----------
+   Bản in (gdxHTML12) dựng bằng khối flex / style riêng → bộ chuyển Word chung (hsoDocx, js/25b) không đọc được. Dựng lại CÙNG NỘI DUNG theo khuôn hsoDocx
+   (đoạn p lớp c / b / i / sNN, bảng data-w + luoi, gộp ô rowspan / colspan) — giá trị lấy y như gdxHTML12 (giữ nguyên bản in, không đụng). */
+function gdxHTML12Word(C, d0){
+  var d = d0 || gdxDiem(C.m12SelectedDiem) || {tenDiem:'', maDiem:'', tenXa:'', to:[]}, p = gdxNgay(C.m12NgayGD), E = gdxE;
+  var gdv = E(C.m12GDV), ksv = E(C.m12KSV), tt = E(C.m12ToTruong), ht = E(String(C.m12HinhThucTieuHuy||'').trim() || 'cắt nhỏ'), sl = E(String(C.m12SoLuongTieuHuy||'').trim() || '……………………………');
+  var gio = C.m12GioHuy==='san' ? E(String(C.m12PrefillGio||'').trim() || '11 giờ 30 phút') : '…….. giờ…… phút', ngay = C.m12NgayHuy==='gd' && C.m12NgayGD ? p.day+'/'+p.month+'/'+p.year : '…../ …../……….';
+  var n = parseInt(C.m12NumRows, 10); if(isNaN(n) || n < 5) n = 12;
+  /* tự co theo số dòng NHƯ BẢN IN (gdxHTML12: cao dòng px · cỡ chữ) — luôn 1 trang A4; hàng thân bảng cao cố định data-cao-than (mm = px × 0,2646) */
+  var px = n <= 10 ? 40 : n <= 12 ? 36 : n <= 15 ? 30 : n <= 20 ? 23 : Math.max(10, Math.floor(470 / n)), co = n <= 12 ? 12 : n <= 15 ? 11 : n <= 20 ? 10 : px >= 17 ? 9 : 8;
+  var caoMM = Math.round(px*0.2646*10)/10, tos = d.to || [], tx = String(d.tenXa||'');
+  var o = function(t, l){ return '<td'+(l ? ' class="'+l+'"' : '')+'><p'+(l ? ' class="'+l+'"' : '')+'>'+(t || '')+'</p></td>'; };
+  var dong = ''; for(var i=1;i<=n;i++){ var to = tos[i-1]; dong += '<tr>'+o(String(i), 'c')+o(C.m12TenToOption==='fill' && to ? E(to.tenTo) : '')+o('')+o('')+o('')+o('')+o('')+'</tr>'; }
+  var ky = function(tit){ return '<td><p class="c b s12">'+tit+'</p><p class="c i s11">(Ký, ghi rõ họ tên)</p></td>'; }, ten = function(t){ return '<td>'+(n > 15 ? '<p>&nbsp;</p><p>&nbsp;</p>' : '<p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>')+'<p class="c b s12">'+(t || '&nbsp;')+'</p></td>'; };   /* tên người ký cùng 1 hàng */
+  return '<table data-w="62,38"><tr><td><p class="c b s11">'+E(C.m12DonVi1)+'</p><p class="c b s11">'+E(C.m12DonVi2)+'</p><p class="ke" data-ke="35"></p></td><td><p class="r i s11">Mẫu số 12/GDX</p></td></tr></table>'+
+    '<p class="c b s15 tr">BẢNG KÊ GIAO, NHẬN, TIÊU HỦY BIÊN LAI</p><p class="c i s12">Ngày '+p.day+' tháng '+p.month+' năm '+p.year+'</p>'+
+    '<p class="tr" data-tab="85">Điểm giao dịch: <b>'+E(d.tenDiem)+'</b><span class="tab"></span>Mã điểm giao dịch: <b>'+E(d.maDiem)+'</b></p>'+
+    '<p>'+(/^Phường/.test(tx) ? 'Phường: <b>'+E(tx.replace('Phường ', ''))+'</b>' : 'Xã: <b>'+E(tx.replace('Xã ', ''))+'</b>')+'</p>'+
+    '<p class="b tr">PHẦN I. GIAO - NHẬN BIÊN LAI</p><p class="s12">Giao dịch viên: '+(gdv ? '<b>'+gdv+'</b>' : '……………………………………………')+'</p>'+
+    '<table class="luoi s'+co+'" data-w="30,160,65,50,50,80,80" data-cao-than="'+caoMM+'"><thead><tr><td rowspan="2" class="c b">Stt</td><td rowspan="2" class="c b">Họ tên Tổ trưởng<br>Tổ TK&amp;VV</td><td rowspan="2" class="c b">Số lượng<br>Biên lai<br>giao</td>'+
+      '<td colspan="3" class="c b">Tổ trưởng trả lại<br>Biên lai tháng trước</td><td rowspan="2" class="c b">Tổ trưởng<br>Tổ TK&amp;VV<br>ký nhận</td></tr>'+
+      '<tr><td class="c b">Số<br>trả lại</td><td class="c b">Số<br>thiếu</td><td class="c b">Lý do thiếu</td></tr></thead><tbody>'+dong+
+      '<tr><td colspan="2" class="c b">Tổng cộng</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>'+
+    '<p class="b s12 tr">PHẦN II. TIÊU HỦY BIÊN LAI</p><p class="s12">1. Hình thức tiêu hủy: '+ht+'</p><p class="s12">2. Tổng số Biên lai tiêu hủy: '+sl+' tờ</p>'+
+    '<p class="s12 sau">3. Thời gian tiêu hủy: '+gio+', ngày '+ngay+'</p>'+
+    '<table data-w="1,1,1"><tr>'+ky('GIAO DỊCH VIÊN')+ky('KIỂM SOÁT VIÊN/<br>GIAO DỊCH VIÊN')+ky('TỔ TRƯỞNG<br>TỔ GIAO DỊCH')+'</tr><tr>'+ten(gdv)+ten(ksv)+ten(tt)+'</tr></table>';
+}
+function gdxWord12(){
+  if(typeof hsoDocx!=='function') return baoLoi('Chưa nạp được bộ tạo Word.');
+  var X = gdxChup(); if(X.mau!=='m12') return;
+  var ten = gdxTenFile(X)+'.docx';
+  hsoDocx({ds:gdxM12Phan(X.C, X.d || {tenDiem:'', maDiem:'', tenXa:'', to:[]}).map(function(x){ return {M:{k:'gdx12', mg:[10, 12, 10, 15]}, h:gdxHTML12Word(X.C, x)}; })}).then(   /* 3.668: mỗi tờ 1 trang */function(bl){ giaoFile(bl, ten); bao('Đã tạo '+ten, 4); gdxNKThem(X); })
+    .catch(function(er){ baoLoi('Chưa tạo được Word: '+(er && er.message || er)); });
+}
 /* CSS mẫu in — nguyên văn file gốc (khung xem + @media print); thêm biến màu nền + bỏ zoom khung xem khi in */
 var GDX_CSS = ':root{--text:#263238;--bg-page:#eceff1}'+'*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background-color:var(--bg-page);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}.preview-stage{background:#455a64;border-radius:8px;padding:24px;overflow-x:auto;display:flex;justify-content:center;box-shadow:inset 0 2px 8px rgba(0,0,0,0.25)}.sheet-a4{background:#ffffff;width:210mm;min-height:297mm;padding:20mm 20mm 20mm 30mm;box-shadow:0 8px 24px rgba(0,0,0,0.35);font-family:"Times New Roman",Times,serif;color:#000000;font-size:14pt;line-height:1.35;position:relative;margin-bottom:20px}.sheet-m04{font-family:"Times New Roman",Times,serif !important;font-size:14pt !important;line-height:1.35 !important}.sheet-m04 .doc-heading-1{font-size:15pt !important}.sheet-m04 .doc-heading-2{font-size:15pt !important}.sheet-m04 .doc-heading{margin:23px 0 !important}.sheet-m04 .doc-send-to{font-size:14pt !important;padding-left:2.8cm !important;margin-bottom:19px !important}.sheet-m04 .doc-date{font-size:13.5pt !important}.sheet-m04 .sig-title,.sheet-m04 .sig-signer{font-size:14pt !important}.sheet-m04 .sig-guide{font-size:12.5pt !important}table.doc-header-table{width:100%;border-collapse:collapse;border:none;margin-bottom:8px}table.doc-header-table td{border:none;padding:0 4px}.org-level-1{font-size:11.5pt;font-weight:bold;text-transform:uppercase;line-height:1.25}.org-level-2{font-size:11.5pt;font-weight:bold;text-transform:uppercase;margin-top:2px;line-height:1.25}.nation-title{font-size:11.5pt;font-weight:bold;text-transform:uppercase;white-space:nowrap;letter-spacing:-0.2px;line-height:1.25}.nation-motto{font-size:11.5pt;font-weight:bold;margin-top:2px;line-height:1.25}.nation-motto-line{width:65%;height:1px !important;border:0 !important;background:#000000;transform:scaleY(.55);margin:1.5px auto 0 auto;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}.form-id-badge{font-size:9pt;font-style:italic;line-height:1.25;text-align:right}.doc-date{text-align:right;font-style:italic;font-size:12.5pt;margin-top:10px;margin-bottom:12px;padding-right:15px}.doc-heading{text-align:center;margin:14px 0}.doc-heading-1{font-size:14pt;font-weight:bold;text-transform:uppercase}.doc-heading-2{font-size:15pt;font-weight:bold;text-transform:uppercase;margin-top:3px}.doc-send-to{margin-bottom:10px;font-size:13pt;padding-left:2.8cm}.send-to-label{font-weight:bold;text-decoration:underline}.doc-p-intro{text-align:justify;text-indent:1.27cm;margin-bottom:8px}.doc-li{margin-bottom:6px;text-align:justify}.doc-li-sub{padding-left:20px;margin-top:3px}.doc-p-closing{text-align:justify;text-indent:1.27cm;margin-top:12px;margin-bottom:20px}.doc-signatures{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:22px;page-break-inside:avoid}.sig-title{font-weight:bold;font-size:13pt}.sig-guide{font-style:italic;font-size:11.5pt;margin-top:2px}.sig-blank{height:85px}.sig-signer{font-weight:bold;font-size:13pt}.sheet-m12{padding:12mm 15mm 12mm 18mm !important;font-size:10.5pt !important;line-height:1.25 !important}.m12-table{width:100%;border-collapse:collapse;margin-top:6px;margin-bottom:8px;font-size:9pt}.m12-table th,.m12-table td{border:.9px solid #000000;padding:3.5px 4px;vertical-align:middle}.m12-table tbody td{border-top:.5px solid #888;border-bottom:.5px solid #888}.m12-table tbody tr:last-child td{border-top:.9px solid #000;border-bottom:.9px solid #000}.m12-table th{text-align:center;font-weight:bold}.m12-table td.col-stt{text-align:center;width:28px}.m12-table td.col-name{width:155px}.m12-table td.col-num{text-align:center;width:55px}.m12-signatures{display:grid;grid-template-columns:1fr 1.2fr 1fr;text-align:center;margin-top:14px;page-break-inside:avoid}.m12-signatures .sig-title{font-size:10.5pt}.m12-signatures .sig-guide{font-size:9.5pt}.m12-signatures .sig-blank{height:48px}@media print{body{background:#ffffff !important;color:#000000 !important;margin:0 !important;padding:0 !important}header.app-header,.control-sidebar,.preview-action-bar,.toast-box{display:none !important}.app-body{display:block !important;padding:0 !important;margin:0 !important;max-width:none !important}.preview-wrapper{display:block !important}.preview-stage{background:transparent !important;padding:0 !important;box-shadow:none !important;display:block !important}.sheet-a4{box-shadow:none !important;margin:0 !important;width:100% !important;min-height:auto !important;padding:20mm 20mm 20mm 30mm !important;page-break-after:always;break-after:page}.sheet-m12{padding:10mm 12mm 10mm 15mm !important}.sheet-a4:last-child{page-break-after:auto !important;break-after:auto !important}*{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}.nation-motto-line{border:0 !important;background:#000000 !important;height:1px !important;display:block !important;visibility:visible !important}@page{size:A4 portrait;margin:0}}.dots-fine{font-size:10.5pt !important;font-weight:300 !important;letter-spacing:1.5px !important;color:#333333 !important;display:inline !important}'+
   '@media print{.sheet-a4{zoom:1 !important}}';
@@ -348,6 +400,7 @@ function gdxChup(){
   if(m==='m04'){ c.ngayThongBao = gdxNgayKy04(C); c.ky04Hom = false; var np = gdxNgayPhat04(C); c.ngayPhatISO = np; c.ngayPhatTay = true; c.ngayPhatTien = np ? gdxNgayChu(np) : 'ngày …… tháng …… năm ………';
     if(C.noiGN==='pgd'){ c.diaDiemPhatTien = C.diaDiemPGD || GDX_MD.diaDiemPGD; if(C.gioPGD) c.gioPhatTien = C.gioPGD; } else if(C.gioDiem) c.gioPhatTien = C.gioDiem; }
   if(m==='m12' || GDX_THEM[m]){ var d = gdxDiem(C.m12SelectedDiem); X.d = d ? JSON.parse(JSON.stringify(d)) : null; }
+  if(m==='m12' && X.d && C.m12TenToOption==='fill') X.d.to = gdxM12Chon(X.d);   /* 3.668: chỉ tổ đã chọn (in lại từ nhật ký → đúng các tổ lúc in) */
   if(m==='gl'){ X.gl = gdxGLDuLieu(); if(C.glIn==='bk') X.bk = true; else if(C.glIn==='kh') X.kh = true; }
   if(m==='gn'){ X.gl = gdxGLDuLieu(); X.gl.du = null; if(C.gnIn==='bk') X.bk = true; else if(C.gnIn==='kh') X.kh = true; }   /* 3.312: 🏦 Giấy nộp dùng chung ô chọn người · số tiền của Giấy lĩnh */   /* 3.194 (anh): in 💵 Lĩnh · 🧾 Bảng kê · 💵+🧾 — phần Bảng kê lấy cài đặt tab 🧾 Bảng kê, dữ liệu theo Giấy lĩnh */
   return X;
@@ -355,7 +408,7 @@ function gdxChup(){
 function gdxDung(X){   /* → {than, css} */
   var c = X.C;
   if(GDX_THEM[X.mau]) return GDX_THEM[X.mau].dung(X);
-  if(X.mau==='m12') return {than:gdxHTML12(c, X.d || {tenDiem:'', maDiem:'', tenXa:'', to:[]}), css:GDX_CSS};
+  if(X.mau==='m12') return {than:gdxM12Phan(c, X.d || {tenDiem:'', maDiem:'', tenXa:'', to:[]}).map(function(x){ return gdxHTML12(c, x); }).join(''), css:GDX_CSS};   /* 3.668: nhiều tờ */
   if(X.mau==='bk') return {than:gdxHTMLBK(c), css:BK_CSS};   /* 3.193: 🧾 Bảng kê — mẫu riêng, 2 tờ / A4 ngang */
   if(X.mau==='gn') return gdxDungGN(X);   /* 3.312 — js/53-giay-nop.js */
   if(X.mau==='gl' && X.bk) return {than:gdxHTMLBKDL(X.gl, c), css:BK_CSS};
@@ -506,9 +559,10 @@ function gdxMucHTML(m, k, kb){
     else if(k==='ba') h = '<div class="gdx-ba">'+[['m12GDV','Giao dịch viên','chấm ghi tay'],['m12KSV','Kiểm soát viên / GDV','để trống'],['m12ToTruong','Tổ trưởng tổ GD','để trống']].map(function(r){
         var khac = ['m12GDV','m12KSV','m12ToTruong'].filter(function(x){ return x!==r[0]; }).map(function(x){ return C[x]; }).filter(Boolean);
         return '<label><span>'+r[1]+'</span>'+gdxCB(r[0], r[2], khac)+'</label>'; }).join('')+'</div><small class="gdx-ghi">Mỗi người 1 vai — đã chọn ở 1 ô thì không còn ở 2 ô kia.</small>';
-    else if(k==='sodong') h = [{v:d && d.to.length ? d.to.length : 0, c:'Theo số tổ'+(d ? ' ('+d.to.length+')' : '')}].concat([10, 12, 15, 20, 36].map(function(r){ return {v:r, c:String(r)}; })).filter(function(o){ return o.v; })
+    else if(k==='sodong') h = [{v:d && d.to.length ? gdxM12SoTo(d, C) : 0, c:'Theo số tổ'+(d ? ' ('+gdxM12SoTo(d, C)+')' : '')}].concat([10, 12, 15, 20, 36].map(function(r){ return {v:r, c:String(r)}; })).filter(function(o){ return o.v; })
         .map(function(o, i){ return gdxChip(o.c, nr===o.v && (i===0 || !(d && d.to.length===o.v)), 'gdxDat(\'m12NumRows\', '+o.v+', 1)'); }).join('')+'<input class="gdx-i gdx-so" type="number" min="5" max="45" value="'+nr+'" data-lenh="f26.gdxDat_svn" data-su="change" data-a1="m12NumRows" data-a2="1"> dòng';
-    else if(k==='tento') h = gdxRadio('m12TenToOption', [['blank','Để trống ghi tay'],['fill','In sẵn tên tổ trưởng']])+(C.m12TenToOption==='fill' && d && !d.to.length ? '<small class="gdx-ghi">Điểm này chưa có danh sách tổ.</small>' : '');
+    else if(k==='tento') h = gdxRadio('m12TenToOption', [['blank','Để trống ghi tay'],['fill','In sẵn tên tổ trưởng']])+(C.m12TenToOption==='fill' && d && !d.to.length ? '<small class="gdx-ghi">Điểm này chưa có danh sách tổ.</small>' : '')+
+      (C.m12TenToOption==='fill' && d && d.to.length ? gdxM12ChonHTML(d, nr) : '');   /* 3.668: chọn tổ in sẵn tên */
     else if(k==='hinhthuc') h = gdxIn1('m12HinhThucTieuHuy', 'cắt nhỏ');
     else if(k==='soluong') h = gdxIn1('m12SoLuongTieuHuy', 'để trống = chấm ghi tay');
     else if(k==='giohuy') h = gdxRadio('m12GioHuy', [['cham','Để chấm ghi tay'],['san','Ghi sẵn giờ khai báo']])+(kb || C.m12GioHuy==='san' ? '<label class="gdx-l1">Giờ ghi sẵn '+gdxIn1('m12PrefillGio', '11 giờ 30 phút')+'</label>' : '');
@@ -678,10 +732,11 @@ function gdxTom(){
     lk('diem', d2 ? 'Điểm '+d2.tenDiem : 'chưa chọn điểm', d2 ? '' : 'do');
     lk('ngaygd', C.m12NgayGD ? 'ngày GD '+gdxDMY(C.m12NgayGD) : 'ngày GD: chấm', C.m12NgayGD ? '' : 'vang');
     lk('ba', 'GDV: '+(C.m12GDV || 'chấm'), C.m12GDV ? '' : 'vang'); lk('ba', 'KSV: '+(C.m12KSV || 'trống'), C.m12KSV ? '' : 'vang'); lk('ba', 'TT tổ GD: '+(C.m12ToTruong || 'trống'), C.m12ToTruong ? '' : 'vang');
-    lk('sodong', nr+' dòng'); lk('tento', C.m12TenToOption==='fill' ? 'in sẵn tên tổ trưởng' : 'tên tổ trưởng: ghi tay');
+    var dGoc = gdxDiem(C.m12SelectedDiem), soTo12 = C.m12TenToOption==='fill' && dGoc ? gdxM12Chon(dGoc).length : 0, to12 = soTo12 > nr ? Math.ceil(soTo12/nr) : 1;   /* đếm trên danh sách gốc của điểm (X.d đã lọc) */
+    lk('sodong', nr+' dòng'+(to12 > 1 ? ' · '+to12+' tờ' : ''));   /* 3.668: quá số dòng → tự chia tờ */ lk('tento', C.m12TenToOption==='fill' ? 'in sẵn tên tổ trưởng' : 'tên tổ trưởng: ghi tay');
     lk('giohuy', C.m12GioHuy==='san' ? 'giờ hủy '+(C.m12PrefillGio||'11 giờ 30 phút') : 'giờ hủy: chấm'); lk('ngayhuy', C.m12NgayHuy==='gd' ? 'ngày hủy = ngày GD' : 'ngày hủy: chấm');
     if(!d2) cb('do', 'Chưa chọn điểm giao dịch.', 'diem');
-    if(C.m12TenToOption==='fill' && d2 && d2.to.length > nr) cb('vang', 'Điểm có '+d2.to.length+' tổ, bảng chỉ '+nr+' dòng — thiếu '+(d2.to.length-nr)+' tổ.', 'sodong');
+    if(C.m12TenToOption==='fill' && dGoc && dGoc.to.length && !soTo12) cb('vang', 'Chưa chọn tổ nào để in sẵn tên.', 'tento');
     if(C.m12NgayGD && C.m12NgayGD < hom) cb('vang', 'Ngày giao dịch '+gdxDMY(C.m12NgayGD)+' đã qua.', 'ngaygd');
   }
   else if(GDX_THEM[X.mau]) GDX_THEM[X.mau].tom(X, lk, cb);   /* 3.493 */
@@ -717,7 +772,8 @@ function gdxTomHTML(){   /* 3.245 (anh 18/10): bỏ dòng chip tóm tắt 📋 �
       gdxChip('🧾 Bảng kê', C.glIn==='bk', 'gdxDat(\'glIn\', \'bk\', 1)', '', 'Chỉ in Bảng kê — A4 ngang, 1 tờ sát mép trái, tự chia mệnh giá')+gdxChip('💵+🧾', C.glIn==='kh', 'gdxDat(\'glIn\', \'kh\', 1)', '',
       'Giấy lĩnh + Bảng kê chung 1 tờ A4 dọc — cùng số tiền')+'</span>'+gdxMenu((function(d){ d.nhan = '📄 Mẫu trắng'; return d; })([['💵 Giấy lĩnh · 1 mẫu / A4 (nửa trên)', 'gdxGLTrangIn(1)', 'Giấy lĩnh trắng đúng form'],
       ['💵 Giấy lĩnh · 2 mẫu / A4 (cắt đôi)', 'gdxGLTrangIn(2)', 'Cắt đôi theo vạch giữa'], ['🧾 Bảng kê · 2 tờ / A4 ngang', 'gdxBKTrangIn()', 'Theo khai báo tab 🧾 Bảng kê'], ['💵+🧾 Kết hợp · 1 tờ A4 dọc', 'gdxGLTrangIn(3)',
-      'Giấy lĩnh nửa trên + Bảng kê dưới — giấy trắng']]), 'len') : '')+'<button class="nho" data-lenh="f26.gdxPDF">PDF</button><button class="nho chinh gdx-in" data-lenh="f26.gdxIn">🖨 IN '+so+' bản</button></div>';
+      'Giấy lĩnh nửa trên + Bảng kê dưới — giấy trắng']]), 'len') : '')+(X.mau==='m12' ? '<button class="nho" data-lenh="f26.gdxWord12" title="Tải file Word (.docx) Mẫu 12/GDX — sửa được trên Word">📝 Word</button>' : '')+   /* 3.667 */
+      '<button class="nho" data-lenh="f26.gdxPDF">PDF</button><button class="nho chinh gdx-in" data-lenh="f26.gdxIn">🖨 IN '+so+' bản</button></div>';
 }
 function gdxKhoaIn(X){ return JSON.stringify([X.mau, X.C, X.d ? X.d.k : '', X.gl ? [X.gl.kh, X.gl.tien] : '', !!X.bk, !!X.kh]); }
 function gdxIn(pdf){
@@ -802,7 +858,8 @@ function gdxGLDuLieu(){
 /* 3.187 (anh: "CCCD tổ trưởng có trong các file về tổ"): Thông tin tổ trưởng (t.tt) → DSTO (t.ds) → danh mục tổ anh nạp */
 function gdxGLMuc(k, kb){
   var C = gdxC(), h = '';
-  if(k==='gldau') h = '<span class="gdx-1dong">'+gdxIn1('glPGD', 'tên PGD, vd: Gò Dầu — in “PHÒNG GIAO DỊCH GÒ DẦU”; trống = chấm')+gdxChip('<b>Đậm</b>', C.glPGDDam!=='thuong', 'gdxDat(\'glPGDDam\', \'dam\', 1)')+gdxChip('Thường', C.glPGDDam==='thuong', 'gdxDat(\'glPGDDam\', \'thuong\', 1)')+'</span>';   /* 3.200 (anh): dòng PGD in đậm hoặc không */
+  if(k==='gldau') h = '<span class="gdx-1dong">'+gdxChip('Ghi sẵn', C.glPGDCach!=='cham', 'gdxDat(\'glPGDCach\', \'san\', 1)', '', 'In tên PGD')+gdxChip('Để chấm', C.glPGDCach==='cham', 'gdxDat(\'glPGDCach\', \'cham\', 1)', '', 'Dòng chấm để ghi tay')+   /* 3.669 */
+    (C.glPGDCach==='cham' ? '' : gdxIn1('glPGD', 'tên PGD, vd: Gò Dầu — in “PHÒNG GIAO DỊCH GÒ DẦU”')+gdxChip('<b>Đậm</b>', C.glPGDDam!=='thuong', 'gdxDat(\'glPGDDam\', \'dam\', 1)')+gdxChip('Thường', C.glPGDDam==='thuong', 'gdxDat(\'glPGDDam\', \'thuong\', 1)'))+'</span>';   /* 3.200 (anh): dòng PGD in đậm hoặc không */   /* 3.200 (anh): dòng PGD in đậm hoặc không */
   else if(k==='glngay'){ var cach = C.glNgayCach || 'hom';   /* 3.182: 1 dòng — Hôm nay · ô nhập ngày · Để chấm */
     h = '<span class="gdx-1dong">'+gdxChip('Hôm nay', cach==='hom', 'gdxDat(\'glNgayCach\', \'hom\', 1)')+
       gdxNgayChon('gdxC().glNgayTay=this.value;gdxDat(\'glNgayCach\', this.value ? \'tay\' : \'hom\', 1)', cach==='tay' ? C.glNgayTay : '')+
@@ -810,7 +867,8 @@ function gdxGLMuc(k, kb){
   else if(k==='glso') h = '<div class="gdx-luoi"><label><span>Số</span>'+gdxIn1('glSo', 'trống = chấm')+'</label><label><span>KHTK</span>'+gdxIn1('glKHTK', 'trống = chấm')+'</label></div>';
   else if(k==='glphieu') h = gdxGLPhieuHTML(kb);
   else if(k==='glchim') h = gdxRadio('glChim', [['tat','Tắt'],['nhat','Nhạt'],['vua','Vừa'],['dam','Đậm']])+'<small class="gdx-ghi">Phiếu đã điền in theo mức chọn; phiếu trắng in mức Vừa (chọn Tắt thì cũng tắt).</small>';
-  else if(k==='gltai') h = gdxIn1('glTaiNH', 'trống = chấm (vd: NHCSXH PGD Gò Dầu)');
+  else if(k==='gltai') h = '<span class="gdx-1dong">'+gdxChip('Ghi sẵn', C.glTaiNHCach!=='cham', 'gdxDat(\'glTaiNHCach\', \'san\', 1)', '', 'In tên ngân hàng')+gdxChip('Để chấm', C.glTaiNHCach==='cham', 'gdxDat(\'glTaiNHCach\', \'cham\', 1)', '', 'Dòng chấm để ghi tay')+
+    (C.glTaiNHCach==='cham' ? '' : gdxIn1('glTaiNH', 'vd: Chính sách xã hội Gò Dầu'))+'</span>';   /* 3.670: ghi sẵn / để chấm */
   else if(k==='glnd') h = '<span class="gdx-1dong">'+gdxIn1('glND', 'Rút tiền')+gdxChip('<i>Nghiêng</i>', C.glNDNghieng!=='thuong', 'gdxDat(\'glNDNghieng\', \'nghieng\', 1)')+gdxChip('Thường', C.glNDNghieng==='thuong', 'gdxDat(\'glNDNghieng\', \'thuong\', 1)')+'</span>';
   else if(k==='glnh') h = '<div class="gdx-luoi"><label><span>Tài khoản ghi Nợ</span><select class="gdx-i" data-lenh="f26.gdxDat_svn" data-su="change" data-a1="glTKNo" data-a2="1"><option value="cham"'+(C.glTKNo!=='tk' ? ' selected' : '')+'>Để chấm (ngân hàng ghi)</option><option value="tk"'+(C.glTKNo==='tk' ? ' selected' : '')+'>= Tài khoản số của khách</option></select></label>'+
     '<label><span>Mã - Ngân hàng</span>'+gdxIn1('glMaNH', 'trống = chấm')+'</label></div>';
@@ -931,7 +989,7 @@ function gdxGLTrang(g, c, trang){
   var tien = g.tien ? gdxTien(g.tien) : '', chu = g.tien ? gdxDocTien(g.tien) : '';
   var r = function(nhan, gt){ return '<div class="gl-r"><span class="gl-n">'+nhan+'</span>'+gt+'</div>'; };
   var hop = function(tit, gt){ return '<div class="gl-hop"><div class="gl-hop-t">'+tit+'</div><div class="gl-r gl-hop-g">'+gt+'</div></div>'; };
-  var pgd = gdxTenPGD(kb('glPGD')), chim = trang ? (c.glChim==='tat' ? 'tat' : 'vua') : (c.glChim || 'nhat');   /* 3.176: chữ chìm Tắt · Nhạt · Vừa · Đậm — phiếu điền sẵn mặc định Nhạt, phiếu trắng Vừa */
+  var pgd = c.glPGDCach==='cham' ? '' : gdxTenPGD(kb('glPGD')), chim = trang ? (c.glChim==='tat' ? 'tat' : 'vua') : (c.glChim || 'nhat');   /* 3.176: chữ chìm Tắt · Nhạt · Vừa · Đậm — phiếu điền sẵn mặc định Nhạt, phiếu trắng Vừa */
   return '<div class="gl-trang">'+(chim==='tat' ? '' : '<div class="gl-chim chim-'+chim+'">VBSP</div>')+
     '<div class="gl-dau"><div class="gl-nh"><div>NGÂN HÀNG CSXH</div><div>CHI NHÁNH TỈNH TÂY NINH</div>'+(pgd ? '<div class="gl-pgdv'+(c.glPGDDam==='thuong' ? ' gl-thuong' : '')+'">'+gdxE(pgd)+'</div>' : '<div class="gl-r gl-pgd">'+gdxGLO('')+'</div>')+'</div>'+
       '<div class="gl-giua2"><div class="gl-tit">GIẤY LĨNH TIỀN MẶT</div><div class="gl-ngay">'+gdxGLNgayO(g.ngay, 'Ngày')+'</div></div>'+
@@ -939,7 +997,7 @@ function gdxGLTrang(g, c, trang){
     '<div class="gl-than"><div class="gl-trai">'+
       r('Họ, tên khách hàng:', gdxGLO(g.ten, 'gl-dam'))+r('Địa chỉ:', gdxGLO(g.diaChi))+
       '<div class="gl-r"><span class="gl-n">CMT (Hộ chiếu) số:</span>'+gdxGLO(g.cccd)+'<span class="gl-n gl-n2">Ngày</span><span class="gl-ns">'+gdxGLNgayO(g.ncap ? String(g.ncap).slice(0, 10) : '')+'</span></div>'+
-      r('Nơi cấp:', gdxGLO(g.noiCap))+r('Tài khoản số:', gdxGLO(g.tk, 'gl-dam'))+r('Tại Ngân hàng:', gdxGLO(kb('glTaiNH')))+
+      r('Nơi cấp:', gdxGLO(g.noiCap))+r('Tài khoản số:', gdxGLO(g.tk, 'gl-dam'))+r('Tại Ngân hàng:', gdxGLO(c.glTaiNHCach==='cham' ? '' : kb('glTaiNH')))+
       '<div class="gl-len"><div class="gl-bcd">'+r('Yêu cầu cho rút tiền <i>(bằng chữ)</i>:', chu ? '<span class="gl-v gl-bc1">'+gdxE(chu)+'</span>' : gdxGLO(''))+'<div class="gl-r">'+(chu ? '<span class="gl-c gl-bc2"></span>' : gdxGLO(''))+'</div></div>'+
       r('Nội dung:', gdxGLO(kb('glND', 'Rút tiền'), c.glNDNghieng==='thuong' ? '' : 'gl-ng'))+'</div>'+   /* 3.201 (anh): chữ nội dung in nghiêng (mặc định) hoặc thường */
     '</div><div class="gl-phai"><div class="gl-phan">PHẦN DO NGÂN HÀNG GHI</div><div class="gl-hop2">'+hop('Tài khoản ghi Nợ', gdxGLO(!trang && c.glTKNo==='tk' ? g.tk : ''))+hop('Mã - Ngân hàng', gdxGLO(kb('glMaNH')))+'</div>'+
@@ -1164,7 +1222,7 @@ gdDangKy('f26', gdLenh({
   gdxNKIn_sn:function(el, ev){ gdxNKIn(gdA(el, 1), +gdA(el, 2)); },
   gdxNKXoa:function(el, ev){ gdxNKXoa(gdA(el, 1)); },
   gdxNoi:function(el, ev){ gdxNoi(gdA(el, 1)); },
-  gdxPDF:function(el, ev){ gdxPDF(); },
+  gdxPDF:function(el, ev){ gdxPDF(); }, gdxWord12:function(){ gdxWord12(); },   /* 3.667 */
   gdxThemCanBo:function(el, ev){ gdxThemCanBo(); },
   gdxThemMucO:function(el, ev){ gdxThemMucO(); },
   gdxToi:function(el, ev){ gdxToi(gdA(el, 1)); },

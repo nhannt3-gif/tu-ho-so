@@ -1,5 +1,5 @@
 // 3.280 — CCCD cũ chỉ có PDF (không ảnh trong máy, không ảnh trên Drive): mở xem → tự tách 2 mặt thẻ, hiện 2 mặt; dò không ra → ghi catHong, xem PDF;
-// 🔎 Rà gồm cả bản cũ đã đọc ở bản trước nhưng chưa tách; tài liệu cùng loại 1 khách (đánh số 1, 2, 3) không báo trùng — chỉ báo khi giống hệt. Drive giả, ảnh thẻ GIẢ.
+// tài liệu cùng loại 1 khách đánh số 1, 2, 3. Drive giả, ảnh thẻ GIẢ.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const fs=require('fs'), path=require('path'); const drive=require('./fakedrive.js')();
 (async()=>{ const b=await chromium.launch(); const loi=[], o=[];
@@ -52,13 +52,7 @@ const fs=require('fs'), path=require('path'); const drive=require('./fakedrive.j
  ok('3.281 dòng trạng thái hiện dưới tên ở khung xem', /Không tách được|Đã tách/.test(rB.phu), rB.phu);
  ok('3.281 chưa nối Drive → "nối Drive để app tải PDF về tách"; không tải được PDF → báo lý do; bản quét có ảnh → "Ảnh 2 mặt thẻ lúc quét"', /nối Drive/.test(rB.ttDrive) && /Không tách được 2 mặt: không tải/.test(rB.ttLoi) && /lúc quét/.test(rB.ttGoc), JSON.stringify([rB.ttDrive, rB.ttLoi, rB.ttGoc]));
  ok('3.281 ↻ Thử tách lại → bỏ ghi nhận hỏng, thử lần cắt khác (vẫn hỏng thì báo lý do mới)', rB.lai.catLan===rB.lan0+1 && !rB.lai.hong && /không tải/.test(rB.lai.loi), JSON.stringify(rB.lai));
- /* 🔎 Rà: bản cũ đã có raDoc nhưng chưa tách → vẫn đưa vào đọc lại (tách 2 mặt) */
- const rR = await B.evaluate(async(kA)=>{ const k = JSON.parse(JSON.stringify(kA)); k.id = 't217r'; delete k.anhDrive; delete k.matTruoc; delete k.matSau; k.raDoc = {cccd:'079000000111', nguon:'QR'}; D.scan.push(k);
-   const w=t=>new Promise(r=>setTimeout(r,t)); D.scan.forEach(x=>{ if(x.id!=='t217r'){ x.raDoc = x.raDoc || {khong:1, ban:9}; x.catHong = x.catHong || (x.id!=='t217r' && !x.catTuPDF ? SX_CAT_BAN : 0); } });
-   RS = null; moRaSoat(false); for(let i=0;i<80 && !(RS && RS.nhom);i++) await w(250); await w(300); const ht = document.getElementById('hop-in').textContent; dongHop();
-   return {hong:/Không tách được 2 mặt thẻ/.test(ht) && /không dò ra 2 khung thẻ/.test(ht), cat:!!k.catTuPDF, ds:(RS.catDs||[]).some(x=>x.id==='t217r')||!!k.catDuyet}; }, rA.k);
- ok('🔎 Rà: khối "Không tách được 2 mặt thẻ" liệt kê bản hỏng + lý do', rR.hong, JSON.stringify(rR));
- ok('🔎 Rà: bản cũ đã đọc số ở bản trước nhưng chưa tách → Rà tách 2 mặt, đưa vào khối "Ảnh cắt từ PDF"', rR.cat && rR.ds, JSON.stringify(rR));
+ /* 3.687: gỡ 🔎 Rà cũ — bỏ 2 ý khối Rà (không tách được / Ảnh cắt từ PDF) */
  /* 3.282: in nhiều CCCD (4 / A4): bản cũ chỉ có PDF tự tách trước khi in; bản không tách được → không ghép, báo tên */
  const rI = await B.evaluate(async(kA)=>{ const w=t=>new Promise(r=>setTimeout(r,t));
    const k = JSON.parse(JSON.stringify(kA)); k.id = 't217i'; k.ten = 'Khach In Moi'; delete k.anhDrive; delete k.matTruoc; delete k.matSau; delete k.catHong; D.scan.push(k); HS.ds = D.scan;
@@ -96,17 +90,12 @@ const fs=require('fs'), path=require('path'); const drive=require('./fakedrive.j
  ok('3.284 cách 2: 2 mặt chồng dọc (trước trên, sau dưới) cũng tách được; trang trắng → không tách', rC.d2 && rC.d2.length===2 && rC.d2[0][2][0]>150 && rC.d2[1][2][1]>150 && rC.trang0===null, JSON.stringify(rC.d2));
  ok('3.283 bản cũ không ghi chế độ / không nhãn CCCD → vẫn tự tách 2 mặt khi xem + có dòng trạng thái', rC.la && rC.hai===2 && rC.che==='the' && /Đã tách 2 mặt/.test(rC.tt), JSON.stringify(rC));
  ok('3.283 ghi có ảnh trên Drive mà không tải được → báo đỏ "Không có ảnh mặt thẻ", bấm ↻ Tách 2 mặt từ PDF → tách được', /Không có ảnh mặt thẻ/.test(rC.tm) && rC.nut && rC.catM);
- /* tài liệu: 1 khách nhiều tài liệu cùng loại → đánh số 1, 2, 3; Rà chỉ báo trùng khi giống hệt */
+ /* tài liệu: 1 khách nhiều tài liệu cùng loại → đánh số 1, 2, 3 (3.687: bỏ ý báo trùng của Rà cũ) */
  const rT = await B.evaluate((ma)=>{ const t = id => ({id, che:'tailieu', tag:[], maKH:ma, ten:'Khach', taoLuc:'2026-10-0'+id.slice(-1)});
    const a = t('tl1'), b2 = t('tl2'), c = t('tl3'); D.scan.push(a, b2, c);
    const so = [a, b2, c].map(k=>sxSoThu(k)), ten = tenScanDrive(c);
-   const khac = rsLap([], {}, [{ma, loai:'Tài liệu', ds:[{k:a, vt:{bam:'1'}}, {k:b2, vt:{bam:'2'}}, {k:c, vt:{bam:'3'}}]}], null, false).trung.length;
-   const giong = rsLap([], {}, [{ma, loai:'Tài liệu', ds:[{k:a, vt:{bam:'1'}}, {k:b2, vt:{bam:'1'}}, {k:c, vt:{bam:'3'}}]}], null, false).trung;
-   const cccd = rsLap([], {}, [{ma, loai:'CCCD', ds:[{k:{id:'x1', che:'the', maKH:ma}, vt:{bam:'1'}}, {k:{id:'x2', che:'the', maKH:ma}, vt:{bam:'2'}}]}], null, false).trung.length;
-   return {so, ten, khac, giong:giong.length ? giong[0].bo.length : 0, cccd}; }, rA.k.maKH);
+   return {so, ten}; }, rA.k.maKH);
  ok('tài liệu cùng loại 1 khách: tên đánh số theo thứ tự lưu (bản 2 " (2)", bản 3 " (3)")', rT.so[0]==='' && rT.so[1]===' (2)' && rT.so[2]===' (3)' && / - Tài liệu \(3\)\.pdf$/.test(rT.ten), JSON.stringify(rT));
- ok('🔎 Rà: tài liệu khác nội dung → không báo trùng; giống hệt từng byte → vẫn báo', rT.khac===0 && rT.giong===1);
- ok('CCCD 2 bản cùng khách → vẫn báo trùng như cũ', rT.cccd===1);
  o.forEach(x=>console.log(x)); if(loi.length) console.log('LỖI TRANG:', loi.slice(0,5).join(' | '));
  console.log(o.filter(x=>x[0]==='✓').length+'/'+o.length+' đạt'); await b.close(); process.exit(o.some(x=>x[0]!=='✓') || loi.length ? 1 : 0);
 })();

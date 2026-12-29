@@ -7,7 +7,7 @@ var THU_VIEN = window.THU_VIEN_DT || [   /* 3.231: bản điện thoại (dt.htm
   {ten:'pdfjs',  url:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'},
   {ten:'pdfjsw', url:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js', giuNguyen:true},
   {ten:'pdflib', url:'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'},
-  {ten:'xlsx',   url:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'}
+  {ten:'xlsx',   url:'js/thu_vien/xlsx-0.20.3.full.min.js', khoa:'xlsx@0.20.3'}   /* 3.636 T1: SheetJS 0.20.3 chép trong repo (cdn.sheetjs.com, Apache-2.0 — js/thu_vien/LICENSE-sheetjs-0.20.3.txt); 0.18.5 jsDelivr còn 2 lỗ hổng CVE-2023-30533 / CVE-2024-22363 */
 ];
 var TV = {san:{}, loi:[]};
 /* 3.551 E3 (DANH_GIA_CHUYEN_GIA_1511.md mục 4d): DẤU VÂN TAY THƯ VIỆN (như SRI) — tải mới từ mạng thì băm SHA-384 so bảng dưới; sai → không chạy, không cất (CDN bị sửa mã thì app không nạp).
@@ -18,6 +18,7 @@ var TV_DAU = {
   'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js':'SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2',
   'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js':'weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI',
   'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js':'vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw',
+  'js/thu_vien/xlsx-0.20.3.full.min.js':'EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT',   /* 3.636 T1 */
   'https://cdn.jsdelivr.net/npm/heic-to@1.6.5/dist/iife/heic-to.js':'pztinaMu47Qnun2X85+8CYi3nu+Sz1aLjadtPyHxdG2G9otfa3kLoI1w+HiCVEjK',
   'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js':'b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx'
 };
@@ -62,16 +63,22 @@ function tvGhi(k, v){
   }).catch(function(){ return false; });
 }
 
+/* 3.636 T1: khóa cất trong máy theo SỐ BẢN (tv.khoa, vd 'xlsx@0.20.3') — nâng bản thì máy cũ tải bản mới (trước cất theo tên → dùng mãi bản cũ);
+   chưa tải được bản mới (mất mạng ngay sau cập nhật) → tạm dùng bản cũ đã cất theo tên. URL trong repo (js/thu_vien/) đọc tương đối; phép thử đặt TV_GOC. */
+function tvKhoa(tv){ return tv.khoa || tv.ten; }
+function tvUrl(tv){ return /^https?:/.test(tv.url) ? tv.url : (window.TV_GOC || '')+tv.url; }
+function tvMa(ten){ var tv = THU_VIEN.find(function(x){ return x.ten===ten; }); if(!tv) return tvDoc(ten);
+  return tvDoc(tvKhoa(tv)).then(function(m){ return m || (tv.khoa ? tvDoc(tv.ten) : null); }); }
 function napMotTV(tv){
-  return tvDoc(tv.ten).then(function(ma){
+  return tvDoc(tvKhoa(tv)).then(function(ma){
     if(ma) return {ma:ma, tuMay:true};
-    return fetch(tv.url).then(function(r){
+    return fetch(tvUrl(tv)).then(function(r){
       if(!r.ok) throw new Error('HTTP '+r.status);
       return r.arrayBuffer();
     }).then(function(buf){ return tvKiemDau(tv.url, buf); }).then(function(ma2){
-      tvGhi(tv.ten, ma2);
+      tvGhi(tvKhoa(tv), ma2);
       return {ma:ma2, tuMay:false};
-    });
+    }, function(e){ if(!tv.khoa) throw e; return tvDoc(tv.ten).then(function(cu){ if(!cu) throw e; console.warn('Tạm dùng bản cũ đã cất của '+tv.ten, e); return {ma:cu, tuMay:true, cu:true}; }); });
   }).then(function(kq){
     if(tv.giuNguyen){ TV[tv.ten] = kq.ma; return; }
     if(tv.css){ var st = document.createElement('style'); st.textContent = kq.ma; document.head.appendChild(st); TV.san[tv.ten] = true; return; }   /* 3.231: thư viện CSS */

@@ -2,6 +2,7 @@
 function capNhatDau(){
   document.getElementById('donvi').textContent =
     D.cauHinh.donvi+' · '+(D.vanBan.length+D.duLieu.length+D.ghiChu.length+(D.scan||[]).length+(D.bieuMau||[]).length)+' mục';   /* 3.39: đếm đủ 5 tab */
+  var tb = document.getElementById('tb-donvi'); if(tb) tb.textContent = document.getElementById('donvi').textContent;   /* 3.633 (anh 06/12 "thấy chữ Đang tải nhưng không thấy chạy gì"): thanh bên vẽ trước → cập nhật theo */
 }
 function capNhatGio(){
   var d = nay();

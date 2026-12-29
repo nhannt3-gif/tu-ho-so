@@ -58,7 +58,7 @@ function dhVe(){
   var n = document.getElementById('thanh-ben'); if(!n) return;
   var gon = dhGon(), dang = dhDang(), h = '';
   document.body.classList.toggle('tb-gon', gon);
-  h += '<div class="tb-dau"><div class="tb-logo" onclick="doiNgan(0)" title="Hôm nay">TH</div><div class="tb-ten">Tủ hồ sơ <span class="tb-ban" data-lenh="f23.moCaiDat" data-a1="hd" title="Số bản · hướng dẫn">v'+APP_BAN+'</span><small>'+coChuHTML((document.getElementById('donvi')||{}).textContent||'')+'</small><small class="tb-tg" title="Tác giả">NhanNT</small></div>'+
+  h += '<div class="tb-dau"><div class="tb-logo" onclick="doiNgan(0)" title="Hôm nay">TH</div><div class="tb-ten">Tủ hồ sơ <span class="tb-ban" data-lenh="f23.moCaiDat" data-a1="hd" title="Số bản · hướng dẫn">v'+APP_BAN+'</span><small id="tb-donvi">'+coChuHTML((document.getElementById('donvi')||{}).textContent||'')+'</small><small class="tb-tg" title="Tác giả">NhanNT</small></div>'+
     '<button class="tb-gon-nut" data-lenh="f23.dhDoiGon" title="'+(gon ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên')+'">'+(gon ? '»' : '«')+'</button></div><div class="tb-ds">';
   var dg = dhNhomCua(dang);
   var la = function(m, g){ var d = m.dem ? m.dem() : 0, bat = m.k===dang && (!g || g===dg);
@@ -138,7 +138,7 @@ function ttTin(t, loi){
 }
 function ttDen(){
   if(typeof DR!=='undefined' && DR.online===false) return 'do';
-  if(TTB.chay || TTB.pt>=0) return 'vang';   /* đang chạy ưu tiên hơn lỗi cũ */
+  if(TTB.chay || TTB.pt>=0 || (typeof TIEN!=='undefined' && TIEN.chu())) return 'vang';   /* đang chạy ưu tiên hơn lỗi cũ (3.634: + việc ngầm) */
   if(TTB.loi && Date.now()-TTB.loi < 12000) return 'do';
   if(typeof DR!=='undefined' && DR.sanSang) return 'xanh';
   return 'xam';
@@ -152,16 +152,17 @@ function ttNghi(){   /* chữ lúc rảnh: trạng thái Drive + kỳ đang gi�
 function ttVe(){
   var o = TTB.o; if(!o) return;
   var moi = TTB.chu && (Date.now()-TTB.luc < (TTB.loi===TTB.luc ? 12000 : 8000));
-  var chu = TTB.chay || (moi ? TTB.chu : ttNghi()), den = ttDen();
+  var ngam = !TTB.chay && typeof TIEN!=='undefined' ? TIEN.chu() : '';   /* 3.634: việc chạy ngầm (js/36c) — việc bấm tay ưu tiên */
+  var chu = TTB.chay || ngam || (moi ? TTB.chu : ttNghi()), den = ttDen();
   o.querySelector('.tt-den').className = 'tt-den '+den;
   o.querySelector('.tt-den').title = {xanh:'Ổn — Drive đã nối', vang:'Đang chạy', do:'Lỗi / mất mạng — bấm xem', xam:'Chưa nối Drive'}[den];
   var c = o.querySelector('.tt-chu'); c.textContent = chu; c.title = chu+' — bấm xem 20 tin gần nhất';
-  var th = o.querySelector('.tt-thanh'), pt = TTB.pt;
+  var th = o.querySelector('.tt-thanh'), pt = TTB.pt; if(pt<0 && ngam) pt = TIEN.pt();
   th.classList.toggle('chay', pt>=0); th.classList.toggle('lap', pt===101);
   th.querySelector('i').style.width = (pt>=0 && pt<=100 ? Math.max(4, pt) : 100)+'%';
 }
 function ttDs(){
-  moHop('<div class="hop-tit">🔔 Tin gần đây</div>'+(TTB.ds.length ? '<div class="tt-ds">'+TTB.ds.map(function(x){ return '<div class="'+(x.loi ? 'do' : '')+'"><small>'+hai(x.luc.getHours())+':'+hai(x.luc.getMinutes())+':'+hai(x.luc.getSeconds())+'</small> '+coChuHTML(x.t)+'</div>'; }).join('')+'</div>' : '<div class="rong">Chưa có tin nào trong lần mở app này.</div>')+
+  moHop('<div class="hop-tit">🔔 Tin gần đây</div>'+(typeof TIEN!=='undefined' ? TIEN.dsHTML() : '')+(TTB.ds.length ? '<div class="tt-ds">'+TTB.ds.map(function(x){ return '<div class="'+(x.loi ? 'do' : '')+'"><small>'+hai(x.luc.getHours())+':'+hai(x.luc.getMinutes())+':'+hai(x.luc.getSeconds())+'</small> '+coChuHTML(x.t)+'</div>'; }).join('')+'</div>' : '<div class="rong">Chưa có tin nào trong lần mở app này.</div>')+
     '<div class="hang-nut"><button class="nho" data-lenh="hop.dong">Đóng (Esc)</button></div>');
 }
 function ttDenBam(){ if(typeof bamChip==='function') bamChip(); }
@@ -182,7 +183,9 @@ function ttDung(){
 window.addEventListener('resize', function(){ clearTimeout(TTB.rz); TTB.rz = setTimeout(ttDung, 150); });
 /* khởi động (cuối file: mọi biến đã khai) */
 document.body.classList.add('co-tb');
-dhVe(); dtVe();
+/* 3.681 (anh 22/12 "mục scan cccd thường dựng chậm sau các mục khác" → "em cho vẽ 1 lần đồng bộ"): trước vẽ thanh bên ngay khi nạp file này — các mục do file nạp sau
+   thêm vào (🪪 Scan CCCD js/99n, 🗂 Ma trận PDF js/99i) chưa có, tới lần vẽ lại mới hiện. Nay chờ nạp xong mọi file (DOMContentLoaded) rồi vẽ 1 lần đủ mục. */
+(function(){ var ve = function(){ dhVe(); dtVe(); }; if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', ve); else ve(); })();
 setTimeout(function(){ if(typeof slNap==='function' && typeof SL_SAN!=='undefined'){ if(SL_SAN) kyChungVe(); else slNap(); } }, 2500);   /* 3.149: ô Kỳ chung có ngay ở đầu trang */
 
 /* ---------- 3.476 (Đ4 kế hoạch dọn): LỆNH data-lenh="f23.*" — tools/doi_onclick.py chuyển từ onclick viết thẳng; mỗi lệnh gọi đúng hàm cũ, tham số ở data-a1…, data-dong="1" = đóng hộp trước ---------- */

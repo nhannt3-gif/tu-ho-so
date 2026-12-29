@@ -39,7 +39,7 @@ const path=require('path'), fs=require('fs');
      ds.forEach(x=>{ const k = String(x.stk==null?'':x.stk).trim(); if(!k || gap[k]) return; gap[k] = 1; if(x.to===a.to && +x.dv>=11 && +x.dv<=14) tay += +x.t105||0; });
      ok('3.531 tiền gửi tổ theo khóa sổ (giao ban mon_vay): mỗi sổ lấy dòng đầu, kể cả dòng KU hủy; thẻ tổ dùng số này', g && g[a.to]===tay && toSoTo(K8.to[a.to]).t105===tay && (K8.B.hsGoc||[]).some(x=>x.ku==='9900000000000011'), g && (g[a.to]+' / tay '+tay)); }
    /* A2: KTGS giải ngân đọc lãi tồn đã trừ lãi dồn */
-   const mm = B.co.hstd.find(x=>x.ku===m.ku), lt1 = mm && laiTon(mm); ok('thẻ tổ: món đã xét lãi dồn (3.530 xét từng món theo lãi suất)', mm && !!mm._ltNgay, mm && (mm._ltNgay+' / '+lt1));
+   const mm = ((K8 && K8.B) || B).co.hstd.find(x=>x.ku===m.ku), lt1 = mm && laiTon(mm);   /* 3.648: kiểm trên bộ toNap dùng (bộ đệm có thể làm mới sau slGhi — dựng bộ nay nhường máy nên chậm hơn) */ ok('thẻ tổ: món đã xét lãi dồn (3.530 xét từng món theo lãi suất)', mm && !!mm._ltNgay, mm && (mm._ltNgay+' / '+lt1));
    TO_KS = {}; SL_BO = {}; await KHO.monGN('2026-08'); const B2 = await slBo('2026-08'); const m2 = B2.co.hstd.find(x=>x.ku===m.ku);
    ok('KHO.monGN (KTGS) chạy qua toNap → lãi tồn cùng số thẻ tổ', m2 && !!m2._ltNgay && laiTon(m2)===lt1, m2 && (m2._ltNgay+' / '+laiTon(m2)+' / thẻ tổ '+lt1));
    return o; }, files);
