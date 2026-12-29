@@ -224,6 +224,16 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.697) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | Chạy câu Mẫu 31 mới (file .sql / mini app) → Xuất Excel → nạp 1 file đó vào tab Số liệu | Nhận đúng "Mẫu 31", không báo nhầm Mẫu 18; tổng dư nợ đúng | |
+| 2 | Tab Tổ sau khi nạp 1 file | Tổ lên cây theo điểm GD, điểm GD đúng tên (từ Mẫu 31), số tổ viên + có dư nợ đúng | |
+| 3 | Tra cứu khách có 105 | Hiện số sổ + số dư 105 (không cần nạp Mẫu 18) | |
+| 4 | Nạp lại bộ cũ (Mẫu 31 + Mẫu 18 + Danh sách tổ) như trước | Vẫn nạp được, nhận đúng từng loại | |
+
+**Ghi chú kỹ thuật 3.697:** Nhận diện (js/22-so-lieu.js SL_LOAI): hstd can +`lai suat`, bỏ `khong:['ma diem giao dich']`; dnct +`khong:['lai suat']` → tách Mẫu 31 mới (có điểm GD + Lãi suất) khỏi Dư nợ chi tiết (bản hẹp: điểm GD + 105 + dư nợ + tình trạng, đôi khi có Ngày vay, nhưng KHÔNG có cột lãi suất/chương trình/lãi tồn); Mẫu 31 cũ (không điểm GD) vẫn hstd. **Chọn `lai suat`**: thử `muc vay` thì t328 (Mẫu 31 tối giản không có Mức vay) rớt 13/60; thử `ngay vay` thì t129/t130 (Dư nợ chi tiết CÓ Ngày vay) rớt — chỉ Lãi suất vừa có ở mọi Mẫu 31 vừa vắng ở mọi fixture Dư nợ chi tiết. Lưu ý: câu "Mẫu 18" anh từng đưa là truy vấn loan-detail giàu cột (có cả Lãi suất) — nếu nạp sẽ vào hstd, nhưng app chỉ cần 1 file Mẫu 31 nên không vấn đề. 105 đọc từ cột Mẫu 31 (slVaoDanhBa dòng 608–611, không cần dnct). Điểm GD tổ: js/22g-to.js `chung` + ['diem','tenDiem'] (KHÔNG ngayGD — nếu thêm ngayGD sẽ gán Ngày GDXA thô sớm, phá khuôn in GDX t179 + snapshot t276); toDiem31 vẫn chốt Ngày GDXA theo xã đa số. Số tổ viên giữ nguyên toKhach/toSoTo. File thật 30/11: hstd, 25.859 KU, dư nợ 758.904.696.648, 105 gắn 17.636 KH, 253 tổ lấy điểm từ Mẫu 31, 0 cảnh báo. Phép t493 (9/9); hồi quy đủ + hoiquy2 + t102/t104/t105/t124/t128/t129/t130/t179/t192/t276/t328 đạt. (Lib test bổ sung: jsqr, framework7, dompurify, heic-to, tesseract, qrcode-generator — chỉ chạy máy, không vào repo.)
+
 ### Danh sách thử trên máy thật (3.696) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|

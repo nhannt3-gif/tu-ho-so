@@ -1,6 +1,6 @@
 # BẢN ĐỒ MÃ (tự sinh bởi `tests/bando.py`, đừng sửa tay)
 
-Bản 3.696 · 28/12/2026 07:49 · 189 file · 53132 dòng · 3810 hàm cấp ngoài · 707 biến toàn cục.
+Bản 3.697 · 29/12/2026 10:30 · 189 file · 53132 dòng · 3810 hàm cấp ngoài · 707 biến toàn cục.
 
 Cách dùng: tìm file / mục dưới đây rồi `grep -n "function tênHàm" js/*.js` hoặc đọc đúng khoảng dòng (Read offset/limit). Thứ tự nạp = thứ tự bảng 1 (đúng như các khối <script> trước khi tách). `python3 tests/ghep.py ra.html` ghép lại 1 file. Số dòng đổi theo bản — chạy lại script khi cần.
 

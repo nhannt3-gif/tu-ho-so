@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.696', ds:[
+var CO_GI_MOI = {ban:'3.697', ds:[
+  ["📥 Nạp gọn 1 file: Mẫu 31 mới (1 truy vấn hệ thống) đã gồm điểm GD + sổ/dư TK 105 → thay cả Mẫu 31 + Mẫu 18 + Danh sách tổ. Vẫn nạp được bộ nhiều file như cũ", "dhSL('th')"],
   ["📥 Hôm nay › 📜 › Gom về hôm nay: đưa mọi ghi chú các ngày trước về hôm nay (giữ ngày gốc, ↶ / ↩ trả về được)", "dhSL('homNay')"],
   ["📜 Hôm nay: xem tất cả ghi chú mọi ngày (tìm chữ, bấm mở đúng ngày) · ♻ tìm ghi chú đã mất từ sao lưu / Drive", "dhSL('homNay')"],
   ["🛟 Sao lưu đầu ngày nay mang theo ghi chú Hôm nay — Lấy lại cứu được ghi chú", "dhSL('saoLuu')"],
@@ -1071,8 +1072,7 @@ var CO_GI_MOI = {ban:'3.696', ds:[
   ["📥 Bỏ nhanh khay chờ có cả ở màn Chờ khai (chip chờ khai) và thanh dưới khay chờ; kho riêng gồm cả thư mục Scan (Scan chờ sắp xếp, Hồ sơ vay, Chữ ký - Ảnh khách)", "moChoKhai()"],
   ["🗂 Lập chỉ mục: văn bản chỉ dựng lại từ thư mục Văn bản (KQGD mang dấu cũ không còn thành văn bản) · 🧹 gỡ các mục đã dựng nhầm — Drive giữ nguyên", "doiNgan(1)"],
   ["🗂 Lập chỉ mục bỏ qua thư mục kho riêng (Ma trận PDF, Số liệu, _Hệ thống) — không đưa file 10C, KQGD… vào khay chờ", "doiNgan(6)"],
-  ["📥 Khay chờ: 🗑 Bỏ file kho riêng · 🗑 Bỏ các file đang hiện (lọc bằng ô tìm) — bỏ 1 lần, file Drive giữ nguyên", "doiNgan(6)"],
-  ["🛟 Sao lưu: văn bản Lập chỉ mục vừa dựng lại nhận lại đủ thông tin cũ (số hiệu, loại, trích yếu, ghi chú) — không thành 2 dòng", "moDonKho('saoluu')"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["📥 Khay chờ: 🗑 Bỏ file kho riêng · 🗑 Bỏ các file đang hiện (lọc bằng ô tìm) — bỏ 1 lần, file Drive giữ nguyên", "doiNgan(6)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
     "3.696 · Hôm nay › 📜 › 📥 Gom về hôm nay → xác nhận: mọi ghi chú cũ hiện ở hôm nay, chữ xám \"từ dd/mm\"",
     "3.696 · Bấm ↶ (hoặc 📜 › ↩ Trả về ngày cũ): ghi chú quay về đúng ngày gốc",

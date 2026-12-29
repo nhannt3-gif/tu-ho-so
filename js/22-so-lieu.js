@@ -69,11 +69,11 @@ var SL_LOAI = [
   {k:'lc',  nhom:'A', tw:true, tuy:true, ten:'LEN_31 CHTRINH · theo chương trình', can:[], tenFile:['chtrinh']},
   {k:'lt',  nhom:'A', tw:true, tuy:true, ten:'LEN_31 TO_TRUONG · theo tổ trưởng', can:[], tenFile:['len 31 to truong']},
   /* Ⓑ chi tiết tháng */
-  {k:'hstd', nhom:'B', tuy:true, ten:'Mẫu 31 · HS tín dụng (chốt tháng)', can:['so khe uoc','ma kh','tinh trang mon vay','tong du no'],   /* 3.87: chỉ Mẫu 31 — Mẫu 10 tách thành loại m10 · 3.90: xuất ngày giữa tháng thì vào ô theo ngày */
-   khong:['ma diem giao dich'],   /* 3.120: file Dư nợ chi tiết (có cột Mã điểm giao dịch) vào dòng riêng */
+  {k:'hstd', nhom:'B', tuy:true, ten:'Mẫu 31 · HS tín dụng (chốt tháng)', can:['so khe uoc','ma kh','tinh trang mon vay','tong du no','lai suat'],   /* 3.87: chỉ Mẫu 31 — Mẫu 10 tách thành loại m10 · 3.90: xuất ngày giữa tháng thì vào ô theo ngày */
+   /* 3.697: Mẫu 31 mới (1 truy vấn) có thêm điểm GD + TK 105 → bỏ loại trừ 'ma diem giao dich' (3.120 cũ); tách khỏi Mẫu 18 (Dư nợ chi tiết) bằng cột 'lai suat' (mọi Mẫu 31 có; Dư nợ chi tiết hẹp không có cột lãi suất/chương trình/lãi tồn, dù đôi khi có Ngày vay) — Mẫu 31 cũ không có điểm GD vẫn nhận đúng */
    khoa:'ku', khoaPhu:'kh', giuHet:true, tenFile:['tao ho so tin dung','mau 31','mau31']},
-  /* 3.120 (anh chốt): Dư nợ chi tiết — cùng khuôn Mẫu 31, có thêm số TK 105 + điểm GD; Mẫu 31 là số liệu chính, file này CHỈ tham chiếu số TK 105 và điểm giao dịch xã */
-  {k:'dnct', nhom:'B', tuy:true, thamChieu:true, ten:'Mẫu 18 · Dư nợ chi tiết (tham chiếu TK 105 + điểm GD)', can:['so khe uoc','ma kh','tong du no','ma diem giao dich'], mot:['so tiet kiem 105'],
+  /* 3.120 (anh chốt): Dư nợ chi tiết — cùng khuôn Mẫu 31, có thêm số TK 105 + điểm GD; Mẫu 31 là số liệu chính, file này CHỈ tham chiếu số TK 105 và điểm giao dịch xã · 3.697: khong 'lai suat' để Mẫu 31 mới (có điểm GD + lãi suất) không lọt vào đây; Dư nợ chi tiết hẹp không có cột Lãi suất */
+  {k:'dnct', nhom:'B', tuy:true, thamChieu:true, ten:'Mẫu 18 · Dư nợ chi tiết (tham chiếu TK 105 + điểm GD)', can:['so khe uoc','ma kh','tong du no','ma diem giao dich'], mot:['so tiet kiem 105'], khong:['lai suat'],
    khoa:'ku', khoaPhu:'kh', chi:['ku','kh','ten','stk','diem','tenDiem','ngayGD','to','ttKH','thon','xa','tenXa','dn','th','qh','kn','gnT','dkT','tnTH','tnQH','tnK','xoaT','t105','ttMon'], tenFile:['du no chi tiet','mau 18']},   /* 3.121: + cột số tiền — CHỈ để đối chiếu với Mẫu 31 */
   {k:'tt',   nhom:'D', tuy:true, tuyMoi:true, an:'Thông tin tổ trưởng không cần nữa (anh chốt 14/10) — Danh sách tổ hệ thống đã đủ; file vẫn đọc để tra tháng cũ, không hiện trên ma trận.', ten:'Thông tin tổ trưởng', can:['ma to truong','ten to truong'], khoa:'to', cu:'TT_TO', tenFile:['to truong']},
   {k:'khd',  nhom:'D', tuy:true, tuyMoi:true, ten:'Món vay 3 tháng KHĐ (mẫu 14)', can:['so khe uoc','ngay giao dich gan nhat'], khong:['tinh trang mon vay'], khoa:'ku', cu:'', tenFile:['khong hoat dong','3 thang','03 thang','khd']},

@@ -12,6 +12,15 @@
 > - Lưu ý / bẫy: …
 > ```
 
+### 29/12/2026 — App (phiên cloud) · 3.697
+- Đã làm: 3.697 nạp 1 file Mẫu 31 mới (1 truy vấn hệ thống gồm điểm GD + TK 105 + Ngày xuất) thay bộ 3 file. Nhận diện: hstd +'lai suat' bỏ khong 'ma diem giao dich'; dnct +khong 'lai suat'. Điểm GD tổ lấy mã+tên từ Mẫu 31 (js/22g-to.js chung + diemTu), KHÔNG lấy ngayGD (phá khuôn in/snapshot). t493 (9/9); hồi quy đủ + hoiquy2 + loạt phép đạt. Kèm: file .sql hoàn chỉnh + mini app "Kho câu truy vấn" (artifact) để lưu câu + điền ngày/PGD.
+- Bẫy đã gặp (ghi để không lặp): (1) Dấu phân biệt Mẫu 31↔Dư nợ chi tiết phải là cột MỌI Mẫu 31 có nhưng Dư nợ chi tiết (hẹp) KHÔNG: Mức vay sai (t328 tối giản thiếu → rớt 13/60), Ngày vay sai (Dư nợ chi tiết t129/t130 CÓ Ngày vay → rớt), chỉ **Lãi suất** đạt. (2) Thêm cột vào `chung` (toDien) coi chừng đụng field có logic riêng — ngayGD gán Ngày GDXA thô sớm làm sai khuôn in GDX (t179) + snapshot (t276). (3) CO_GI_MOI thêm dòng phải bỏ dòng cũ nhất (giữ 15 — t192). (4) tests/lib phải đủ (jsqr, framework7, dompurify, heic-to, tesseract, qrcode-generator) mới chạy hồi quy đủ. (5) Câu "Mẫu 18" anh đưa là loan-detail giàu cột (khác Dư nợ chi tiết hẹp của app).
+- Đối chiếu file thật 30/11: khớp Mẫu 31 chuẩn từng đồng (25.859 KU, dư nợ 758.904.696.648), 0 lặp, 105 gắn 17.636 KH, 253 tổ lấy điểm từ Mẫu 31.
+- Đang dở: chưa gộp PR (chờ anh nhắn "gộp"). Giữ Danh sách tổ tùy chọn cho CCCD/TK104/tổ viên thực tế.
+- Bước tiếp: anh thử nạp 1 file trên máy thật (bảng thử 3.697); bàn tiếp mini app query (lưu nhiều câu) + app mới.
+- Chờ ai: anh (thử máy thật + duyệt gộp).
+- Lưu ý: nguồn Oracle chỉ qua console SQL (SELECT), không nối trực tiếp / không dùng TK-pass nhúng HTNV.
+
 ### 28/12/2026 — App (phiên cloud) · 3.696
 - Đã làm: gộp 3.695 (PR 760). 3.696 📥 gom tất cả ghi chú về hôm nay (anh chọn "gom hết"), ↶ / ↩ trả về; t492 9 ý.
 - Việc chờ: anh thử gom + ♻ trên máy thật; kế hoạch bỏ Scan cũ.
