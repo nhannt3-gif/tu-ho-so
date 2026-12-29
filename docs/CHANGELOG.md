@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.697 — 29/12/2026 — Nạp 1 file Mẫu 31 mới (gồm điểm GD + TK 105)
+- **Nguồn:** anh 28–29/12 "phần nạp cũ có 3 file chính, Mẫu 31, 18 và tổ, em nên xuất 1 file thay thế" + "nếu không quá khó nên làm luôn cho tiện". Lấy số liệu từ 1 câu truy vấn hệ thống (Mẫu 31 chi tiết) đã gồm **điểm GD + sổ/dư TK 105 + Ngày xuất**. Đối chiếu file thật 30/11: khớp Mẫu 31 chuẩn từng đồng (25.859 khế ước, dư nợ 758.904.696.648, lãi tồn 2.384.445.478), 0 lặp.
+- **Nhận diện loại (js/22-so-lieu.js):** `hstd` (Mẫu 31) thêm cột bắt buộc `lai suat` + bỏ loại trừ `ma diem giao dich` (luật 3.120 cũ) → Mẫu 31 mới (có điểm GD + Lãi suất) vào đúng Mẫu 31; `dnct` (Mẫu 18) thêm `khong:['lai suat']` → Dư nợ chi tiết hẹp (không có cột Lãi suất, dù đôi khi có Ngày vay) vẫn vào đúng loại; Mẫu 31 cũ (không điểm GD) vẫn nhận đúng. (Chọn `lai suat` chứ không `muc vay`/`ngay vay`: mọi Mẫu 31 đều có Lãi suất, còn Mức vay thì bản tối giản thiếu và Ngày vay thì Dư nợ chi tiết đôi khi có.) 105 app tự đọc từ cột trong Mẫu 31 (không cần Mẫu 18); số tổ viên giữ nguyên cách tính `toKhach`/`toSoTo` (anh chốt đang chính xác).
+- **Điểm GD của tổ (js/22g-to.js):** `chung` lấy mã + tên điểm GD từ chính dòng Mẫu 31 (diemTu='Mẫu 31'); KHÔNG lấy ngày GDXA ở đây — để `toDiem31` tính Ngày GDXA đa số như cũ (khuôn in / snapshot không đổi). File thật 30/11: 253 tổ lấy điểm từ Mẫu 31. File cũ không có cột điểm GD → suy luận như cũ, không đổi.
+- **Không phá cũ:** vẫn nạp được bộ nhiều file (Mẫu 31 + Mẫu 18 + Danh sách tổ) như trước. CCCD/TK104/tổ viên thực tế (gồm chỉ gửi tiết kiệm) vẫn cần Danh sách tổ khi muốn chuyên sâu.
+- **Mã:** js/22-so-lieu.js (SL_LOAI hstd/dnct), js/22g-to.js (chung + diemTu). **Phép thử:** t493 (9 ý — nhận diện 3 loại, nạp 1 file: 105 + điểm GD + số tổ viên).
+
 ## 3.696 — 28/12/2026 — Gom tất cả ghi chú về hôm nay
 - **Nguồn:** anh 28/12 "em gom hết cái ghi chú vào hiện tại" → chọn "gom hết" (cách B).
 - **📥 Gom về hôm nay** (hộp 📜): mọi mẩu các ngày trước — việc ▤ (cả đã xong), Note màu, 📓 họp, ghi chép kiểu cũ — chuyển sang hôm nay, giữ ngày gốc (`tuNgay`, chữ xám "từ dd/mm" trên mẩu và trong 📜). Ghi chép kiểu cũ cả khối tách thành từng dòng (dòng đầu dùng lại mẩu gốc — không xóa mẩu nào).

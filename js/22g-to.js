@@ -202,8 +202,8 @@ function toNap0(ky){
     var eHS = SLM.bang[slKhoa('hstd', Bm.nguon.hstd || ky)];   /* 3.120: bỏ Mẫu 10 */
     K.thieuBang = !K.hs.length && !!eHS && (eHS.soDong||0) > 0;
     var lay = function(ma){ return T[ma] = T[ma] || {ma:ma}; };
-    var chung = [['xa','xa'],['tenXa','tenXa'],['thon','thon'],['tenThon','tenThon'],['dv','dv'],['ten','toTen']];
-    K.hs.forEach(function(o){ if(!o.to || o.to===TO_GIA) return; var t0 = lay(o.to); toDien(t0, o, chung); if(o.ttKH && !t0.cif) t0.cif = o.ttKH; if(o.raTo) return; (KH[o.to] = KH[o.to] || []).push(o); });   /* 3.138.1: khách đã ra khỏi tổ không tính tổ viên */   /* 3.92: tổ 0000000 = khách chỉ gửi TK (xã giả 482000), không lên cây */
+    var chung = [['xa','xa'],['tenXa','tenXa'],['thon','thon'],['tenThon','tenThon'],['dv','dv'],['ten','toTen'],['diem','diem'],['tenDiem','tenDiem']];   /* 3.697: Mẫu 31 mới có mã+tên điểm GD → lấy trực tiếp cho tổ (file cũ không có cột này: o.diem rỗng, toDien bỏ qua → vẫn suy luận như cũ). KHÔNG lấy ngayGD ở đây — để toDiem31 tính Ngày GDXA đa số như cũ (khuôn in / snapshot). */
+    K.hs.forEach(function(o){ if(!o.to || o.to===TO_GIA) return; var t0 = lay(o.to); toDien(t0, o, chung); if(o.diem && t0.diem && !t0.diemTu) t0.diemTu = 'Mẫu 31';   /* 3.697: đánh dấu nguồn điểm GD = Mẫu 31 (số liệu chính) */   if(o.ttKH && !t0.cif) t0.cif = o.ttKH; if(o.raTo) return; (KH[o.to] = KH[o.to] || []).push(o); });   /* 3.138.1: khách đã ra khỏi tổ không tính tổ viên */   /* 3.92: tổ 0000000 = khách chỉ gửi TK (xã giả 482000), không lên cây */
     /* 3.620 (anh 05/12 "tất cả theo Mẫu 31" — thay QT-C-10 3.401 "ấp của tổ = mã thôn File Tổ trưởng"): ấp của tổ = ấp ĐA SỐ món còn dư nợ của tổ trên Mẫu 31
        (không có món còn nợ → dòng đầu như cũ); File Tổ trưởng chỉ đối chiếu + bù chỗ trống. Kiểm file thật 30/11 (chỉ đếm): 253/253 tổ trùng ấp File Tổ trưởng, 0 món lệch ấp. */
     Object.keys(KH).forEach(function(m){ var t = T[m], dem = {}, ten = {}, best = '', n = 0; if(!t) return;
