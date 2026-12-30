@@ -10,7 +10,16 @@
 - **Mở app:** dựng SQLite cục bộ **1 lần/mốc** (đọc+parse V3 → nạp), **giữ bền OPFS**; lần sau dùng thẳng; chỉ dựng lại khi **có mốc mới / máy mới**.
 - **Đồng bộ (tinh chỉnh câu "toàn bộ lên Drive"):** PHẢI đồng bộ = **V3 thô** + **dữ liệu quý** (ghi chú/văn bản/scan/khai tay). **KHÔNG đồng bộ SQLite** (dựng lại được) → nhẹ Drive, ít tranh chấp. *(Ảnh CCCD vẫn đồng bộ như app cũ.)*
 - Thêm thư viện SQLite‑WASM → cần đưa vào danh mục QUY_CHUAN §10 (anh duyệt khi code).
-- *Còn bàn:* 1 DB nhiều mốc (chiều "kỳ") hay 1 DB/mốc + attach; nạp V3→SQLite chạy nền (web worker) để không khựng giao diện.
+- **✅ CHỐT mô hình DB (anh 30/12): A — 1 DB NHIỀU MỐC** — mỗi bảng có cột `ngay_moc`; biến động / so sánh kỳ = **1 câu SQL** chọn 2 mốc. Nạp V3→SQLite chạy nền (web worker), không khựng giao diện.
+- **Mốc chuẩn (anh 30/12):** 3 mốc gốc = **31/12 năm trước · cuối tháng trước · ngày hiện tại**; giữ thêm **cuối mỗi tháng trong năm** (ma trận xu hướng 12 tháng). Tối đa ~14 mốc ≈ ~150 MB.
+- **Retention (anh 30/12):** trong tháng hiện tại có thể có nhiều **mốc con** (các ngày lẻ); **sang tháng mới → chốt ngày cuối tháng vừa qua thành mốc tháng (giữ lâu), XÓA hết mốc con** của tháng đó. 31/12 năm trước + cuối các tháng giữ lâu. Lỡ cần mốc con cũ → dựng lại từ V3 thô (Drive = nguồn chuẩn).
+
+## ✅ CHỐT Mô hình 3 lớp (anh 30/12) — "SQL quyết định đồng bộ"
+Tách để mỗi lớp đồng bộ 1 kiểu, cô lập bài toán khó:
+1. **V3 thô — Drive — BẤT BIẾN (nguồn chuẩn):** mỗi mốc = 1 bộ file V3 nén, ghi 1 lần. Đồng bộ = tải mốc còn thiếu về → **append-only, không bao giờ xung đột** (2–3 máy OK). Xóa chỗ đau nhất của app cũ.
+2. **SQLite cục bộ — KHÔNG đồng bộ — dựng lại được:** khung nhìn để truy vấn (mô hình A, nhiều mốc). Mất thì dựng lại từ V3 → không có "xung đột DB".
+3. **Dữ liệu quý — Drive — KHẢ BIẾN (chỗ KHÓ duy nhất):** ghi chú, văn bản, scan khai tay, tổ phó / SĐT / tên điểm GD, nhận xét kỳ — thứ KHÔNG có trong V3. Lớp duy nhất cần sync tinh (khóa mềm "1 nơi sửa", chống mất) nhưng **nhỏ**. Khóa gắn **theo thực thể** (mã KH / tổ / món) để sống qua mọi mốc.
+> Mở app = dựng ② từ ①, rồi **phủ chồng ③** lên theo khóa. *(Còn bàn: liệt kê đầy đủ "dữ liệu quý" + khóa từng loại.)*
 
 ## ✅ CHỐT Tổ chức dự án (anh 30/12): app mới ở **cùng repo, thư mục `v2/`**
 - App mới (Tủ hồ sơ V2) đặt trong **`v2/` cùng repo** — dễ kế thừa "đáp án" app cũ (NEN_DUNG_CHUNG là bản đồ *file cũ → mới*), dùng chung tài liệu / từ điển V3 / mẫu SQL, 2 app chạy song song khi thay thế dần.
