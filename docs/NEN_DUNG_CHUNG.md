@@ -15,6 +15,7 @@
 ## ✅ CHỐT Tổ chức dự án (anh 30/12): app mới ở **cùng repo, thư mục `v2/`**
 - App mới (Tủ hồ sơ V2) đặt trong **`v2/` cùng repo** — dễ kế thừa "đáp án" app cũ (NEN_DUNG_CHUNG là bản đồ *file cũ → mới*), dùng chung tài liệu / từ điển V3 / mẫu SQL, 2 app chạy song song khi thay thế dần.
 - **Cô lập bắt buộc:** `v2/` có **tool + tài liệu + luật riêng**; công cụ app cũ (`kiem.py`, `bando.py`, `hoiquy`, luật `?v=`, CLAUDE.md) **KHÔNG quét `v2/`** và ngược lại — 2 bên không giẫm chân nhau.
+- **Thư mục Drive RIÊNG (anh 30/12):** app mới đồng bộ vào **1 thư mục Drive riêng**, tách hẳn folder app cũ → nghịch/thử không đụng dữ liệu đang chạy (an toàn giai đoạn dev).
 - **Tách ra repo riêng về sau** (git subtree, giữ lịch sử) khi app mới đã chín / bắt đầu thay hẳn app cũ.
 - **Luật bảo mật giữ nguyên:** repo công khai → không dữ liệu thật / schema HTNV; phép thử dùng dữ liệu giả.
 
