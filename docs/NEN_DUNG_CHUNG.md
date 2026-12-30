@@ -33,6 +33,19 @@ Tách để mỗi lớp đồng bộ 1 kiểu, cô lập bài toán khó:
 - **Tách ra repo riêng về sau** (git subtree, giữ lịch sử) khi app mới đã chín / bắt đầu thay hẳn app cũ.
 - **Luật bảo mật giữ nguyên:** repo công khai → không dữ liệu thật / schema HTNV; phép thử dùng dữ liệu giả.
 
+## 🔶 Lưu VĂN BẢN mini app (iPhone) — LÕI QUAN TRỌNG NHẤT của mini app (anh 30/12, đang bàn)
+> **App cũ (đọc code 99ia/02-nen/36):** lưu 3 tầng rời — sổ `kpdf_so` + blob `kpdf_g_<loai>_<ky>` (IndexedDB store `f`) + file Drive (`slGhiBlob`→driveId); xóa = tombstone `M.S.xoa`. **Lỗi gốc:** ① mồ côi khi xóa chéo máy (2 đường xóa gopChiMuc cũ / DBN mới không nhất quán); ② IndexedDB lỗi → blob rơi RAM `khoTam` → đóng app MẤT (chỉ mục còn); ③ `drive.file` hẹp không thấy file ngoài; ④ lệch chỉ mục khi đổi tên thư mục Drive (tham chiếu theo TÊN).
+> **Ràng buộc iOS:** IndexedDB bị XÓA sau ~7 ngày không mở (ITP); PWA bị kill khi chuyển nền (upload đứt); hạn mức nhỏ + Safari kill tab khi ngốn RAM; không background sync tin cậy; Safari cũ lỗi lưu Blob.
+> **Thiết kế (tránh lỗi cũ + chịu iPhone):**
+> 1. **Drive = sự thật tuyệt đối; local chỉ cache** → mất cache (iOS xóa) tải lại, KHÔNG mất văn bản.
+> 2. **"Lưu xong = Drive ĐÃ XÁC NHẬN":** thêm văn bản → ghi local + hàng đợi chờ-đẩy **BỀN**, chỉ đánh dấu an toàn khi Drive OK; PWA kill giữa chừng → mở lại **tự đẩy tiếp** (idempotent). Hiện trạng ⏳ chờ / ✓ đã lên Drive.
+> 3. **Cache local có hạn** (gần/đang mở + hàng chờ); còn lại tải Drive khi cần.
+> 4. **Kỹ thuật cứng:** lưu **ArrayBuffer** (không Blob); xin `navigator.storage.persist()`; nén ảnh khi chụp; chặn file quá to.
+> 5. **Đồng bộ foreground** (mở/quay lại), debounce, nối lại được — không dựa background iOS.
+> 6. **PDF mở từng trang** (pdf.js lazy) — không nạp cả file to vào RAM (tránh Safari kill tab).
+> 7. **Chung:** atomic (metadata+blob 1 giao dịch) · 1 đường ghi/xóa · tham chiếu bằng **ID** (đổi tên không lệch).
+> **Khác cốt lõi với app cũ:** KHÔNG bao giờ coi là đã lưu nếu Drive chưa nhận (bỏ kiểu âm thầm giữ RAM `khoTam`).
+
 ## Nhóm 1 — LƯU & ĐỒNG BỘ
 | Phần | App cũ (file) + điểm mạnh/yếu | Hướng mới đề xuất | TT |
 |---|---|---|---|
@@ -94,3 +107,4 @@ Tách để mỗi lớp đồng bộ 1 kiểu, cô lập bài toán khó:
 1. **Đi từng nhóm/phần**, anh nêu ý → em phản biện + đề xuất → chốt hướng (✅).
 2. Chốt xong mới xếp **thứ tự dựng** (nền trước: Lưu/Đồng bộ → Danh bạ/Cây → Scan/Kho PDF → UI khung → Xuất/Mẫu).
 3. **Không code tới khi anh duyệt từng phần + nhắn "code".**
+4. **Sau khi chốt nền → DEMO giao diện mới (anh 30/12):** mockup xem được (chưa nối dữ liệu) — **linh hoạt · hiện đại · có điểm nhấn riêng** (không nhạt như app cũ). Anh duyệt phong cách trước khi dựng thật. Dự kiến dựng dạng trang xem được để anh bấm thử.
