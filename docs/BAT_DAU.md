@@ -25,7 +25,7 @@
 - Gộp xong: `git fetch -q origin main && git checkout -q -B <nhánh> origin/main && git push -q -f -u origin <nhánh>`.
 
 ## 3. Trạng thái — BẮT ĐẦU Ở ĐÂY (cập nhật 15/10/2026)
-- **`main` = 3.697** — Nạp 1 file Mẫu 31 mới (gồm điểm GD + TK 105) thay bộ 3 file; vẫn nạp được bộ cũ. Trước: 3.696.
+- **`main` = 3.698** — Nạp Mẫu 31: ô Kiểm tra báo rõ đọc đúng “Mẫu 31 mới” + đếm khách có sổ 105 / số tổ (tiền đề trước khi bỏ Mẫu 18). Trước: 3.697.
 - **Sổ chung App ↔ Giao ban** (tên cũ "Tèo" bỏ 01/11; vai + nhật ký vai `docs/nhat_ky/`): đọc `docs/PHOI_HOP_CHUNG.md` trước khi đụng nạp file / luật số liệu chung / điểm GD từ 11/2026.
 - **20/10 — 2 tài khoản làm song song:** TK chính làm **🎯 Phân bổ KH** (`docs/KE_HOACH_PHAN_BO_KH.md` — đọc **mục 7 phân công file** trước khi sửa chỗ chung); TK phụ làm tiếp các việc dưới.
 - **Việc tiếp (thứ tự):**

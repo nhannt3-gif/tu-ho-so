@@ -734,6 +734,7 @@ function slTrangThai(kq){
   if(cu) return {lop:'vang', chu:'Ô '+slKyChu(kq.ky)+' đã có (nạp '+ngayVNsl((cu.luc||'').slice(0,10))+', '+cu.soDong+' dòng) — tích để THAY, bản cũ vào thùng rác Drive.', ghi:false};
   var cb = kq.canhBao.concat(kq.canKhai ? ['Ngày số liệu do anh khai (trong file không ghi).'] : []);   /* 3.143 */
   var cap = slCapLech(kq.loai, slNgaySo({ky:kq.ky, ngay:kq.ngay})); if(cap) cb = cb.concat([cap]);   /* 3.400 */
+  if(kq.loai==='hstd') cb = [(kq.mau31Moi ? '✓ Mẫu 31 mới — ' : '⚠ Mẫu 31 cũ (thiếu TK 105 / điểm GD) — ')+'đọc được '+(kq.so105||0)+' khách có sổ 105, '+(kq.soTo||0)+' tổ.'].concat(cb);   /* 3.698: báo đọc đủ 105 + tổ */
   return {lop:'ok', chu:cb.length ? cb.join(' ') : 'Đọc đúng.', ghi:true};
 }
 function slXemTruoc(){

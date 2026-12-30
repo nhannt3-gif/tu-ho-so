@@ -13,7 +13,7 @@ const path=require('path');
    const mkFile=(ten, header, rows)=>{ const aoa=[['BÁO CÁO GIẢ'],[],[],[],header].concat(rows);
      const ws=XLSX.utils.aoa_to_sheet(aoa), wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'BCQUERY');
      const buf=XLSX.write(wb, {type:'array', bookType:'xlsx'}); return new File([new Uint8Array(buf)], ten); };
-   const loai=async(ten, header, rows)=>{ const k=await slDocFile(mkFile(ten, header, rows)); return {loai:k.loai||'', loi:k.loi||''}; };
+   const loai=async(ten, header, rows)=>{ const k=await slDocFile(mkFile(ten, header, rows)); return {loai:k.loai||'', loi:k.loi||'', moi:!!k.mau31Moi}; };   /* 3.698: moi = cờ Mẫu 31 mới (có điểm GD + TK 105) */
 
    // ---- ① NHẬN DIỆN ----
    const HKH=['Mã PGD','Mã xã','Mã thôn','Mã tổ','Mã KH','Tên KH','Số khế ước','Tổng dư nợ','Dư nợ trong hạn'];
@@ -48,6 +48,7 @@ const path=require('path');
    ];
    const k=await slDocFile(mkFile('baocao_20260831.xlsx', H, rows)); await slGhi(k);
    o.nap = {loai:k.loai||'', loi:k.loi||'', ky:k.ky||''};
+   o.n105 = {moi:!!k.mau31Moi, so105:k.so105||0, soTo:k.soTo||0};   /* 3.698: xem trước báo đọc được bao nhiêu khách có sổ 105 + bao nhiêu tổ */
    // 105 gắn khách A1 (từ chính Mẫu 31, không cần Mẫu 18)
    if(typeof slDungDanhBa==='function'){ try{ await slDungDanhBa(); }catch(e){} }
    const a1 = (SL_DB && SL_DB.kh && SL_DB.kh['7100000001']) || null;
@@ -69,6 +70,8 @@ const path=require('path');
  ok('nhận diện: Mẫu 18 cũ (điểm GD + 105 + Ngày vay, KHÔNG Lãi suất) → dnct', r.nhanM18.loai==='dnct', JSON.stringify(r.nhanM18));
  ok('nhận diện: Mẫu 31 cũ (Lãi suất, không điểm GD) → hstd', r.nhanM31Cu.loai==='hstd', JSON.stringify(r.nhanM31Cu));
  ok('nạp 1 file Mẫu 31 mới → loại hstd, kỳ 2026-08', r.nap.loai==='hstd' && r.nap.ky==='2026-08', JSON.stringify(r.nap));
+ ok('3.698 cờ Mẫu 31 mới: file mới = true, Mẫu 31 cũ = false', r.nhanM31Moi.moi===true && r.nhanM31Cu.moi===false, 'mới='+r.nhanM31Moi.moi+' cũ='+r.nhanM31Cu.moi);
+ ok('3.698 xem trước báo đọc đủ: 1 khách có sổ 105, 2 tổ', r.n105.moi===true && r.n105.so105===1 && r.n105.soTo===2, JSON.stringify(r.n105));
  ok('TK 105 gắn khách từ chính Mẫu 31 (không cần Mẫu 18)', /4800000001/.test(r.stk) && r.t105===2000000, r.stk+' · '+r.t105);
  ok('điểm GD của tổ lấy từ Mẫu 31 (diemTu=Mẫu 31)', r.diemA==='DGD001|Điểm GD A|Mẫu 31' && /^DGD002\|Mẫu 31/.test(r.diemB), r.diemA+' / '+r.diemB);
  ok('số tổ viên tổ A: tv=2 (2 khách, 1 khách 2 khế ước) · có dư nợ co=2', r.toA==='tv=2 co=2 dn=80000000', r.toA);

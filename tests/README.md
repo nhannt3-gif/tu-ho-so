@@ -333,6 +333,7 @@ python3 tests/taogia.py 25000 tests/gia31 m31   # bộ có Mẫu 31 (2 tháng) t
 | `node tests/t490.js` | 3.692 Nhật ký đồng bộ chặn mất hàng loạt theo từng ngăn (không rác / không dấu xóa); xóa vào rác, gỡ có dấu xóa, mất ít vẫn đẩy. |
 | `node tests/t491.js` | 3.694 Hôm nay › ▤ Dòng: việc chưa xong các ngày trước (≤60 ngày) tự mang sang hôm nay, giữ ngày gốc, báo số; việc xong / quá hạn / dòng trống ở lại; xem ngày cũ không chuyển; không mang trùng. |
 | `node tests/t492.js` | 3.695 Hôm nay › 📜 Tất cả ghi chú (nhóm ngày, tìm, mở ngày) · ♻ Tìm ghi chú đã mất (sao lưu, Drive giả: lich.json phiên bản cũ, file thay đổi) · sao lưu đầu ngày mang ghi chú + Lấy lại · 3.696 📥 gom tất cả về hôm nay (↶, ↩ trả về). |
+| `node tests/t493.js` | 3.698 (mở rộng) + cờ `mau31Moi` (Mẫu 31 mới / cũ) + đếm khách có sổ 105 · số tổ, báo ở ô Kiểm tra bảng xem trước. |
 
 
 

@@ -445,6 +445,12 @@ function slPhanTich(kq, loaiChon){
     d.rows = d.rows.map(gon); d.lap = (d.lap||[]).map(gon); d.truong = d.truong.filter(function(f){ return L.chi.indexOf(f)>=0; }); d.them = {}; }
   kq.rows = d.rows; kq.lap = d.lap; kq.truong = d.truong; kq.bo = d.bo; kq.mauSai = d.mau; kq.them = d.them;
   kq.mau31 = !!(d.them && Object.keys(d.them).length > 40) || d.truong.indexOf('ttMon')>=0;
+  if(L.k==='hstd'){   /* 3.698: Mẫu 31 MỚI (1 truy vấn) = có điểm GD + TK 105 → báo đọc ĐỦ 105 + tổ ở xem trước (yên tâm trước khi bỏ Mẫu 18) */
+    kq.mau31Moi = d.truong.indexOf('diem')>=0 && (d.truong.indexOf('stk')>=0 || d.truong.indexOf('t105')>=0);
+    var _to = Object.create(null), _kh105 = Object.create(null);
+    (d.rows||[]).concat(d.lap||[]).forEach(function(o){ if(o.to) _to[o.to] = 1; if(o.kh && o.stk && String(o.stk).trim()) _kh105[o.kh] = 1; });
+    kq.soTo = Object.keys(_to).length; kq.so105 = Object.keys(_kh105).length;
+  }
   kq.sheet = dau.sheet.ten; kq.hang = dau.r+1;
   if(!d.rows.length && L.k==='khd'){ kq.loi = 'File 3 tháng KHĐ không có dòng dữ liệu nào — anh xuất lại file mẫu 14 “Sao kê món vay N tháng không hoạt động (DL Tháng)”.'; return kq; }   /* 3.90 */
   if(!d.rows.length) kq.canhBao.push('File đúng mẫu “'+L.ten+'” nhưng không có dòng dữ liệu (0 dòng) — vẫn ghi nhận được, vd tháng không có món nào.');

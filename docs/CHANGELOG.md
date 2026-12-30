@@ -4,6 +4,13 @@ Ghi theo từng bản. Chi tiết lỗi/rủi ro và mã số (L1, R1, N1…) xe
 
 ---
 
+## 3.698 — 30/12/2026 — Nạp Mẫu 31: báo rõ đọc đúng “Mẫu 31 mới” + đếm khách có sổ 105 / số tổ
+- **Anh nêu:** cần ghi chú ngay ở bước nạp để biết app nhận đúng Mẫu 31 mới (1 truy vấn, có điểm GD + TK 105) và đọc **đủ** 105 + tổ — tiền đề trước khi bỏ Mẫu 18.
+- `slPhanTich` (js/22-so-lieu.js): file loại `hstd` tính thêm `kq.mau31Moi` (có cột điểm GD + TK 105), `kq.so105` (số khách có số sổ 105), `kq.soTo` (số tổ phân biệt) — chỉ là cờ hiển thị, KHÔNG đổi cách đọc/ghi dữ liệu.
+- `slTrangThai` (js/22k-nap-kt.js): ô **Kiểm tra** của bảng xem trước, với file Mẫu 31, ghi “✓ Mẫu 31 mới — đọc được N khách có sổ 105, M tổ”; Mẫu 31 cũ (thiếu TK 105 / điểm GD) thì nhắc “⚠ Mẫu 31 cũ”.
+- **Chưa đụng Mẫu 18:** bản này chỉ thêm ghi chú; bỏ hẳn Mẫu 18 để bản sau (anh duyệt).
+- **Phép thử:** mở rộng `tests/t493.js` (+2) — cờ `mau31Moi` (mới/cũ), đếm 1 khách có sổ 105 · 2 tổ.
+
 ## 3.697 — 29/12/2026 — Nạp 1 file Mẫu 31 mới (gồm điểm GD + TK 105)
 - **Nguồn:** anh 28–29/12 "phần nạp cũ có 3 file chính, Mẫu 31, 18 và tổ, em nên xuất 1 file thay thế" + "nếu không quá khó nên làm luôn cho tiện". Lấy số liệu từ 1 câu truy vấn hệ thống (Mẫu 31 chi tiết) đã gồm **điểm GD + sổ/dư TK 105 + Ngày xuất**. Đối chiếu file thật 30/11: khớp Mẫu 31 chuẩn từng đồng (25.859 khế ước, dư nợ 758.904.696.648, lãi tồn 2.384.445.478), 0 lặp.
 - **Nhận diện loại (js/22-so-lieu.js):** `hstd` (Mẫu 31) thêm cột bắt buộc `lai suat` + bỏ loại trừ `ma diem giao dich` (luật 3.120 cũ) → Mẫu 31 mới (có điểm GD + Lãi suất) vào đúng Mẫu 31; `dnct` (Mẫu 18) thêm `khong:['lai suat']` → Dư nợ chi tiết hẹp (không có cột Lãi suất, dù đôi khi có Ngày vay) vẫn vào đúng loại; Mẫu 31 cũ (không điểm GD) vẫn nhận đúng. (Chọn `lai suat` chứ không `muc vay`/`ngay vay`: mọi Mẫu 31 đều có Lãi suất, còn Mức vay thì bản tối giản thiếu và Ngày vay thì Dư nợ chi tiết đôi khi có.) 105 app tự đọc từ cột trong Mẫu 31 (không cần Mẫu 18); số tổ viên giữ nguyên cách tính `toKhach`/`toSoTo` (anh chốt đang chính xác).

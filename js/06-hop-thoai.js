@@ -1057,7 +1057,8 @@ function moHuongDan(p){
   var t = document.querySelector('#hop-in .hd-than'); if(t) t.scrollTop = 0;
 }
 /* ✨ CÓ GÌ MỚI — hiện 1 lần khi mở bản mới; bấm dòng nào thì app dẫn tới đúng chỗ đó */
-var CO_GI_MOI = {ban:'3.697', ds:[
+var CO_GI_MOI = {ban:'3.698', ds:[
+  ["📥 Nạp Mẫu 31: ô Kiểm tra (bảng xem trước) báo rõ “✓ Mẫu 31 mới — đọc được N khách có sổ 105, M tổ”, hoặc nhắc nếu là Mẫu 31 cũ thiếu TK 105 / điểm GD — để biết app đọc đúng trước khi nạp", "dhSL('th')"],
   ["📥 Nạp gọn 1 file: Mẫu 31 mới (1 truy vấn hệ thống) đã gồm điểm GD + sổ/dư TK 105 → thay cả Mẫu 31 + Mẫu 18 + Danh sách tổ. Vẫn nạp được bộ nhiều file như cũ", "dhSL('th')"],
   ["📥 Hôm nay › 📜 › Gom về hôm nay: đưa mọi ghi chú các ngày trước về hôm nay (giữ ngày gốc, ↶ / ↩ trả về được)", "dhSL('homNay')"],
   ["📜 Hôm nay: xem tất cả ghi chú mọi ngày (tìm chữ, bấm mở đúng ngày) · ♻ tìm ghi chú đã mất từ sao lưu / Drive", "dhSL('homNay')"],
@@ -1071,9 +1072,9 @@ var CO_GI_MOI = {ban:'3.697', ds:[
   ["🧹 Scan CCCD: gỡ dòng thừa Lập chỉ mục tạo từ từng file Drive (… - Mặt trước / Mặt sau / CCCD, chưa có mã KH); Lập chỉ mục không dựng bản Scan nữa", "dhSL('scc')"],
   ["📥 Bỏ nhanh khay chờ có cả ở màn Chờ khai (chip chờ khai) và thanh dưới khay chờ; kho riêng gồm cả thư mục Scan (Scan chờ sắp xếp, Hồ sơ vay, Chữ ký - Ảnh khách)", "moChoKhai()"],
   ["🗂 Lập chỉ mục: văn bản chỉ dựng lại từ thư mục Văn bản (KQGD mang dấu cũ không còn thành văn bản) · 🧹 gỡ các mục đã dựng nhầm — Drive giữ nguyên", "doiNgan(1)"],
-  ["🗂 Lập chỉ mục bỏ qua thư mục kho riêng (Ma trận PDF, Số liệu, _Hệ thống) — không đưa file 10C, KQGD… vào khay chờ", "doiNgan(6)"],
-  ["📥 Khay chờ: 🗑 Bỏ file kho riêng · 🗑 Bỏ các file đang hiện (lọc bằng ô tìm) — bỏ 1 lần, file Drive giữ nguyên", "doiNgan(6)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
+  ["🗂 Lập chỉ mục bỏ qua thư mục kho riêng (Ma trận PDF, Số liệu, _Hệ thống) — không đưa file 10C, KQGD… vào khay chờ", "doiNgan(6)"]],   /* 3.230: chỉ giữ 15 dòng gần nhất — đủ lịch sử ở docs/CHANGELOG.md (tools/bump.py tự cắt) */
   thu:[   /* 3.432 (anh 01/11): HƯỚNG DẪN THỬ — nút mới ở đâu, mới nhất trên cùng (tools/bump.py thêm theo spec 'thu', giữ 20 dòng) */
+    "3.698 · 📥 Nạp & KT › 📥 Nạp file → chọn file Mẫu 31: cột **Kiểm tra** (cuối bảng xem trước) ghi “✓ Mẫu 31 mới — đọc được N khách có sổ 105, M tổ”",
     "3.696 · Hôm nay › 📜 › 📥 Gom về hôm nay → xác nhận: mọi ghi chú cũ hiện ở hôm nay, chữ xám \"từ dd/mm\"",
     "3.696 · Bấm ↶ (hoặc 📜 › ↩ Trả về ngày cũ): ghi chú quay về đúng ngày gốc",
     "3.695 · Hôm nay › 📜 (cạnh ↶): thấy ghi chú mọi ngày, gõ chữ tìm, bấm → mở ngày đó",
@@ -1092,8 +1093,7 @@ var CO_GI_MOI = {ban:'3.697', ds:[
     "3.689 · Tab Văn bản: dải vàng \"N mục Lập chỉ mục lấy nhầm…\" → 🧹 Gỡ → hết dòng KQGD 13/GDX, văn bản thật giữ",
     "3.688 · Khay chờ › 🗑 Bỏ file kho riêng (N) → hỏi → Bỏ: hết các file Ma trận PDF",
     "3.688 · Khay chờ › gõ ô tìm \"10C\" → 🗑 Bỏ các file đang hiện",
-    "3.688 · Dọn kho › 🛟 Sao lưu › So sánh bản trước hôm mất → ♻ Lấy lại … thông tin N mục → văn bản đủ số hiệu, trích yếu, hết chờ khai",
-    "3.687 · Tab Scan › 🗂 Quản lý hồ sơ scan: không còn 🔎 Rà CCCD đã lưu"],
+    "3.688 · Dọn kho › 🛟 Sao lưu › So sánh bản trước hôm mất → ♻ Lấy lại … thông tin N mục → văn bản đủ số hiệu, trích yếu, hết chờ khai"],
   bo:[   /* 3.432 (anh 01/11): CHỨC NĂNG ĐÃ BỎ / THAY THẾ — mới nhất trên cùng (spec 'bo', giữ 20 dòng) */
     "3.665 · Mẫu 10A khung 3 cột × 34 dòng (đánh số dọc qua 2 trang), khóa 4 trang (3.443–3.454) → khung 2 cột đánh số theo trang, khóa 5 trang (anh 16/12)",
     "3.664 · In DS tổ A4 dọc 8 cột → A4 ngang 12 cột (anh 16/12 \"dọc không đủ thì in giấy ngang\")",

@@ -224,6 +224,15 @@ Mục 1 → 11 của bàn giao v1.1 và toàn bộ đợt 0 (lỗi nền). Chi t
 
 > **Dọn 29/11/2026 (K6, `docs/VIEC_CHUNG.md`):** 539 mục "Danh sách thử trên máy thật" / "Ghi chú kỹ thuật" của các bản **trước 3.540** đã chuyển nguyên văn sang `docs/luu_tru/BAN_GIAO_MAY_THAT_DEN_3539.md` (grep vẫn tìm được). File này chỉ giữ các bản từ 3.540.
 
+### Danh sách thử trên máy thật (3.698) — anh ghi Đạt / Chưa
+| # | Việc thử | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| 1 | 📥 Nạp & KT › Nạp file → chọn **Mẫu 31 mới** (1 truy vấn) | Cột **Kiểm tra** (xem trước) ghi “✓ Mẫu 31 mới — đọc được N khách có sổ 105, M tổ” (N, M khớp số thật) | |
+| 2 | Nạp **Mẫu 31 cũ** (không TK 105 / điểm GD) | Cột Kiểm tra ghi “⚠ Mẫu 31 cũ (thiếu TK 105 / điểm GD)” | |
+| 3 | Đối chiếu N (khách có sổ 105) và M (số tổ) với thực tế địa bàn | Đọc đủ, không hụt | |
+
+**Ghi chú kỹ thuật 3.698:** `kq.mau31Moi/so105/soTo` chỉ để hiển thị ở ô Kiểm tra (không ảnh hưởng số liệu). `so105` = số **mã KH** có số sổ 105 không rỗng (gồm cả dòng lặp giữ riêng); `soTo` = số **mã tổ** phân biệt. Mẫu 18 vẫn còn nguyên, chưa bỏ.
+
 ### Danh sách thử trên máy thật (3.697) — anh ghi Đạt / Chưa
 | # | Việc thử | Kết quả mong đợi | Đạt? |
 |---|---|---|---|
