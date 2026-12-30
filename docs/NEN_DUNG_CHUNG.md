@@ -20,6 +20,7 @@ Tách để mỗi lớp đồng bộ 1 kiểu, cô lập bài toán khó:
 2. **SQLite cục bộ — KHÔNG đồng bộ — dựng lại được:** khung nhìn để truy vấn (mô hình A, nhiều mốc). Mất thì dựng lại từ V3 → không có "xung đột DB".
 3. **Dữ liệu quý — Drive — KHẢ BIẾN (chỗ KHÓ duy nhất):** ghi chú, văn bản, scan khai tay, tổ phó / SĐT / tên điểm GD, nhận xét kỳ — thứ KHÔNG có trong V3. Lớp duy nhất cần sync tinh (khóa mềm "1 nơi sửa", chống mất) nhưng **nhỏ**. Khóa gắn **theo thực thể** (mã KH / tổ / món) để sống qua mọi mốc.
 > Mở app = dựng ② từ ①, rồi **phủ chồng ③** lên theo khóa. *(Còn bàn: liệt kê đầy đủ "dữ liệu quý" + khóa từng loại.)*
+> **Chung 2 app (anh 30/12):** Lớp ① + ③ + **danh bạ nhẹ** (mã KH+tên+tổ+xã — app lớn phát / mini đọc) = **nền DÙNG CHUNG** cho cả **app lớn** (số liệu) và **mini app** (iPhone, văn bản nhẹ). Chỉ **Lớp ② (SQLite)** là riêng app lớn; mini app không parse V3. ③ bàn **chung 1 hợp đồng** (format + khóa + sync), cả 2 app cùng theo.
 
 ## ✅ CHỐT Tổ chức dự án (anh 30/12): app mới ở **cùng repo, thư mục `v2/`**
 - App mới (Tủ hồ sơ V2) đặt trong **`v2/` cùng repo** — dễ kế thừa "đáp án" app cũ (NEN_DUNG_CHUNG là bản đồ *file cũ → mới*), dùng chung tài liệu / từ điển V3 / mẫu SQL, 2 app chạy song song khi thay thế dần.
