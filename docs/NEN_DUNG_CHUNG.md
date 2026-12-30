@@ -12,6 +12,12 @@
 - Thêm thư viện SQLite‑WASM → cần đưa vào danh mục QUY_CHUAN §10 (anh duyệt khi code).
 - *Còn bàn:* 1 DB nhiều mốc (chiều "kỳ") hay 1 DB/mốc + attach; nạp V3→SQLite chạy nền (web worker) để không khựng giao diện.
 
+## ✅ CHỐT Tổ chức dự án (anh 30/12): app mới ở **cùng repo, thư mục `v2/`**
+- App mới (Tủ hồ sơ V2) đặt trong **`v2/` cùng repo** — dễ kế thừa "đáp án" app cũ (NEN_DUNG_CHUNG là bản đồ *file cũ → mới*), dùng chung tài liệu / từ điển V3 / mẫu SQL, 2 app chạy song song khi thay thế dần.
+- **Cô lập bắt buộc:** `v2/` có **tool + tài liệu + luật riêng**; công cụ app cũ (`kiem.py`, `bando.py`, `hoiquy`, luật `?v=`, CLAUDE.md) **KHÔNG quét `v2/`** và ngược lại — 2 bên không giẫm chân nhau.
+- **Tách ra repo riêng về sau** (git subtree, giữ lịch sử) khi app mới đã chín / bắt đầu thay hẳn app cũ.
+- **Luật bảo mật giữ nguyên:** repo công khai → không dữ liệu thật / schema HTNV; phép thử dùng dữ liệu giả.
+
 ## Nhóm 1 — LƯU & ĐỒNG BỘ
 | Phần | App cũ (file) + điểm mạnh/yếu | Hướng mới đề xuất | TT |
 |---|---|---|---|
