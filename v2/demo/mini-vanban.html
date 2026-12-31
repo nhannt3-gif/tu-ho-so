@@ -171,14 +171,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .rhead .ti b{font-size:15px;font-weight:750;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rhead .ti span{font-size:12px;color:var(--ink-3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rhead .mn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:20px;color:var(--ink-2);flex:none}
-.rbody{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:16px 16px 8px}
-.page{width:100%;max-width:300px;aspect-ratio:3/4;background:#fff;border-radius:7px;box-shadow:0 8px 28px rgba(16,24,40,.18);padding:26px 24px;margin-bottom:10px}
-.page .hh{text-align:center;margin-bottom:16px}
-.page .hh i{display:block;height:6px;background:#c7cfdb;border-radius:3px;margin:0 auto 7px}
-.page .hh i.a{width:52%;height:9px}.page .hh i.b{width:36%}
-.page p i{display:block;height:5px;background:#dde3ec;border-radius:3px;margin-bottom:8px}
-.page p i.s{width:58%}
-.pageno{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);padding:4px 12px;border-radius:20px;box-shadow:var(--shadow);margin:2px 0 12px}
+.rbody{flex:1;overflow-y:auto;padding:16px}
+/* khối mở trình đọc máy */
+.openrow{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.pvthumb{width:64px;height:82px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 8px;flex:none;box-shadow:var(--shadow)}
+.pvthumb i{display:block;height:3px;background:#dde3ec;border-radius:2px;margin-bottom:4px}.pvthumb i.t{height:5px;width:48%;background:#c3ccd8;margin-bottom:6px}.pvthumb i.s{width:60%}
+.opn{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.opn b{font-size:14.5px;font-weight:750}.opn span{font-size:11.5px;color:var(--ink-3);line-height:1.35}
+.openbtn{margin-top:9px;align-self:flex-start;background:var(--accent);color:#fff;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:10px}
+.infogrid{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 14px;box-shadow:var(--shadow);margin-bottom:14px}
+.inforow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.inforow:last-child{border-bottom:0}
+.inforow .k{color:var(--ink-2);font-weight:600;flex:none}
+.inforow .vv{text-align:right}
+.pglabel{font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.5px;padding:0 2px 2px}
 .thumbs{flex:none;display:flex;gap:9px;overflow-x:auto;padding:10px 14px;background:var(--surface);border-top:1px solid var(--line)}
 .thumbs::-webkit-scrollbar{height:0}
 .thumb{flex:none;width:52px;height:66px;border-radius:7px;background:#fff;border:2px solid var(--line);position:relative;box-shadow:var(--shadow);padding:7px 6px}
@@ -186,6 +192,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .thumb i.s{width:60%}
 .thumb.sel{border-color:var(--accent)}
 .thumb .ck{position:absolute;top:-6px;right:-6px;width:19px;height:19px;border-radius:50%;background:var(--surface-3);border:2px solid var(--surface);display:grid;place-items:center;font-size:11px;color:transparent}
+#thumbs:not(.selmode) .ck{display:none}
 .thumb.sel .ck{background:var(--accent);color:#fff}
 .thumb .pn{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9px;font-weight:700;color:var(--ink-3)}
 .rfoot{flex:none;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:9px 6px 24px}
@@ -307,15 +314,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
       </div>
       <div class="selbar" id="selbar">Đã chọn <b id="selN">0</b> trang</div>
       <div class="rbody">
-        <div class="pageno" id="rPageNo">Trang 1 / 3</div>
-        <div class="page">
-          <div class="hh"><i class="a"></i><i class="b"></i></div>
-          <p><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i></p>
+        <div class="openrow">
+          <div class="pvthumb"><i class="t"></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div>
+          <div class="opn"><b>Đọc bằng trình xem của máy</b><span>Zoom, cuộn, tìm chữ như Files / Safari trên iPhone — nhẹ & quen tay</span><button class="openbtn" id="openNative">▶ Mở trình đọc</button></div>
         </div>
+        <div class="infogrid" id="rInfo"></div>
+        <div class="pglabel" id="rPgLabel">Các trang</div>
       </div>
       <div class="thumbs" id="thumbs"></div>
       <div class="rfoot">
-        <button id="actSend" disabled><span class="ic">⤴</span>Gửi trang chọn</button>
+        <button id="actSend"><span class="ic">⤴</span>Gửi trang chọn</button>
         <button id="actCrop"><span class="ic">⎚</span>Chụp 1 đoạn</button>
         <button id="actEdit" class="key"><span class="ic">✎</span>Sửa thông tin</button>
         <button id="actMore"><span class="ic">⋯</span>Thêm</button>
@@ -441,32 +449,45 @@ document.getElementById('moreCancel').addEventListener('click',function(){ close
 document.querySelectorAll('#moreSheet .aopt').forEach(function(a){ a.addEventListener('click',function(){ closeSheets(); toast('Thao tác (demo)'); }); });
 
 /* ===== MỞ MÀN ĐỌC ===== */
-var reader=document.getElementById('reader'), sel={};
+var reader=document.getElementById('reader'), sel={}, selMode=false, curDoc=null, thumbsEl=document.getElementById('thumbs');
 document.getElementById('view-vanban').addEventListener('click',function(e){
   var d=e.target.closest('.doc'); if(!d)return;
   var o=DOCS.filter(function(x){return x.id==d.getAttribute('data-id');})[0]; openReader(o);
 });
+function irow(k,v){ return '<div class="inforow"><span class="k">'+k+'</span><span class="vv">'+v+'</span></div>'; }
 function openReader(o){
+  curDoc=o;
   document.getElementById('rTtl').textContent=o.nm;
   document.getElementById('rSub').textContent=o.ent+' · '+o.loai+' · '+o.trang+(o.kind==='img'?' ảnh':' trang');
-  document.getElementById('rPageNo').textContent='Trang 1 / '+o.trang;
-  sel={}; updateSel();
+  document.getElementById('rInfo').innerHTML=
+     irow('Gắn hồ sơ','<b>'+o.ent+'</b>')+irow('Loại',o.loai)
+    +irow(o.kind==='img'?'Số ảnh':'Số trang',o.trang)+irow('Dung lượng',o.sz)
+    +irow('Nguồn',o.nguon+' · '+o.gio)+irow('Trạng thái',stHtml(o.st));
+  document.getElementById('rPgLabel').textContent=(o.kind==='img'?'Các ảnh':'Các trang')+' ('+o.trang+')';
   var th=''; for(var i=1;i<=o.trang;i++){ th+='<div class="thumb" data-p="'+i+'"><i class="s"></i><i></i><i></i><i class="s"></i><span class="ck">✓</span><span class="pn">'+i+'</span></div>'; }
-  document.getElementById('thumbs').innerHTML=th;
-  reader.classList.add('on');
+  thumbsEl.innerHTML=th; exitSel(); reader.classList.add('on');
 }
 function updateSel(){
   var n=Object.keys(sel).length;
   document.getElementById('selN').textContent=n;
-  document.getElementById('selbar').classList.toggle('on',n>0);
-  var sb=document.getElementById('actSend'); sb.disabled=n===0; sb.classList.toggle('key',n>0);
+  document.getElementById('actSend').lastChild.textContent=selMode?(n>0?'Gửi '+n+' trang':'Chọn trang'):'Gửi trang chọn';
 }
-document.getElementById('thumbs').addEventListener('click',function(e){ var t=e.target.closest('.thumb'); if(!t)return;
-  var p=t.getAttribute('data-p'); if(sel[p]){delete sel[p];t.classList.remove('sel');}else{sel[p]=1;t.classList.add('sel');} updateSel();
-});
+function enterSel(){ selMode=true; sel={}; thumbsEl.classList.add('selmode');
+  document.getElementById('selbar').classList.add('on');
+  document.getElementById('selbar').innerHTML='Chạm trang để chọn · <b id="selN">0</b> — chạm đây để Hủy';
+  updateSel(); toast('Chọn trang cần gửi'); }
+function exitSel(){ selMode=false; sel={}; thumbsEl.classList.remove('selmode');
+  thumbsEl.querySelectorAll('.thumb').forEach(function(t){t.classList.remove('sel');});
+  document.getElementById('selbar').classList.remove('on'); updateSel(); }
+thumbsEl.addEventListener('click',function(e){ var t=e.target.closest('.thumb'); if(!t)return; var p=t.getAttribute('data-p');
+  if(selMode){ if(sel[p]){delete sel[p];t.classList.remove('sel');}else{sel[p]=1;t.classList.add('sel');} updateSel(); }
+  else { toast('▶ Mở trình đọc của máy — '+(curDoc&&curDoc.kind==='img'?'ảnh ':'trang ')+p); } });
+document.getElementById('selbar').addEventListener('click',exitSel);
 document.getElementById('rBack').addEventListener('click',function(){ reader.classList.remove('on'); });
-document.getElementById('actSend').addEventListener('click',function(){ toast('⤴ Gửi '+Object.keys(sel).length+' trang đã chọn (demo)'); });
-document.getElementById('actCrop').addEventListener('click',function(){ toast('⎚ Chọn vùng để chụp 1 đoạn (demo)'); });
+document.getElementById('openNative').addEventListener('click',function(){ toast('▶ Mở bằng trình đọc PDF của iPhone (QuickLook)'); });
+document.getElementById('actSend').addEventListener('click',function(){
+  if(!selMode){ enterSel(); } else { var n=Object.keys(sel).length; if(n>0){ toast('⤴ Gửi '+n+' trang đã chọn (demo)'); exitSel(); } else exitSel(); } });
+document.getElementById('actCrop').addEventListener('click',function(){ toast('⎚ Mở trình đọc để khoanh & chụp 1 đoạn (demo)'); });
 document.getElementById('actEdit').addEventListener('click',function(){ openSheet('editSheet'); });
 document.getElementById('rMenu').addEventListener('click',function(){ openSheet('moreSheet'); });
 document.getElementById('actMore').addEventListener('click',function(){ openSheet('moreSheet'); });
