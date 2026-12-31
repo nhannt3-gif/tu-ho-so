@@ -209,7 +209,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <!-- TAB 2: PHÂN LOẠI -->
       <div class="pane" id="p2">
         <div class="row c3">
-          <div class="fld"><label>Số, ký hiệu</label><input id="iSo" value="0045/DEMO-HD" inputmode="text" oninput="soHieuGo(this);capTuSo(this.value)" placeholder="vd: 0045hd nhcs"></div>
+          <div class="fld"><label>Số, ký hiệu</label><input id="iSo" value="0045/DEMO-HD" inputmode="text" oninput="soHieuGo(this);capTuSo(this.value)" onblur="chuanHoaSo(this)" placeholder="vd: 0045hd nhcs"></div>
           <div class="fld"><label>Ngày ban hành</label><input id="iNgay" value="25/12/2026" inputmode="numeric" maxlength="10" oninput="ngayGo(this)" placeholder="25/12/2026"></div>
           <div class="fld"><label>Loại <span class="hint">tự suy</span></label>
             <select id="iLoai"><option>Hướng dẫn</option><option>Quyết định</option><option>Thông báo</option><option>Kế hoạch</option><option>Công văn</option><option>Nghị định</option><option>Thông tư</option></select>
@@ -344,10 +344,24 @@ function suyCap(so){
 function capTuSo(so){
   var i=suyCap(so), btns=document.querySelectorAll('#capseg button'), note=document.getElementById('capnote');
   if(i>=0){ btns.forEach(function(b){b.className='';}); btns[i].className='on c'+i; }
-  var s=so.toUpperCase(), mem=/NHCS/.test(s.replace(/[^A-ZĐ0-9]/g,'')) && !/[-\/]NHCS|NHCS-/.test(s);
   note.innerHTML = i<0
     ? '<b style="color:var(--warn)">Số hiệu đặc thù — chưa có quy tắc.</b> Anh chọn cấp, máy ghi nhớ ký hiệu này.'
-    : '<b>Máy nhận: '+CAPTEN[i]+'</b> từ ký hiệu'+(i===1&&mem?' · <i>viết liền thiếu gạch vẫn nhận</i>':'')+'.';
+    : '<b>Máy nhận: '+CAPTEN[i]+'</b> từ ký hiệu.';
+}
+/* chuẩn hóa số hiệu về đúng chuẩn CÓ GẠCH (ghi thiếu gạch = sai → tự sửa) */
+var LOAI_KH=['QĐ','HD','KH','TB','BC','TT','NĐ','NQ','CT','TTR','CV','QC'];
+function chuanGach(so){
+  var i=so.indexOf('/'); if(i<0) return so;
+  var dau=so.slice(0,i+1), x=so.slice(i+1).toUpperCase().replace(/[\s-]/g,'');
+  var m=x.match(/^NHCS([A-ZĐ]{2,6})$/); if(m) return dau+'NHCS-'+m[1];          /* NHCSKHTD → NHCS-KHTD */
+  for(var j=0;j<LOAI_KH.length;j++){ var L=LOAI_KH[j];
+    if(x.indexOf(L)===0 && x.slice(L.length).indexOf('NHCS')===0) return dau+L+'-'+x.slice(L.length); }  /* HDNHCS → HD-NHCS */
+  return so;
+}
+function chuanHoaSo(el){
+  var cu=el.value, moi=chuanGach(cu);
+  if(moi!==cu){ el.value=moi; toast('Đã sửa số hiệu về chuẩn (thêm gạch): '+cu+' → '+moi); }
+  capTuSo(el.value);
 }
 /* kế thừa: dòng 💡 hướng dẫn + ví dụ theo ô đang gõ */
 var SG={
