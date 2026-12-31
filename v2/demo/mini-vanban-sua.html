@@ -217,15 +217,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
         </div>
 
         <div class="fld" style="margin-bottom:13px">
-          <label>Cấp ban hành <span class="hint">· gợi ý từ số hiệu, sửa được</span></label>
-          <div class="capseg" id="capseg">
-            <button data-c="0"><span class="d c0"></span>TW ngoại ngành</button>
-            <button data-c="1" class="on c1"><span class="d c1"></span>TW NHCS</button>
-            <button data-c="2"><span class="d c2"></span>Tỉnh</button>
-            <button data-c="3"><span class="d c3"></span>PGD</button>
-            <button data-c="4"><span class="d c4"></span>Xã</button>
-          </div>
-          <div class="capnote" id="capnote"><b>Máy gợi ý: TW NHCS</b> (ký hiệu <i>HD-NHCS</i>). PGD / Xã chưa có quy tắc — anh chọn tay, máy ghi nhớ dần.</div>
+          <label>Cấp ban hành <span class="hint">· máy gợi ý, không chắc thì chọn tay</span></label>
+          <select id="iCap">
+            <option value="0">— Chờ xác nhận —</option>
+            <option value="1">1 · TW ngoài ngành</option>
+            <option value="2" selected>2 · TW NHCS</option>
+            <option value="3">3 · Chính quyền tỉnh</option>
+            <option value="4">4 · NHCS tỉnh</option>
+            <option value="5">5 · PGD</option>
+            <option value="6">6 · Xã, phường</option>
+          </select>
+          <div class="capnote" id="capnote"><b>Máy nhận: 2 · TW NHCS</b> từ ký hiệu.</div>
         </div>
 
         <div class="fld" style="margin-bottom:13px">
@@ -331,22 +333,30 @@ function ngayGo(el){
   el.value=v;
 }
 /* suy CẤP từ số hiệu — khớp MỀM (bỏ dấu), bền với số hiệu đặc thù như 11265/HDNHCS */
-var CAPTEN=['TW ngoại ngành','TW NHCS','Tỉnh','PGD','Xã'];
+/* 6 cấp — rút gọn từ bảng luật ký hiệu (tài liệu tham khảo). Trả: 1..6 = cấp · -1 trùng 2/4 · -2 cần địa danh · 0 chưa nhận */
+var CAPTEN={1:'TW ngoài ngành',2:'TW NHCS',3:'Chính quyền tỉnh',4:'NHCS tỉnh',5:'PGD',6:'Xã, phường'};
 function suyCap(so){
-  var s=String(so||'').toUpperCase(), k=s.replace(/[^A-ZĐ0-9]/g,'');          /* bỏ / - space */
-  if(k.length<3) return -1;
-  /* TW ngoại ngành: có /NĂM/ (06/2026/…) hoặc cơ quan ngoài ngành */
-  if(/\/(19|20)\d{2}\//.test(s) || /(CP|TTG|QH\d*|UBTVQH|NHNN|BTC|BLĐTBXH|BNV|BYT|BGDĐT|BKHĐT|TTCP|VPCP)$/.test(k) || /(NĐCP|TTNHNN|QĐTTG|NQCP|CTTTG)/.test(k)) return 0;
-  if(/KHTD|KHNV/.test(k)) return 2;                                            /* Tỉnh: NHCS-KHNV (cũ) + NHCS-KHTD (đổi sau) — anh xác nhận */
-  if(/NHCS|HĐQT/.test(k)) return 1;                                            /* NHCSXH TW — khớp cả HDNHCS viết liền */
-  return -1;                                                                   /* đặc thù → chưa nhận */
+  var s=String(so||'').toUpperCase(), k=s.replace(/[^A-ZĐ0-9]/g,'');
+  if(k.length<3) return 0;
+  if(/VBTTNHCS/.test(k)) return 2;                                             /* liên tịch NHCS TW */
+  if(/\/(19|20)\d{2}\//.test(s) || /(NĐCP|QĐTTG|TTNHNN|QH\d+|UBTVQH\d*|NQCP|CTTTG|VPTW)/.test(k) || /TTB[A-ZĐ]{1,5}/.test(k)) return 1;
+  if(/(VBLT|TBLN|VBLN)/.test(k)) return 4;                                     /* liên tịch/liên ngành tỉnh */
+  if(/GMBĐD|GMBDD/.test(k)) return 6;                                          /* giấy mời BĐD xã */
+  if(/BĐDHĐQT|BDDHĐQT|BĐDHDQT|BDDHDQT/.test(k)) return 3;                      /* xét TRƯỚC HĐQT (vì chứa HĐQT) */
+  if(/HĐQT|HDQT/.test(k)) return 2;
+  if(/PGD/.test(k)) return 5;
+  if(/NHCSKHTD|NHCSHCTC/.test(k)) return 4;                                    /* Chi nhánh tỉnh */
+  if(/HDNHCS|NHCS(TDNN|TDSV|QLN|QLRR|KTTC|TCCB|VP|PC)|CNTT|CĐNHCS|CDNHCS/.test(k)) return 2;
+  if(/(QĐNHCS|QDNHCS|TBNHCS|KHNHCS|CVNHCS|NHCSKTNB|NHCSKHNV)/.test(k)) return -1;  /* trùng cấp 2 ↔ 4 */
+  if(/UBND|HĐND|HDND/.test(k)) return -2;                                      /* cần địa danh: Tây Ninh→3, xã→6 */
+  return 0;
 }
 function capTuSo(so){
-  var i=suyCap(so), btns=document.querySelectorAll('#capseg button'), note=document.getElementById('capnote');
-  if(i>=0){ btns.forEach(function(b){b.className='';}); btns[i].className='on c'+i; }
-  note.innerHTML = i<0
-    ? '<b style="color:var(--warn)">Số hiệu đặc thù — chưa có quy tắc.</b> Anh chọn cấp, máy ghi nhớ ký hiệu này.'
-    : '<b>Máy nhận: '+CAPTEN[i]+'</b> từ ký hiệu.';
+  var i=suyCap(so), sel=document.getElementById('iCap'), note=document.getElementById('capnote');
+  if(i>=1){ sel.value=String(i); note.innerHTML='<b>Máy nhận: '+i+' · '+CAPTEN[i]+'</b> từ ký hiệu.'; }
+  else if(i===-1){ sel.value='0'; note.innerHTML='<b style="color:var(--warn)">Trùng cấp 2 (TW NHCS) ↔ 4 (NHCS tỉnh).</b> Để AI đọc tên cơ quan / dãy số — hoặc anh chọn tay.'; }
+  else if(i===-2){ sel.value='0'; note.innerHTML='<b style="color:var(--warn)">UBND / HĐND — cần địa danh.</b> "Tây Ninh" → Chính quyền tỉnh; tên xã/phường → Xã. Anh xác nhận.'; }
+  else { sel.value='0'; note.innerHTML='Chưa nhận ra cấp — anh chọn tay, máy ghi nhớ ký hiệu này.'; }
 }
 /* chuẩn hóa số hiệu về đúng chuẩn CÓ GẠCH (ghi thiếu gạch = sai → tự sửa) */
 var LOAI_KH=['QĐ','HD','KH','TB','BC','TT','NĐ','NQ','CT','TTR','CV','QC'];
@@ -405,15 +415,12 @@ cmpRows('off');
 document.getElementById('bOff').onclick=function(){ cmpRows('off'); toast('🔍 Đã đọc offline (trong máy). Scan tay nên trích yếu chưa rõ — thử AI.'); };
 document.getElementById('bAi').onclick=function(){ cmpRows('ai'); toast('✨ Gửi ảnh đầu trang cho AI… đã nhận đủ số hiệu · ngày · trích yếu (anh soát lại).'); };
 
-/* cấp */
-document.querySelectorAll('#capseg button').forEach(function(b){ b.onclick=function(){
-  document.querySelectorAll('#capseg button').forEach(function(x){x.className='';});
-  b.className='on c'+b.getAttribute('data-c');
-  var ten=b.textContent.trim();
-  document.getElementById('capnote').innerHTML = (b.getAttribute('data-c')>='3')
-    ? 'Anh chọn tay <b>'+ten+'</b> — máy sẽ ghi nhớ ký hiệu này để lần sau tự gợi ý.'
-    : '<b>Máy gợi ý: '+ten+'</b> theo ký hiệu số hiệu.';
-};});
+/* cấp — anh chọn tay ở sổ */
+document.getElementById('iCap').addEventListener('change',function(){
+  var t=this.options[this.selectedIndex].text;
+  if(this.value!=='0'){ toast('Chọn cấp: '+t+' — máy ghi nhớ ký hiệu này');
+    document.getElementById('capnote').innerHTML='Anh chọn tay: <b>'+t+'</b> · máy ghi nhớ cho lần sau.'; }
+});
 
 /* hashtag */
 var TAGS=['HSSV','HN','HCN','GQVL','NS&VSMT','Xử lý rủi ro','Tổ TK&VV','Giao dịch xã','Huy động vốn'];
