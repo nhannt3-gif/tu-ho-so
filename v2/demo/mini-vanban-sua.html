@@ -337,7 +337,7 @@ function suyCap(so){
   if(k.length<3) return -1;
   /* TW ngoại ngành: có /NĂM/ (06/2026/…) hoặc cơ quan ngoài ngành */
   if(/\/(19|20)\d{2}\//.test(s) || /(CP|TTG|QH\d*|UBTVQH|NHNN|BTC|BLĐTBXH|BNV|BYT|BGDĐT|BKHĐT|TTCP|VPCP)$/.test(k) || /(NĐCP|TTNHNN|QĐTTG|NQCP|CTTTG)/.test(k)) return 0;
-  if(/KHTD/.test(k)) return 2;                                                 /* Chỉ đạo của Tỉnh */
+  if(/KHTD|KHNV/.test(k)) return 2;                                            /* Tỉnh: NHCS-KHNV (cũ) + NHCS-KHTD (đổi sau) — anh xác nhận */
   if(/NHCS|HĐQT/.test(k)) return 1;                                            /* NHCSXH TW — khớp cả HDNHCS viết liền */
   return -1;                                                                   /* đặc thù → chưa nhận */
 }
