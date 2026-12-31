@@ -209,7 +209,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <!-- TAB 2: PHÂN LOẠI -->
       <div class="pane" id="p2">
         <div class="row c3">
-          <div class="fld"><label>Số, ký hiệu</label><input id="iSo" value="0045/DEMO-HD" inputmode="text" oninput="soHieuGo(this)" placeholder="vd: 0045hd nhcs"></div>
+          <div class="fld"><label>Số, ký hiệu</label><input id="iSo" value="0045/DEMO-HD" inputmode="text" oninput="soHieuGo(this);capTuSo(this.value)" placeholder="vd: 0045hd nhcs"></div>
           <div class="fld"><label>Ngày ban hành</label><input id="iNgay" value="25/12/2026" inputmode="numeric" maxlength="10" oninput="ngayGo(this)" placeholder="25/12/2026"></div>
           <div class="fld"><label>Loại <span class="hint">tự suy</span></label>
             <select id="iLoai"><option>Hướng dẫn</option><option>Quyết định</option><option>Thông báo</option><option>Kế hoạch</option><option>Công văn</option><option>Nghị định</option><option>Thông tư</option></select>
@@ -329,6 +329,25 @@ function ngayGo(el){
   if(d.length>4) v=d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4);
   else if(d.length>2) v=d.slice(0,2)+'/'+d.slice(2);
   el.value=v;
+}
+/* suy CẤP từ số hiệu — khớp MỀM (bỏ dấu), bền với số hiệu đặc thù như 11265/HDNHCS */
+var CAPTEN=['TW ngoại ngành','TW NHCS','Tỉnh','PGD','Xã'];
+function suyCap(so){
+  var s=String(so||'').toUpperCase(), k=s.replace(/[^A-ZĐ0-9]/g,'');          /* bỏ / - space */
+  if(k.length<3) return -1;
+  /* TW ngoại ngành: có /NĂM/ (06/2026/…) hoặc cơ quan ngoài ngành */
+  if(/\/(19|20)\d{2}\//.test(s) || /(CP|TTG|QH\d*|UBTVQH|NHNN|BTC|BLĐTBXH|BNV|BYT|BGDĐT|BKHĐT|TTCP|VPCP)$/.test(k) || /(NĐCP|TTNHNN|QĐTTG|NQCP|CTTTG)/.test(k)) return 0;
+  if(/KHTD/.test(k)) return 2;                                                 /* Chỉ đạo của Tỉnh */
+  if(/NHCS|HĐQT/.test(k)) return 1;                                            /* NHCSXH TW — khớp cả HDNHCS viết liền */
+  return -1;                                                                   /* đặc thù → chưa nhận */
+}
+function capTuSo(so){
+  var i=suyCap(so), btns=document.querySelectorAll('#capseg button'), note=document.getElementById('capnote');
+  if(i>=0){ btns.forEach(function(b){b.className='';}); btns[i].className='on c'+i; }
+  var s=so.toUpperCase(), mem=/NHCS/.test(s.replace(/[^A-ZĐ0-9]/g,'')) && !/[-\/]NHCS|NHCS-/.test(s);
+  note.innerHTML = i<0
+    ? '<b style="color:var(--warn)">Số hiệu đặc thù — chưa có quy tắc.</b> Anh chọn cấp, máy ghi nhớ ký hiệu này.'
+    : '<b>Máy nhận: '+CAPTEN[i]+'</b> từ ký hiệu'+(i===1&&mem?' · <i>viết liền thiếu gạch vẫn nhận</i>':'')+'.';
 }
 /* kế thừa: dòng 💡 hướng dẫn + ví dụ theo ô đang gõ */
 var SG={
