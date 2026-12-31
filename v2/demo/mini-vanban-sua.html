@@ -59,7 +59,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
 .tabs button.on .n{background:var(--accent);color:#fff}
 
-.fbody{flex:1;overflow-y:auto;padding:15px 16px}
+.fbody{flex:1;overflow-y:auto;padding:0 16px 15px}
+.sghd{position:sticky;top:0;z-index:3;margin:0 -16px 13px;padding:8px 16px;background:var(--accent-weak);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--ink-2);line-height:1.4}
+.sghd b{color:var(--accent)} .sghd .vd{color:var(--ink-3)} .sghd kbd{font-family:inherit;background:var(--surface);border:1px solid var(--line-2);border-radius:4px;padding:0 5px;font-size:10.5px}
 .pane{display:none}.pane.on{display:block}
 .row{display:grid;gap:9px;margin-bottom:13px}
 .row.c3{grid-template-columns:1.2fr 1fr 1fr}
@@ -189,6 +191,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     </div>
 
     <div class="fbody">
+      <div class="sghd" id="sghd">💡 <b>Mẹo</b> — gõ nhanh, app tự chèn dấu · <kbd>Enter</kbd> sang ô kế · <kbd>Ctrl+Enter</kbd> Lưu</div>
       <!-- TAB 1: NHẬN DẠNG -->
       <div class="pane on" id="p1">
         <div class="readbtns">
@@ -206,8 +209,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <!-- TAB 2: PHÂN LOẠI -->
       <div class="pane" id="p2">
         <div class="row c3">
-          <div class="fld"><label>Số, ký hiệu</label><input id="iSo" value="0045/DEMO-HD"></div>
-          <div class="fld"><label>Ngày ban hành</label><input id="iNgay" value="25/12/2026"></div>
+          <div class="fld"><label>Số, ký hiệu</label><input id="iSo" value="0045/DEMO-HD" inputmode="text" oninput="soHieuGo(this)" placeholder="vd: 0045hd nhcs"></div>
+          <div class="fld"><label>Ngày ban hành</label><input id="iNgay" value="25/12/2026" inputmode="numeric" maxlength="10" oninput="ngayGo(this)" placeholder="25/12/2026"></div>
           <div class="fld"><label>Loại <span class="hint">tự suy</span></label>
             <select id="iLoai"><option>Hướng dẫn</option><option>Quyết định</option><option>Thông báo</option><option>Kế hoạch</option><option>Công văn</option><option>Nghị định</option><option>Thông tư</option></select>
           </div>
@@ -311,6 +314,38 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 
 <script>
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on');},2200);}
+
+/* ===== kế thừa app cũ: gõ số hiệu tự thêm / và - (bản 3.72) ===== */
+function soHieuGo(el){
+  var v=el.value, cu=v, cuoi=el.selectionStart===cu.length;
+  if(v.indexOf('/')<0) v=v.replace(/^(\d+)\s*([A-Za-zÀ-ỹĐđ])/,'$1/$2');          /* 0045hd → 0045/hd */
+  var i=v.indexOf('/');
+  if(i>=0) v=v.slice(0,i+1)+v.slice(i+1).replace(/\s+/g,'-').toUpperCase();        /* sau / : viết hoa, space → - */
+  if(v!==cu){ el.value=v; if(cuoi) el.setSelectionRange(v.length,v.length); }
+}
+/* kế thừa: gõ ngày liền 25122026 → 25/12/2026 */
+function ngayGo(el){
+  var d=el.value.replace(/\D/g,'').slice(0,8), v=d;
+  if(d.length>4) v=d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4);
+  else if(d.length>2) v=d.slice(0,2)+'/'+d.slice(2);
+  el.value=v;
+}
+/* kế thừa: dòng 💡 hướng dẫn + ví dụ theo ô đang gõ */
+var SG={
+  iSo:['Gõ liền, app tự chèn <b>/</b> và <b>-</b>','0045hd nhcs → 0045/HD-NHCS'],
+  iNgay:['Gõ ngày/tháng/năm — gõ liền cũng được','25122026 → 25/12/2026'],
+  iLoai:['Tự chọn theo số hiệu; đổi bằng ↑ ↓',''],
+  iTen:['Tên này vào tên file · nút aa/AA chỉnh hoa–thường',''],
+  iTy:['Không bắt buộc — chỉ ghi thêm cho dễ tìm','điều chỉnh kỳ hạn; cho vay ủy thác'],
+  iTag:['Bấm chip chọn/bỏ · gõ Enter tạo thẻ mới','HSSV, GQVL'],
+  iRel:['Gõ số hiệu VB đã có trong tủ, Enter thêm — liên kết 2 chiều','70/QĐ-TTg']
+};
+var SGMAC='💡 <b>Mẹo</b> — gõ nhanh, app tự chèn dấu · <kbd>Enter</kbd> sang ô kế · <kbd>Ctrl+Enter</kbd> Lưu';
+document.querySelector('.fbody').addEventListener('focusin',function(e){
+  var g=SG[e.target.id], el=document.getElementById('sghd'); if(!el) return;
+  el.innerHTML = g ? '💡 '+g[0]+(g[1]?' · <span class="vd">vd: '+g[1]+'</span>':'') : SGMAC;
+});
+document.querySelector('.fbody').addEventListener('focusout',function(){ var el=document.getElementById('sghd'); if(el) el.innerHTML=SGMAC; });
 
 /* tabs */
 document.querySelectorAll('.tabs button').forEach(function(b){ b.onclick=function(){
