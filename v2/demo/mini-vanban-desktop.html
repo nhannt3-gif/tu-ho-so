@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini app · Văn bản — Demo (máy tính)</title>
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f3f5f9; --surface:#ffffff; --surface-2:#f6f8fb; --surface-3:#eef2f7;
+  --ink:#191919; --ink-2:#5b6472; --ink-3:#8a93a3;
+  --line:#e7eaf0; --line-2:#d7dce6;
+  --accent:#1f6fe0; --accent-ink:#fff; --accent-weak:#eaf2fd;
+  --rail:#0f1b33; --rail-ink:#c7d2e6; --rail-ink-2:#8595b5; --rail-active:#1f6fe0; --rail-hover:#18264a;
+  --good:#0a9a2a; --good-weak:#e5f6ea; --bad:#d8372b; --bad-weak:#fdeceb;
+  --warn:#c9850a; --warn-weak:#fdf3df; --warn-bd:#f0c874; --up:#2563eb; --up-weak:#e8effd;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.05);
+  --shadow-lg:0 10px 34px rgba(16,24,40,.16);
+  --r:10px; --t:.15s ease;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --plane:#0b0f17; --surface:#141a24; --surface-2:#11161f; --surface-3:#1b2230;
+  --ink:#eef1f6; --ink-2:#a3adbd; --ink-3:#6f7a8c;
+  --line:#242c3a; --line-2:#2f3848;
+  --accent:#4d94f0; --accent-ink:#06142a; --accent-weak:#14263f;
+  --rail:#0a1120; --rail-ink:#c2cde3; --rail-ink-2:#7384a5; --rail-active:#4d94f0; --rail-hover:#141f38;
+  --good:#3fc156; --good-weak:#12301b; --bad:#f06a63; --bad-weak:#351817;
+  --warn:#e3a838; --warn-weak:#322713; --warn-bd:#5a4617; --up:#6aa6f5; --up-weak:#152339;
+  --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-lg:0 10px 34px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--plane);color:var(--ink);font-size:14px;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:20px;border:2px solid var(--surface)}
+
+.app{display:grid;grid-template-columns:238px 372px 1fr;height:100vh}
+
+/* ===== RAIL ===== */
+.rail{background:var(--rail);color:var(--rail-ink);display:flex;flex-direction:column;overflow:hidden}
+.brand{display:flex;align-items:center;gap:11px;padding:16px 16px 14px}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2b84ff,#0ea5a3);display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+.brand .nm{font-weight:700;color:#fff;font-size:14.5px;line-height:1.15}
+.brand .nm small{display:block;font-weight:500;font-size:11px;color:var(--rail-ink-2)}
+.nav{padding:6px 10px}
+.nav a{display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:8px;color:var(--rail-ink);text-decoration:none;font-weight:600;font-size:13.5px;margin-bottom:2px;position:relative;transition:background var(--t)}
+.nav a .ic{width:20px;text-align:center;font-size:16px}
+.nav a:hover{background:var(--rail-hover);color:#fff}
+.nav a.on{background:linear-gradient(90deg,rgba(31,111,224,.22),rgba(31,111,224,.05));color:#fff}
+.nav a.on::before{content:"";position:absolute;left:-10px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--rail-active)}
+.grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--rail-ink-2);padding:16px 12px 6px;display:flex;justify-content:space-between}
+.fold{flex:1;overflow-y:auto;padding:0 10px}
+.fold a{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:8px;color:var(--rail-ink);text-decoration:none;font-size:13px;font-weight:500;transition:background var(--t)}
+.fold a:hover{background:var(--rail-hover);color:#fff}
+.fold a .ic{font-size:14px}
+.fold a .n{margin-left:auto;font-size:11px;color:var(--rail-ink-2)}
+.rail-ft{padding:11px 12px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;color:var(--rail-ink-2)}
+.rail-ft .sync{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.rail-ft .sync .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(10,154,42,.2)}
+.rail-ft .qb{height:6px;border-radius:20px;background:rgba(255,255,255,.1);overflow:hidden;display:flex;margin-top:5px}
+.rail-ft .qb i{height:100%}.rail-ft .qb .u1{background:var(--rail-active)}.rail-ft .qb .u2{background:var(--warn)}
+
+/* ===== LIST ===== */
+.list{display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);min-width:0}
+.list-h{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.list-h .t{display:flex;align-items:baseline;gap:9px;margin-bottom:11px}
+.list-h .t b{font-size:18px;font-weight:800}
+.list-h .t span{font-size:12.5px;color:var(--ink-3)}
+.addrow{display:flex;gap:8px;margin-bottom:10px}
+.addrow .pri{flex:1;background:linear-gradient(135deg,#2b84ff,var(--accent));color:#fff;font-weight:700;font-size:13.5px;padding:9px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 12px rgba(31,111,224,.32)}
+.addrow .sec{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-weight:650;font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.search{display:flex;align-items:center;gap:8px;background:var(--plane);border:1px solid var(--line);border-radius:9px;padding:8px 11px;color:var(--ink-3);margin-bottom:10px}
+.search input{border:0;background:none;outline:0;flex:1;color:var(--ink);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;color:var(--ink-2);padding:4px 11px;border-radius:20px;border:1px solid var(--line);background:var(--surface);transition:all var(--t)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.list-b{flex:1;overflow-y:auto}
+.doc{display:flex;gap:11px;padding:12px 15px;border-bottom:1px solid var(--line);cursor:pointer;transition:background var(--t);border-left:3px solid transparent}
+.doc:hover{background:var(--surface-2)}
+.doc.on{background:var(--accent-weak);border-left-color:var(--accent)}
+.doc .th{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff;flex:none}
+.doc .th.pdf{background:linear-gradient(135deg,#f0595d,#d8372b)}
+.doc .th.img{background:linear-gradient(135deg,#1fc9c4,#0e9c9a)}
+.doc .th.doc{background:linear-gradient(135deg,#4d94f0,#1f6fe0)}
+.doc .mid{flex:1;min-width:0}
+.doc .mid .nm{font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc .mid .sub{font-size:12px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc .mid .sub .ent{color:var(--accent);font-weight:600}
+.doc .mid .meta{font-size:11px;color:var(--ink-3);margin-top:3px}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.st.ok{color:var(--good);background:var(--good-weak)}
+.st.only{color:var(--warn);background:var(--warn-weak)}
+.st.up{color:var(--up);background:var(--up-weak)}
+.st.wait{color:var(--ink-3);background:var(--surface-3)}
+.st .d{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* ===== READER ===== */
+.reader{display:flex;flex-direction:column;background:var(--plane);min-width:0}
+.rd-h{display:flex;align-items:center;gap:12px;padding:13px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.rd-h .ti{flex:1;min-width:0}
+.rd-h .ti b{font-size:15px;font-weight:750;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-h .ti span{font-size:12px;color:var(--ink-3)}
+.rd-h .obtn{background:var(--accent);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:9px;display:inline-flex;gap:7px;align-items:center}
+.rd-h .ibtn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:16px;color:var(--ink-2);transition:all var(--t)}
+.rd-h .ibtn:hover{background:var(--plane);color:var(--ink)}
+.rd-main{flex:1;display:grid;grid-template-columns:84px 1fr 262px;min-height:0}
+/* dải trang */
+.pstrip{border-right:1px solid var(--line);background:var(--surface);overflow-y:auto;padding:12px 0}
+.pstrip .pt{width:56px;margin:0 auto 12px;cursor:pointer}
+.pstrip .pg{height:72px;background:#fff;border:2px solid var(--line);border-radius:5px;padding:7px 6px;position:relative;transition:border var(--t)}
+.pstrip .pg i{display:block;height:3px;background:#dde3ec;border-radius:2px;margin-bottom:3px}.pstrip .pg i.s{width:60%}
+.pstrip .pt.on .pg{border-color:var(--accent)}
+.pstrip .pt.sel .pg{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-weak)}
+.pstrip .pt .ck{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;display:none;place-items:center;font-size:10px;border:2px solid var(--surface)}
+.pstrip .pt.sel .ck{display:grid}
+.pstrip .pt .lbl{text-align:center;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:4px}
+.pstrip .pt.on .lbl{color:var(--accent)}
+/* khung đọc (trình đọc hệ thống) */
+.viewer{display:flex;flex-direction:column;min-width:0}
+.vtool{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:12.5px;color:var(--ink-2)}
+.vtool .seg{display:flex;align-items:center;gap:4px}
+.vtool .ib{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.vtool .sys{margin-left:auto;font-size:11.5px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.vscroll{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;align-items:center;gap:18px;background:var(--surface-3)}
+.sheetpg{width:100%;max-width:440px;aspect-ratio:1/1.414;background:#fff;border-radius:3px;box-shadow:0 6px 24px rgba(16,24,40,.16);padding:44px 46px}
+.sheetpg .hh{text-align:center;margin-bottom:26px}
+.sheetpg .hh i{display:block;height:7px;background:#c7cfdb;border-radius:3px;margin:0 auto 9px}
+.sheetpg .hh i.a{width:56%;height:11px}.sheetpg .hh i.b{width:38%}
+.sheetpg p i{display:block;height:6px;background:#e1e6ee;border-radius:3px;margin-bottom:11px}
+.sheetpg p i.s{width:54%}
+/* thông tin + thao tác */
+.infopane{border-left:1px solid var(--line);background:var(--surface);overflow-y:auto;display:flex;flex-direction:column}
+.ip-s{padding:14px 16px;border-bottom:1px solid var(--line)}
+.ip-s .h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-3);margin-bottom:9px}
+.irow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px}
+.irow .k{color:var(--ink-2);font-weight:600;flex:none}
+.irow .v{text-align:right}
+.actbtn{width:100%;padding:10px;border-radius:9px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:8px;transition:all var(--t)}
+.actbtn:hover{border-color:var(--line-2)}
+.actbtn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.actbtn.pri:hover{filter:brightness(1.06)}
+.actbtn.warn{color:var(--warn);border-color:var(--warn-bd);background:var(--warn-weak)}
+.selnote{font-size:12px;color:var(--ink-3);text-align:center;margin-top:2px}
+.rd-f{display:flex;align-items:center;gap:16px;padding:7px 18px;background:var(--surface);border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.rd-f .sp{flex:1}.rd-f b{color:var(--ink-2)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);background:var(--rail);color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:600;opacity:0;transition:all var(--t);z-index:50;box-shadow:var(--shadow-lg)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tg{position:fixed;right:16px;top:12px;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:6px 13px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- RAIL -->
+  <aside class="rail">
+    <div class="brand"><div class="logo">T</div><div class="nm">Tủ hồ sơ<small>Văn bản · máy tính</small></div><button id="theme" style="margin-left:auto;color:var(--rail-ink-2);font-size:19px" title="Sáng / tối">◐</button></div>
+    <nav class="nav">
+      <a class="on"><span class="ic">▤</span>Văn bản</a>
+      <a><span class="ic">⎙</span>Scan / Nhập</a>
+      <a><span class="ic">⌕</span>Tra cứu</a>
+      <a><span class="ic">⚙</span>Cài đặt</a>
+    </nav>
+    <div class="grp">Thư mục <span>42</span></div>
+    <div class="fold">
+      <a><span class="ic">📁</span>Hộ vay Ấp Hòa 5<span class="n">6</span></a>
+      <a><span class="ic">📁</span>Hộ vay Ấp Tân 22<span class="n">4</span></a>
+      <a><span class="ic">📁</span>Hộ vay Ấp Long 9<span class="n">9</span></a>
+      <a><span class="ic">🗂</span>Tổ 5400345 — Ấp Hòa<span class="n">11</span></a>
+      <a><span class="ic">🗂</span>Văn bản chung · chỉ đạo<span class="n">23</span></a>
+    </div>
+    <div class="rail-ft">
+      <div class="sync"><span class="dot"></span>Đồng bộ Drive · 2 phút trước</div>
+      <div>Bộ nhớ: 2,1 / 5 GB · 3 chờ sao lưu</div>
+      <div class="qb"><i class="u1" style="width:36%"></i><i class="u2" style="width:6%"></i></div>
+    </div>
+  </aside>
+
+  <!-- LIST -->
+  <section class="list">
+    <div class="list-h">
+      <div class="t"><b>Văn bản</b><span id="lcount">1.248 tài liệu</span></div>
+      <div class="addrow">
+        <button class="pri" id="addDoc">＋ Thêm văn bản</button>
+        <button class="sec">⎙ Quét</button>
+      </div>
+      <label class="search"><span>⌕</span><input placeholder="Tìm tên, khách, tổ, nội dung…"></label>
+      <div class="chips">
+        <button class="chip on">Tất cả</button><button class="chip">PDF</button><button class="chip">Ảnh</button>
+        <button class="chip">Theo khách/tổ</button><button class="chip">Chờ lưu <span>3</span></button>
+      </div>
+    </div>
+    <div class="list-b" id="listb"></div>
+  </section>
+
+  <!-- READER -->
+  <section class="reader">
+    <div class="rd-h">
+      <div class="ti"><b id="rTtl">—</b><span id="rSub">—</span></div>
+      <button class="obtn" id="openNative">▶ Mở bằng trình đọc hệ thống</button>
+      <button class="ibtn" id="rShare">⤴</button>
+      <button class="ibtn" id="rEdit">✎</button>
+      <button class="ibtn" id="rMore">⋯</button>
+    </div>
+    <div class="rd-main">
+      <div class="pstrip" id="pstrip"></div>
+      <div class="viewer">
+        <div class="vtool">
+          <div class="seg"><button class="ib">◀</button><span id="vpage">Trang 1 / 3</span><button class="ib">▶</button></div>
+          <div class="seg" style="margin-left:14px"><button class="ib">−</button><span>100%</span><button class="ib">+</button></div>
+          <span class="sys">🗔 Trình đọc PDF của hệ thống</span>
+        </div>
+        <div class="vscroll" id="vscroll"></div>
+      </div>
+      <div class="infopane">
+        <div class="ip-s">
+          <div class="h">Thông tin</div>
+          <div id="rInfo"></div>
+        </div>
+        <div class="ip-s">
+          <div class="h">Thao tác với trang</div>
+          <button class="actbtn pri" id="actSend">⤴ Gửi trang đã chọn</button>
+          <button class="actbtn" id="actCrop">⎚ Chụp 1 đoạn</button>
+          <div class="selnote" id="selnote">Chọn trang ở cột trái để gửi</div>
+        </div>
+        <div class="ip-s">
+          <div class="h">Văn bản</div>
+          <button class="actbtn" id="actEdit">✎ Sửa thông tin</button>
+          <button class="actbtn" id="actAdd">⎙ Quét thêm trang</button>
+          <button class="actbtn warn" id="actBackup">☁ Sao lưu lên Drive</button>
+        </div>
+      </div>
+    </div>
+    <div class="rd-f">
+      <span>Mốc nguồn: <b>bản ghi văn bản</b></span>
+      <span class="sp"></span>
+      <span id="rFootSt">—</span>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast">Đã lưu</div>
+
+<script>
+var DOCS=[
+ {id:1,nm:'Hợp đồng tín dụng — GQVL',loai:'Hợp đồng tín dụng',ent:'Hộ vay Ấp Hòa 5',ky:'Quý IV/2026',kind:'pdf',st:'only',trang:3,sz:'1,8 MB',nguon:'Quét',gio:'Hôm nay 09:12'},
+ {id:2,nm:'Biên bản họp tổ tháng 12',loai:'Biên bản họp tổ',ent:'Tổ 5400345',ky:'12/2026',kind:'doc',st:'up',trang:2,sz:'640 KB',nguon:'Nhập file',gio:'Hôm nay 08:40'},
+ {id:3,nm:'Ảnh hiện trạng sử dụng vốn',loai:'Ảnh hiện trạng',ent:'Hộ vay Ấp Long 9',ky:'12/2026',kind:'img',st:'ok',trang:4,sz:'3,2 MB',nguon:'Chụp',gio:'Hôm qua'},
+ {id:4,nm:'Giấy đề nghị vay vốn',loai:'Giấy đề nghị',ent:'Hộ vay Ấp Tân 22',ky:'Quý IV/2026',kind:'pdf',st:'only',trang:2,sz:'920 KB',nguon:'Quét',gio:'Hôm qua'},
+ {id:5,nm:'CCCD — bản scan 2 mặt',loai:'Giấy tờ tùy thân',ent:'Hộ vay Ấp Hòa 13',ky:'—',kind:'img',st:'only',trang:2,sz:'1,1 MB',nguon:'Chụp',gio:'Hôm qua'},
+ {id:6,nm:'Sổ vay vốn (bìa + trang 1)',loai:'Sổ vay vốn',ent:'Hộ vay Ấp Trung 15',ky:'—',kind:'pdf',st:'ok',trang:2,sz:'780 KB',nguon:'Quét',gio:'Hôm qua'},
+ {id:7,nm:'Danh sách ủy nhiệm thu lãi',loai:'Danh sách',ent:'Tổ 5400349',ky:'12/2026',kind:'doc',st:'wait',trang:1,sz:'1,4 MB',nguon:'Nhập file',gio:'Thứ 4'}
+];
+var LB={ok:['ok','Đã đồng bộ'],only:['only','Chỉ máy này'],up:['up','Đang tải'],wait:['wait','Chờ mạng']};
+function thumb(k){return k==='pdf'?'PDF':k==='img'?'ẢNH':'DOC';}
+function stHtml(s){var l=LB[s];return '<span class="st '+l[0]+'"><span class="d"></span>'+l[1]+'</span>';}
+var cur=null, sel={};
+
+function renderList(){
+  document.getElementById('listb').innerHTML=DOCS.map(function(o){
+    return '<div class="doc'+(cur&&cur.id===o.id?' on':'')+'" data-id="'+o.id+'">'
+      +'<div class="th '+o.kind+'">'+thumb(o.kind)+'</div>'
+      +'<div class="mid"><div class="nm">'+o.nm+'</div>'
+        +'<div class="sub"><span class="ent">'+o.ent+'</span> · '+o.loai+'</div>'
+        +'<div class="meta">'+o.trang+(o.kind==='img'?' ảnh':' trang')+' · '+o.sz+' · '+o.gio+'</div></div>'
+      +'<div>'+stHtml(o.st)+'</div></div>';
+  }).join('');
+}
+function irow(k,v){return '<div class="irow"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
+function openDoc(o){
+  cur=o; sel={}; renderList();
+  document.getElementById('rTtl').textContent=o.nm;
+  document.getElementById('rSub').textContent=o.ent+' · '+o.loai+' · '+o.ky;
+  document.getElementById('vpage').textContent='Trang 1 / '+o.trang;
+  document.getElementById('rFootSt').innerHTML=stHtml(o.st);
+  document.getElementById('rInfo').innerHTML=
+     irow('Gắn hồ sơ','<b>'+o.ent+'</b>')+irow('Loại',o.loai)+irow('Kỳ',o.ky)
+    +irow(o.kind==='img'?'Số ảnh':'Số trang',o.trang)+irow('Dung lượng',o.sz)
+    +irow('Nguồn',o.nguon)+irow('Trạng thái',stHtml(o.st));
+  // dải trang
+  var ps='';
+  for(var i=1;i<=o.trang;i++){ ps+='<div class="pt'+(i===1?' on':'')+'" data-p="'+i+'"><div class="pg"><i class="s"></i><i></i><i></i><i class="s"></i><span class="ck">✓</span></div><div class="lbl">'+i+'</div></div>'; }
+  document.getElementById('pstrip').innerHTML=ps;
+  // khung đọc (các trang xếp dọc như trình đọc hệ thống)
+  var pg='';
+  for(var j=1;j<=o.trang;j++){ pg+='<div class="sheetpg"><div class="hh"><i class="a"></i><i class="b"></i></div><p><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i></p></div>'; }
+  document.getElementById('vscroll').innerHTML=pg;
+  updSel();
+}
+function updSel(){
+  var n=Object.keys(sel).length;
+  var b=document.getElementById('actSend'); b.textContent=n>0?('⤴ Gửi '+n+' trang đã chọn'):'⤴ Gửi trang đã chọn';
+  document.getElementById('selnote').textContent=n>0?('Đã chọn '+n+' trang — bấm Gửi'):'Chọn trang ở cột trái để gửi';
+}
+renderList(); openDoc(DOCS[0]);
+
+/* tương tác */
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on');},1900);}
+document.getElementById('listb').addEventListener('click',function(e){var d=e.target.closest('.doc');if(!d)return;openDoc(DOCS.filter(function(x){return x.id==d.getAttribute('data-id');})[0]);});
+document.getElementById('pstrip').addEventListener('click',function(e){var t=e.target.closest('.pt');if(!t)return;var p=t.getAttribute('data-p');
+  if(sel[p]){delete sel[p];t.classList.remove('sel');}else{sel[p]=1;t.classList.add('sel');} updSel();});
+document.getElementById('openNative').addEventListener('click',function(){toast('▶ Mở bằng trình đọc PDF của hệ thống');});
+document.getElementById('actSend').addEventListener('click',function(){var n=Object.keys(sel).length;toast(n>0?('⤴ Gửi '+n+' trang đã chọn (demo)'):'Chọn trang cần gửi ở cột trái');});
+document.getElementById('actCrop').addEventListener('click',function(){toast('⎚ Khoanh & chụp 1 đoạn (demo)');});
+document.getElementById('actEdit').addEventListener('click',function(){toast('✎ Sửa thông tin (demo)');});
+document.getElementById('rEdit').addEventListener('click',function(){toast('✎ Sửa thông tin (demo)');});
+document.getElementById('actAdd').addEventListener('click',function(){toast('⎙ Quét thêm trang (demo)');});
+document.getElementById('rShare').addEventListener('click',function(){toast('⤴ Chia sẻ cả văn bản (demo)');});
+document.getElementById('rMore').addEventListener('click',function(){toast('⋯ Thao tác khác (demo)');});
+document.getElementById('addDoc').addEventListener('click',function(){toast('＋ Thêm văn bản: Quét / Chụp / Chọn file (demo)');});
+document.getElementById('actBackup').addEventListener('click',function(){ if(cur){cur.st='up';renderList();document.getElementById('rFootSt').innerHTML=stHtml('up');toast('Đang sao lưu…');
+  setTimeout(function(){cur.st='ok';renderList();document.getElementById('rInfo').querySelector('.irow:last-child .v').innerHTML=stHtml('ok');document.getElementById('rFootSt').innerHTML=stHtml('ok');toast('✓ Đã sao lưu an toàn');},1500);} });
+document.getElementById('theme').addEventListener('click',function(){var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');});
+</script>
+</body>
+</html>
